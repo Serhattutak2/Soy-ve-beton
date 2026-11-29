@@ -411,6 +411,18 @@ body{background:
 .nav .dot{position:absolute;top:4px;right:22%;width:7px;height:7px;border-radius:50%;background:#ff8a7a;box-shadow:0 0 6px #ff8a7a}
 .tabs{display:none}
 .sectitle{font-family:Cinzel,serif;color:var(--gold);margin:6px 4px 10px;font-size:15px}
+/* v1.3 ordu ve soy ağacı */
+.urow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(127,227,214,.09)}
+.urow .pi{font-size:22px;width:30px;text-align:center}.urow .px{flex:1;display:flex;flex-direction:column;gap:1px}.urow b{font-size:14px}.urow small{font-size:11px;color:var(--m)}.urow .why{color:#ffb38a}
+.urow .ub{display:flex;gap:6px}.urow .mb{min-width:38px;font-size:18px;padding:5px 0}
+.tline{position:relative;padding-left:6px}
+.tline::before{content:'';position:absolute;left:25px;top:10px;bottom:10px;width:2px;background:linear-gradient(#e0b75e33,#2bb5a5)}
+.tn{position:relative;display:flex;gap:10px;align-items:center;padding:5px 0}
+.tn .tf{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;border:2px solid #2a4866;background:#0c1928;display:grid;place-items:center;z-index:1}
+.tn .tf svg{width:40px;height:40px;filter:sepia(.35)}.tn .ini{font:700 16px Cinzel,serif;color:var(--gold)}
+.tn .tx{display:flex;flex-direction:column}.tn b{font-size:13.5px}.tn small{font-size:11px;color:var(--m)}.tn small.c{color:#8aa0b0;font-style:italic}
+.tn.now .tf{border-color:var(--gold);box-shadow:0 0 12px rgba(224,183,94,.5)}.tn.now .tf svg{filter:none}
+.tkids{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0 50px}.tkids span{display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--m)}.tkids svg{border-radius:50%;border:1px solid #2bb5a5}
 </style>
 </head>
 <body><div id="sbar"></div>
@@ -2381,7 +2393,7 @@ function startHtml(){const sv=load();
  <div class="field"><label>Cinsiyet</label><div class="seg" id="sx"><button data-v="m" class="${setup.sex==='m'?'on':''}">Erkek</button><button data-v="f" class="${setup.sex==='f'?'on':''}">Kadın</button></div></div>
  <div class="field"><label>Doğuştan yetenek</label><div class="seg" id="ar"><button data-v="avci" class="${setup.arch==='avci'?'on':''}">💪 Güçlü</button><button data-v="zeki" class="${setup.arch==='zeki'?'on':''}">🧠 Zeki</button><button data-v="sozcu" class="${setup.arch==='sozcu'?'on':''}">🗣️ Sözü dinlenir</button></div></div>
  <button class="big" id="go">OCAĞI YAK</button></div>
- <div class="note">Sürüm 1.1 · Tek kayıt, kararlar geri alınamaz.</div></div>`;}
+ <div class="note">Sürüm 1.3 · Tek kayıt, kararlar geri alınamaz.</div></div>`;}
 function bindStart(){
  document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{setup.sc=b.dataset.sc;document.querySelectorAll('[data-sc]').forEach(x=>x.classList.toggle('on',x===b));});
  document.querySelectorAll('#sx button').forEach(b=>b.onclick=()=>{setup.sex=b.dataset.v;document.querySelectorAll('#sx button').forEach(x=>x.classList.toggle('on',x===b));});
@@ -2984,7 +2996,7 @@ const CHRON={
  8:['tımar sahibi oldu','sefere katılıp Viyana önlerine gitti','kahvehane açtı','hacca gitti','Celali eşkıyasına karşı köyü savundu','bir çeşme yaptırdı'],
  9:['ilk telgrafı çekti','oğlunu rüştiyeye gönderdi','demiryolu yapımında çalıştı','nüfus kâğıdı çıkardı','Balkanlardan gelen göçmenleri ağırladı'],
  10:['soyadını aldı','ilk radyoyu eve getirdi','traktör aldı','büyük şehre göç etti','çocuğunu üniversitede okuttu','ilk televizyonu izledi']};
-const DEATH=['yaşlılıktan','ateşli bir hastalıktan','savaşta','salgında','doğumda','bir kazada','uykusunda','yaşlılıktan'];
+const DEATH=['yaşlılıktan','ateşli bir hastalıktan','savaşta','salgında','bir kazada','uykusunda','yaşlılıktan','kalp krizinden'];
 function skipScene(){if(!S||S.over)return null;const opts=EPOCHS.filter(e=>e.y>S.year+30).slice(0,5);if(!opts.length)return {icon:'⏳',title:'Çağ atlama',text:'Tarihin en ucundasın. Artık yıl yıl yaşayarak devam et.',choices:[{t:'Tamam',f:()=>null}]};
  return {icon:'⏳',art:'title',title:'Çağları atla',text:`Soyun yüzyıllar boyunca yaşar. Atladığın her nesil kendi hayatını yaşar; servet, unvan ve topraklar zamanla değişir. Yeni dönemde soyunun bir torunuyla devam edersin.<br><br>Şu an: <b>${yr()}</b> · ${ERA[S.era].name}`,
   choices:opts.map(e=>{const g=Math.max(1,Math.round((e.y-S.year)/26));return {t:`${yr(e.y)} · ${e.n}`,sub:`${e.d} · ${ERA[e.era].name} · yaklaşık ${g} nesil`,f:()=>{setTimeout(()=>skipTo(e),30);return null;}};}).concat([{t:'Vazgeç',f:()=>null}])};}
@@ -3225,6 +3237,103 @@ ACH.push(['vezir','Vezir','Vezir ol',()=>S.realm&&S.realm.office==='vezir'],['sa
  const Y=OPPS.find(x=>x.id==='yetim');if(Y)g(Y,'d',v=>S.era>=6?'Ailesi ölmüş bir çocuk sokakta':null);
  const I=OPPS.find(x=>x.id==='ittifak');if(I)g(I,'d',v=>S.era>=6?'Ocaktan birini nüfuzlu bir aileyle evlendir':null);
  const Kv=OPPS.find(x=>x.id==='kervan');if(Kv)g(Kv,'d',v=>S.era>=9?'Mal yükle, demiryolu ya da limanla uzak pazara sat':S.era>=6?'Mal yükle, uzak şehirlerin pazarına götür':null);}
+
+/* ========= v1.3: ORDU, çağ binaları, müzik, soy ağacı, modern barış ========= */
+/* ---- ORDU ---- */
+const UNITS=[
+ {id:'mizrak',n:'Mızraklılar',ic:'🗡️',e:[1,5],pw:3,c:{alet:4,food:10},up:{food:2},d:'Ucuz ve sağlam. Her çağın temeli'},
+ {id:'okcu',n:'Okçular',ic:'🏹',e:[1,7],pw:4,c:{alet:5,deri:3},up:{food:2},d:'Uzaktan vurur; savunmada +%30'},
+ {id:'araba',n:'Savaş arabaları',ic:'🐎',e:[4,5],need:'araba',pw:10,c:{hazine:8,alet:8},up:{hazine:1,food:2},d:'Tunç Çağı’nın tankı: Kadeş’te binlercesi çarpıştı'},
+ {id:'hoplit',n:'Ağır piyade',ic:'🛡️',e:[5,7],need:'demir',pw:8,c:{hazine:7,alet:9},up:{hazine:1},d:'Hoplit, lejyoner, skutatos: kalkan duvarı'},
+ {id:'atli',n:'Atlılar',ic:'🐴',e:[5,9],need:'at',pw:10,c:{hazine:10,alet:5},up:{hazine:1,food:2},d:'Hızlı akın, kaçanı kovalar'},
+ {id:'mancinik',n:'Kuşatma makineleri',ic:'🪨',e:[6,8],need:'kemer',pw:4,siege:1,c:{hazine:12,alet:12},up:{hazine:1},d:'Mancınık ve koçbaşı: surlu düşmanın gücünü %25 kırar'},
+ {id:'sipahi',n:'Zırhlı süvari',ic:'🏇',e:[7,8],need:'uzengi',pw:14,c:{hazine:14,alet:8},up:{hazine:2,food:2},d:'Katafrakt, sipahi, şövalye: ovaların efendisi'},
+ {id:'atliokcu',n:'Atlı okçular',ic:'🎯',e:[7,8],need:'uzengi',pw:12,c:{hazine:11,deri:6},up:{hazine:1,food:2},d:'Türkmen ve Moğol savaş tarzı: vur-kaç'},
+ {id:'tufekli',n:'Tüfekli piyade',ic:'💥',e:[8,9],need:'tufek',pw:17,c:{hazine:16,alet:10},up:{hazine:2},d:'Yeniçeri ocağı gibi daimi, disiplinli birlikler'},
+ {id:'top',n:'Topçular',ic:'💣',e:[8,9],need:'barut',pw:12,siege:1,c:{hazine:20,alet:16},up:{hazine:2},d:'Surları yıkar: surlu düşmanın gücünü %25 kırar'},
+ {id:'nizam',n:'Nizamiye taburu',ic:'🎖️',e:[9,9],need:'telgraf',pw:24,c:{hazine:24,alet:12},up:{hazine:3},d:'Modern talimli ordu'},
+ {id:'jandarma',n:'Güvenlik birliği',ic:'🚓',e:[10,10],pw:20,c:{hazine:20},up:{hazine:2},d:'Sadece savunma ve asayiş'}];
+const UX=id=>UNITS.find(u=>u.id===id);
+function unitOk(u){if(S.era<u.e[0]||S.era>u.e[1])return 'Çağ dışı';if(u.need&&!S.tech[u.need])return `Gerekli: ${TX(u.need).n}`;if(!S.lead)return 'Reis değilsin';for(const [r,v] of Object.entries(u.c))if((S.res[r]||0)<v)return 'Yetersiz';return null;}
+function armyPow(def){const A=S.army||{};let p=0;Object.entries(A).forEach(([k,n])=>{const u=UX(k);if(!u||!n)return;let w=u.pw;if(S.era>u.e[1])w*=.5;if(def&&k==='okcu')w*=1.3;p+=w*n;});return Math.round(p*(S.tech.kisla?1.1:1)*(S.vil.bld.kisla?1+.1*S.vil.bld.kisla:1));}
+function siegeN(){const A=S.army||{};return UNITS.filter(u=>u.siege).reduce((a,u)=>a+(A[u.id]||0),0);}
+{const _mp2=myPower;myPower=function(d){return _mp2(d)+(S.lead?armyPow(d):0);};}
+{const _np=nbPower;nbPower=function(n,def){let v=_np(n,def);if(def&&n.sur&&siegeN()>0)v*=.75;return Math.round(v);};}
+function armyCard(){if(!S.lead)return '';const A=S.army=S.army||{};const tot=Object.values(A).reduce((a,b)=>a+b,0);let up={};Object.entries(A).forEach(([k,n])=>{const u=UX(k);if(u)Object.entries(u.up).forEach(([r,v])=>up[r]=(up[r]||0)+v*n);});
+ let h=`<div class="card army"><h3>⚔️ Ordun</h3><div class="sub" style="margin:-4px 0 8px">Savaşçıların gücüne ek olarak her bölük ordunu güçlendirir. Bölüklerin yıllık bakımı var; ödeyemezsen dağılırlar.${S.era>=10?' <b>Modern çağda sınırlar sabit: ordu yalnızca savunma içindir.</b>':''}</div>
+ <div class="vstats"><div><b>${tot}</b>Bölük</div><div><b>${armyPow()}</b>Ordu gücü</div><div><b>${myPower()}</b>Toplam güç</div><div><b>${siegeN()}</b>Kuşatma</div></div>${Object.keys(up).length?`<div class="legend">Yıllık bakım: ${Object.entries(up).map(([r,v])=>`${v} ${LB[r].toLowerCase()}`).join(', ')}</div>`:''}<div class="plist">`;
+ UNITS.filter(u=>S.era>=u.e[0]-1&&S.era<=u.e[1]+1||A[u.id]).forEach(u=>{const why=unitOk(u);const n=A[u.id]||0;h+=`<div class="urow"><span class="pi">${u.ic}</span><span class="px"><b>${u.n}${n?` ×${n}`:''}</b><small>Güç ${u.pw} · ${u.d}</small><small>${Object.entries(u.c).map(([r,v])=>`${v} ${LB[r].toLowerCase()}`).join(', ')}${why?` · <span class="why">${why}</span>`:''}</small></span><span class="ub">${n?`<button class="mb" data-unitx="${u.id}">−</button>`:''}<button class="mb buy" data-unit="${u.id}" ${why?'disabled':''}>+</button></span></div>`;});
+ return h+`</div></div>`;}
+function armyYear(L){const A=S.army||{};if(!S.lead){S.army={};return;}let up={};Object.entries(A).forEach(([k,n])=>{const u=UX(k);if(u)Object.entries(u.up).forEach(([r,v])=>up[r]=(up[r]||0)+v*n);});
+ let ok=true;Object.entries(up).forEach(([r,v])=>{if((S.res[r]||0)<v){ok=false;S.res[r]=0;}else rs(r,-v);});
+ if(!ok){const ks=Object.keys(A).filter(k=>A[k]>0);if(ks.length){const k=pick(ks);A[k]--;L.push(`<span class="bad">Bakımı ödenemeyen bir ${UX(k).n.toLowerCase()} bölüğü dağıldı.</span>`);}}
+ Object.keys(A).forEach(k=>{const u=UX(k);if(u&&S.era>u.e[1]+1&&A[k]>0){A[k]=0;L.push(`${u.n} çağın gerisinde kaldı ve dağıtıldı.`);}});}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-unit],[data-unitx]');if(!t||t.disabled||cur)return;S.army=S.army||{};
+ if(t.dataset.unit){const u=UX(t.dataset.unit);if(unitOk(u))return;Object.entries(u.c).forEach(([r,v])=>rs(r,-v));S.army[u.id]=(S.army[u.id]||0)+1;sfx('war');buzz('heavy');}
+ else{const k=t.dataset.unitx;if(S.army[k]>0)S.army[k]--;sfx('tap');}save();render();},true);
+// modern çağda saldırı yok
+{const _nbs=nbScene;nbScene=function(n){const s=_nbs(n);if(s&&S.era>=10&&s.choices){s.choices=s.choices.filter(c=>!/Yağma|Savaş aç|İlhak et|Haracı reddet|Haraç iste/.test(c.t));s.text+='<br><br><i>Modern çağda sınırlar uluslararası antlaşmalarla sabit. Bu ülkeyle ticaret ve dostluk kurabilirsin.</i>';}return s;};}
+{const _eb=EV_baskin;EV_baskin=function(n){if(S.era>=10)return null;return _eb(n);};const _ek=EV_koyBaskin;EV_koyBaskin=function(n){if(S.era>=10)return null;return _ek(n);};}
+
+/* ---- çağ binaları ---- */
+Object.assign(BLD,{
+ hamam:{c:{mal:20,hazine:8},need:'kemer',max:1,d:()=>'Sağlık + · huzur +3/yıl',n:'Hamam'},
+ sukemeri:{c:{mal:30,alet:8,hazine:10},need:'kemer',max:1,d:()=>'Nüfus sınırı +%12 · kuraklığa dayanıklı',n:'Su kemeri'},
+ tiyatro:{c:{mal:25,hazine:12},need:'felsefe',max:1,d:()=>'Huzur +4/yıl · itibar',n:'Tiyatro / meydan'},
+ medrese:{c:{mal:20,hazine:10},need:'medrese',max:2,d:()=>'Bilgi +5/yıl',n:'Medrese'},
+ kervansaray:{c:{mal:30,hazine:15},need:'kervansaray',max:2,d:()=>'Her ticaret yolu için +2 hazine/yıl',n:'Kervansaray'},
+ sifahane:{c:{mal:25,hazine:15},need:'tip',max:1,d:()=>'Ailede hastalık azalır · huzur +2/yıl',n:'Darüşşifa'},
+ bedesten:{c:{mal:30,hazine:20},need:'kahve',max:1,d:()=>'+6 hazine/yıl',n:'Bedesten'},
+ okul:{c:{mal:25,hazine:15},need:'mekteb',max:2,d:()=>'Bilgi +6/yıl · çocuklar zeki',n:'Okul'},
+ istasyon:{c:{mal:35,alet:15,hazine:25},need:'demiryolu',max:1,d:()=>'+6 hazine/yıl · göçle nüfus +',n:'Tren istasyonu'},
+ fabrikaB:{c:{mal:40,alet:20,hazine:30},need:'fabrika',max:3,d:()=>'+7 hazine, +4 alet/yıl',n:'Fabrika'},
+ santral:{c:{mal:40,alet:25,hazine:40},need:'elektrik',max:1,d:()=>'Yiyecek ve alet üretimi +%15',n:'Elektrik santrali'},
+ hastane:{c:{mal:35,hazine:30},need:'antibiyotik',max:1,d:()=>'Hastalık ve doğum ölümleri azalır · huzur +3',n:'Hastane'},
+ universite:{c:{mal:40,hazine:45},need:'bilgisayar',max:1,d:()=>'Bilgi +15/yıl',n:'Üniversite'}});
+{const _bn=bldName;bldName=function(k){if(k==='tapinak'&&S.era>=7)return S.era>=10?'Cami ve kültür merkezi':'Cami / kilise';if(k==='tapinak'&&S.era===6)return 'Tapınak';if(k==='konut'&&S.era>=6)return S.era>=10?'Apartman':S.era>=9?'Kâgir ev':S.era>=8?'Ahşap ev':'Taş ev';if(k==='sifahane'&&S.era>=9)return 'Hastane';if(k==='sur'&&S.era>=9)return 'Karakol';return _bn(k);};}
+{const _cap=capacity;capacity=function(){return Math.round(_cap()*(S.vil.bld.sukemeri?1.12:1));};}
+function bldYear(L){const b=S.vil.bld,V=S.vil;let t=[];
+ if(b.hamam){V.huzur=clamp(V.huzur+3,0,100);ch('saglik',3);}if(b.tiyatro){V.huzur=clamp(V.huzur+4,0,100);rs('itibar',1);}
+ if(b.medrese){vrs('bilgi',5*b.medrese);t.push(`medrese +${5*b.medrese} bilgi`);}if(b.okul){vrs('bilgi',6*b.okul);S.kids.filter(k=>k.alive&&k.age>=7&&k.age<=15&&chance(25)).forEach(k=>k.sk.zeka=Math.min(10,k.sk.zeka+1));}
+ if(b.universite)vrs('bilgi',15);
+ if(b.kervansaray){const n=S.nb.filter(x=>x.trade).length*2*b.kervansaray;if(n){vrs('hazine',n);t.push(`kervansaray +${n}`);}}
+ if(b.sifahane){everyone().forEach(m=>{if(m.st)m.st.saglik=clamp(m.st.saglik+4,0,100);});V.huzur=clamp(V.huzur+2,0,100);}
+ if(b.hastane){everyone().forEach(m=>{if(m.st)m.st.saglik=clamp(m.st.saglik+6,0,100);});V.huzur=clamp(V.huzur+3,0,100);}
+ if(b.bedesten){vrs('hazine',6);t.push('bedesten +6');}if(b.istasyon){vrs('hazine',6);V.pop+=ri(2,6);t.push('istasyon +6');}
+ if(b.fabrikaB){vrs('hazine',7*b.fabrikaB);vrs('alet',4*b.fabrikaB);t.push(`fabrika +${7*b.fabrikaB}`);}
+ if(b.santral){vrs('food',Math.round(V.pop*.06));vrs('alet',3);}
+ if(t.length&&S.lead)L.push('Yapıların: '+t.join(', ')+'.');}
+
+/* ---- müzik: çağa göre ezgi ---- */
+if(SET.muz===undefined)SET.muz=true;
+const SCALES={eski:[0,3,5,7,10],klasik:[0,2,3,5,7,8,10],makam:[0,1,4,5,7,8,10],modern:[0,2,4,7,9]};
+const MU={on:false,t:null,step:0};
+function muScale(){const e=S?S.era:1;return e<=4?SCALES.eski:e<=6?SCALES.klasik:e<=9?SCALES.makam:SCALES.modern;}
+function muStart(){if(MU.on||!SET.snd||!SET.muz)return;const c=auInit();if(!c||c.state!=='running')return;MU.on=true;const base=S&&S.era>=7&&S.era<=9?146.8:130.8;
+ const dr=c.createOscillator(),dg=c.createGain();dr.type='sine';dr.frequency.value=base/2;dg.gain.value=.018;dr.connect(dg);dg.connect(AU.master);dr.start();MU.drone=[dr,dg];
+ let last=2;MU.t=setInterval(()=>{if(!MU.on||document.hidden||!SET.muz)return;const sc=muScale();const t=c.currentTime;if(Math.random()<.18)return;last=clamp(last+ri(-2,2),0,sc.length*2-1);const deg=sc[last%sc.length]+12*Math.floor(last/sc.length);const f=base*Math.pow(2,deg/12)*(Math.random()<.15?2:1);
+  const o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();o.type=S&&S.era<=4?'sine':'triangle';o.frequency.setValueAtTime(f,t);if(Math.random()<.3)o.frequency.exponentialRampToValueAtTime(f*1.03,t+.18);lp.type='lowpass';lp.frequency.value=1800;
+  const dur=.5+Math.random()*.9;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.045,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(lp);lp.connect(g);g.connect(AU.master);o.start(t);o.stop(t+dur+.05);
+  if(MU.step++%8===0&&S&&S.era>=5){thump(t,90,.12);}},620);}
+function muStop(){MU.on=false;clearInterval(MU.t);try{MU.drone&&MU.drone[0].stop();}catch(e){}}
+{const _as=ambStart;ambStart=function(){_as();muStart();};const _ao=ambStop;ambStop=function(){_ao();muStop();};}
+document.addEventListener('pointerdown',()=>{setTimeout(()=>{if(S&&SET.snd&&SET.muz)muStart();},80);},{passive:true});
+{const _sc=setCard;setCard=function(){const h=_sc();return h.replace('</div><div class="legend">',`<button class="s ${SET.muz?'on':''}" data-set="muz">Çağın müziği: ${SET.muz?'açık':'kapalı'}</button></div><div class="legend">`);};}
+document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('[data-set="muz"]');if(s){setTimeout(()=>{if(SET.muz)muStart();else muStop();},20);}});
+
+/* ---- soy ağacı ---- */
+function treeCard(){const A=S.ancestors||[];if(!A.length)return '';const list=A.slice(-14);const hidden=A.length-list.length;
+ let h=`<div class="card tree"><h3>🌳 Soy ağacı</h3><div class="sub" style="margin:-4px 0 10px">${esc(S.lineage)} soyu · ${S.gen}. nesil · ${A.length} ata kayıtlı${hidden?` (son ${list.length} gösteriliyor)`:''}</div><div class="tline">`;
+ list.forEach((a,i)=>{const fc=a.face||`<span class="ini">${esc((a.name||'?')[0])}</span>`;h+=`<div class="tn"><span class="tf">${fc}</span><span class="tx"><b>${esc(a.name)}${a.lakap?` “${esc(a.lakap)}”`:''}</b><small>${a.died!=null?yr(a.died):''}${a.age?` · ${a.age} yaşında`:''}${a.title?` · ${esc(a.title)}`:''}</small>${a.cause?`<small class="c">${esc(a.cause)}</small>`:''}</span></div>`;});
+ const p=S.pc;h+=`<div class="tn now"><span class="tf">${face(p,40)}</span><span class="tx"><b>${esc(p.name)} (sen)</b><small>${p.age} yaşında${p.rank?` · ${esc(p.rank)}`:''}</small></span></div>`;
+ const kids=S.kids.filter(k=>k.alive);if(kids.length)h+=`<div class="tkids">${kids.map(k=>`<span title="${esc(k.name)}">${face(k,30)}<small>${esc(k.name)}</small></span>`).join('')}</div>`;
+ return h+`</div></div>`;}
+{const _th5=tabHtml;tabHtml=function(){let h=_th5.apply(this,arguments);if(tab==='ocak'&&S&&!S.over)h+=treeCard();if(tab==='harita'&&S&&!S.over)h=armyCard()+h;return h;};}
+
+/* ---- yıllık kanca ---- */
+{const _ry6=realmYear;realmYear=function(L){_ry6(L);try{armyYear(L);bldYear(L);}catch(e){console.error(e);}};}
+{const _sk2=skipTo;skipTo=function(ep){const A=Object.assign({},S.army||{});_sk2(ep);S.army={};save();render();};}
+ACH.push(['ordu10','Büyük ordu','10 bölüklük bir ordu kur',()=>Object.values(S.army||{}).reduce((a,b)=>a+b,0)>=10],['top','Topların sesi','Topçu bölüğü kur',()=>(S.army||{}).top>0],['universite','İlim yuvası','Üniversite kur',()=>S.vil.bld.universite>0],['kervansaray','Yolların efendisi','Kervansaray yaptır',()=>S.vil.bld.kervansaray>0]);
 
 render();
 </script>
