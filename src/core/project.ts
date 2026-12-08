@@ -1,5 +1,6 @@
 // Proje, daire, malzeme ve ekip hesapları. Olaylar da motor da buradan okur.
 import type {World,Project,Unit,Firm} from './types';
+import * as V7 from './semt';
 import {STAGES,CITIES,M2_PRICE,MATS,SUPPLIERS,CREWS,ITEM,setItems,CERT_M2,priceMul,dif} from './data';
 import {rnd,ri,pick,chance,clamp} from './util';
 import {MNAMES,FNAMES} from './data';
@@ -15,10 +16,10 @@ export function genUnits(w:World,p:Project,ownerN:number,floorsDeal:string){cons
  else if(bt==='avm')for(const u of U){if(u.t==='Dükkân'){u.l=u.l.replace('Mağaza grubu','Mağaza sırası');u.t='AVM mağazası';}}
  // arsa sahibinin payı
  const order=U.slice().sort((a,b)=>floorsDeal==='iyi'?b.fl-a.fl:floorsDeal==='kotu'?a.fl-b.fl:(a.k%2)-(b.k%2));let left=ownerN*(bt==='otel'?2:1);const extra:Unit[]=[];for(const u of order){if(left<=0)break;if(u.n<=left){u.own=true;left-=u.n;}else{extra.push({...u,k:k++,n:left,own:true,l:u.l+' (arsa payı)'});u.n-=left;left=0;}}U.push(...extra);return U;}
-export function unitBase(w:World,p:Project,u:Unit){const st=STAGES[p.stage];const c=CITIES[p.city];const fm=u.t==='Dükkân'||u.t==='AVM mağazası'?1.6:u.t==='Otel odası'?1.25:u.fl===0?.92:1+u.fl*.008+(u.fl===p.floors-1?.05:0);const ds=(1.06-.1*(p.mix??.5))*(p.park?1.06:1)*(p.look?.cumba?1.03:1)*(p.look?.bal===2?1.02:1)*(p.illegal?1.02:1);const fr=u.fr==='Güney'?1.04:u.fr==='Kuzey'?.96:1;const q=p.q==='sag'?1.06:p.q==='kis'?.97:1;const sf=(w.subs?.mimarlik?1.03:1)*(1+Math.min(.04,staffSk(w,'mimar')/2500));return sf*(w.flags.valMul||1)*M2_PRICE*priceMul(c.mul)*p.locMul*st.mm*u.m2*fm*fr*q*ds;}
+export function unitBase(w:World,p:Project,u:Unit){const st=STAGES[p.stage];const c=CITIES[p.city];const fm=u.t==='Dükkân'||u.t==='AVM mağazası'?1.6:u.t==='Otel odası'?1.25:u.fl===0?.92:1+u.fl*.008+(u.fl===p.floors-1?.05:0);const ds=(1.06-.1*(p.mix??.5))*(p.park?1.06:1)*(p.look?.cumba?1.03:1)*(p.look?.bal===2?1.02:1)*(p.illegal?1.02:1);const fr=u.fr==='Güney'?1.04:u.fr==='Kuzey'?.96:1;const q=p.q==='sag'?1.06:p.q==='kis'?.97:1;const sf=(w.subs?.mimarlik?1.03:1)*(1+Math.min(.04,staffSk(w,'mimar')/2500));return V7.semtMul(w,p)*sf*(w.flags.valMul||1)*M2_PRICE*priceMul(c.mul)*p.locMul*st.mm*u.m2*fm*fr*q*ds;}
 export function market(w:World,p:Project,u:Unit){const rep=w.firm?w.firm.rep:20;return Math.round(unitBase(w,p,u)*(.62+.38*w.econ.demand)*(.92+rep/600)*(p.status==='insa'?.85:1)/10)*10;}
 export const canSell=(p:Project)=>{if(STAGES[p.stage].kind!=='sat')return false;const r=p.items.find(i=>i.id==='ruhsat');return p.sellOn&&(!r||r.prog>=1);};
-export function saleRate(w:World,p:Project,u:Unit){const f=w.firm!;const d=CITIES[p.city].dem;let r=.15*w.econ.demand*d*(.55+f.rep/110)*Math.exp(-(u.pr-1)*7);if(f.done[13]>0)r*=1.3;if(p.status==='insa')r*=.55;if(f.path==='luks')r*=.92;r*=1.2-.4*(p.mix??.5);if(w.council>w.m)r*=1.05;if(w.subs?.emlak)r*=1.12;r*=dif(w).dem;
+export function saleRate(w:World,p:Project,u:Unit){const f=w.firm!;const d=CITIES[p.city].dem;let r=.15*w.econ.demand*d*(.55+f.rep/110)*Math.exp(-(u.pr-1)*7);if(f.done[13]>0)r*=1.3;if(p.status==='insa')r*=.55;if(f.path==='luks')r*=.92;r*=V7.planFit(p)*V7.semtMul(w,p);if(w.council>w.m)r*=1.05;if(w.subs?.emlak)r*=1.12;r*=dif(w).dem;
  // Rakip baskısı: ucuzcu rakip küçük binalarda fiyat kırar, yabancı sermayeli rakip lüks segmentte alıcı çeker
  if(p.stage<=7&&w.rivals.some(x=>x.style==='kacak'&&x.stage>=p.stage-2))r*=.92;if(STAGES[p.stage].mm>=1.6&&w.rivals.some(x=>x.style==='yabanci'&&x.stage>=p.stage-3))r*=.9;return clamp(r,0,.75);}
 export function estMonths(w:World,p:Project,u:Unit){const r=saleRate(w,p,u);if(r<=.005)return 99;return Math.max(1,Math.round(1/r));}

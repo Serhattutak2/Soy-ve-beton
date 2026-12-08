@@ -3,6 +3,7 @@ import * as WD from './world';
 import * as V4 from './v4';
 import * as V5 from './v5';
 import * as V6 from './v6';
+import * as V7 from './v7';
 import {STAGES,CERT,CERT_EXP,RANKS,WAGE,DEFECTS,HOMES,CARS,INV,BIZ,CITIES,SCENS,SURNAMES,RIVALS,MNAMES,FNAMES,ITEM,setItems,CREWS,SUPPLIERS,OWNERS,MATS,priceMul,landShare,EQUIP,LAST,TR_KEYS,YD_KEYS,dif,SUBS,ROLES,DEALK,dealKind} from './data';
 import type {DealKind} from './data';
 import {rnd,ri,pick,chance,clamp,year,mon,pl,age,alive,log,sc,cash,rep,hurt,stress,hatir,bond,kids,spouse,addPerson,family,base,money,netWorth,heirCandidates,full,ek,relTo} from './util';
@@ -154,7 +155,7 @@ export function monthly(w:World){const L:{n:string;v:number}[]=[];const f=w.firm
 
 // ---------- AYLIK ADIM ----------
 export function advance(w:World){if(w.over||w.cards.length)return false;w.m++;w.quakeNow=undefined;
- econMonth(w);if(w.jail>0)w.jail--;lifeMonth(w);workMonth(w);firmMonth(w);invMonth(w);WD.rentalsMonth(w);WD.homeMonth(w);familyMonth(w);rivalMonth(w);WD.rivalsMonth(w);mastersMonth(w);devralma(w);quakeCheck(w);schedule(w);director(w);autoAssignEngs(w);V4.v4Month(w);V5.v5Month(w);V6.v6Month(w);finance(w);warnCash(w);deathCheck(w);finalize(w);if(mon(w)===0||w.m%3===0)WD.checkAch(w);return true;}
+ econMonth(w);if(w.jail>0)w.jail--;lifeMonth(w);workMonth(w);firmMonth(w);invMonth(w);WD.rentalsMonth(w);WD.homeMonth(w);familyMonth(w);rivalMonth(w);WD.rivalsMonth(w);mastersMonth(w);devralma(w);quakeCheck(w);schedule(w);director(w);autoAssignEngs(w);V4.v4Month(w);V5.v5Month(w);V6.v6Month(w);V7.v7Month(w);finance(w);warnCash(w);deathCheck(w);finalize(w);if(mon(w)===0||w.m%3===0)WD.checkAch(w);return true;}
 function mastersMonth(w:World){const f=w.firm;if(!f)return;for(const m of f.masters){m.loy=clamp(m.loy-.06+(w.econ.phase==='kriz'?-.1:0),0,100);if(m.sk<95)m.sk+=.02;if(m.app){m.appSk=Math.min(m.sk-5,(m.appSk||15)+.35);}}}
 function devralma(w:World){const d=w.flags.devralinan;if(!d||!w.firm)return;w.flags.devralinan=0;const st=STAGES[d.st];const hood=pick(w,CITIES[w.city].hoods);const o:Offer={id:w.nid++,stage:d.st,name:hood+' (devralınan)',city:w.city,hood,locMul:.95,expires:w.m+1};const p=mkProject(w,o,'nor',0,'adil');for(const it of p.items){if(ITEM[it.id].ph==='haz'||ITEM[it.id].ph==='kaba'){it.prog=1;it.paid=true;it.tq=chance(w,.5)?40:60;p.done+=itemWeight(it.id)/p.tw;p.cur++;}}p.prog=p.done;p.cost*=.55;p.lux*=.5;w.projects.push(p);}
 function warnCash(w:World){if(!w.firm||w.cards.length)return;if(w.m-(w.flags.warnM||-99)<14)return;const L=monthly(w);const f=WD.forecast(w,L.reduce((s,x)=>s+x.v,0));const i=f.findIndex(x=>x<0);if(i>=0&&i<3){w.flags.warnM=w.m;w.flags.cashWarn=w.m;w.cards.push({id:'muhasebeci',a:{mo:i+1,need:Math.round(-Math.min(...f.slice(0,4))*1.15/1000)*1000+1000}});}}
@@ -202,7 +203,7 @@ function buildMonth(w:World,p:Project,need:Record<string,number>,extra:Record<st
   const W=d.md*p.m2;let dpr=0,tused=0;
   if(!d.tr||W<=0){const dur=d.wait*(d.id==='ruhsat'&&w.hatir>15?.7:1)*(d.id==='ruhsat'&&w.council>w.m?.6:1)*(d.id==='ruhsat'&&w.flags.belediye==='kizgin'?1.6:1)*(d.id==='ruhsat'&&w.flags.belediye==='planci'?(p.q==='kis'||p.illegal?1.5:.85):1)||.1;dpr=Math.min(1-it.prog,t/dur);tused=dpr*dur;}
   else{const cap=siteCap(p.m2);const winter=(mon(w)===11||mon(w)<2)&&['temel','beton','kalip','cati','cephe'].includes(d.id)?1-.6*c.winter:1;let rate=0;
-   if(it.tas)rate=cap*26*winter;else{const cr=f.crews[d.tr];const sh=Math.max(1,need[d.tr]||1);const ex=extra[d.tr];const ms=WD.masterSk(w,d.tr);const sk=Math.max(cr.n?cr.sk:ex?ex.sk:40,ms*.92);rate=Math.min(cap*1.5,(cr.n/sh+(ex?ex.n/sh:0)))*26*(.6+sk/100)*winter*(ms?1.1:1);if(rate<=0){if(front){p.halt=true;p.reason=`${CREWS[d.tr].n} yok`;}return -1;}}rate*=(w.flags.robot?1.15:1)*(w.flags.muhendis&&w.gen===1?.9+.05*Math.min(4,w.flags.muhSaygi||0):1)*(w.flags.danisman&&w.people[w.flags.danisman]&&alive(w.people[w.flags.danisman])?1.03:1);
+   if(it.tas)rate=cap*26*winter;else{const cr=f.crews[d.tr];const sh=Math.max(1,need[d.tr]||1);const ex=extra[d.tr];const ms=WD.masterSk(w,d.tr);const sk=Math.max(cr.n?cr.sk:ex?ex.sk:40,ms*.92);rate=Math.min(cap*1.5,(cr.n/sh+(ex?ex.n/sh:0)))*26*(.6+sk/100)*winter*(ms?1.1:1)*V7.mPers(w,d.tr).rate;if(rate<=0){if(front){p.halt=true;p.reason=`${CREWS[d.tr].n} yok`;}return -1;}}rate*=(w.flags.robot?1.15:1)*(w.flags.muhendis&&w.gen===1?.9+.05*Math.min(4,w.flags.muhSaygi||0):1)*(w.flags.danisman&&w.people[w.flags.danisman]&&alive(w.people[w.flags.danisman])?1.03:1);
    const eq=f.equip||{};const kaba=d.ph==='kaba';rate*=(eq.vinc&&kaba&&p.floors>=5?1.15:1)*(eq.pompa&&(it.id==='beton'||it.id==='temel')?1.25:1)*(eq.tunel&&p.flats>=30&&(it.id==='kalip'||it.id==='beton')?1.6:1);const dur=W*(1-it.prog)/rate;const useT=Math.min(t,dur);let dp=(1-it.prog)*useT/dur;
    const qf=qFac(it.q,it.id);let short='';for(const m in d.mats){const q=d.mats[m]*p.m2*qf;const have=w.stock[m]||0;if(q*dp>have+1e-6){dp=Math.max(0,have/q);short=`${MATS[m].n} bitti`;}}
    if(short&&front)p.reason=short;
@@ -215,7 +216,7 @@ function buildMonth(w:World,p:Project,need:Record<string,number>,extra:Record<st
   if(p.lux>0){const lx=p.lux*dw;if(spend(w,lx))p.spent+=lx;}
   if(it.prog>=.9999&&!it.fin)complete(it);
   return Math.max(tused,.001);};
- const complete=(it:PItem)=>{const d=ITEM[it.id];it.prog=1;it.fin=true;it.tq=(it.q==='kis'?30:it.q==='sag'?84:60)+(it.mg!==undefined?(it.mg-.5)*24:0);const dChance=(it.mg!==undefined?1.4-.8*it.mg:1)*((f.equip||{}).pompa&&(it.id==='beton'||it.id==='temel')?.8:1)*(d.md>0?.38:0)*(it.q==='kis'?1.9:1)*(1.2-f.qual/100)*(it.tas?1.15:1)*(p.bought[d.ph]===0?1.4:1)*(eg?1-eg.sk/170:1)*(away&&!eg?1.35:1)*(1-stk/250);if(chance(w,dChance)){const tr=CREWS[d.tr]?.sk||'beton';const sev=ri(w,4,10);const de={trade:tr,sev,txt:pick(w,DEFECTS[tr]),found:false};if(eg&&chance(w,eg.sk/110))de.found=true;if(w.flags.siki&&!de.found&&chance(w,.3))de.found=true;p.defects.push(de);if(eg&&de.found&&spend(w,p.cost*.004)){p.defects.pop();}}};
+ const complete=(it:PItem)=>{const d=ITEM[it.id];it.prog=1;it.fin=true;it.tq=(it.q==='kis'?30:it.q==='sag'?84:60)+(it.mg!==undefined?(it.mg-.5)*24:0);const dChance=V7.mPers(w,d.tr).def*(it.mg!==undefined?1.4-.8*it.mg:1)*((f.equip||{}).pompa&&(it.id==='beton'||it.id==='temel')?.8:1)*(d.md>0?.38:0)*(it.q==='kis'?1.9:1)*(1.2-f.qual/100)*(it.tas?1.15:1)*(p.bought[d.ph]===0?1.4:1)*(eg?1-eg.sk/170:1)*(away&&!eg?1.35:1)*(1-stk/250);if(chance(w,dChance)){const tr=CREWS[d.tr]?.sk||'beton';const sev=ri(w,4,10);const de={trade:tr,sev,txt:pick(w,DEFECTS[tr]),found:false};if(eg&&chance(w,eg.sk/110))de.found=true;if(w.flags.siki&&!de.found&&chance(w,.3))de.found=true;p.defects.push(de);if(eg&&de.found&&spend(w,p.cost*.004)){p.defects.pop();}}};
  // Önde giden kalem: süre artarsa sıradakine geçer (sıralı iş)
  let t=1,guard=0;
  while(t>.001&&guard++<40&&p.cur<p.items.length){if(p.eng>0||p.auto||(globalThis as any).BOTAUTO)autoRun(w,p);const it=p.items[p.cur];
@@ -235,7 +236,7 @@ function finishBuild(w:World,p:Project){V5.imzaDone(w,p);const f=w.firm!,st=STAG
  rep(w,({kis:.5,nor:1.3,sag:2.2}[qq]||1)+(f.stage<4?1:0));if(qq==='kis')w.guilt+=2+st.tier;
  if(st.floors>0){const r:string[]=[];for(const u of p.units)if(u.buyer&&r.length<5)r.push(u.buyer.replace(' ve diğerleri',''));w.buildings.push({id:p.id,name:p.name,stage:p.stage,struct:p.struct,year:year(w),floors:p.floors,slot:p.slot,residents:r,state:'ayakta',q:qq,gen:w.gen,owner:w.surname,city:p.city,m2:p.m2,look:p.look,shops:p.shops});w.flags.lastDone=w.m;
  for(const u of p.units)if(u.rent&&u.sold<u.n){const n=u.n-u.sold;w.rentals.push({name:p.name+', '+u.l,city:p.city,val:market(w,p,u)*n/.85,n});}}
- V6.mastersGain(w);
+ V6.mastersGain(w);V7.semtAdd(w,p,qq);
  if(st.floors>0&&p.city===w.city&&w.m-(w.flags.torenM??-99)>=10){w.flags.torenM=w.m;const sold=p.units.reduce((a,u)=>a+(u.sold||0),0),all=p.units.reduce((a,u)=>a+u.n,0);w.cards.unshift({id:'_toren',a:{p:p.id,name:p.name,q:qq,slot:p.slot,fl:p.floors,sold,all,inc:Math.round(p.income||0),sp:Math.round(p.spent||0),cost:Math.round(p.cost)}});}
  log(w,`${p.name} bitti.`,'iyi');if(p.stage===25){w.cash+=12e7;log(w,'Halka arz yapıldı, kasaya büyük para girdi.','iyi');}if(p.stage===5&&!w.flags.tabela){w.flags.tabela=1;rep(w,3);}if(p.stage===11)f.equip.kamyon=1;
  if(st.kind!=='sat'||soldFrac(p)>=.999)w.projects.splice(w.projects.indexOf(p),1);else p.status='satis';const e=f.engs.find(x=>x.id===p.eng);if(e)e.pid=-1;p.eng=0;

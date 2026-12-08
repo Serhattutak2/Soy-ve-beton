@@ -48,6 +48,7 @@ export class Sound{
    case'card':this.noiseHit(t,'bandpass',900,1,.06,.25,D);this.tone(t+.02,660,'sine',.04,.25,D);break;
    case'cash':[1318,1568,2093].forEach((f,k)=>this.tone(t+k*.06,f,'triangle',.08,.4,D));break;
    case'good':[523,659,784].forEach((f,k)=>this.tone(t+k*.09,f,'triangle',.08,.5,D));break;case'fanfare':[392,523,659,784,1046].forEach((f,k)=>this.tone(t+k*.1,f,'triangle',.09,k===4?1.1:.35,D));[523,659,784].forEach(f=>this.tone(t+.5,f,'sine',.05,1.2,D));break;
+   case'alarm':for(let k=0;k<3;k++){this.tone(t+k*.22,880,'square',.05,.1,D);this.tone(t+k*.22+.11,660,'square',.05,.1,D);}break;
    case'bad':[392,330].forEach((f,k)=>this.tone(t+k*.18,f,'triangle',.08,.45,D));break;
    case'knock':for(let k=0;k<3;k++){this.tone(t+k*.18,110,'sine',.35,.12,D);this.noiseHit(t+k*.18,'lowpass',600,1,.2,.06,D);}break;
    case'phone':for(let k=0;k<2;k++)for(let j=0;j<10;j++){this.tone(t+k*1.4+j*.05,[440,480][j%2],'sine',.06,.05,D);}break;

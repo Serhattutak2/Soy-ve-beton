@@ -1,5 +1,5 @@
 // Denetim: botla çok oyun oynatır; NaN, hatalı metin, istisna, aşırı tekrar eden olay ve mantıksız değerleri toplar.
-import {newWorld,advance,botTurn} from '../src/core/sim';import {EV} from '../src/core/events';import '../src/core/v6';import {year} from '../src/core/util';import {SCENS,TR_KEYS} from '../src/core/data';
+import {newWorld,advance,botTurn} from '../src/core/sim';import {EV} from '../src/core/events';import '../src/core/v6';import '../src/core/v7';import {year} from '../src/core/util';import {SCENS,TR_KEYS} from '../src/core/data';
 const N=+(process.argv[2]||24);const Y=+(process.argv[3]||120);
 const bad:Record<string,{n:number;ex:string}>={};const note=(k:string,ex:string)=>{const b=bad[k]||(bad[k]={n:0,ex});b.n++;};
 const BADRE0=/undefined|NaN|\bnull\b|\[object|Infinity|\$\{/;
@@ -28,6 +28,6 @@ for(let s=0;s<N;s++){const w=newWorld({seed:5000+s*13,scen:scens[s%scens.length]
  catch(err:any){note('HATA-dongu',String(err?.stack||err).slice(0,400));}
  rows.push({s,scen:w.scen,city:w.city,d:s%3,yil:year(w)-y0,son:(w.over?.why||'').slice(0,14),kusak:w.gen,tepe:w.peakStage,kart:cardN,iflas:w.stats.bankrupt,cokme:w.stats.collapse,hapis:w.stats.jail,maxNakit:(maxC/1e6).toFixed(0)+'M'});}
 console.table(rows);
-const top=Object.entries(evc).sort((a,b)=>b[1]-a[1]).slice(0,15);console.log('en sık olaylar',top);
+const top=Object.entries(evc).sort((a,b)=>b[1]-a[1]).slice(0,15);console.log('en sık olaylar',top);if(process.env.EVS)console.log(process.env.EVS.split(',').map(k=>k+':'+(evc[k]||0)).join(' '));
 const never=Object.keys(EV).filter(k=>!evc[k]);console.log('hiç çıkmayan olay sayısı',never.length,'/',Object.keys(EV).length,never.slice(0,80).join(' '));
 console.log(JSON.stringify(bad,null,1));

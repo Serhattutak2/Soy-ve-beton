@@ -168,3 +168,9 @@ ol.rank{margin:6px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:
 .tag.gold{background:var(--sari);color:#15130e}
 .pick{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:6;background:rgba(20,18,14,.94);border:1px solid rgba(242,194,48,.45);padding:12px 14px;animation:lvin .2s;max-width:520px;margin:0 auto}
 .pick h3{margin:2px 0 4px;font:800 22px var(--disp);text-transform:uppercase}.pick .x{position:absolute;right:6px;top:4px;background:none;font-size:24px;padding:2px 8px}.pick .st{color:var(--sari);margin:4px 0 0}.pick .gb{height:6px;background:rgba(255,255,255,.1);margin:6px 0}.pick .gb i{display:block;height:100%;background:var(--sari)}.pick button.y{margin-top:8px;width:100%}
+.hint{font-size:.82em;opacity:.85;margin:.3em 0 .6em;line-height:1.35}
+.veil.alarm .card{border:2px solid #e0453a;box-shadow:0 0 0 4px rgba(224,69,58,.18),0 12px 40px rgba(0,0,0,.5);animation:alsh .5s ease-out}
+.alt{position:relative;height:10px;border-radius:5px;background:rgba(224,69,58,.18);margin:.2em 0 .7em;overflow:visible}
+.alt i{position:absolute;inset:0;border-radius:5px;background:linear-gradient(90deg,#e0453a,#f2a33a);transform-origin:left center}
+.alt b{position:absolute;right:0;top:-1.55em;font-size:.95em;color:#e0453a;font-variant-numeric:tabular-nums}
+@keyframes alsh{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
