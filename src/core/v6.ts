@@ -78,7 +78,7 @@ def({id:'bayram_ikramiye',kind:'not',gap:110,c:(w)=>hasF(w)&&[3,6].includes(mon(
   {t:'Bu yıl olmaz, iş sıkışık',f:(w)=>{if(w.firm)w.firm.qual=Math.max(10,w.firm.qual-2);return'Üç kişi bayramdan dönmedi. Kalanlar gözünü kaçırıyor.';}}]});
 def({id:'eski_arkadas',kind:'not',gap:9999,c:(w)=>hasF(w)&&st(w)>=4&&w.gen===1,title:()=>'Amelelikten eski bir arkadaş',
  text:(w)=>`İlk şantiyede beraber harç taşıdığın Hüseyin kapında. Yüzü kırışmış, elleri aynı. "${pl(w).name}, iş var mı?" diyor.`,
- o:()=>[{t:'Kendi şantiyende ustabaşı yap',f:(w)=>{if(w.firm){w.firm.masters=w.firm.masters||[];w.firm.masters.push({id:w.nid++,name:'Hüseyin',tr:'betoncu',by:year(w)-age(w,pl(w)),sk:58,loy:95,since:w.m});}stress(w,-3);return'İlk gün herkesten önce geldi. "Seni de böyle başlarken gördüm" dedi ustalara.';}},
+ o:()=>[{t:'Kendi şantiyende ustabaşı yap',f:(w)=>{if(w.firm){w.firm.masters=w.firm.masters||[];w.firm.masters.push({id:w.nid++,name:'Hüseyin',tr:'betoncu',by:w.m-12*age(w,pl(w)),sk:58,loy:95,since:w.m});}stress(w,-3);return'İlk gün herkesten önce geldi. "Seni de böyle başlarken gördüm" dedi ustalara.';}},
   {t:'Biraz para ver, gönder',f:(w)=>{cash(w,-scale(w)*.002);return'Teşekkür etti. Kapıdan çıkarken dönüp baktı.';}}]});
 def({id:'gazeteci_roportaj',kind:'not',gap:100,c:(w)=>hasF(w)&&st(w)>=6,title:()=>'Gazeteci röportaj istiyor',
  text:()=>'Yerel gazete "şehri inşa edenler" dizisi hazırlıyor. Muhabir soruyor: "Başarınızın sırrı ne?"',
@@ -124,8 +124,8 @@ export function mastersGain(w:World){if(!w.firm)return;for(const m of w.firm.mas
 // ---------------------------------------------------------------- günlük seri ödülü (gerçek takvim) ve haftalık mücadele
 export function dailyReward(w:World,streak:number){const d=Math.min(7,streak);w.cards.unshift({id:'_gunluk',a:{d}});}
 def({id:'_gunluk',kind:'iyi',title:(w,a)=>`Hoş geldin! ${a.d}. gün`,text:(w,a)=>`Üst üste ${a.d} gündür şantiyedesin. ${['','Kahveler senden.','Ustalar seni görünce sevindi.','Tedarikçi indirim teklif etti.','Ekip moralli.','Bankacı selam gönderdi.','Mahalle seni konuşuyor.','Bir haftadır her gün buradasın: Haftanın ustası!'][a.d]} Yarın da gel, ödül büyüsün.`,
- o:(w,a)=>{const d=a.d;const c=Math.round((w.firm?scale(w)*.004:Math.max(150,w.cash*.05))*(d>=7?3:1+d*.25)/10)*10;return[{t:d===3||d===6?`Malzemede 3 ay %10 indirim al`:d===5?'Ekibe moral: işçilik kalitesi +2':`${money(c)} al`,f:(w)=>{
-  if(d===3||d===6){w.flags.indirimUntil=w.m+3;return'Tedarikçi üç ay boyunca %10 indirimle çalışacak.';}
+ o:(w,a)=>{const d=a.d;const c=Math.round((w.firm?scale(w)*.004:Math.max(150,w.cash*.05))*(d>=7?3:1+d*.25)/10)*10;const ind=(d===3||d===6)&&!!w.firm;return[{t:ind?`Malzemede 3 ay %10 indirim al`:d===5?'Ekibe moral: işçilik kalitesi +2':`${money(c)} al`,f:(w)=>{
+  if(ind){w.flags.indirimUntil=w.m+3;return'Tedarikçi üç ay boyunca %10 indirimle çalışacak.';}
   if(d===5){if(w.firm)w.firm.qual=Math.min(95,w.firm.qual+2);else for(const k in w.skills)w.skills[k as keyof typeof w.skills]=Math.min(100,w.skills[k as keyof typeof w.skills]+1);return'Çaylar senden, ekip bugün şarkı söyleyerek çalıştı.';}
   cash(w,c);if(d>=7){(w.flags.rozet=w.flags.rozet||[]).push('Haftanın ustası');}return d>=7?`Haftanın ustası rozeti ve ${money(c)} senin.`:`${money(c)} kasaya girdi.`;}}];}});
 export function addWeekly(w:World,wk:number){const G:Goal[]=w.flags.goals||(w.flags.goals=[]);if(G.some(g=>(g as any).weekly===wk))return;for(const g of G.slice())if((g as any).weekly&&!g.done)G.splice(G.indexOf(g),1);
