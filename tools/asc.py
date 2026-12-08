@@ -12,7 +12,7 @@ import jwt
 
 BUNDLE = "com.serhattutak.soyvebeton"
 NAME = "Soy ve Beton"
-VER = os.environ.get("VER", "1.0").strip() or "1.0"
+VER = os.environ.get("VER", "").strip() or json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "store", "metadata.json"))).get("version", "1.0")
 KID = "".join(c for c in os.environ.get("KID", "") if c.isalnum())
 ISS = "".join(c for c in os.environ.get("ISS", "") if c.isalnum() or c == "-")
 P8 = "\n".join(l.strip() for l in os.environ.get("P8", "").replace("\r", "").split("\n") if l.strip()) + "\n"
@@ -110,6 +110,7 @@ def set_version_texts(ver_id):
         mm = META["tr"] if loc.startswith("tr") else META.get("en", META["tr"])
         attrs = {"description": mm["description"], "keywords": mm["keywords"], "promotionalText": mm["promotionalText"],
                  "supportUrl": META["supportUrl"], "marketingUrl": META["marketingUrl"]}
+        if VER != "1.0" and mm.get("whatsNew"): attrs["whatsNew"] = mm["whatsNew"]
         st, r = api("PATCH", f"/v1/appStoreVersionLocalizations/{l['id']}", {"data": {"type": "appStoreVersionLocalizations", "id": l["id"], "attributes": attrs}})
         step(f"Açıklama ve anahtar kelimeler ({loc})", st == 200, r)
     st, r = api("PATCH", f"/v1/appStoreVersions/{ver_id}", {"data": {"type": "appStoreVersions", "id": ver_id,
@@ -343,6 +344,14 @@ def gonder():
             "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})
         if st not in (200, 201): die("Gönderim oluşturulamadı", r)
         sub = r["data"]["id"]
+    if META.get("iap"):
+        iid, ist = iap_id(app_id)
+        print("Satın alma ürünü durumu:", ist)
+        if iid and ist in ("READY_TO_SUBMIT", "DEVELOPER_ACTION_NEEDED", "REJECTED"):
+            st2, r2 = api("POST", "/v1/inAppPurchaseSubmissions", {"data": {"type": "inAppPurchaseSubmissions",
+                "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iid}}}}})
+            step("Satın alma ürünü sürümle birlikte incelemeye eklendi", st2 in (200, 201), r2)
+        elif iid and ist == "MISSING_METADATA": die("Satın alma ürününün bilgileri eksik (urun adımını çalıştır)")
     st, r = api("GET", f"/v1/reviewSubmissions/{sub}/items?limit=50")
     if not any(i.get("relationships", {}).get("appStoreVersion", {}).get("data", {}).get("id") == ver_id for i in r.get("data", [])):
         st, r = api("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
@@ -398,6 +407,82 @@ def ekle():
         "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}})
     step(f"Ekran kaydı eklendi ({len(data)//1024} KB)", st == 200, r)
 
+# ---------------------------------------------------------------- uygulama içi satın alma
+def _upload(post_path, typ, rel_name, rel_type, rel_id, path, fname):
+    b = open(path, "rb").read()
+    st, r = api("POST", post_path, {"data": {"type": typ, "attributes": {"fileName": fname, "fileSize": len(b)},
+        "relationships": {rel_name: {"data": {"type": rel_type, "id": rel_id}}}}})
+    if st not in (200, 201): return st, r
+    oid = r["data"]["id"]
+    for op in r["data"]["attributes"]["uploadOperations"]:
+        req = urllib.request.Request(op["url"], data=b[op["offset"]:op["offset"] + op["length"]], method=op["method"])
+        for h in op.get("requestHeaders", []): req.add_header(h["name"], h["value"])
+        urllib.request.urlopen(req, timeout=300).read()
+    return api("PATCH", f"{post_path}/{oid}", {"data": {"type": typ, "id": oid, "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(b).hexdigest()}}})
+
+def iap_id(app_id):
+    I = META["iap"]
+    st, r = api("GET", f"/v1/apps/{app_id}/inAppPurchasesV2?filter[productId]={I['productId']}&limit=5")
+    if r.get("data"): return r["data"][0]["id"], r["data"][0]["attributes"].get("state")
+    return None, None
+
+def urun():
+    """Tam sürüm satın alma ürününü oluşturur/günceller: ad, açıklama, fiyat (TL esaslı), ülkeler, inceleme görüntüsü."""
+    app_id = need_app(); I = META["iap"]
+    iid, state = iap_id(app_id)
+    if not iid:
+        st, r = api("POST", "/v2/inAppPurchases", {"data": {"type": "inAppPurchases", "attributes": {
+            "name": I["refName"], "productId": I["productId"], "inAppPurchaseType": "NON_CONSUMABLE",
+            "reviewNote": I["reviewNote"], "familySharable": True},
+            "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})
+        if st not in (200, 201): die("Ürün oluşturulamadı", r)
+        iid, state = r["data"]["id"], r["data"]["attributes"].get("state")
+        step("Ürün oluşturuldu: " + I["productId"], True)
+    else:
+        st, r = api("PATCH", f"/v2/inAppPurchases/{iid}", {"data": {"type": "inAppPurchases", "id": iid, "attributes": {"reviewNote": I["reviewNote"], "familySharable": True}}})
+        step(f"Ürün mevcut ({state}), inceleme notu güncellendi", st == 200, r)
+    # yerelleştirme
+    st, r = api("GET", f"/v2/inAppPurchases/{iid}/inAppPurchaseLocalizations?limit=20")
+    have = {l["attributes"]["locale"]: l["id"] for l in r.get("data", [])}
+    for loc, L in I["loc"].items():
+        if loc in have:
+            st, r = api("PATCH", f"/v1/inAppPurchaseLocalizations/{have[loc]}", {"data": {"type": "inAppPurchaseLocalizations", "id": have[loc], "attributes": {"name": L["name"], "description": L["description"]}}})
+        else:
+            st, r = api("POST", "/v1/inAppPurchaseLocalizations", {"data": {"type": "inAppPurchaseLocalizations", "attributes": {"locale": loc, "name": L["name"], "description": L["description"]},
+                "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iid}}}}})
+        step(f"Ürün adı ve açıklaması ({loc})", st in (200, 201), r)
+    # fiyat: Türkiye esas, diğer ülkeler Apple'ın eşdeğeri
+    url = f"/v2/inAppPurchases/{iid}/pricePoints?filter[territory]=TUR&limit=200"; pp = None; near = []
+    while url and not pp:
+        st, r = api("GET", url)
+        for p in r.get("data", []):
+            cp = p["attributes"].get("customerPrice"); near.append(cp)
+            if cp and abs(float(cp) - float(I["priceTRY"])) < 0.001: pp = p["id"]; break
+        url = r.get("links", {}).get("next")
+    if not pp: die("Türkiye'de bu fiyat basamağı yok: " + I["priceTRY"] + " (yakınlar: " + ", ".join(sorted(set(n for n in near if n and abs(float(n) - float(I['priceTRY'])) < 15))) + ")")
+    st, r = api("POST", "/v1/inAppPurchasePriceSchedules", {"data": {"type": "inAppPurchasePriceSchedules", "relationships": {
+        "inAppPurchase": {"data": {"type": "inAppPurchases", "id": iid}},
+        "baseTerritory": {"data": {"type": "territories", "id": "TUR"}},
+        "manualPrices": {"data": [{"type": "inAppPurchasePrices", "id": "${p1}"}]}}},
+        "included": [{"type": "inAppPurchasePrices", "id": "${p1}", "attributes": {"startDate": None},
+            "relationships": {"inAppPurchasePricePoint": {"data": {"type": "inAppPurchasePricePoints", "id": pp}}}}]})
+    step(f"Fiyat: {I['priceTRY']} TL (Türkiye esas)", st in (200, 201), r)
+    # ülkeler: uygulamanın satıldığı ülkeler
+    st, r = api("GET", "/v1/territories?limit=200")
+    terrs = [t["id"] for t in r.get("data", []) if t["id"] not in EXCLUDE]
+    st, r = api("POST", "/v1/inAppPurchaseAvailabilities", {"data": {"type": "inAppPurchaseAvailabilities", "attributes": {"availableInNewTerritories": False},
+        "relationships": {"inAppPurchase": {"data": {"type": "inAppPurchases", "id": iid}},
+                          "availableTerritories": {"data": [{"type": "territories", "id": t} for t in terrs]}}}})
+    step(f"Ürünün satıldığı ülkeler: {len(terrs)}", st in (200, 201, 409), r)
+    # inceleme görüntüsü
+    st, r = api("GET", f"/v2/inAppPurchases/{iid}/appStoreReviewScreenshot")
+    if r.get("data"): api("DELETE", f"/v1/inAppPurchaseAppStoreReviewScreenshots/{r['data']['id']}")
+    st, r = _upload("/v1/inAppPurchaseAppStoreReviewScreenshots", "inAppPurchaseAppStoreReviewScreenshots", "inAppPurchaseV2", "inAppPurchases", iid,
+                    os.path.join(ROOT, "store", "iap-review.png"), "tam-surum.png")
+    step("Ürün inceleme görüntüsü", st == 200, r)
+    st, r = api("GET", f"/v2/inAppPurchases/{iid}")
+    print("Ürün durumu:", r.get("data", {}).get("attributes", {}).get("state"))
+
 def kesif():
     a = need_app(); aid = a if isinstance(a, str) else a["id"]
     for path in [f"/v1/apps/{aid}/appInfos", f"/v1/apps/{aid}/appDataUsages", f"/v1/apps/{aid}/dataUsages",
@@ -418,4 +503,4 @@ if __name__ == "__main__":
         print("      ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 ve IOS_TEAM_ID ekle (Miras FC'deki değerlerin aynısı).")
         sys.exit(1)
     cmd = sys.argv[1] if len(sys.argv) > 1 else "durum"
-    {"hazirlik": hazirlik, "bilgiler": bilgiler, "gonder": gonder, "durum": durum, "kesif": kesif, "ekle": ekle}[cmd]()
+    {"hazirlik": hazirlik, "bilgiler": bilgiler, "gonder": gonder, "durum": durum, "kesif": kesif, "ekle": ekle, "urun": urun}[cmd]()

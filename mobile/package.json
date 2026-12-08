@@ -10,6 +10,7 @@
     "@capacitor/ios": "8.5.3",
     "@capacitor/preferences": "8.0.1",
     "@capacitor/splash-screen": "8.0.2",
-    "@capacitor/status-bar": "8.0.4"
+    "@capacitor/status-bar": "8.0.4",
+    "@capgo/native-purchases": "8.9.16"
   }
 }

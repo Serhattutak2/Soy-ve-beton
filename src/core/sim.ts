@@ -234,7 +234,12 @@ function finishBuild(w:World,p:Project){V5.imzaDone(w,p);const f=w.firm!,st=STAG
  log(w,`${p.name} bitti.`,'iyi');if(p.stage===25){w.cash+=12e7;log(w,'Halka arz yapıldı, kasaya büyük para girdi.','iyi');}if(p.stage===5&&!w.flags.tabela){w.flags.tabela=1;rep(w,3);}if(p.stage===11)f.equip.kamyon=1;
  if(st.kind!=='sat'||soldFrac(p)>=.999)w.projects.splice(w.projects.indexOf(p),1);else p.status='satis';const e=f.engs.find(x=>x.id===p.eng);if(e)e.pid=-1;p.eng=0;
  if(p.stage===f.stage&&(f.done[p.stage]>=st.req)&&f.stage<LAST)promote(w);}
-function promote(w:World){const f=w.firm!;f.stage++;log(w,`Yeni aşama: ${STAGES[f.stage].n}.`,'iyi');genOffers(w,true);if(f.stage===14&&!f.path)w.cards.unshift({id:'_yol',a:{}});}
+function promote(w:World){const f=w.firm!;
+ if(w.lock&&f.stage>=7){if(!w.flags.kilit){w.flags.kilit=1;w.cards.unshift({id:'_tam',a:{}});}return;}
+ f.stage++;log(w,`Yeni aşama: ${STAGES[f.stage].n}.`,'iyi');genOffers(w,true);if(f.stage===14&&!f.path)w.cards.unshift({id:'_yol',a:{}});}
+EV._tam={id:'_tam',kind:'iyi',c:(w)=>!!w.lock,title:()=>'Firman büyümeye hazır',text:(w)=>`${w.firm?.name||'Firman'} mahallenin güvenilen adı oldu. Sırada belediye işleri, kooperatifler, siteler, oteller, AVM'ler, gökdelenler ve yurt dışı var. Ücretsiz sürüm burada bitiyor. Tam sürümle firmanı ve soyunu kuşaklar boyu büyütmeye devam et; kaydın olduğu yerden sürer.`,o:(w)=>[
+ {t:`Tam sürümü aç (${w.flags.fiyat||'24,99 ₺'})`,f:(w)=>{w.flags.buyReq=1;return'App Store açılıyor…';}},
+ {t:'Şimdilik bu aşamada devam et',f:()=> 'Mahalle işlerine devam. Tam sürümü istediğin zaman Ayarlar\'dan açabilirsin.'}]};
 EV._yol={id:'_yol',title:()=>'Şirketin yolu',text:()=>'Şehirde yeterince tanınıyorsun. Bundan sonra neyle anılacaksın?',o:()=>[
  {t:'Lüks projeler: pahalı, az ve seçkin',f:(w)=>{w.firm!.path='luks';rep(w,3);return'Broşürde artık "yaşam" yazıyor, "daire" değil.';}},
  {t:'Ucuz toplu konut: çok, hızlı, kalabalık',f:(w)=>{w.firm!.path='halk';return'Herkes bir yerde senin yaptığın bir evde oturuyor.';}},

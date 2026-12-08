@@ -27,5 +27,22 @@
   "keywords": "construction,builder,simulation,dynasty,family,tycoon,skyscraper,strategy,life,real estate,contractor",
   "promotionalText": "Start as a day laborer on a building site, bargain for land, win tenders and raise skyscrapers. Pass the firm to your children and build a dynasty.",
   "description": "Start as a day laborer on a Turkish building site. Learn the trade, build your first small apartment block and found your own firm. Years pass, your children grow up, and one day the chair is theirs.\n\n• 8 starting stories and multi-generation family life: marriage, heirs, wills and family feuds\n• Realistic construction: every work item from excavation to roof, crews, masters, materials and inspections\n• Hands-on mini games: tie rebar, pour concrete, lay bricks and tiles, wire a flat, inspect a site\n• 40 stages from a 4-flat building to malls, hotels, residences, the city's tallest tower and projects abroad\n• Land-for-flats deals, public tenders, consortiums, a land bank, subsidiaries and branches\n• 18 cities, a shifting economy, eras, elections and rival builder families\n• 200+ story events, each decision has a price\n• A 3D city that grows with every building you finish, plus a top-down map\n\nAll earthquakes, people, companies and events are fictional. The game is in Turkish.\nNo account, no ads, no in-app purchases. Saves stay on your device."
+ },
+ "version": "1.1",
+ "iap": {
+  "productId": "com.serhattutak.soyvebeton.tamsurum",
+  "refName": "Tam Surum",
+  "priceTRY": "24.99",
+  "reviewNote": "Non-consumable 'Full Version' unlock. The free version includes the first 8 career stages. When the player's firm completes stage 8 a card offers the Full Version; it can also be bought or restored at any time from the main menu: Ayarlar (Settings) > Tam sürüm. Buying unlocks all remaining stages (municipal works, housing estates, hotels, malls, skyscrapers, projects abroad). Players who downloaded the app before this version (when it was entirely free) keep full access. Restore button: Ayarlar > 'Satın alımı geri yükle'.",
+  "loc": {
+   "tr": {
+    "name": "Tam Sürüm",
+    "description": "Gökdelenler, holding ve yurt dışı açılır"
+   },
+   "en-US": {
+    "name": "Full Version",
+    "description": "Unlocks skyscrapers, holding and abroad"
+   }
+  }
  }
 }
