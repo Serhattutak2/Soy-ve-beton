@@ -1,11 +1,11 @@
 // Mağaza görselleri: ham oyun görüntülerini (store/raw) başlıklı, çerçeveli 1290x2796 görsellere dönüştürür (store/screenshots).
 import {createRequire} from 'node:module';const {chromium}=createRequire(import.meta.url)('playwright');import fs from 'node:fs';import {resolve} from 'node:path';
 const faces=fs.readFileSync(process.argv[2],'utf8');
-const S=[['1_sehir','Ameleden hanedana','Şantiyede yevmiyeyle başla, şehrin silüetini sen çiz'],
- ['2_santiye','Her iş kalemi senin elinde','Kalıp, demir, beton, tesisat: ekibini kur, işi zamanında bitir'],
- ['3_arsa','Pazarlık senin işin','Kat karşılığı, ihaleler, arsa bankası ve büyük projeler'],
+const S=[['1_menu','Ameleden hanedana','Şantiyede yevmiyeyle başla, soyadını şehrin silüetine yaz'],
+ ['2_toren','Her bina bir zafer','Açılış töreni: kurdeleyi kes, şehir seni konuşsun'],
+ ['3_santiye','Hep bir hedefin var','Ustanın Defteri: hedefleri tamamla, para ve itibar kazan'],
  ['4_kart','Her kararın bir bedeli var','200\'den fazla hikâye: seçim, rüşvet, deprem, aile'],
- ['5_harita','Şehrin büyüsün','Bitirdiğin her bina 3B şehirde yerini alır'],
+ ['5_sehir','Şehrin büyüsün','Bitirdiğin her bina 3B şehirde yerini alır'],
  ['6_mini','Ustalığını göster','Elle oynanan mini oyunlar: beton dök, karo döşe, kablo çek']];
 const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1290,height:2796}});fs.mkdirSync('store/screenshots',{recursive:true});
 for(const [f,h,sub] of S){const img='data:image/png;base64,'+fs.readFileSync(`store/raw/${f}.png`).toString('base64');

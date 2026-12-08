@@ -146,3 +146,4 @@ ul.news{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px;line-heig
 .goal .gt{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.goal .gt b{font-weight:600;font-size:14.5px;min-width:0}.goal .gt .m{white-space:nowrap;font-size:12.5px}
 .goal .gb{height:5px;background:rgba(255,255,255,.1);margin-top:4px}.goal .gb i{display:block;height:100%;background:var(--sari);transition:width .4s}.goal.ok b{color:#7fd08a}.goal.ok .gb i{background:#7fd08a}
 ol.rank{margin:6px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:3px}ol.rank li{padding:3px 6px}ol.rank li b{font-weight:600;margin-right:6px}ol.rank li.me{background:rgba(242,194,48,.16);outline:1px solid rgba(242,194,48,.5)}
+.veil.toren{background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.35) 100%);backdrop-filter:none}.veil.toren .card{border-top:4px solid var(--sari)}
