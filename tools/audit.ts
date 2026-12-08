@@ -1,5 +1,5 @@
 // Denetim: botla çok oyun oynatır; NaN, hatalı metin, istisna, aşırı tekrar eden olay ve mantıksız değerleri toplar.
-import {newWorld,advance,botTurn} from '../src/core/sim';import {EV} from '../src/core/events';import {year} from '../src/core/util';import {SCENS,TR_KEYS} from '../src/core/data';
+import {newWorld,advance,botTurn} from '../src/core/sim';import {EV} from '../src/core/events';import '../src/core/v6';import {year} from '../src/core/util';import {SCENS,TR_KEYS} from '../src/core/data';
 const N=+(process.argv[2]||24);const Y=+(process.argv[3]||120);
 const bad:Record<string,{n:number;ex:string}>={};const note=(k:string,ex:string)=>{const b=bad[k]||(bad[k]={n:0,ex});b.n++;};
 const BADRE0=/undefined|NaN|\bnull\b|\[object|Infinity|\$\{/;

@@ -1,0 +1,117 @@
+// 1.1 güncellemesi: Ustanın defteri (kısa hedefler), şehrin müteahhitleri sıralaması ve yeni hikâye kartları.
+// Hepsi oyunu gerçekten etkiler: hedefler para/itibar verir, sıralama ihale şansını ve haber kartlarını belirler.
+import type {World} from './types';
+import {STAGES,SURNAMES,LAST,CITIES} from './data';
+import {ri,pick,chance,clamp,year,mon,pl,age,alive,log,cash,rep,stress,hatir,kids,spouse,money,ek} from './util';
+import {EV} from './events';
+import type {Ev} from './events';
+const def=(e:Ev)=>{EV[e.id]=e;};
+const hasF=(w:World)=>!!w.firm;
+const st=(w:World)=>w.firm?w.firm.stage:0;
+const scale=(w:World)=>Math.max(30000,STAGES[Math.max(2,st(w))].cost);
+const nice=(n:number)=>{const p=Math.pow(10,Math.max(2,Math.floor(Math.log10(Math.max(1,n)))-1));return Math.round(n/p)*p;};
+
+// ---------------------------------------------------------------- Ustanın defteri
+export interface Goal{id:string;k:string;t:string;base:number;target:number;until:number;cash:number;rep:number;done?:number;}
+type GT={k:string;ok:(w:World)=>boolean;mk:(w:World)=>{t:string;base:number;target:number;cash:number;rep:number;months:number}};
+const val=(w:World,k:string):number=>{const f=w.firm;switch(k){
+ case'bitir':return w.stats.projects;case'kazasiz':return w.stats.accidents;case'ihale':return w.flags.ihaleN||0;case'itibar':return f?f.rep:0;
+ case'kasa':return w.cash;case'borc':return w.debt;case'usta':return f?(f.masters||[]).length:0;case'rutbe':return w.rank;case'firma':return f?1:0;
+ case'birikim':return w.cash;case'kalite':return f?f.qual:0;case'kira':return w.rentals.reduce((a,r)=>a+r.n,0);default:return 0;}};
+const GTS:GT[]=[
+ {k:'rutbe',ok:(w)=>!hasF(w)&&w.rank<3,mk:(w)=>({t:`${['Kalfalığa','Ustalığa','Ustabaşılığa'][w.rank]} yüksel`,base:w.rank,target:w.rank+1,cash:0,rep:0,months:30})},
+ {k:'birikim',ok:(w)=>!hasF(w),mk:(w)=>{const t=nice(Math.max(4000,w.cash*1.6+3000));return{t:`Kenara ${money(t)} biriktir`,base:0,target:t,cash:0,rep:0,months:24};}},
+ {k:'firma',ok:(w)=>!hasF(w)&&w.rank>=2,mk:()=>({t:'Kendi firmanı kur',base:0,target:1,cash:0,rep:0,months:36})},
+ {k:'bitir',ok:(w)=>hasF(w),mk:(w)=>{const n=st(w)<6?1:2;return{t:n===1?'Bir projeyi bitir ve teslim et':`${n} projeyi bitir`,base:w.stats.projects,target:w.stats.projects+n,cash:scale(w)*.04*n,rep:1,months:18+n*6};}},
+ {k:'kazasiz',ok:(w)=>hasF(w)&&w.projects.some(p=>p.status==='insa'),mk:(w)=>({t:'12 ay hiç iş kazası yaşama',base:w.stats.accidents,target:w.stats.accidents,cash:scale(w)*.03,rep:2,months:12})},
+ {k:'ihale',ok:(w)=>hasF(w)&&w.offers.some(o=>STAGES[o.stage].kind==='ihale'),mk:(w)=>({t:'Bir ihale kazan',base:w.flags.ihaleN||0,target:(w.flags.ihaleN||0)+1,cash:scale(w)*.03,rep:1,months:18})},
+ {k:'itibar',ok:(w)=>hasF(w)&&w.firm!.rep<95,mk:(w)=>{const t=Math.min(100,Math.ceil(w.firm!.rep+5));return{t:`İtibarını ${t} puana çıkar`,base:w.firm!.rep,target:t,cash:scale(w)*.03,rep:0,months:24};}},
+ {k:'kasa',ok:(w)=>hasF(w),mk:(w)=>{const t=nice(Math.max(w.cash*1.5,scale(w)*.4));return{t:`Kasada ${money(t)} olsun`,base:0,target:t,cash:0,rep:2,months:24};}},
+ {k:'borc',ok:(w)=>hasF(w)&&w.debt>scale(w)*.05,mk:(w)=>({t:'Banka borcunu kapat',base:w.debt,target:0,cash:0,rep:2,months:30})},
+ {k:'usta',ok:(w)=>hasF(w)&&(w.firm!.masters||[]).length<3,mk:(w)=>{const n=(w.firm!.masters||[]).length;return{t:'Kadroya bir ustabaşı daha al',base:n,target:n+1,cash:scale(w)*.02,rep:1,months:18};}},
+ {k:'kalite',ok:(w)=>hasF(w)&&w.firm!.qual<85,mk:(w)=>{const t=Math.min(90,Math.ceil(w.firm!.qual+6));return{t:`Firmanın işçilik kalitesini ${t} yap`,base:w.firm!.qual,target:t,cash:scale(w)*.03,rep:1,months:30};}},
+ {k:'kira',ok:(w)=>hasF(w)&&st(w)>=3,mk:(w)=>{const n=w.rentals.reduce((a,r)=>a+r.n,0);return{t:'Kiraya vermek için bir daire elinde tut',base:n,target:n+1,cash:0,rep:1,months:30};}},
+];
+function progress(w:World,g:Goal){const v=val(w,g.k);if(g.k==='kazasiz')return v>g.base?-1:clamp(1-(g.until-w.m)/12,0,1);if(g.k==='borc')return g.base<=0?1:clamp(1-v/g.base,0,1);
+ if(g.k==='kasa'||g.k==='birikim')return clamp(v/g.target,0,1);const d=g.target-g.base;return d<=0?1:clamp((v-g.base)/d,0,1);}
+export function goalProg(w:World,g:Goal){return progress(w,g);}
+function newGoal(w:World,have:Goal[]):Goal|null{const ks=new Set(have.map(g=>g.k));const c=GTS.filter(t=>!ks.has(t.k)&&t.ok(w));if(!c.length)return null;const t=pick(w,c);const m=t.mk(w);
+ return{id:t.k+w.m,k:t.k,t:m.t,base:m.base,target:m.target,until:w.m+m.months,cash:Math.round(m.cash/100)*100,rep:m.rep};}
+export function goalsMonth(w:World){const G:Goal[]=w.flags.goals||(w.flags.goals=[]);
+ for(const g of G.slice()){if(g.done){if(w.m-g.done>=1)G.splice(G.indexOf(g),1);continue;}const p=progress(w,g);
+  if(p>=1){g.done=w.m;if(g.cash)cash(w,g.cash);if(g.rep&&w.firm)rep(w,g.rep);w.flags.goalN=(w.flags.goalN||0)+1;w.flags.goalToast=g.t+(g.cash?` · +${money(g.cash)}`:'')+(g.rep?` · itibar +${g.rep}`:'');log(w,`Defterden bir hedef tamam: ${g.t}.`,'iyi');}
+  else if(p<0||w.m>=g.until){G.splice(G.indexOf(g),1);}}
+ // firma kurulunca işçi hedefleri anlamsızlaşır
+ for(const g of G.slice())if(!g.done&&hasF(w)&&['rutbe','birikim','firma'].includes(g.k))G.splice(G.indexOf(g),1);
+ while(G.filter(g=>!g.done).length<3){const n=newGoal(w,G);if(!n)break;G.push(n);}}
+
+// ---------------------------------------------------------------- Şehrin müteahhitleri
+const SUF=['Yapı','İnşaat','Grup','Yapı Kooperatifi','Mimarlık İnşaat','Holding'];
+function bgFirms(w:World){if(!w.flags.firmlar){const used=new Set([w.surname,w.rival.name.split(' ')[0],...w.rivals.map(r=>r.name.split(' ')[0])]);const L:{n:string;s:number}[]=[];
+  for(let i=0;i<6;i++){let s=pick(w,SURNAMES);let k=0;while(used.has(s)&&k++<20)s=pick(w,SURNAMES);used.add(s);L.push({n:s+' '+SUF[i%SUF.length],s:ri(w,1,6)+i*2});}w.flags.firmlar=L;}return w.flags.firmlar as {n:string;s:number}[];}
+export function ranking(w:World){const L:{n:string;s:number;me?:boolean;p:number}[]=[];
+ L.push({n:w.rival.name,s:w.rival.stage,p:w.rival.stage*10+3});for(const r of w.rivals)L.push({n:r.name,s:r.stage,p:r.stage*10+(r.name.length%5)});
+ for(const f of bgFirms(w))L.push({n:f.n,s:f.s,p:f.s*10+(f.n.length%4)});
+ if(w.firm)L.push({n:w.firm.name,s:w.firm.stage,p:w.firm.stage*10+w.firm.rep/20,me:true});
+ L.sort((a,b)=>b.p-a.p);return L;}
+export function myRank(w:World){const L=ranking(w);const i=L.findIndex(x=>x.me);return i<0?0:i+1;}
+export function rankMonth(w:World){if(!w.firm)return;if(mon(w)===0)for(const f of bgFirms(w)){if(chance(w,.22))f.s=Math.min(LAST-2,f.s+1);if(w.econ.phase==='kriz'&&chance(w,.25))f.s=Math.max(0,f.s-1);}
+ const r=myRank(w);const old=w.flags.sira||99;if(r<old&&r<=5&&w.m-(w.flags.siraM??-99)>=24){w.flags.siraM=w.m;w.cards.push({id:'_sira',a:{r,n:w.firm.name}});}w.flags.sira=r;}
+export function rankBonus(w:World){const r=w.flags.sira||99;return r===1?.06:r<=3?.03:0;}
+def({id:'_sira',kind:'iyi',title:(w,a)=>a.r===1?'Gazete manşeti: Şehrin bir numarası':'Gazete: Büyükler ligine bir isim daha',
+ text:(w,a)=>`${CITIES[w.city]?.n||'Şehir'} gazetesi bu sabah yazdı: "${a.n} artık şehrin ${a.r}. büyük müteahhit firması." ${a.r===1?'Artık herkes senin ne yapacağına bakıyor. İhalede adın bir adım önde.':'Belediyede, bankada, arsa sahibinin kapısında adın daha çabuk tanınıyor.'}`,
+ o:(w,a)=>[{t:'Gazeteyi çerçeveletip ofise as',f:(w)=>{rep(w,a.r===1?2:1);return'Bekleme salonunda duvarda duruyor. Gelen her müşteri okuyor.';}},
+  {t:'Aldırma, işe bak',f:(w)=>{if(w.firm)w.firm.qual=Math.min(95,w.firm.qual+1);return'Ustalar duydu, sesini çıkarmadı. Ertesi gün iş yine sabah yedide başladı.';}}]});
+
+// ---------------------------------------------------------------- Yeni hikâye kartları (12)
+def({id:'esnaf_bakkal',kind:'not',gap:90,c:(w)=>w.buildings.length>0,mk:(w)=>({b:pick(w,w.buildings).name}),title:()=>'Bakkal Rıza\'nın veresiye defteri',
+ text:(w,a)=>`${a.b} binasının altındaki bakkal, sitenin kirası yüzünden kepenk kapatmak üzere. "Senin binan, senin mahallen" diyor.`,
+ o:(w,a)=>[{t:`Bir yıl kirasını sen karşıla (${money(scale(w)*.006)})`,off:w.cash<scale(w)*.006,f:(w)=>{cash(w,-scale(w)*.006);rep(w,1);hatir(w,3);return'Bakkal açık kaldı. Mahallede "insanlığı var" diye konuşuluyor.';}},
+  {t:'Ticaret bu, karışmam',f:(w)=>'Kepenk indi. Yerine zincir market açıldı; ışıkları gece de yanıyor.'}]});
+def({id:'dugun_davet',kind:'iyi',gap:80,c:(w)=>w.firm!==null&&(w.firm.masters||[]).length>0,mk:(w)=>({m:pick(w,w.firm!.masters).name}),title:(w,a)=>`${a.m} oğlunu evlendiriyor`,
+ text:(w,a)=>`${a.m} Usta düğün davetiyesini iki eliyle uzattı. Köyde, mevsimin en güzel haftasında. Şantiye bir gün aksar.`,
+ o:(w,a)=>[{t:'Git, takı tak, halaya dur',f:(w)=>{cash(w,-scale(w)*.003);stress(w,-6);if(w.firm)w.firm.qual=Math.min(95,w.firm.qual+2);return'Gece yarısı davulun önünde döndün. Ustalar ertesi hafta daha erken geldi.';}},
+  {t:'Zarf gönder, şantiyede kal',f:(w)=>{cash(w,-scale(w)*.002);return'Zarf ulaştı. Usta teşekkür etti ama bir şey kırıldı gibi.';}}]});
+def({id:'bayram_ikramiye',kind:'not',gap:110,c:(w)=>hasF(w)&&[3,6].includes(mon(w)),title:()=>'Bayram geliyor',
+ text:()=>'Şantiyede herkes memleketi konuşuyor. Ustabaşı soruyor: "Bu bayram ikramiye var mı patron?"',
+ o:(w)=>[{t:`Herkese ikramiye ver (${money(scale(w)*.01)})`,off:w.cash<scale(w)*.01,f:(w)=>{cash(w,-scale(w)*.01);if(w.firm)w.firm.qual=Math.min(95,w.firm.qual+3);stress(w,-3);return'Bayram dönüşü kimse eksik değildi. İş hızlandı.';}},
+  {t:'Bu yıl olmaz, iş sıkışık',f:(w)=>{if(w.firm)w.firm.qual=Math.max(10,w.firm.qual-2);return'Üç kişi bayramdan dönmedi. Kalanlar gözünü kaçırıyor.';}}]});
+def({id:'eski_arkadas',kind:'not',gap:9999,c:(w)=>hasF(w)&&st(w)>=4&&w.gen===1,title:()=>'Amelelikten eski bir arkadaş',
+ text:(w)=>`İlk şantiyede beraber harç taşıdığın Hüseyin kapında. Yüzü kırışmış, elleri aynı. "${pl(w).name}, iş var mı?" diyor.`,
+ o:()=>[{t:'Kendi şantiyende ustabaşı yap',f:(w)=>{if(w.firm){w.firm.masters=w.firm.masters||[];w.firm.masters.push({id:w.nid++,name:'Hüseyin',tr:'betoncu',by:year(w)-age(w,pl(w)),sk:58,loy:95,since:w.m});}stress(w,-3);return'İlk gün herkesten önce geldi. "Seni de böyle başlarken gördüm" dedi ustalara.';}},
+  {t:'Biraz para ver, gönder',f:(w)=>{cash(w,-scale(w)*.002);return'Teşekkür etti. Kapıdan çıkarken dönüp baktı.';}}]});
+def({id:'gazeteci_roportaj',kind:'not',gap:100,c:(w)=>hasF(w)&&st(w)>=6,title:()=>'Gazeteci röportaj istiyor',
+ text:()=>'Yerel gazete "şehri inşa edenler" dizisi hazırlıyor. Muhabir soruyor: "Başarınızın sırrı ne?"',
+ o:()=>[{t:'"Sağlam beton, verilen söz"',f:(w)=>{rep(w,1);return'Manşet: "Söz senet, beton sağlam." Telefonlar çaldı.';}},
+  {t:'"Doğru insanları tanımak"',f:(w)=>{hatir(w,3);rep(w,-1);return'Okuyan anladı. Bazı kapılar açıldı, bazı müşteriler küstü.';}},
+  {t:'Röportaj vermem',f:()=>'Muhabir omuz silkti. Dizide adın geçmedi.'}]});
+def({id:'cocuk_santiye',kind:'iyi',gap:9999,c:(w)=>hasF(w)&&kids(w,pl(w)).some(k=>alive(k)&&age(w,k)>=8&&age(w,k)<=12),mk:(w)=>({k:kids(w,pl(w)).filter(k=>age(w,k)>=8&&age(w,k)<=12)[0].id}),
+ title:(w,a)=>`${w.people[a.k].name} şantiyeye gelmek istiyor`,text:(w,a)=>`${w.people[a.k].name} okul tatilinde baretini kendisi yapmış: kartondan, sarıya boyamış. "Baba, ben de geleyim mi?"`,
+ o:(w,a)=>[{t:'Al yanına, bir gün şantiyeyi gezdir',f:(w)=>{const k=w.people[a.k];k.bond=Math.min(100,k.bond+10);k.work=Math.min(100,(k.work||0)+8);return'Akşam yemekte vinçten, betondan başka bir şey konuşmadı.';}},
+  {t:'Şantiye çocuk yeri değil',f:(w)=>{const k=w.people[a.k];k.edu=Math.min(100,k.edu+4);return'Kartondan bareti odasının duvarına astı.';}}]});
+def({id:'mahalle_parki',kind:'not',gap:140,c:(w)=>hasF(w)&&st(w)>=5,title:()=>'Mahalleli park istiyor',
+ text:()=>'Yaptığın sitenin karşısındaki boş arsa çöplük olmuş. Muhtar imza listesiyle geldi: "Bir park yapsan, adını veririz."',
+ o:(w)=>[{t:`Parkı yap (${money(scale(w)*.02)})`,off:w.cash<scale(w)*.02,f:(w)=>{cash(w,-scale(w)*.02);rep(w,3);w.flags.park=(w.flags.park||0)+1;return'Çocuk sesleri. Tabelada soyadın yazıyor. Satışlar da biraz hızlandı.';}},
+  {t:'Belediyenin işi',f:(w)=>{rep(w,-1);return'Çöplük duruyor. Müşteriler binayı gezerken pencereden bakmamaya çalışıyor.';}}]});
+def({id:'kar_yagdi',kind:'kotu',gap:100,c:(w)=>hasF(w)&&[0,1,11].includes(mon(w))&&w.projects.some(p=>p.status==='insa'),title:()=>'Kar bastırdı',
+ text:()=>'Gece kar yağdı, sabah termometre eksi sekiz. Beton dökülecek gündü. Şantiye şefi bekliyor.',
+ o:(w)=>[{t:`Antifriz katkı, ısıtıcı, battaniye (${money(scale(w)*.004)})`,off:w.cash<scale(w)*.004,f:(w)=>{cash(w,-scale(w)*.004);return'Beton tuttu. Ustalar sobanın başında çay içti.';}},
+  {t:'Dökümü ertele',f:(w)=>{for(const p of w.projects)if(p.status==='insa')p.prog=Math.max(0,p.prog-.015);return'İki hafta kayıp. Ama donmuş beton dökmedin.';}},
+  {t:'Dök gitsin, bir şey olmaz',f:(w)=>{const p=w.projects.find(x=>x.status==='insa');if(p)p.defects.push({trade:'beton',txt:'Donmuş beton',sev:8,found:false});return'Döküldü. Kimse bir şey demedi. Henüz.';}}]});
+def({id:'mimar_ogrenci',kind:'iyi',gap:9999,c:(w)=>hasF(w)&&st(w)>=7,title:()=>'Stajyer mimar',
+ text:()=>'Mimarlık son sınıf öğrencisi Elif staj istiyor. Çizimleri iddialı: cumbalı cepheler, ortak bahçeler.',
+ o:()=>[{t:'Al, fikirlerini dinle',f:(w)=>{if(w.firm)w.firm.qual=Math.min(95,w.firm.qual+2);rep(w,1);w.flags.stajyer=1;return'İlk projede bahçeyi onun dediği gibi yaptın. Daireler daha çabuk satıldı.';}},
+  {t:'Bizim işimiz beton, sanat değil',f:()=>'Elif başka bir firmaya gitti. Birkaç yıl sonra adını dergilerde gördün.'}]});
+def({id:'komsu_catlak',kind:'kotu',gap:120,c:(w)=>w.projects.some(p=>p.status==='insa'&&p.floors>=5),title:()=>'Komşu binada çatlak',
+ text:()=>'Yan apartmanın yöneticisi kapıda: "Sizin kazıdan sonra merdiven boşluğunda çatlak çıktı!" Elinde telefonla çekilmiş fotoğraflar.',
+ o:(w)=>[{t:`Bilirkişi getir, gerekirse onar (${money(scale(w)*.008)})`,off:w.cash<scale(w)*.008,f:(w)=>{cash(w,-scale(w)*.008);rep(w,1);return'Çatlak sıvadaymış, taşıyıcıda değil. Yine de onardın. Yönetici sana çay ikram etti.';}},
+  {t:'Bizden değil, eski bina',f:(w)=>{if(chance(w,.4)){cash(w,-scale(w)*.02);rep(w,-2);return'Mahkemeye gitti. Bilirkişi kazıyı suçladı. Hem tazminat hem kötü ad.';}return'Yönetici söylendi ama bir şey yapmadı.';}}]});
+def({id:'yagmur_su',kind:'not',gap:110,c:(w)=>w.buildings.some(b=>b.state==='ayakta'&&b.owner===w.surname),mk:(w)=>({b:pick(w,w.buildings.filter(b=>b.state==='ayakta'&&b.owner===w.surname)).name}),title:(w,a)=>`${a.b}: bodrumu su bastı`,
+ text:(w,a)=>`Sağanaktan sonra ${a.b} binasının bodrumunu su bastı. Site yöneticisi garantiyi hatırlatıyor.`,
+ o:(w)=>[{t:`Drenajı yeniden yap (${money(scale(w)*.006)})`,off:w.cash<scale(w)*.006,f:(w)=>{cash(w,-scale(w)*.006);rep(w,1);return'Yeni drenaj döşendi. Bir dahaki yağmurda bodrum kuru kaldı.';}},
+  {t:'Garanti süresi doldu',f:(w)=>{rep(w,-2);return'Sakinler bir yorum yazdı: "Bu firmadan ev almayın." Satış ofisinde birkaç kişi sordu.';}}]});
+def({id:'eski_ev',kind:'not',gap:9999,c:(w)=>hasF(w)&&st(w)>=9,title:()=>'Doğduğun evin önünden geçtin',
+ text:(w)=>`Yolun düştü. Çocukluğunun evi hâlâ orada, ${w.flags.koy?'köyün girişinde':'mahallenin dibinde'}. Kiremitleri kırık, kapısı kilitli.`,
+ o:(w)=>[{t:`Satın al, aslına uygun onar (${money(scale(w)*.015)})`,off:w.cash<scale(w)*.015,f:(w)=>{cash(w,-scale(w)*.015);stress(w,-10);w.flags.eskiEv=1;return'Bahar geldiğinde avludaki asma yeniden yeşerdi. Bazı akşamlar oraya gidip oturuyorsun.';}},
+  {t:'Durup bir süre baktın',f:(w)=>{stress(w,-3);return'Arabaya bindin. Radyoyu açmadın.';}}]});
+export function v6Month(w:World){goalsMonth(w);rankMonth(w);}

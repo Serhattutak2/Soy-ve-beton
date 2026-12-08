@@ -122,3 +122,10 @@ export function curtain(seed=12):Mat{const n=256,c=64;const R=rng(seed);const[co
  g.fillStyle='#c4c8cc';for(let i=0;i<=4;i++){g.fillRect(i*c-2,0,4,n);g.fillRect(0,i*c-2,n,3);}
  for(let y=0;y<n;y++)for(let x=0;x<n;x++){const m=(x%c<3||x%c>c-3||y%c<3||y%c>c-10);h[y*n+x]=m?.85:.4;}
  const P=pack(col,h,n,1.5,.75,.05);P.emit=tex(ec,true);return P;}
+/** Yumuşak bulut dokusu: iki farklı bulut (üst/alt yarı), üstü aydınlık, altı gölgeli; alfa kenarlarda erir. */
+export function cloudTex():T.Texture{const W=512,H=512;const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d')!;const R=rng(77);
+ for(let v=0;v<2;v++){const oy=v*256;const n=34+v*8;for(let i=0;i<n;i++){const t=i/n;const x=60+t*392+(R()-.5)*50;const top=Math.sin(t*Math.PI);const y=oy+150-top*(55+R()*35)+(R()-.5)*18;const r=26+top*(46+R()*30);
+  const gr=g.createRadialGradient(x,y-r*.25,r*.1,x,y,r);gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(.55,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();}}
+ // alt kısım: gölge bilgisi kırmızı kanalda (1 üst, 0 alt) — gölgelendirici bunu kullanır
+ const im=g.getImageData(0,0,W,H);const d=im.data;for(let y=0;y<H;y++){const ly=(y%256)/256;const sh=Math.max(0,Math.min(1,1.25-ly*1.35));for(let x=0;x<W;x++){const i=(y*W+x)*4;d[i]=sh*255;d[i+1]=d[i+2]=255;}}g.putImageData(im,0,0);
+ const t=new T.CanvasTexture(c);t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;return t;}
