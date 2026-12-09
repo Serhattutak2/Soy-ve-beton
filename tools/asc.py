@@ -566,6 +566,18 @@ def gamecenter():
             "locale": loc, "name": L["name"], "formatterSuffix": L["suffix"]},
             "relationships": {"gameCenterLeaderboard": {"data": {"type": "gameCenterLeaderboards", "id": lbid}}}}})
         step(f"  sıralama ({loc})", st in (200, 201), r)
+    gc_version(aid)
+
+def gc_version(aid):
+    """Sürümü Game Center için etkinleştirir (gameCenterAppVersion)"""
+    ver_id, state = editable_version(aid)
+    st, r = api("GET", f"/v1/appStoreVersions/{ver_id}/gameCenterAppVersion")
+    if st == 200 and r.get("data"):
+        step("Sürümde Game Center zaten açık", True); return
+    st, r = api("POST", "/v1/gameCenterAppVersions", {"data": {"type": "gameCenterAppVersions",
+        "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": ver_id}}}}})
+    step("Sürümde Game Center açıldı", st in (200, 201), r)
+    if st not in (200, 201): print("    ", json.dumps(r)[:1500])
 
 def kesif():
     a = need_app(); aid = a if isinstance(a, str) else a["id"]
