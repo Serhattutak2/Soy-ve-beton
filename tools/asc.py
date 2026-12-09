@@ -500,6 +500,62 @@ def urun():
     st, r = api("GET", f"/v2/inAppPurchases/{iid}")
     print("Ürün durumu:", r.get("data", {}).get("attributes", {}).get("state"))
 
+def gamecenter():
+    """Game Center: ayrıntı kaydı, 17 başarım (6 dil, görselli) ve servet sıralaması"""
+    a = need_app(); aid = a if isinstance(a, str) else a["id"]
+    GCM = META["gamecenter"]; PRE = GCM["prefix"]
+    st, r = api("GET", f"/v1/apps/{aid}/gameCenterDetail")
+    gid = (r.get("data") or {}).get("id") if st == 200 else None
+    if not gid:
+        st, r = api("POST", "/v1/gameCenterDetails", {"data": {"type": "gameCenterDetails", "relationships": {"app": {"data": {"type": "apps", "id": aid}}}}})
+        step("Game Center açıldı", st in (200, 201), r)
+        if st not in (200, 201): return
+        gid = r["data"]["id"]
+    st, r = api("GET", f"/v1/gameCenterDetails/{gid}/gameCenterAchievements?limit=200")
+    have = {x["attributes"]["vendorIdentifier"]: x["id"] for x in r.get("data", [])}
+    for A in GCM["achievements"]:
+        vid = PRE + "ach." + A["k"]
+        xid = have.get(vid)
+        if not xid:
+            st, r = api("POST", "/v1/gameCenterAchievements", {"data": {"type": "gameCenterAchievements", "attributes": {
+                "referenceName": A["loc"]["tr"]["name"][:64], "vendorIdentifier": vid, "points": A["points"], "showBeforeEarned": True, "repeatable": False},
+                "relationships": {"gameCenterDetail": {"data": {"type": "gameCenterDetails", "id": gid}}}}})
+            step(f"Başarım oluşturuldu: {A['k']}", st in (200, 201), r)
+            if st not in (200, 201): continue
+            xid = r["data"]["id"]
+        st, r = api("GET", f"/v1/gameCenterAchievements/{xid}/localizations?limit=50")
+        lh = {x["attributes"]["locale"]: x["id"] for x in r.get("data", [])}
+        for loc, L in A["loc"].items():
+            lid = lh.get(loc)
+            if not lid:
+                st, r = api("POST", "/v1/gameCenterAchievementLocalizations", {"data": {"type": "gameCenterAchievementLocalizations", "attributes": {
+                    "locale": loc, "name": L["name"], "beforeEarnedDescription": L["desc"], "afterEarnedDescription": L["desc"]},
+                    "relationships": {"gameCenterAchievement": {"data": {"type": "gameCenterAchievements", "id": xid}}}}})
+                step(f"  {A['k']} ({loc})", st in (200, 201), r)
+                if st not in (200, 201): continue
+                lid = r["data"]["id"]
+                img = os.path.join(ROOT, "store", "gc", A["k"] + ".png")
+                st2, r2 = _upload("/v1/gameCenterAchievementImages", "gameCenterAchievementImages", "gameCenterAchievementLocalization", "gameCenterAchievementLocalizations", lid, img, A["k"] + ".png")
+                step(f"  görsel {A['k']} ({loc})", st2 in (200, 201), r2)
+    LB = GCM["leaderboard"]; vid = PRE + LB["id"]
+    st, r = api("GET", f"/v1/gameCenterDetails/{gid}/gameCenterLeaderboards?limit=50")
+    lbid = next((x["id"] for x in r.get("data", []) if x["attributes"]["vendorIdentifier"] == vid), None)
+    if not lbid:
+        st, r = api("POST", "/v1/gameCenterLeaderboards", {"data": {"type": "gameCenterLeaderboards", "attributes": {
+            "referenceName": "Hanedan serveti", "vendorIdentifier": vid, "defaultFormatter": "INTEGER", "submissionType": "BEST_SCORE", "scoreSortType": "DESC"},
+            "relationships": {"gameCenterDetail": {"data": {"type": "gameCenterDetails", "id": gid}}}}})
+        step("Servet sıralaması oluşturuldu", st in (200, 201), r)
+        if st not in (200, 201): return
+        lbid = r["data"]["id"]
+    st, r = api("GET", f"/v1/gameCenterLeaderboards/{lbid}/localizations?limit=50")
+    lh = {x["attributes"]["locale"] for x in r.get("data", [])}
+    for loc, L in LB["loc"].items():
+        if loc in lh: continue
+        st, r = api("POST", "/v1/gameCenterLeaderboardLocalizations", {"data": {"type": "gameCenterLeaderboardLocalizations", "attributes": {
+            "locale": loc, "name": L["name"], "formatterSuffix": L["suffix"]},
+            "relationships": {"gameCenterLeaderboard": {"data": {"type": "gameCenterLeaderboards", "id": lbid}}}}})
+        step(f"  sıralama ({loc})", st in (200, 201), r)
+
 def kesif():
     a = need_app(); aid = a if isinstance(a, str) else a["id"]
     for path in [f"/v1/apps/{aid}/appInfos", f"/v1/apps/{aid}/appDataUsages", f"/v1/apps/{aid}/dataUsages",
@@ -520,4 +576,4 @@ if __name__ == "__main__":
         print("      ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 ve IOS_TEAM_ID ekle (Miras FC'deki değerlerin aynısı).")
         sys.exit(1)
     cmd = sys.argv[1] if len(sys.argv) > 1 else "durum"
-    {"hazirlik": hazirlik, "bilgiler": bilgiler, "gonder": gonder, "durum": durum, "kesif": kesif, "ekle": ekle, "urun": urun}[cmd]()
+    {"hazirlik": hazirlik, "bilgiler": bilgiler, "gonder": gonder, "durum": durum, "kesif": kesif, "ekle": ekle, "urun": urun, "gamecenter": gamecenter}[cmd]()

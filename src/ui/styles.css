@@ -180,3 +180,5 @@ body.rtl .item .row,body.rtl .row{direction:rtl}
 body.rtl .alt i{transform-origin:right center}
 body.rtl .alt b{right:auto;left:0}
 body.rtl input[type=range]{direction:ltr}
+/* Büyük yazı */
+body.big .sheet>*,body.big .veil .card>*,body.big .menu>*,body.big .strip,body.big .tabs{zoom:1.14}

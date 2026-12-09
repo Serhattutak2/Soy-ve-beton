@@ -79,5 +79,549 @@
   "es-ES": "es",
   "es-MX": "es",
   "ar-SA": "ar"
+ },
+ "gamecenter": {
+  "prefix": "com.serhattutak.soyvebeton.",
+  "achievements": [
+   {
+    "k": "ilkbina",
+    "points": 55,
+    "loc": {
+     "tr": {
+      "name": "İlk tapu",
+      "desc": "Adını taşıyan ilk binayı bitir."
+     },
+     "en-US": {
+      "name": "First title deed",
+      "desc": "Finish the first building that carries your name."
+     },
+     "en-GB": {
+      "name": "First title deed",
+      "desc": "Finish the first building that carries your name."
+     },
+     "es-ES": {
+      "name": "Primera escritura",
+      "desc": "Termina el primer edificio con tu nombre."
+     },
+     "es-MX": {
+      "name": "Primera escritura",
+      "desc": "Termina el primer edificio con tu nombre."
+     },
+     "ar-SA": {
+      "name": "أول سند ملكية",
+      "desc": "أنهِ أول مبنى يحمل اسمك."
+     }
+    }
+   },
+   {
+    "k": "vasiyet",
+    "points": 55,
+    "loc": {
+     "tr": {
+      "name": "Sözünü tutan evlat",
+      "desc": "Bir önceki kuşağın vasiyetini yerine getir."
+     },
+     "en-US": {
+      "name": "A child who keeps their word",
+      "desc": "Fulfill the previous generation's will."
+     },
+     "en-GB": {
+      "name": "A child who keeps their word",
+      "desc": "Fulfill the previous generation's will."
+     },
+     "es-ES": {
+      "name": "Un hijo que cumple su palabra",
+      "desc": "Cumple el testamento de la generación anterior."
+     },
+     "es-MX": {
+      "name": "Un hijo que cumple su palabra",
+      "desc": "Cumple el testamento de la generación anterior."
+     },
+     "ar-SA": {
+      "name": "ابنٌ يفي بالوعد",
+      "desc": "نفّذ وصية الجيل السابق."
+     }
+    }
+   },
+   {
+    "k": "usta",
+    "points": 55,
+    "loc": {
+     "tr": {
+      "name": "Usta eli",
+      "desc": "Bir mini oyunda kusursuza yakın iş çıkar."
+     },
+     "en-US": {
+      "name": "Master's hand",
+      "desc": "Do near-perfect work in a mini game."
+     },
+     "en-GB": {
+      "name": "Master's hand",
+      "desc": "Do near-perfect work in a mini game."
+     },
+     "es-ES": {
+      "name": "Mano de maestro",
+      "desc": "Haz un trabajo casi perfecto en un minijuego."
+     },
+     "es-MX": {
+      "name": "Mano de maestro",
+      "desc": "Haz un trabajo casi perfecto en un minijuego."
+     },
+     "ar-SA": {
+      "name": "يد المعلّم",
+      "desc": "أنجز عملًا شبه مثالي في لعبة مصغّرة."
+     }
+    }
+   },
+   {
+    "k": "gozu",
+    "points": 55,
+    "loc": {
+     "tr": {
+      "name": "Usta gözü",
+      "desc": "Denetimde bütün hataları bul."
+     },
+     "en-US": {
+      "name": "Master's eye",
+      "desc": "Find every defect in an inspection."
+     },
+     "en-GB": {
+      "name": "Master's eye",
+      "desc": "Find every defect in an inspection."
+     },
+     "es-ES": {
+      "name": "Ojo de maestro",
+      "desc": "Encuentra todos los defectos en una inspección."
+     },
+     "es-MX": {
+      "name": "Ojo de maestro",
+      "desc": "Encuentra todos los defectos en una inspección."
+     },
+     "ar-SA": {
+      "name": "عين المعلّم",
+      "desc": "اكتشف كل العيوب في التفتيش."
+     }
+    }
+   },
+   {
+    "k": "depremAyakta",
+    "points": 55,
+    "loc": {
+     "tr": {
+      "name": "Ayakta kalan",
+      "desc": "Büyük depremde tek binan bile yıkılmasın."
+     },
+     "en-US": {
+      "name": "Still standing",
+      "desc": "Not a single building of yours falls in a great earthquake."
+     },
+     "en-GB": {
+      "name": "Still standing",
+      "desc": "Not a single building of yours falls in a great earthquake."
+     },
+     "es-ES": {
+      "name": "En pie",
+      "desc": "Que no caiga ni uno de tus edificios en un gran terremoto."
+     },
+     "es-MX": {
+      "name": "En pie",
+      "desc": "Que no caiga ni uno de tus edificios en un gran terremoto."
+     },
+     "ar-SA": {
+      "name": "الصامد",
+      "desc": "ألّا يسقط أيّ من مبانيك في زلزال كبير."
+     }
+    }
+   },
+   {
+    "k": "onbina",
+    "points": 55,
+    "loc": {
+     "tr": {
+      "name": "Mahallenin müteahhidi",
+      "desc": "10 bina bitir."
+     },
+     "en-US": {
+      "name": "The neighborhood contractor",
+      "desc": "Finish 10 buildings."
+     },
+     "en-GB": {
+      "name": "The neighborhood contractor",
+      "desc": "Finish 10 buildings."
+     },
+     "es-ES": {
+      "name": "El constructor del barrio",
+      "desc": "Termina 10 edificios."
+     },
+     "es-MX": {
+      "name": "El constructor del barrio",
+      "desc": "Termina 10 edificios."
+     },
+     "ar-SA": {
+      "name": "مقاول الحي",
+      "desc": "أنهِ 10 مبانٍ."
+     }
+    }
+   },
+   {
+    "k": "ellibina",
+    "points": 55,
+    "loc": {
+     "tr": {
+      "name": "Şehrin silüeti",
+      "desc": "50 bina bitir."
+     },
+     "en-US": {
+      "name": "The city skyline",
+      "desc": "Finish 50 buildings."
+     },
+     "en-GB": {
+      "name": "The city skyline",
+      "desc": "Finish 50 buildings."
+     },
+     "es-ES": {
+      "name": "El horizonte de la ciudad",
+      "desc": "Termina 50 edificios."
+     },
+     "es-MX": {
+      "name": "El horizonte de la ciudad",
+      "desc": "Termina 50 edificios."
+     },
+     "ar-SA": {
+      "name": "أفق المدينة",
+      "desc": "أنهِ 50 مبنى."
+     }
+    }
+   },
+   {
+    "k": "asama12",
+    "points": 55,
+    "loc": {
+     "tr": {
+      "name": "Havuzlu site",
+      "desc": "12. aşamaya ulaş."
+     },
+     "en-US": {
+      "name": "Complex with a pool",
+      "desc": "Reach stage 12."
+     },
+     "en-GB": {
+      "name": "Complex with a pool",
+      "desc": "Reach stage 12."
+     },
+     "es-ES": {
+      "name": "Urbanización con piscina",
+      "desc": "Llega a la etapa 12."
+     },
+     "es-MX": {
+      "name": "Urbanización con piscina",
+      "desc": "Llega a la etapa 12."
+     },
+     "ar-SA": {
+      "name": "مجمّع بمسبح",
+      "desc": "اصل إلى المرحلة 12."
+     }
+    }
+   },
+   {
+    "k": "asama20",
+    "points": 55,
+    "loc": {
+     "tr": {
+      "name": "Büyük oyuncu",
+      "desc": "20. aşamaya ulaş."
+     },
+     "en-US": {
+      "name": "Big player",
+      "desc": "Reach stage 20."
+     },
+     "en-GB": {
+      "name": "Big player",
+      "desc": "Reach stage 20."
+     },
+     "es-ES": {
+      "name": "Gran jugador",
+      "desc": "Llega a la etapa 20."
+     },
+     "es-MX": {
+      "name": "Gran jugador",
+      "desc": "Llega a la etapa 20."
+     },
+     "ar-SA": {
+      "name": "لاعب كبير",
+      "desc": "اصل إلى المرحلة 20."
+     }
+    }
+   },
+   {
+    "k": "kule",
+    "points": 55,
+    "loc": {
+     "tr": {
+      "name": "Şehrin en yükseği",
+      "desc": "Kuleyi bitir."
+     },
+     "en-US": {
+      "name": "The city's tallest",
+      "desc": "Finish the tower."
+     },
+     "en-GB": {
+      "name": "The city's tallest",
+      "desc": "Finish the tower."
+     },
+     "es-ES": {
+      "name": "El más alto de la ciudad",
+      "desc": "Termina la torre."
+     },
+     "es-MX": {
+      "name": "El más alto de la ciudad",
+      "desc": "Termina la torre."
+     },
+     "ar-SA": {
+      "name": "الأعلى في المدينة",
+      "desc": "أنهِ البرج."
+     }
+    }
+   },
+   {
+    "k": "kusak3",
+    "points": 55,
+    "loc": {
+     "tr": {
+      "name": "Üç kuşak",
+      "desc": "Şirketi üçüncü kuşağa devret."
+     },
+     "en-US": {
+      "name": "Three generations",
+      "desc": "Hand the company to the third generation."
+     },
+     "en-GB": {
+      "name": "Three generations",
+      "desc": "Hand the company to the third generation."
+     },
+     "es-ES": {
+      "name": "Tres generaciones",
+      "desc": "Pasa la empresa a la tercera generación."
+     },
+     "es-MX": {
+      "name": "Tres generaciones",
+      "desc": "Pasa la empresa a la tercera generación."
+     },
+     "ar-SA": {
+      "name": "ثلاثة أجيال",
+      "desc": "سلّم الشركة للجيل الثالث."
+     }
+    }
+   },
+   {
+    "k": "batmadan",
+    "points": 55,
+    "loc": {
+     "tr": {
+      "name": "Sağlam kasa",
+      "desc": "Hiç batmadan 30 yıl geçir."
+     },
+     "en-US": {
+      "name": "Solid finances",
+      "desc": "Go 30 years without going bankrupt."
+     },
+     "en-GB": {
+      "name": "Solid finances",
+      "desc": "Go 30 years without going bankrupt."
+     },
+     "es-ES": {
+      "name": "Caja sólida",
+      "desc": "Pasa 30 años sin quebrar."
+     },
+     "es-MX": {
+      "name": "Caja sólida",
+      "desc": "Pasa 30 años sin quebrar."
+     },
+     "ar-SA": {
+      "name": "خزينة متينة",
+      "desc": "امضِ 30 عامًا دون إفلاس."
+     }
+    }
+   },
+   {
+    "k": "kazasiz",
+    "points": 55,
+    "loc": {
+     "tr": {
+      "name": "Sıfır kaza",
+      "desc": "20 yıl iş kazası olmadan çalış."
+     },
+     "en-US": {
+      "name": "Zero accidents",
+      "desc": "Work 20 years without a workplace accident."
+     },
+     "en-GB": {
+      "name": "Zero accidents",
+      "desc": "Work 20 years without a workplace accident."
+     },
+     "es-ES": {
+      "name": "Cero accidentes",
+      "desc": "Trabaja 20 años sin accidentes laborales."
+     },
+     "es-MX": {
+      "name": "Cero accidentes",
+      "desc": "Trabaja 20 años sin accidentes laborales."
+     },
+     "ar-SA": {
+      "name": "صفر حوادث",
+      "desc": "اعمل 20 عامًا دون حادث عمل."
+     }
+    }
+   },
+   {
+    "k": "kiraci",
+    "points": 55,
+    "loc": {
+     "tr": {
+      "name": "Kira geliri",
+      "desc": "Elinde 10 kiralık daire tut."
+     },
+     "en-US": {
+      "name": "Rental income",
+      "desc": "Hold 10 rental apartments."
+     },
+     "en-GB": {
+      "name": "Rental income",
+      "desc": "Hold 10 rental apartments."
+     },
+     "es-ES": {
+      "name": "Ingresos por alquiler",
+      "desc": "Ten 10 pisos en alquiler."
+     },
+     "es-MX": {
+      "name": "Ingresos por alquiler",
+      "desc": "Ten 10 pisos en alquiler."
+     },
+     "ar-SA": {
+      "name": "دخل الإيجار",
+      "desc": "امتلك 10 شقق مؤجرة."
+     }
+    }
+   },
+   {
+    "k": "meclis",
+    "points": 55,
+    "loc": {
+     "tr": {
+      "name": "Meclis üyesi",
+      "desc": "Belediye meclisine gir."
+     },
+     "en-US": {
+      "name": "Council member",
+      "desc": "Get onto the city council."
+     },
+     "en-GB": {
+      "name": "Council member",
+      "desc": "Get onto the city council."
+     },
+     "es-ES": {
+      "name": "Concejal",
+      "desc": "Entra en el pleno municipal."
+     },
+     "es-MX": {
+      "name": "Concejal",
+      "desc": "Entra en el pleno municipal."
+     },
+     "ar-SA": {
+      "name": "عضو مجلس",
+      "desc": "ادخل مجلس البلدية."
+     }
+    }
+   },
+   {
+    "k": "sampiyon",
+    "points": 55,
+    "loc": {
+     "tr": {
+      "name": "Rakibi geç",
+      "desc": "Bütün rakip ailelerden yüksek aşamaya çık."
+     },
+     "en-US": {
+      "name": "Overtake the rival",
+      "desc": "Climb to a higher stage than every rival family."
+     },
+     "en-GB": {
+      "name": "Overtake the rival",
+      "desc": "Climb to a higher stage than every rival family."
+     },
+     "es-ES": {
+      "name": "Supera al rival",
+      "desc": "Sube a una etapa más alta que todas las familias rivales."
+     },
+     "es-MX": {
+      "name": "Supera al rival",
+      "desc": "Sube a una etapa más alta que todas las familias rivales."
+     },
+     "ar-SA": {
+      "name": "تجاوز المنافس",
+      "desc": "اصعد إلى مرحلة أعلى من كل العائلات المنافسة."
+     }
+    }
+   },
+   {
+    "k": "yali",
+    "points": 55,
+    "loc": {
+     "tr": {
+      "name": "Gecekondudan yalıya",
+      "desc": "Koğuşta başlayıp yalıya taşın."
+     },
+     "en-US": {
+      "name": "From shanty to mansion",
+      "desc": "Start in the dormitory and move to a waterfront villa."
+     },
+     "en-GB": {
+      "name": "From shanty to mansion",
+      "desc": "Start in the dormitory and move to a waterfront villa."
+     },
+     "es-ES": {
+      "name": "De la chabola a la mansión",
+      "desc": "Empieza en el barracón y múdate a una villa frente al mar."
+     },
+     "es-MX": {
+      "name": "De la chabola a la mansión",
+      "desc": "Empieza en el barracón y múdate a una villa frente al mar."
+     },
+     "ar-SA": {
+      "name": "من العشوائي إلى القصر",
+      "desc": "ابدأ في المهجع وانتقل إلى فيلا على البحر."
+     }
+    }
+   }
+  ],
+  "leaderboard": {
+   "id": "lb.servet",
+   "loc": {
+    "tr": {
+     "name": "En büyük hanedan serveti",
+     "suffix": " ₺"
+    },
+    "en-US": {
+     "name": "Largest dynasty fortune",
+     "suffix": " ₺"
+    },
+    "en-GB": {
+     "name": "Largest dynasty fortune",
+     "suffix": " ₺"
+    },
+    "es-ES": {
+     "name": "Mayor fortuna de dinastía",
+     "suffix": " ₺"
+    },
+    "es-MX": {
+     "name": "Mayor fortuna de dinastía",
+     "suffix": " ₺"
+    },
+    "ar-SA": {
+     "name": "أكبر ثروة سلالة",
+     "suffix": " ₺"
+    }
+   }
+  }
  }
 }
