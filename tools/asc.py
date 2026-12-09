@@ -97,17 +97,24 @@ def localizations(ver_id):
     st, r = api("GET", f"/v1/appStoreVersions/{ver_id}/appStoreVersionLocalizations?limit=50")
     return r.get("data", [])
 
+LOCS = META.get("locales", {"tr": "tr", "en-US": "en"})
+def meta_for(loc):
+    if loc in LOCS: return META[LOCS[loc]]
+    k = loc.split("-")[0]
+    return META.get(k, META.get("en", META["tr"]))
+
 def set_version_texts(ver_id):
-    m = META["tr"]
     locs = localizations(ver_id)
-    if not any(l["attributes"]["locale"].startswith("tr") for l in locs):
+    have = {l["attributes"]["locale"] for l in locs}
+    for loc in LOCS:
+        if loc in have: continue
         st, r = api("POST", "/v1/appStoreVersionLocalizations", {"data": {"type": "appStoreVersionLocalizations",
-            "attributes": {"locale": "tr"}, "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": ver_id}}}}})
-        step("Türkçe sürüm metni oluşturuldu", st in (200, 201), r)
-        locs = localizations(ver_id)
+            "attributes": {"locale": loc}, "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": ver_id}}}}})
+        step(f"Sürüm dili eklendi ({loc})", st in (200, 201), r)
+    locs = localizations(ver_id)
     for l in locs:
         loc = l["attributes"]["locale"]
-        mm = META["tr"] if loc.startswith("tr") else META.get("en", META["tr"])
+        mm = meta_for(loc)
         attrs = {"description": mm["description"], "keywords": mm["keywords"], "promotionalText": mm["promotionalText"],
                  "supportUrl": META["supportUrl"], "marketingUrl": META["marketingUrl"]}
         if VER != "1.0" and mm.get("whatsNew"): attrs["whatsNew"] = mm["whatsNew"]
@@ -130,9 +137,17 @@ def set_app_info(app_id):
         **({"primarySubcategoryTwo": {"data": {"type": "appCategories", "id": META["primarySub2"]}}} if META.get("primarySub2") else {})}}})
     step(f"Kategori ({META['primaryCategory']} / {META.get('primarySub1','')})", st == 200, r)
     st, r = api("GET", f"/v1/appInfos/{info['id']}/appInfoLocalizations?limit=50")
+    have = {l["attributes"]["locale"]: l for l in r.get("data", [])}
+    name0 = next((l["attributes"].get("name") for l in have.values() if l["attributes"].get("name")), "Soy ve Beton")
+    for loc in LOCS:
+        if loc in have: continue
+        st3, r3 = api("POST", "/v1/appInfoLocalizations", {"data": {"type": "appInfoLocalizations", "attributes": {"locale": loc, "name": name0},
+            "relationships": {"appInfo": {"data": {"type": "appInfos", "id": info["id"]}}}}})
+        step(f"Uygulama bilgisi dili eklendi ({loc})", st3 in (200, 201), r3)
+    st, r = api("GET", f"/v1/appInfos/{info['id']}/appInfoLocalizations?limit=50")
     for l in r.get("data", []):
         loc = l["attributes"]["locale"]
-        mm = META["tr"] if loc.startswith("tr") else META.get("en", META["tr"])
+        mm = meta_for(loc)
         st2, r2 = api("PATCH", f"/v1/appInfoLocalizations/{l['id']}", {"data": {"type": "appInfoLocalizations", "id": l["id"],
             "attributes": {"subtitle": mm["subtitle"], "privacyPolicyUrl": META["privacyUrl"]}}})
         step(f"Alt başlık ve gizlilik politikası ({loc})", st2 == 200, r2)
@@ -255,10 +270,12 @@ def set_review_detail(ver_id):
     step("İnceleme iletişim bilgisi ve notu", st in (200, 201), r)
 
 def upload_screens(locs):
-    files = sorted(glob.glob(os.path.join(ROOT, "store", "screenshots", "*.png")))
-    if not files: step("Ekran görüntüsü dosyası yok", False); return
+    files0 = sorted(glob.glob(os.path.join(ROOT, "store", "screenshots", "*.png")))
+    if not files0: step("Ekran görüntüsü dosyası yok", False); return
     for l in locs:
         loc = l["attributes"]["locale"]
+        lk = LOCS.get(loc, loc.split("-")[0])
+        files = sorted(glob.glob(os.path.join(ROOT, "store", "screenshots", lk, "*.png"))) or files0
         st, r = api("GET", f"/v1/appStoreVersionLocalizations/{l['id']}/appScreenshotSets?limit=50")
         sset = next((s for s in r.get("data", []) if s["attributes"]["screenshotDisplayType"] == "APP_IPHONE_67"), None)
         if not sset:

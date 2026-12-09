@@ -40,7 +40,7 @@ p{margin:0}.m{color:var(--kum);font-size:13.5px}.sec{display:flex;flex-direction
 .tag{font:700 12.5px var(--disp);padding:1px 6px;border-radius:2px;text-transform:uppercase;letter-spacing:.05em;background:var(--bet3);color:var(--kum);white-space:nowrap}
 .tag.ok{background:rgba(118,184,107,.2);color:#a6dc9c}.tag.no{background:rgba(214,83,47,.22);color:#ffa488}.tag.y{background:var(--sari);color:#191610}
 .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:4px}.seg button{padding:9px 4px;font-size:13.5px}.seg button.on{background:var(--sari);color:#191610}
-.ladder{display:flex;flex-direction:column}.ladder div{display:flex;gap:10px;padding:5px 0;font-size:13.5px;align-items:baseline;color:var(--gri)}.ladder div.done{color:var(--kum)}.ladder div.now{color:var(--sari);font-weight:600}.ladder b{font:700 15px var(--disp);width:24px;flex:none;text-align:right}
+.ladder{display:flex;flex-direction:column}.ladder div{display:flex;gap:10px;padding:5px 0;font-size:13.5px;align-items:baseline;color:var(--gri)}.ladder div.done{color:var(--kum)}.ladder div.now{color:var(--sari);font-weight:600}.ladder b{font:700 15px var(--disp);width:24px;flex:none;text-align:end}
 .ladder h4{margin:10px 0 2px;font:700 14px var(--disp);text-transform:uppercase;letter-spacing:.08em;color:var(--ak)}
 /* Olay kartı: resmî tutanak gibi */
 .veil{position:fixed;inset:0;background:rgba(8,10,12,.55);display:flex;align-items:flex-end;justify-content:center;z-index:5;padding:0 0 env(safe-area-inset-bottom,0px)}
@@ -48,7 +48,7 @@ p{margin:0}.m{color:var(--kum);font-size:13.5px}.sec{display:flex;flex-direction
 .card::before{content:"";display:block;height:11px;margin:0 -18px 2px;background:repeating-linear-gradient(-45deg,#f2b90f 0 13px,#191610 13px 26px);flex:none}
 .card.kotu::before{background:repeating-linear-gradient(-45deg,#d6532f 0 13px,#191610 13px 26px)}.card.iyi::before{background:#4e9a56}.card.not::before{background:#3b4a58}
 .card h2{color:#191610;font-size:29px}.card p{font-size:16.5px;line-height:1.44}.card .dt{font:700 13px var(--disp);letter-spacing:.09em;text-transform:uppercase;color:#6f6754}
-.card button{background:#292c2e;color:#f4efe5;text-align:left;padding:13px 14px;font-size:15.5px}.card button:disabled{opacity:.35}
+.card button{background:#292c2e;color:#f4efe5;text-align:start;padding:13px 14px;font-size:15.5px}.card button:disabled{opacity:.35}
 .card .ops{display:flex;flex-direction:column;gap:6px}
 .card.glass{background:rgba(236,230,215,.88)}.veil.g{background:none}
 @keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
@@ -58,8 +58,8 @@ p{margin:0}.m{color:var(--kum);font-size:13.5px}.sec{display:flex;flex-direction
 .logo{font:800 clamp(66px,21vw,132px)/.82 var(--disp);text-transform:uppercase;margin:0;letter-spacing:-.012em;color:var(--ak);text-shadow:0 3px 26px rgba(0,0,0,.5)}.logo em{font-style:normal;color:var(--sari);display:block}
 .logo small{font:600 clamp(20px,6vw,34px)/1 var(--disp);display:inline;color:var(--sari);margin:0 .12em;letter-spacing:.02em;text-transform:lowercase}
 .tagl{font-size:16px;color:var(--kum);max-width:46ch}
-.menu .act{display:flex;flex-direction:column;gap:7px;max-width:440px}.menu .act button{padding:15px;font:700 21px var(--disp);text-transform:uppercase;letter-spacing:.03em;text-align:left}
-.pickl{display:flex;flex-direction:column;gap:5px;max-width:560px}.pickl button{text-align:left;padding:11px 13px;background:rgba(36,42,47,.94);font-weight:500}.pickl button b{display:block;font:700 18px var(--disp);text-transform:uppercase;letter-spacing:.03em}.pickl button span{font-size:13.5px;color:var(--kum)}.pickl button.on{background:var(--sari);color:#191610}.pickl button.on span{color:#3e3515}
+.menu .act{display:flex;flex-direction:column;gap:7px;max-width:440px}.menu .act button{padding:15px;font:700 21px var(--disp);text-transform:uppercase;letter-spacing:.03em;text-align:start}
+.pickl{display:flex;flex-direction:column;gap:5px;max-width:560px}.pickl button{text-align:start;padding:11px 13px;background:rgba(36,42,47,.94);font-weight:500}.pickl button b{display:block;font:700 18px var(--disp);text-transform:uppercase;letter-spacing:.03em}.pickl button span{font-size:13.5px;color:var(--kum)}.pickl button.on{background:var(--sari);color:#191610}.pickl button.on span{color:#3e3515}
 /* Soy ağacı */
 .tree{overflow:auto;padding:4px 0 8px;-webkit-overflow-scrolling:touch}.tree svg{display:block}
 .mini{position:fixed;inset:0;background:rgba(8,10,12,.8);z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:18px;text-align:center}
@@ -104,7 +104,7 @@ input[type=range]{accent-color:var(--sari);width:100%}
 .dzrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14.5px;flex-wrap:wrap}.dzrow .seg{flex:1;min-width:200px}.dzrow .btns{align-items:center}
 .dzlab{display:flex;justify-content:space-between;font-size:13px;color:var(--kum);gap:8px}.dzlab span:first-of-type{margin-left:auto}
 .sw{display:flex;gap:5px;flex-wrap:wrap}.swc{width:30px;height:30px;padding:0;border:2px solid transparent;border-radius:2px}.swc.on{border-color:var(--sari);transform:scale(1.08)}
-.dzg{display:grid;grid-template-columns:1fr auto;gap:3px 12px;background:var(--bet);padding:10px;font-size:14px}.dzg b{font:700 16px var(--disp);text-align:right;font-variant-numeric:tabular-nums}
+.dzg{display:grid;grid-template-columns:1fr auto;gap:3px 12px;background:var(--bet);padding:10px;font-size:14px}.dzg b{font:700 16px var(--disp);text-align:end;font-variant-numeric:tabular-nums}
 .card.dz .ops button{background:var(--bet3);color:var(--ak)}
 .fc{width:100%;height:auto;display:block}
 .names{display:grid;gap:10px;margin:6px 0}
@@ -137,9 +137,9 @@ ul.news{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px;line-heig
 .menu.home>:first-child{margin-top:0}.menu.home .hz{position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(135deg,var(--sari) 0 18px,#15130e 18px 36px);opacity:.9}
 .menu.home .mtop{padding-top:calc(env(safe-area-inset-top,0px) + 26px)}.menu.home .logo{font-size:clamp(58px,18vw,118px)}
 .mcard{display:flex;flex-direction:column;gap:8px;max-width:520px;width:100%;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}
-.mcard .cont{display:flex;flex-direction:column;align-items:flex-start;gap:3px;background:var(--sari);color:#15130e;padding:16px 18px;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 2px rgba(242,194,48,.35)}
+.mcard .cont{display:flex;flex-direction:column;align-items:flex-start;gap:3px;background:var(--sari);color:#15130e;padding:16px 18px;text-align:start;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 2px rgba(242,194,48,.35)}
 .mcard .cont .k{font:800 30px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em}.mcard .cont .d{font-size:14px;opacity:.85}.mcard .cont b{font-weight:800}
-.mcard .nw{padding:14px;font:700 19px var(--disp);text-transform:uppercase;letter-spacing:.03em;background:rgba(36,42,47,.94);text-align:left}
+.mcard .nw{padding:14px;font:700 19px var(--disp);text-transform:uppercase;letter-spacing:.03em;background:rgba(36,42,47,.94);text-align:start}
 .mrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.mrow button{padding:11px 6px;font:700 15px var(--disp);text-transform:uppercase}
 
 .defter{background:rgba(242,194,48,.07);border-left:3px solid var(--sari);padding:8px 10px 10px;margin:0 0 12px;display:flex;flex-direction:column;gap:7px}.defter h3{margin:0;font:700 17px var(--disp);text-transform:uppercase;letter-spacing:.03em}
@@ -174,3 +174,9 @@ ol.rank{margin:6px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:
 .alt i{position:absolute;inset:0;border-radius:5px;background:linear-gradient(90deg,#e0453a,#f2a33a);transform-origin:left center}
 .alt b{position:absolute;right:0;top:-1.55em;font-size:.95em;color:#e0453a;font-variant-numeric:tabular-nums}
 @keyframes alsh{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+/* Arapça: sağdan sola */
+body.rtl{font-family:"Geeza Pro","Noto Naskh Arabic","Segoe UI",Tahoma,system-ui,sans-serif}
+body.rtl .item .row,body.rtl .row{direction:rtl}
+body.rtl .alt i{transform-origin:right center}
+body.rtl .alt b{right:auto;left:0}
+body.rtl input[type=range]{direction:ltr}
