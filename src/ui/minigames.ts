@@ -6,7 +6,7 @@ export interface MGOpts{skill:number;defects?:MGDefect[];title?:string;onDone:(r
 export interface MGResult{score:number;skipped:boolean;text:string;found:number[];}
 type P={x:number;y:number};
 interface Game{title:string;hint:string;draw(g:CanvasRenderingContext2D,W:number,H:number,t:number):void;down?(p:P):void;move?(p:P,held:boolean):void;up?(p:P):void;buttons():{t:string;a:string;y?:boolean}[];act?(a:string):void;done:boolean;score:number;text:string;found?:number[];tick?(dt:number):void;}
-export const MG_NAMES:Record<string,string>={demir:Lt('Etriye bağlama'),beton:Lt('Beton dökümü'),duvar:Lt('Duvar örme'),kalip:Lt('Kalıp ve payanda'),siva:Lt('Sıva ve mastar'),denetim:Lt('Usta gözüyle denetim'),cekic:Lt('Çekiç testi'),seramik:Lt('Seramik döşeme'),elektrik:Lt('Elektrik panosu')};
+export const MG_NAMES:Record<string,string>={demir:Lt('Etriye bağlama'),beton:Lt('Beton dökümü'),duvar:Lt('Duvar örme'),kalip:Lt('Kalıp ve payanda'),siva:Lt('Sıva ve mastar'),denetim:Lt('Usta gözüyle denetim'),cekic:Lt('Çekiç testi'),seramik:Lt('Seramik döşeme'),elektrik:Lt('Elektrik panosu'),vinc:Lt('Vinç operatörü')};
 const clamp=(x:number,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const R=Math.random;
 let pat:Record<string,CanvasPattern|null>={};
@@ -243,7 +243,46 @@ function elektrik(o:MGOpts):Game{
   this.score=clamp(ok/9*.7+rOk/3*.3-(peBad?.25:0)-(over?.15:0));
   this.text=ok===9&&rOk===3?Lt('Pano tertemiz: fazlar kendi sigortasında, toprak yerinde, amperler kabloya uygun.'):Lt`${ok}/9 uç doğru, ${rOk}/3 sigorta doğru.${peBad?Lt(' Toprak hattı yanlış: kaçak akımda insan çarpılır.'):''}${over?Lt(' Kalın sigorta ince kabloyu korumaz, kablo ısınır.'):''}`;
   lastP={x:this._W*.72,y:this._H*.3};sfx(lamp?'good':'bad');if(lamp)emit(this._W*.25,this._H-60,'spark',12);this.done=true;}};return G;}
-const MAKERS:Record<string,(o:MGOpts)=>Game>={demir,beton,duvar,kalip,siva,denetim,cekic,seramik,elektrik};
+
+// ---------- 10. Vinç operatörü: rüzgârda sallanan yükü yerine oturt ----------
+function vinc(o:MGOpts):Game{
+ const LOADS=[{n:Lt('Cam panel'),w:.16,h:.05,c:'#9cc7d8',fr:'#5a6a74'},{n:Lt('Kalıp paketi'),w:.2,h:.06,c:'#b48a56',fr:'#6d4e2a'},{n:Lt('Demir demeti'),w:.24,h:.035,c:'#8a6a55',fr:'#4a3a30'}];
+ let k=0;let T=.3,Tv=0,Ttgt=.3;let L=.18;let th=0,om=0;let lowering=false;let wind=0,windT=0;const res:number[]=[];let tgt=.55+R()*.25;let msg='';let msgT=0;
+ const sk=clamp((o.skill||40)/100);
+ const G:any={title:MG_NAMES.vinc,hint:Lt('Parmağınla arabayı sağa sola kaydır, yükün salınımını dengele. Sallanma azalınca "İndir" de ve yükü sarı işaretin üstüne oturt. Rüzgâr yükü iter.'),done:false,score:0,text:'',
+ geo(W:number,H:number){return{jy:H*.12,top:H*.78,bx:W*.08,bw:W*.84};},
+ tick(dt:number){if(this.done)return;windT-=dt;if(windT<=0){wind=(R()-.5)*(1.6-sk*.6);windT=1.2+R()*2;}
+  const prevV=Tv;Tv+=(Ttgt-T)*dt*22-Tv*dt*6;T=clamp(T+Tv*dt,.04,.96);const acc=(Tv-prevV)/Math.max(dt,1e-3);
+  const Lm=.25+L*2;const gr=9.8;om+=(-(gr/Lm)*Math.sin(th)*.35-acc*Math.cos(th)*.12/Lm+wind*.25)*dt;om*=1-dt*.12;th+=om*dt;th=clamp(th,-1,1);
+  if(lowering){L+=dt*.11;const {jy,top}=this.geo(1,1);const ly=jy+L*1+.02;if(ly+LOADS[k].h>=top-.0005)this.land();}
+  if(msgT>0)msgT-=dt;},
+ pos(){const Lm=.25+L*2;return{x:T+Math.sin(th)*L*.6,y:.12+Math.cos(th)*L+.02};},
+ land(){lowering=false;const p=this.pos();const err=Math.abs(p.x-tgt);const sw=Math.abs(om);const sc=clamp(1-err*7-sw*.35);res.push(sc);
+  msg=sc>.8?Lt('Tam yerine oturdu'):sc>.55?Lt('Biraz kaçtı, işçiler düzeltti'):Lt('Sert indi, ustalar bağırdı');msgT=1.4;sfx(sc>.55?'place':'bad');lastP={x:p.x*this._W,y:.78*this._H};if(sc<.5)emit(lastP.x,lastP.y,'chip',10);
+  k++;if(k>=LOADS.length){const m=res.reduce((a,b)=>a+b,0)/res.length;this.score=clamp(m);this.text=Lt`${res.filter(x=>x>.55).length}/3 yük yerine oturdu. ${m>.75?Lt('Operatör kabinden el salladı.'):m>.5?Lt('Ustabaşı \"idare eder\" dedi.'):Lt('Bugün vinç başkasına verildi.')}`;this.done=true;return;}
+  L=.18;th=(R()-.5)*.3;om=0;tgt=.2+R()*.6;},
+ draw(g:CanvasRenderingContext2D,W:number,H:number,tt:number){bg(g,W,H);this._W=W;this._H=H;const jy=H*.12,top=H*.78;
+  // bina çatısı ve hedef
+  g.fillStyle=P_(g,'conc');g.fillRect(W*.08,top,W*.84,H-top);g.fillStyle='rgba(0,0,0,.25)';for(let x=W*.1;x<W*.9;x+=W*.12)g.fillRect(x,top,4,H-top);
+  const tw=LOADS[Math.min(k,LOADS.length-1)].w*W;g.fillStyle='rgba(242,185,15,.35)';g.fillRect(tgt*W-tw/2,top-6,tw,6);g.strokeStyle='#f2b90f';g.setLineDash([6,4]);g.strokeRect(tgt*W-tw/2,top-H*.08,tw,H*.08);g.setLineDash([]);
+  // kol ve araba
+  g.fillStyle='#e2b21c';g.fillRect(0,jy-8,W,10);g.strokeStyle='#8a6a10';g.lineWidth=1.5;for(let x=0;x<W;x+=14){g.beginPath();g.moveTo(x,jy-8);g.lineTo(x+7,jy+2);g.lineTo(x+14,jy-8);g.stroke();}
+  const tx=T*W;g.fillStyle='#333';g.fillRect(tx-14,jy+2,28,10);
+  // halat ve yük
+  const p=this.pos();const lx=p.x*W,ly=p.y*H;g.strokeStyle='#222';g.lineWidth=1.5;g.beginPath();g.moveTo(tx-4,jy+12);g.lineTo(lx-3,ly);g.moveTo(tx+4,jy+12);g.lineTo(lx+3,ly);g.stroke();
+  if(k<LOADS.length){const ld=LOADS[k];g.save();g.translate(lx,ly);g.rotate(th*.6);g.strokeStyle='#444';g.beginPath();g.moveTo(0,0);g.lineTo(-ld.w*W/2,10);g.moveTo(0,0);g.lineTo(ld.w*W/2,10);g.stroke();g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=8;g.shadowOffsetY=4;g.fillStyle=ld.c;g.fillRect(-ld.w*W/2,10,ld.w*W,ld.h*H);g.shadowColor='transparent';g.strokeStyle=ld.fr;g.lineWidth=2;g.strokeRect(-ld.w*W/2,10,ld.w*W,ld.h*H);
+   if(k===0){g.fillStyle='rgba(255,255,255,.35)';g.fillRect(-ld.w*W/2+6,14,ld.w*W*.3,ld.h*H-8);}g.restore();label(g,ld.n,16,30,14);}
+  // rüzgâr göstergesi
+  label(g,Lt`Rüzgâr ${Math.round(Math.abs(wind)*40)} km/s ${wind>0?'→':'←'}`,W-16,30,12,'#c9c2b3','right');
+  label(g,Lt`Yük ${Math.min(k+1,3)}/3`,16,48,12,'#c9c2b3');
+  if(msgT>0)label(g,msg,W/2,H*.5,18,'#f2e7c9','center');
+  for(let i=0;i<3;i++){g.fillStyle=i<res.length?(res[i]>.55?'#76b86b':'#d6532f'):'rgba(255,255,255,.2)';g.beginPath();g.arc(W/2+(i-1)*18,H-16,5,0,7);g.fill();}},
+ down(p:P){if(!this.done)Ttgt=clamp(p.x/this._W,.04,.96);},
+ move(p:P,held:boolean){if(held&&!this.done)Ttgt=clamp(p.x/this._W,.04,.96);},
+ buttons(){return this.done?[]:[{t:lowering?Lt('İniyor…'):Lt('İndir'),a:'down',y:true}];},
+ act(a:string){if(a==='down'&&!lowering){lowering=true;sfx('click');}}};
+ return G;}
+const MAKERS:Record<string,(o:MGOpts)=>Game>={demir,beton,duvar,kalip,siva,denetim,cekic,seramik,elektrik,vinc};
 /** Mini oyunu tam ekran açar */
 export function openMini(kind:string,o:MGOpts){const mk=MAKERS[kind];if(!mk){o.onDone({score:.5,skipped:true,text:'',found:[]});return;}curKind=kind;bgC=null;fx.length=0;pops.length=0;const G=mk(o) as any;sound.sfx('card');let doneT=0;
  const ov=document.createElement('div');ov.className='mgov';ov.innerHTML=`<div class="mgbox"><div class="mghead"><h2>${o.title||G.title}</h2><button class="s" data-m="skip">${Lt`Atla`}</button></div><p class="m mgh">${G.hint}</p><canvas class="mgc"></canvas><div class="mgbtn"></div></div>`;document.body.appendChild(ov);
@@ -266,6 +305,6 @@ function resultCard(g:CanvasRenderingContext2D,W:number,H:number,score:number,te
  wrap(g,text,W/2,y+122,cw-34,14);g.globalAlpha=1;}
 function wrap(g:CanvasRenderingContext2D,t:string,x:number,y:number,mw:number,lh:number){g.font='500 13px Barlow, system-ui, sans-serif';g.fillStyle='#e8e2d6';g.textAlign='center';const words=t.split(' ');let line='',yy=y;for(const w of words){const test=line?line+' '+w:w;if(g.measureText(test).width>mw&&line){g.fillText(line,x,yy);line=w;yy+=lh+2;}else line=test;}if(line)g.fillText(line,x,yy);}
 /** İşçi branşından mini oyun türü */
-export const tradeGame=(trade:string)=>({demir:'demir',beton:'beton',kalip:'kalip',duvar:'duvar',ince:['siva','seramik','elektrik'][Math.floor(Math.random()*3)]} as Record<string,string>)[trade]||'duvar';
+export const tradeGame=(trade:string)=>({demir:'demir',beton:'beton',kalip:Math.random()<.35?'vinc':'kalip',duvar:'duvar',ince:['siva','seramik','elektrik'][Math.floor(Math.random()*3)]} as Record<string,string>)[trade]||'duvar';
 /** İş kaleminden mini oyun türü */
-export const itemGame=(id:string)=>({demir:'demir',korkuluk:'demir',temel:'beton',beton:'beton',kalip:'kalip',merdiven:'kalip',duvar:'duvar',siva:'siva',sap:'siva',cephe:'siva',seramik:'seramik',parke:'seramik',elektrik:'elektrik',yangin:'elektrik'} as Record<string,string>)[id]||'';
+export const itemGame=(id:string)=>({demir:'demir',korkuluk:'demir',temel:'beton',beton:'beton',kalip:'kalip',merdiven:'kalip',duvar:'duvar',siva:'siva',sap:'siva',cephe:'vinc',cati:'vinc',seramik:'seramik',parke:'seramik',elektrik:'elektrik',yangin:'elektrik'} as Record<string,string>)[id]||'';
