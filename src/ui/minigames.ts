@@ -1,4 +1,4 @@
-import {Lt} from '../core/i18n';
+import {Lt,Lx} from '../core/i18n';
 // Gerçekçi branş işleri. Her biri atlanabilir; atlanırsa ortalama sonuç (0,5) verir.
 import {sound} from './audio';
 export interface MGDefect{trade:string;txt:string;}
@@ -76,7 +76,7 @@ function beton(o:MGOpts):Game{const bad=R()<.4;const slump=bad?(R()<.5?22+Math.f
  const cell=(W:number,H:number)=>{const x0=16,y0=50,w=(W-32)/C,h=(H-70)/Rw;return{x0,y0,w,h};};
  const G:any={title:MG_NAMES.beton,hint:Lt('Önce irsaliyeye bak: projede C30 ve 10-15 cm çökme (slump) isteniyor. Sonra hortumu kalıbın üstünde gezdirip betonu eşit dök, en son vibratör vur.'),done:false,score:0,text:'',
  draw(g:CanvasRenderingContext2D,W:number,H:number,t:number){bg(g,W,H);this._W=W;this._H=H;
-  if(ph===0){g.fillStyle='#ece6d7';g.fillRect(W*.1,40,W*.8,H-80);g.fillStyle='#201c15';label(g,Lt('SEVK İRSALİYESİ'),W/2,72,18,'#201c15','center');const rows=[[Lt('Hazır beton sınıfı'),cls],[Lt('Çökme (slump)'),slump+' cm'],[Lt('Miktar'),'24 m³'],[Lt('Çıkış saati'),'08:40'],['Not',water?Lt('Şantiyede su ilave edildi'):'—']];rows.forEach(([a,b],i)=>{label(g,a,W*.15,110+i*30,14,'#4a4436');label(g,b,W*.85,110+i*30,15,(a.startsWith('Hazır')&&b!=='C30')||(a.startsWith('Çökme')&&slump>16)||(a==='Not'&&water)?'#a33':'#201c15','right');});
+  if(ph===0){g.fillStyle='#ece6d7';g.fillRect(W*.1,40,W*.8,H-80);g.fillStyle='#201c15';label(g,Lt('SEVK İRSALİYESİ'),W/2,72,18,'#201c15','center');const rows=[[Lt('Hazır beton sınıfı'),cls],[Lt('Çökme (slump)'),slump+' cm'],[Lt('Miktar'),'24 m³'],[Lt('Çıkış saati'),'08:40'],[Lx('Not'),water?Lt('Şantiyede su ilave edildi'):'—']];rows.forEach(([a,b],i)=>{label(g,a,W*.15,110+i*30,14,'#4a4436');label(g,b,W*.85,110+i*30,15,(a.startsWith('Hazır')&&b!=='C30')||(a.startsWith('Çökme')&&slump>16)||(a==='Not'&&water)?'#a33':'#201c15','right');});
    g.strokeStyle='#6f6754';g.strokeRect(W*.15,H-140,W*.7,40);label(g,o.skill>40?Lt('Slump konisi: ')+(slump>16?Lt('beton akıp yayıldı'):Lt('beton tutarlı çöktü')):Lt('Slump konisi deneyi yapıldı'),W/2,H-115,13,'#201c15','center');return;}
   const{x0,y0,w,h}=cell(W,H);
   for(let i=0;i<C*Rw;i++){const cx=x0+(i%C)*w,cy=y0+Math.floor(i/C)*h;g.fillStyle=P_(g,'wood');g.fillRect(cx,cy,w,h);for(let k=1;k<4;k++){rebar(g,cx,cy+k*h/4,cx+w,cy+k*h/4,3);rebar(g,cx+k*w/4,cy,cx+k*w/4,cy+h,3);}
