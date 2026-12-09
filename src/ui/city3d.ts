@@ -77,9 +77,9 @@ export class City{
   this.stars=new T.Points(g,new T.PointsMaterial({color:0xffffff,size:2.4,sizeAttenuation:false,transparent:true,opacity:0,fog:false,depthWrite:false}));this.sc.add(this.stars);
   this.cloudU={map:{value:X.cloudTex()},lit:{value:C(0xffffff)},shd:{value:C(0x9aa8bb)},op:{value:.92}};
   const cm=new T.ShaderMaterial({uniforms:this.cloudU,transparent:true,depthWrite:false,fog:false,
-   vertexShader:Lt(`varying vec2 vU;varying float vA;void main(){vec4 c=modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.);float sx=length(instanceMatrix[0].xyz),sy=length(instanceMatrix[1].xyz),var=instanceMatrix[2][2];
+   vertexShader:`varying vec2 vU;varying float vA;void main(){vec4 c=modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.);float sx=length(instanceMatrix[0].xyz),sy=length(instanceMatrix[1].xyz),var=instanceMatrix[2][2];
     vec3 rt=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]);vec3 up=vec3(0.,1.,0.);vec3 wp=c.xyz+rt*position.x*sx+up*position.y*sy;vU=vec2(uv.x,uv.y*.5+(var>1.5?.0:.5));
-    vec4 vp=viewMatrix*vec4(wp,1.);vA=clamp((-vp.z-60.)/220.,0.,1.);gl_Position=projectionMatrix*vp;}`),
+    vec4 vp=viewMatrix*vec4(wp,1.);vA=clamp((-vp.z-60.)/220.,0.,1.);gl_Position=projectionMatrix*vp;}`,
    fragmentShader:`uniform sampler2D map;uniform vec3 lit,shd;uniform float op;varying vec2 vU;varying float vA;void main(){vec4 t=texture2D(map,vU);float a=t.a*op*vA;if(a<.01)discard;vec3 c=mix(shd,lit,t.r);gl_FragColor=vec4(c,a);}`});
   const cg=new T.PlaneGeometry(1,1);this.clouds=new T.InstancedMesh(cg,cm,60);this.clouds.frustumCulled=false;this.clouds.renderOrder=-1;this.sc.add(this.clouds);
   const bg=merge([new T.BoxGeometry(1.6,.08,.5),new T.BoxGeometry(.25,.15,.7)]);this.birds=new T.InstancedMesh(bg,new T.MeshBasicMaterial({color:0x1b1f27}),14);this.birds.frustumCulled=false;this.sc.add(this.birds);}
