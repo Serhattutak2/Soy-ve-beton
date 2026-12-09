@@ -23,9 +23,10 @@ await clear();await pg.evaluate(()=>{const g=window.__g;g.city.t=.42;g.city.mode
 await pg.click('[data-a=tab][data-v=santiye]');await pg.waitForTimeout(7000);await shot('3_santiye');await pg.click('[data-a=tab][data-v=santiye]');
 // 5: şehir (sekme kapalı)
 await pg.evaluate(()=>{const g=window.__g;g.city.t=.36;g.set(g.w);});await pg.waitForTimeout(6000);await shot('5_sehir');
-// 6: mini oyun
-await pg.evaluate(()=>window.__g.openMini('seramik',{skill:60,onDone:()=>{}}));await pg.waitForTimeout(800);const c2=await pg.$('.mgc');const bb=await c2.boundingBox();for(let i=0;i<6;i++){await pg.mouse.click(bb.x+bb.width*(.25+.1*(i%4)),bb.y+bb.height*(.35+.1*Math.floor(i/4)));await pg.waitForTimeout(80);}await pg.waitForTimeout(600);await shot('6_mini');
-await pg.keyboard.press('Escape').catch(()=>{});await pg.evaluate(()=>{const g=window.__g;g.w.cards=[];g.set(g.w);});
+// 6: mini oyun (beton dökümü, irsaliye görünür)
+await pg.evaluate(()=>window.__g.openMini('beton',{skill:60,onDone:()=>{}}));await pg.waitForTimeout(1500);await shot('6_mini');
+const sk=await pg.$('[data-m=skip]');if(sk){await sk.click();await pg.waitForTimeout(400);const d=await pg.$('.mgbtn button');if(d)await d.click().catch(()=>{});}
+await pg.evaluate(()=>{const g=window.__g;g.w.cards=[];g.w.result=null;g.set(g.w);});await pg.waitForTimeout(300);
 // 1: menü
 await pg.click('[data-a=tab][data-v=hayat]').catch(()=>{});await pg.waitForTimeout(300);
 const q=await pg.$('[data-a=quit]');if(q)await q.click();await pg.waitForTimeout(12000);await shot('1_menu');

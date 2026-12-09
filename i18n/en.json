@@ -299,7 +299,7 @@
 "Bina teslim edildi. Ustalar son fotoğrafı çekti, ilk aileler eşyalarını taşıyor.":"The building was handed over. The masters took a last photo; the first families are moving in.",
 "Bina bitti ama ustalar göz göze gelmiyor. Bazı köşelerden kısıldığını herkes biliyor.":"The building is done, but the masters won't meet each other's eyes. Everyone knows corners were cut here and there.",
 "Bina teslim edildi.":"The building was handed over.",
-"{0} {1} kat. {2}Şimdiye dek gelen {3}, harcanan {4}.":"{0}, {1} floors. {2}Income so far {3}, spent {4}.",
+"{0} {1} kat. {2}Şimdiye dek gelen {3}, harcanan {4}.":"{0} {1} floors. {2}Income so far {3}, spent {4}.",
 "Satılan {0}/{1} birim. ":"Sold {0}/{1} units. ",
 "Kurdeleyi kes, lokma dağıt ({0})":"Cut the ribbon, hand out sweets ({0})",
 "Makas sesi, alkış, havai fişek. Mahalle bu akşam senin binanı konuşuyor. İtibar +1.":"Snip of scissors, applause, fireworks. Tonight the neighborhood is talking about your building. Reputation +1.",
@@ -3177,6 +3177,6 @@
 "Firma kurunca bir vasiyet yüklenir.":"A will is set once you found a company.",
 "{0}. kuşak {1}":"Generation {0} {1}",
 "tuttu":"kept it",
-"{0} ay":"{0} months",
+"{0} ay":"{0} mo",
 "kira ":"rent ",
 "{0} koy":"Put in {0}"}
