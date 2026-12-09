@@ -23,12 +23,12 @@ const TIERS=[Lt('Mahalle'),Lt('Şehir'),Lt('Bölge'),Lt('Büyük'),Lt('Dünya')]
 function unlocks(s:number){const st:any=STAGES[s],prev:any=STAGES[s-1]||{};const L:string[]=[];
  if(st.bt&&st.bt!==prev.bt&&BT_NAMES[st.bt])L.push(`${Lt`Yeni iş türü:`} <b>${BT_NAMES[st.bt]}</b>`);
  if(st.kind==='ihale'&&prev.kind!=='ihale')L.push('Kamu <b>ihalelerine</b> girebilirsin');
- if(st.kind==='sat'&&prev.kind!=='sat')L.push('<b>Kat karşılığı</b> ve satış projeleri');
+ if(st.kind==='sat'&&prev.kind!=='sat')L.push(`<b>${Lt`Kat karşılığı`}</b> ${Lt`ve satış projeleri`}`);
  if(st.floors>(prev.floors||0))L.push(`${Lt`Binalar`} <b>${st.floors} kata</b> kadar`);
  if(st.m2>(prev.m2||0)*1.4)L.push(`${Lt`Proje büyüklüğü`} <b>${st.m2.toLocaleString(locale())} m²</b>`);
  if(st.tier>(prev.tier??st.tier))L.push(`${Lt`Yeni dönem:`} <b>${TIERS[st.tier]||Lt('Dünya')}</b> ligi`);
- if(s===14)L.push('<b>Yol ayrımı</b>: firmanın uzmanlık alanını seçeceksin');
- if(st.cert)L.push('Yeni <b>yetki belgesi</b> sınırı');
+ if(s===14)L.push(`<b>${Lt`Yol ayrımı`}</b>${Lt`: firmanın uzmanlık alanını seçeceksin`}`);
+ if(st.cert)L.push(`${Lt`Yeni`} <b>yetki belgesi</b> ${Lt`sınırı`}`);
  return L.slice(0,5);}
 export function levelUpHtml(w:World,s:number){const st=STAGES[s];return`<div class="lvup" data-a="lvx"><div class="lvbox"><div class="lvhz"></div><p class="lvk">${Lt`Yeni aşama · ${s+1}/${LAST+1}`}</p><h2>${st.n}</h2><p class="lvd">${st.d}</p>
  <ul>${unlocks(s).map(u=>`<li>${u}</li>`).join('')}</ul><div class="lvbar"><i style="width:${Math.round((s+1)/(LAST+1)*100)}%"></i></div><button class="y" data-a="lvx">${Lt`Devam`}</button></div></div>`;}

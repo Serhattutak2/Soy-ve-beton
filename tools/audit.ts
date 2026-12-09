@@ -9,7 +9,9 @@ function sufBad(s:string){const re=/([A-Za-zÇĞİÖŞÜçğıöşü]+)'([a-zç�
  const dat=(ev?'y':'')+(back?'a':'e'),ac=(ev?'y':'')+acc[lv],gen=(ev?'n':'')+acc[lv]+'n',loc=(HARD.includes(wd[wd.length-1])?'t':'d')+(back?'a':'e');
  if(/^(cemal|kemal|celal|hilal|kemal|iqbal|resul)$/.test(wd))continue;const fam=(x:string)=>/^y?[aeıiuü]$/.test(x)?'d|a':/^n?[ıiuü]n$/.test(x)?'g':/^[dt][ae]$/.test(x)?'l':/^[dt][ae]n$/.test(x)?'ab':'';
  const f=fam(sf);if(f==='d|a'){if(sf!==dat&&sf!==ac)return m[0];}else if(f==='g'){if(sf!==gen)return m[0];}else if(f==='l'){if(sf!==loc)return m[0];}else if(f==='ab'){if(sf!==loc+'n')return m[0];}}return '';}
-const BADRE={test:(s:string)=>BADRE0.test(s)||!!sufBad(s)};
+const TRW=/(^|[^\p{L}])(ve|bir|için|ile|bu|şantiye|daire|patron|yıl|kat|yok|var|sen|ama|çok|daha|gibi|olarak|kadar|değil|ödeme|kasa|iş|arsa|bina|aile|ay)(?=[^\p{L}]|$)/iu;
+const LANG=process.env.SB_LANG||'tr';
+const BADRE={test:(s:string)=>BADRE0.test(s)||(LANG==='tr'?!!sufBad(s):TRW.test(s))};
 let cur='';
 for(const id in EV){const e=EV[id];const o0=e.o,t0=e.title,x0=e.text;
  e.title=(w,a)=>{const s=t0(w,a);if(BADRE.test(s))note('baslik:'+id,s);return s;};
@@ -30,4 +32,4 @@ for(let s=0;s<N;s++){const w=newWorld({seed:5000+s*13,scen:scens[s%scens.length]
 console.table(rows);
 const top=Object.entries(evc).sort((a,b)=>b[1]-a[1]).slice(0,15);console.log('en sık olaylar',top);if(process.env.EVS)console.log(process.env.EVS.split(',').map(k=>k+':'+(evc[k]||0)).join(' '));
 const never=Object.keys(EV).filter(k=>!evc[k]);console.log('hiç çıkmayan olay sayısı',never.length,'/',Object.keys(EV).length,never.slice(0,80).join(' '));
-console.log(JSON.stringify(bad,null,1));
+console.log(JSON.stringify(bad,null,1));if(LANG!=='tr'){const {missing}=await import('../src/core/i18n');console.log('EKSIK ANAHTAR',JSON.stringify(missing().slice(0,60),null,1));}

@@ -173,7 +173,7 @@ function cekic(o:MGOpts):Game{const hollowN=(o.defects||[]).filter(d=>d.trade===
    if(s.mark){label(g,s.mark===1?Lt('Sağlam'):Lt('Boşluklu'),p.x,p.y+36,12,s.mark===1?'#b4dfa9':'#ffb39a','center');}label(g,String(i+1),p.x,p.y+5,13,'#eee','center');});},
  down(p:P){this.pos(this._W,this._H).forEach((q:P,i:number)=>{if(Math.hypot(q.x-p.x,q.y-p.y)<30){const s=spots[i];sfx('tok',!s.hollow);s.ring=1;s.mark=s.mark===1?2:1;}});},
  tick(dt:number){for(const s of spots)s.ring=Math.max(0,s.ring-dt*(s.hollow?.8:2));},
- buttons(){return[{t:Lt('Sonucu yaz'),a:'end',y:true}];},act(a:string){if(a==='end'){let ok=0;for(const s of spots)if((s.mark===2)===s.hollow&&s.mark)ok++;const hitH=spots.filter(s=>s.hollow&&s.mark===2).length;this.found=hitH?(o.defects||[]).map((d,i)=>d.trade==='beton'?i:-1).filter(i=>i>=0).slice(0,hitH):[];this.score=ok/6;this.text=`${ok}/6 noktayı doğru okudun.${hollowN?Lt` Boşluklu ${spots.filter(s=>s.hollow).length} nokta vardı.`:Lt(' Beton her yerde sağlamdı.')}`;this.done=true;}}};return G;}
+ buttons(){return[{t:Lt('Sonucu yaz'),a:'end',y:true}];},act(a:string){if(a==='end'){let ok=0;for(const s of spots)if((s.mark===2)===s.hollow&&s.mark)ok++;const hitH=spots.filter(s=>s.hollow&&s.mark===2).length;this.found=hitH?(o.defects||[]).map((d,i)=>d.trade==='beton'?i:-1).filter(i=>i>=0).slice(0,hitH):[];this.score=ok/6;this.text=Lt`${ok}/6 noktayı doğru okudun.${hollowN?Lt` Boşluklu ${spots.filter(s=>s.hollow).length} nokta vardı.`:Lt(' Beton her yerde sağlamdı.')}`;this.done=true;}}};return G;}
 
 
 // ---------- 8. Seramik: yapıştırıcıya karo yerleştir, derz ve gönye ----------
@@ -241,7 +241,7 @@ function elektrik(o:MGOpts):Game{
  act(a:string){if(a!=='test')return;tested=true;let ok=0,peBad=0,lBad=0;for(const e of ends){const want=e.ki===0?'L:'+e.ci:e.ki===1?'N':'PE';const got=e.to.split(':')[0];if(e.ki===0?e.to===want:got===want)ok++;else{if(e.ki===2)peBad++;if(e.ki===0)lBad++;}}
   const rOk=rating.filter((r,i)=>r===CIR[i].amp).length;const over=rating.some((r,i)=>r>CIR[i].amp);lamp=ok===9?1:0;
   this.score=clamp(ok/9*.7+rOk/3*.3-(peBad?.25:0)-(over?.15:0));
-  this.text=ok===9&&rOk===3?Lt('Pano tertemiz: fazlar kendi sigortasında, toprak yerinde, amperler kabloya uygun.'):`${ok}/9 uç doğru, ${rOk}/3 sigorta doğru.${peBad?Lt(' Toprak hattı yanlış: kaçak akımda insan çarpılır.'):''}${over?Lt(' Kalın sigorta ince kabloyu korumaz, kablo ısınır.'):''}`;
+  this.text=ok===9&&rOk===3?Lt('Pano tertemiz: fazlar kendi sigortasında, toprak yerinde, amperler kabloya uygun.'):Lt`${ok}/9 uç doğru, ${rOk}/3 sigorta doğru.${peBad?Lt(' Toprak hattı yanlış: kaçak akımda insan çarpılır.'):''}${over?Lt(' Kalın sigorta ince kabloyu korumaz, kablo ısınır.'):''}`;
   lastP={x:this._W*.72,y:this._H*.3};sfx(lamp?'good':'bad');if(lamp)emit(this._W*.25,this._H-60,'spark',12);this.done=true;}};return G;}
 const MAKERS:Record<string,(o:MGOpts)=>Game>={demir,beton,duvar,kalip,siva,denetim,cekic,seramik,elektrik};
 /** Mini oyunu tam ekran açar */

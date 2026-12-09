@@ -118,9 +118,9 @@ def({id:'eski_ev',kind:'not',gap:9999,c:(w)=>hasF(w)&&st(w)>=9,title:()=>Lt('Do�
 export function v6Month(w:World){goalsMonth(w);rankMonth(w);}
 
 // ---------------------------------------------------------------- usta ünvanları
-export const UNVAN=(sk:number)=>sk<55?Lt('Usta'):sk<70?Lt('Kıdemli usta'):sk<82?Lt('Başusta'):'Efsane usta';
+export const UNVAN=(sk:number)=>sk<55?Lt('Usta'):sk<70?Lt('Kıdemli usta'):sk<82?Lt('Başusta'):Lt('Efsane usta');
 /** Bitirilen her projede ustabaşları tecrübe kazanır; ünvan atlayınca haber verilir. Beceri işçilik kalitesine zaten yansır. */
-export function mastersGain(w:World){if(!w.firm)return;for(const m of w.firm.masters||[]){const a=UNVAN(m.sk);m.sk=Math.min(95,m.sk+1.5);const b=UNVAN(m.sk);if(a!==b){log(w,Lt`${m.name} Usta artık ${b}.`,'iyi');w.flags.goalToast=Lt`${m.name} Usta ünvan aldı: ${b}`;if(b==='Efsane usta'){(w.flags.rozet=w.flags.rozet||[]).push(Lt`Efsane usta: ${m.name}`);}}}}
+export function mastersGain(w:World){if(!w.firm)return;for(const m of w.firm.masters||[]){const a=UNVAN(m.sk);m.sk=Math.min(95,m.sk+1.5);const b=UNVAN(m.sk);if(a!==b){log(w,Lt`${m.name} Usta artık ${b}.`,'iyi');w.flags.goalToast=Lt`${m.name} Usta ünvan aldı: ${b}`;if(b===Lt('Efsane usta')){(w.flags.rozet=w.flags.rozet||[]).push(Lt`Efsane usta: ${m.name}`);}}}}
 
 // ---------------------------------------------------------------- günlük seri ödülü (gerçek takvim) ve haftalık mücadele
 export function dailyReward(w:World,streak:number){const d=Math.min(7,streak);w.cards.unshift({id:'_gunluk',a:{d}});}
