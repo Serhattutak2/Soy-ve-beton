@@ -13,7 +13,7 @@ export interface Deal{kind?:string;ownerName:string;trait:string;total:number;as
 export interface Offer{id:number;stage:number;name:string;city:string;hood:string;locMul:number;expires:number;deal?:Deal;won?:number;bidDone?:boolean;imar?:{floors:number};merged?:boolean;mergeCost?:number;cons?:number;}
 export interface Crew{n:number;sk:number;usta:string;}
 export interface Engineer{id:number;name:string;sk:number;hon:number;pid:number;}
-export interface Master{id:number;name:string;tr:string;by:number;sk:number;loy:number;since:number;app?:string;appSk?:number;}
+export interface Master{id:number;name:string;tr:string;by:number;sk:number;loy:number;since:number;app?:string;appSk?:number;perks?:string[];kisi?:string;}
 export interface Rival{name:string;stage:number;rel:number;head:string;spec:string;style?:string;}
 export interface Rental{name:string;city:string;val:number;n:number;}
 export interface Payable{m:number;amt:number;note:string;}
@@ -22,7 +22,7 @@ export interface Firm{name:string;stage:number;done:number[];cert:number;exp:num
 export interface Card{id:string;a:Record<string,any>;}
 export interface World{lock?:boolean;v:number;seed:number;rng:number;m:number;scen:string;city:string;surname:string;
   playerId:number;heirId:number;founderId:number;gen:number;people:Record<number,Person>;nid:number;
-  cash:number;debt:number;rank:number;xp:number;trade:string;skills:Record<string,number>;evening:string;employer:string;unemployed:number;
+  cash:number;debt:number;fxDebt?:number;rank:number;xp:number;trade:string;skills:Record<string,number>;evening:string;employer:string;unemployed:number;
   firm:Firm|null;projects:Project[];offers:Offer[];buildings:Building[];
   home:number;car:number;inv:Record<string,number>;biz:Record<string,boolean>;
   health:number;stress:number;guilt:number;hatir:number;jail:number;

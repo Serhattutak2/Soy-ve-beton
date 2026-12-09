@@ -43,7 +43,7 @@ export function heirCandidates(w:World){const me=w.playerId;const all=family(w).
 export function blood(w:World,p:Person){return p.fa!==undefined||p.mo!==undefined||p.id===w.founderId||!!w.flags['kan'+p.id];}
 export function title(w:World){const f=w.firm;if(!f)return[Lt('Amele'),Lt('Kalfa'),Lt('Usta'),Lt('Ustabaşı')][w.rank];const s=f.stage;
  if(s<2)return Lt('Taşeron');if(s<6)return Lt('Mahalle müteahhidi');if(s<12)return Lt('İlçe müteahhidi');if(s<19)return Lt('Şehrin müteahhidi');if(s<25)return Lt('Büyük müteahhit');if(s<29)return Lt('Holding patronu');return'Şehrin kurucusu';}
-export function netWorth(w:World){let t=w.cash-w.debt;for(const k in w.inv)t+=w.inv[k];for(const r of w.rentals||[])t+=r.val;for(const l of w.lands||[])t+=l.val;for(const k in w.subs||{})if(SUBS[k])t+=STAGES[SUBS[k].st].cost*SUBS[k].k*3*.75;return t;}
+export function netWorth(w:World){let t=w.cash-w.debt-(w.fxDebt||0)*w.econ.fx;for(const k in w.inv)t+=w.inv[k];for(const r of w.rentals||[])t+=r.val;for(const l of w.lands||[])t+=l.val;for(const k in w.subs||{})if(SUBS[k])t+=STAGES[SUBS[k].st].cost*SUBS[k].k*3*.75;return t;}
 // Türkçe ekler: ünlü uyumu ve ünsüz benzeşmesiyle özel isim ekleri (Leyla'nın, Gaziantep'te, Ali'ye)
 const V='aeıioöuüAEIİOÖUÜ';
 function lastV(s:string){for(let i=s.length-1;i>=0;i--)if(V.includes(s[i]))return s[i].toLocaleLowerCase('tr');return'e';}

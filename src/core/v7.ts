@@ -22,7 +22,7 @@ export const KISI:Record<string,{n:string;d:string;rate:number;def:number;loy:nu
  asabi:{n:Lt('Asabi'),d:Lt('Usta işçi ama sinirli: kavga çıkarabilir.'),rate:1.05,def:1,loy:1.4}};
 export function kisi(w:World,m:any){if(!m.kisi){const ks=Object.keys(KISI);m.kisi=ks[hash(m.name+m.id)%ks.length];}return KISI[m.kisi];}
 /** O branşın ustabaşının kişiliğinden gelen hız ve hata çarpanı */
-export function mPers(w:World,tr:string){const f=w.firm;if(!f)return{rate:1,def:1};let best:any=null;for(const m of f.masters||[])if(m.tr===tr&&(!best||m.sk>best.sk))best=m;if(!best)return{rate:1,def:1};const k=kisi(w,best);return{rate:k.rate,def:k.def};}
+export function mPers(w:World,tr:string){const f=w.firm;if(!f)return{rate:1,def:1};let best:any=null;for(const m of f.masters||[])if(m.tr===tr&&(!best||m.sk>best.sk))best=m;if(!best)return{rate:1,def:1};const k=kisi(w,best);const pk:string[]=best.perks||[];const win=mon(w)===11||mon(w)<2;return{rate:k.rate*(pk.includes('hiz')?1.08:1)*(pk.includes('kis')&&win?1.25:1),def:k.def*(pk.includes('goz')?.75:1)};}
 export function mastersPers(w:World){const f=w.firm;if(!f)return;for(const m of f.masters||[]){const k=kisi(w,m);if(k.loy!==1)m.loy=clamp(m.loy+.06*(1-k.loy),0,100);}}
 def({id:'usta_kavga',kind:'kotu',gap:60,c:(w)=>!!w.firm&&w.firm.masters.some(m=>kisi(w,m)===KISI.asabi)&&active(w).length>0,mk:(w)=>({id:w.firm!.masters.find(m=>kisi(w,m)===KISI.asabi)!.id}),
  title:(w,a)=>Lt`${w.firm!.masters.find(m=>m.id===a.id)?.name||Lt('Usta')} Usta kavga çıkardı`,text:(w,a)=>Lt`${w.firm!.masters.find(m=>m.id===a.id)?.name} Usta öğle arasında taşeronun adamıyla kapıştı. İki ekip birbirine girmek üzere; herkes sana bakıyor.`,
