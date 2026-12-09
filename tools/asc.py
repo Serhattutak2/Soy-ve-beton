@@ -44,7 +44,13 @@ def api(method, path, body=None):
         return e.code, j
 
 def err(r):
-    try: return "; ".join((e.get("title", "") + ": " + e.get("detail", "")) for e in r.get("errors", [])) or json.dumps(r)[:800]
+    try:
+        out = []
+        for e in r.get("errors", []):
+            out.append(e.get("title", "") + ": " + e.get("detail", ""))
+            for k, v in ((e.get("meta") or {}).get("associatedErrors") or {}).items():
+                for a in v: out.append("    [" + k.split("/")[-1][:40] + "] " + a.get("code", "") + " " + a.get("detail", ""))
+        return "\n".join(out) or json.dumps(r)[:800]
     except Exception: return json.dumps(r)[:800]
 
 PROBLEMS = []
