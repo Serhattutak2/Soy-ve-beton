@@ -17,7 +17,7 @@ export interface Master{id:number;name:string;tr:string;by:number;sk:number;loy:
 export interface Rival{name:string;stage:number;rel:number;head:string;spec:string;style?:string;}
 export interface Rental{name:string;city:string;val:number;n:number;}
 export interface Payable{m:number;amt:number;note:string;}
-export interface Building{id:number;name:string;stage:number;struct:number;year:number;floors:number;slot:number;residents:string[];look?:Look;shops?:number;state:'ayakta'|'hasar'|'yikik'|'donusum';q:string;gen:number;owner:string;kin?:number;city:string;m2:number;}
+export interface Building{id:number;name:string;stage:number;struct:number;year:number;floors:number;slot:number;residents:string[];look?:Look;shops?:number;state:'ayakta'|'hasar'|'yikik'|'donusum';q:string;gen:number;owner:string;kin?:number;city:string;m2:number;hood?:string;}
 export interface Firm{name:string;stage:number;done:number[];cert:number;exp:number;rep:number;crews:Record<string,Crew>;engs:Engineer[];qual:number;open:number;path:string;masters:Master[];equip:Record<string,number>;}
 export interface Card{id:string;a:Record<string,any>;}
 export interface World{lock?:boolean;v:number;seed:number;rng:number;m:number;scen:string;city:string;surname:string;

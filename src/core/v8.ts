@@ -1,7 +1,7 @@
 // 1.2 oynanış (2): daire sahibi istekleri, döviz kredisi, usta yetenekleri, halka arz ve hisse.
 import {Lt} from './i18n';
 import type {World,Project,Master} from './types';
-import {STAGES} from './data';
+import {STAGES,CITIES} from './data';
 import {ri,pick,chance,clamp,mon,log,cash,rep,stress,money,netWorth} from './util';
 import {EV} from './events';
 import type {Ev} from './events';
@@ -61,4 +61,14 @@ def({id:'_kurul',kind:'kotu',gap:0,title:()=>Lt('Yönetim kurulu toplandı'),tex
  o:(w)=>[{t:Lt`Hisse geri al (%5)`,off:w.cash<marketCap(w)*.0525,f:(w)=>{buyShares(w,5);return Lt('Hisseyi geri aldın, önerge masadan kalktı.');}},
   {t:Lt('Onların istediği gibi olsun'),f:(w)=>{rep(w,-1);stress(w,5);w.cash+=Math.round(scale(w)*.02);return Lt('Ortaklar memnun, sen değilsin. Büyük kararlar artık toplantıda alınıyor.');}}]});
 
-export function v8Month(w:World){fxMonth(w);perkMonth(w);shareMonth(w);}
+// ---------------------------------------------------------------- hava durumu (oynanışa etki eder)
+export type Hava=''|'yagmur'|'sis'|'kar';
+function weatherMonth(w:World){const c=CITIES[w.city];const m=mon(w);const wi=c?c.winter:.3;let h:Hava='';
+ if(m===11||m<2){h=chance(w,.25+wi*.5)?'kar':chance(w,.3)?'sis':chance(w,.3)?'yagmur':'';}
+ else if(m===2||m===3||m===9||m===10){h=chance(w,.38)?'yagmur':chance(w,.14)?'sis':'';}
+ else if(m===4||m===8){h=chance(w,.15)?'yagmur':'';}
+ w.flags.hava=h;}
+export const HAVA_N:Record<string,()=>string>={yagmur:()=>Lt('Yağmurlu'),sis:()=>Lt('Sisli'),kar:()=>Lt('Karlı')};
+/** Hava etkisi: yağmur betonu, çatıyı ve cepheyi; sis vinç işini yavaşlatır */
+export function weatherMul(w:World,item:string,floors:number){const h=w.flags.hava;if(h==='yagmur')return ['temel','beton','cati','cephe','siva','hafriyat'].includes(item)?.82:.97;if(h==='sis')return floors>=5?.9:1;return 1;}
+export function v8Month(w:World){fxMonth(w);perkMonth(w);shareMonth(w);weatherMonth(w);}
