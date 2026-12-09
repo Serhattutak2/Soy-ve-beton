@@ -8,7 +8,7 @@ const isText=(s)=>{const t=s.trim();if(t.length<2||!/[A-Za-zÇĞİÖŞÜçğıö
  if(/^[\w-]+(\s+[\w-]+)*$/.test(t)&&!TRCH.test(t)&&!/^[A-Z]/.test(t)&&!TRW.test(t))return false; // css sınıfları
  if(/^(https?:|\/|\.|#[0-9a-f]{3})/i.test(t))return false;
  return TRCH.test(t)||TRW.test(t)||/^[A-ZÇĞİÖŞÜ][a-zçğıöşü]/.test(t);};
-const SKIPCALL=/^(includes|indexOf|startsWith|endsWith|test|getItem|setItem|removeItem|querySelector|querySelectorAll|getElementById|add|remove|toggle|contains|addEventListener|setAttribute|getAttribute|matches|closest|replace|split|match|sfx|haptic|key|has|get|set|delete|L|e_raw|createElement|log_k)$/;
+const SKIPCALL=/^(Lt|Lx|includes|indexOf|startsWith|endsWith|test|getItem|setItem|removeItem|querySelector|querySelectorAll|getElementById|add|remove|toggle|contains|addEventListener|setAttribute|getAttribute|matches|closest|replace|split|match|sfx|haptic|key|has|get|set|delete|L|e_raw|createElement|log_k)$/;
 const files=process.argv.slice(2);
 // 1) karşılaştırmada kullanılan sabitler: bunlar iç değerdir, sarılmaz (ekranda e() çevirir)
 const cmp=new Set();
@@ -37,13 +37,13 @@ for(const f of files){let src=fs.readFileSync(f,'utf8');const sf=ts.createSource
   if(lit(n)&&!ts.isTaggedTemplateExpression(n.parent)){if(isText(n.text)&&!cmp.has(n.text)&&!skipCtx(n)){
     if(/<[a-z\/]/i.test(n.text)&&ts.isNoSubstitutionTemplateLiteral(n)){htmlTpl(n,[{s:n.getStart()+1,e:n.end-1}]);}
     else if(/<[a-z\/]/i.test(n.text)){/* düz tırnaklı html: elle */}
-    else{ins(n.getStart(),'L(');ins(n.end,')');total++;}}}
+    else{ins(n.getStart(),/[\w$]/.test(src[n.getStart()-1]||'')?' Lt(':'Lt(');ins(n.end,')');total++;}}}
   else if(ts.isTemplateExpression(n)&&!ts.isTaggedTemplateExpression(n.parent)){
    const parts=[n.head.text,...n.templateSpans.map(s=>s.literal.text)];const all=parts.join(' ');
    // statik parçaların kaynak aralıkları (backtick, ${ ve } hariç)
    const segs=[{s:n.head.getStart()+1,e:n.head.end-2}];for(const sp of n.templateSpans){const L=sp.literal;segs.push({s:L.getStart()+1,e:ts.isTemplateTail(L)?L.end-1:L.end-2});}
    if(/<[a-z\/]/i.test(parts.join('')))htmlTpl(n,segs);
-   else if(isText(all)&&!skipCtx(n)&&parts.some(p=>isText(p)||/[A-Za-zçğıöşü]{2}/.test(p))){ins(n.getStart(),'L');total++;}}
+   else if(isText(all)&&!skipCtx(n)&&parts.some(p=>isText(p)||/[A-Za-zçğıöşü]{2}/.test(p))){ins(n.getStart(),/[\w$]/.test(src[n.getStart()-1]||'')?' Lt':'Lt');total++;}}
   ts.forEachChild(n,visit);};
  // HTML şablonu: etiket dışı metin koşularını ${L`...`} ile sar
  function htmlTpl(n,segs){let inTag=false,q='';let run=null;const runs=[];
@@ -58,17 +58,17 @@ for(const f of files){let src=fs.readFileSync(f,'utf8');const sf=ts.createSource
   for(const r of runs){let end=r.last;// sondaki boşlukları dışarıda bırak
    const body=r.txt.replace(/\s+$/,'');const statics=body.replace(/\{x\}/g,' ');if(!isText(statics))continue;
    let st=r.s;if(r.sub){st=st;} // ifadeyle başlıyorsa: ${ öncesinden başlat
-   const startTxt=r.sub?'`':'${L`';
+   const startTxt=r.sub?'`':'${Lt`';
    if(r.sub){// koşu bir ${expr} ile başlıyor: "${" konumuna kadar geri git
-    const dollar=src.lastIndexOf('${',st+2);ins(dollar,'${L`');}else ins(st,'${L`');
+    const dollar=src.lastIndexOf('${',st+2);ins(dollar,'${Lt`');}else ins(st,'${Lt`');
    // bitiş: son statik karakterden sonra
    let ep=end;while(ep>st&&/\s/.test(src[ep-1]))ep--;
    // koşu bir ${expr} ile bitiyorsa ep, sonraki statik parçanın başıdır → "}" sonrası
    ins(ep,'`}');total++;}
  }
- function attr(si,s,raw,i){const m=/(title|aria-label|placeholder|alt)=$/.exec(raw.slice(Math.max(0,i-12),i));if(!m)return;const q=raw[i];const j=raw.indexOf(q,i+1);if(j<0)return;const v=raw.slice(i+1,j);if(v.includes('${')||!isText(v))return;ins(s+i+1,'${L`');ins(s+j,'`}');total++;}
+ function attr(si,s,raw,i){const m=/(title|aria-label|placeholder|alt)=$/.exec(raw.slice(Math.max(0,i-12),i));if(!m)return;const q=raw[i];const j=raw.indexOf(q,i+1);if(j<0)return;const v=raw.slice(i+1,j);if(v.includes('${')||!isText(v))return;ins(s+i+1,'${Lt`');ins(s+j,'`}');total++;}
  visit(sf);
  if(!ed.length)continue;ed.sort((a,b)=>b.pos-a.pos||0);for(const x of ed)src=src.slice(0,x.pos)+x.txt+src.slice(x.pos);
- if(!/import \{L\}/.test(src)){const rel=f.includes('/core/')?'./i18n':'../core/i18n';src=`import {L} from '${rel}';\n`+src;}
+ if(!/import \{Lt\}/.test(src)){const rel=f.includes('/core/')?'./i18n':'../core/i18n';src=`import {Lt} from '${rel}';\n`+src;}
  fs.writeFileSync(f,src);}
 console.log('sarılan',total,'karşılaştırma sabiti',cmp.size);

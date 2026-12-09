@@ -18,9 +18,9 @@ export function setLang(k:Lang){lang=k;try{localStorage.setItem('sb_lang',k);}ca
 export function _forceLang(k:Lang){lang=k;}
 const miss=new Set<string>();export const missing=()=>[...miss];
 function fill(t:string,v:any[]){return t.replace(/\{(\d+)\}/g,(m,i)=>i<v.length?String(v[+i]):m);}
-export function L(s:string):string;
-export function L(s:TemplateStringsArray,...v:any[]):string;
-export function L(s:any,...v:any[]):string{
+export function Lt(s:string):string;
+export function Lt(s:TemplateStringsArray,...v:any[]):string;
+export function Lt(s:any,...v:any[]):string{
  if(typeof s==='string'){if(lang==='tr')return s;const t=D[lang][s];if(t===undefined){miss.add(s);return s;}return t;}
  const key=s.length===1?s[0]:s.reduce((a:string,b:string,i:number)=>a+'{'+(i-1)+'}'+b);
  if(lang==='tr')return fill(key,v);
