@@ -10,7 +10,7 @@ on:
       adim:
         description: "Adım"
         type: choice
-        options: [hazirlik, bilgiler, gonder, durum, kesif, ekle, urun, gamecenter]
+        options: [hazirlik, bilgiler, gonder, durum, kesif, ekle, urun, gamecenter, iptal]
         default: durum
   push:
     branches: [main]

@@ -374,6 +374,8 @@ def gonder():
             st2, r2 = api("POST", "/v1/inAppPurchaseSubmissions", {"data": {"type": "inAppPurchaseSubmissions",
                 "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iid}}}}})
             step("Satın alma ürünü sürümle birlikte incelemeye eklendi", st2 in (200, 201), r2)
+            if st2 not in (200, 201) and "FIRST_NON_CONSUMABLE" in json.dumps(r2):
+                die("İlk satın alma ürünü yalnızca App Store Connect sitesinden, sürüm sayfasında seçilerek gönderilebilir. Sürüm ürünsüz gönderilmedi.")
         elif iid and ist == "MISSING_METADATA": die("Satın alma ürününün bilgileri eksik (urun adımını çalıştır)")
     st, r = api("GET", f"/v1/reviewSubmissions/{sub}/items?limit=50")
     if not any(i.get("relationships", {}).get("appStoreVersion", {}).get("data", {}).get("id") == ver_id for i in r.get("data", [])):
@@ -579,6 +581,15 @@ def gc_version(aid):
     step("Sürümde Game Center açıldı", st in (200, 201), r)
     if st not in (200, 201): print("    ", json.dumps(r)[:1500])
 
+def iptal():
+    """Bekleyen inceleme gönderimini geri çeker (sürüm düzenlenebilir hale gelir)"""
+    app_id = need_app()
+    st, r = api("GET", f"/v1/reviewSubmissions?filter[app]={app_id}&limit=20")
+    for s_ in r.get("data", []):
+        if s_["attributes"].get("state") in ("WAITING_FOR_REVIEW", "READY_FOR_REVIEW", "UNRESOLVED_ISSUES"):
+            st2, r2 = api("PATCH", f"/v1/reviewSubmissions/{s_['id']}", {"data": {"type": "reviewSubmissions", "id": s_["id"], "attributes": {"canceled": True}}})
+            step(f"Gönderim geri çekildi ({s_['attributes'].get('state')})", st2 == 200, r2)
+
 def kesif():
     a = need_app(); aid = a if isinstance(a, str) else a["id"]
     for path in [f"/v1/apps/{aid}/appInfos", f"/v1/apps/{aid}/appDataUsages", f"/v1/apps/{aid}/dataUsages",
@@ -599,4 +610,4 @@ if __name__ == "__main__":
         print("      ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 ve IOS_TEAM_ID ekle (Miras FC'deki değerlerin aynısı).")
         sys.exit(1)
     cmd = sys.argv[1] if len(sys.argv) > 1 else "durum"
-    {"hazirlik": hazirlik, "bilgiler": bilgiler, "gonder": gonder, "durum": durum, "kesif": kesif, "ekle": ekle, "urun": urun, "gamecenter": gamecenter}[cmd]()
+    {"hazirlik": hazirlik, "bilgiler": bilgiler, "gonder": gonder, "durum": durum, "kesif": kesif, "ekle": ekle, "urun": urun, "gamecenter": gamecenter, "iptal": iptal}[cmd]()
