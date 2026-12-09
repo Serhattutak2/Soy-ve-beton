@@ -435,7 +435,8 @@ def _upload(post_path, typ, rel_name, rel_type, rel_id, path, fname):
         req = urllib.request.Request(op["url"], data=b[op["offset"]:op["offset"] + op["length"]], method=op["method"])
         for h in op.get("requestHeaders", []): req.add_header(h["name"], h["value"])
         urllib.request.urlopen(req, timeout=300).read()
-    return api("PATCH", f"{post_path}/{oid}", {"data": {"type": typ, "id": oid, "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(b).hexdigest()}}})
+    at = {"uploaded": True} if "gameCenter" in typ else {"uploaded": True, "sourceFileChecksum": hashlib.md5(b).hexdigest()}
+    return api("PATCH", f"{post_path}/{oid}", {"data": {"type": typ, "id": oid, "attributes": at}})
 
 def iap_id(app_id):
     I = META["iap"]
@@ -534,9 +535,13 @@ def gamecenter():
                 step(f"  {A['k']} ({loc})", st in (200, 201), r)
                 if st not in (200, 201): continue
                 lid = r["data"]["id"]
-                img = os.path.join(ROOT, "store", "gc", A["k"] + ".png")
-                st2, r2 = _upload("/v1/gameCenterAchievementImages", "gameCenterAchievementImages", "gameCenterAchievementLocalization", "gameCenterAchievementLocalizations", lid, img, A["k"] + ".png")
-                step(f"  görsel {A['k']} ({loc})", st2 in (200, 201), r2)
+            st, r = api("GET", f"/v1/gameCenterAchievementLocalizations/{lid}/gameCenterAchievementImage")
+            im = r.get("data") if st == 200 else None
+            if im and ((im.get("attributes") or {}).get("assetDeliveryState") or {}).get("state") == "COMPLETE": continue
+            if im: api("DELETE", f"/v1/gameCenterAchievementImages/{im['id']}")
+            img = os.path.join(ROOT, "store", "gc", A["k"] + ".png")
+            st2, r2 = _upload("/v1/gameCenterAchievementImages", "gameCenterAchievementImages", "gameCenterAchievementLocalization", "gameCenterAchievementLocalizations", lid, img, A["k"] + ".png")
+            step(f"  görsel {A['k']} ({loc})", st2 in (200, 201), r2)
     LB = GCM["leaderboard"]; vid = PRE + LB["id"]
     st, r = api("GET", f"/v1/gameCenterDetails/{gid}/gameCenterLeaderboards?limit=50")
     lbid = next((x["id"] for x in r.get("data", []) if x["attributes"]["vendorIdentifier"] == vid), None)
