@@ -4,7 +4,7 @@ import {createRequire} from 'node:module';const {chromium}=createRequire(import.
 import {resolve} from 'node:path';import fs from 'node:fs';
 const lang=process.argv[2]||'en';const YEARS=+(process.argv[3]||40);const STEP=+(process.argv[4]||4);const shots=process.env.SHOTS;
 const keys=JSON.parse(fs.readFileSync('i18n/keys.json','utf8'));const D=JSON.parse(fs.readFileSync(`i18n/${lang}.json`,'utf8'));
-const tok=s=>s.toLocaleLowerCase('tr').match(/[a-zçğıöşüâî]{3,}/g)||[];
+const tok=s=>s.toLocaleLowerCase(lang==='tr'?'tr':'en').match(/[a-zçğıöşüâî]{3,}/g)||[];
 const inTr=new Set();for(const k of keys)for(const t of tok(k.replace(/<[^>]*>/g,' ')))inTr.add(t);
 const inL=new Set();for(const k in D)for(const t of tok(D[k]))inL.add(t);
 const trOnly=new Set([...inTr].filter(t=>!inL.has(t)));
