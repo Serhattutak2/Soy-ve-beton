@@ -10,6 +10,9 @@ const isText=(s)=>{const t=s.trim();if(t.length<2||!/[A-Za-zÇĞİÖŞÜçğıö
  return TRCH.test(t)||TRW.test(t)||/^[A-ZÇĞİÖŞÜ][a-zçğıöşü]/.test(t);};
 const SKIPCALL=/^(Lt|Lx|includes|indexOf|startsWith|endsWith|test|getItem|setItem|removeItem|querySelector|querySelectorAll|getElementById|add|remove|toggle|contains|addEventListener|setAttribute|getAttribute|matches|closest|replace|split|match|sfx|haptic|key|has|get|set|delete|L|e_raw|createElement|log_k)$/;
 const files=process.argv.slice(2);
+const LOOSE=process.env.LOOSE==='1';let trW=new Set();
+if(LOOSE){const keys=JSON.parse(fs.readFileSync('i18n/keys.json','utf8'));const en=JSON.parse(fs.readFileSync('i18n/en.json','utf8'));const tk=s=>s.toLocaleLowerCase('tr').match(/[a-zçğıöşüâî]{2,}/g)||[];const enT=new Set();for(const k in en)for(const t of en[k].toLowerCase().match(/[a-z]{2,}/g)||[])enT.add(t);for(const k of keys)for(const t of tk(k))if(!enT.has(t))trW.add(t);for(const x of ['px','div','span','class','data','style','nm','tag','row','sec','item','var','rgba','solid','auto','none'])trW.delete(x);}
+const looseTxt=(s)=>{const tk=s.replace(/<[^>]*>/g,' ').toLocaleLowerCase('tr').match(/[a-zçğıöşüâî]{2,}/g)||[];return tk.some(t=>trW.has(t));};
 // 1) karşılaştırmada kullanılan sabitler: bunlar iç değerdir, sarılmaz (ekranda e() çevirir)
 const cmp=new Set();
 const lit=(n)=>ts.isStringLiteral(n)||ts.isNoSubstitutionTemplateLiteral(n);
@@ -43,7 +46,7 @@ for(const f of files){let src=fs.readFileSync(f,'utf8');const sf=ts.createSource
    // statik parçaların kaynak aralıkları (backtick, ${ ve } hariç)
    const segs=[{s:n.head.getStart()+1,e:n.head.end-2}];for(const sp of n.templateSpans){const L=sp.literal;segs.push({s:L.getStart()+1,e:ts.isTemplateTail(L)?L.end-1:L.end-2});}
    if(/<[a-z\/]/i.test(parts.join('')))htmlTpl(n,segs);
-   else if(isText(all)&&!skipCtx(n)&&parts.some(p=>isText(p)||/[A-Za-zçğıöşü]{2}/.test(p))){ins(n.getStart(),/[\w$]/.test(src[n.getStart()-1]||'')?' Lt':'Lt');total++;}}
+   else if((isText(all)||(LOOSE&&looseTxt(parts.join(' '))&&!/^[\s\w-]*$/.test(parts.join('')) ))&&!skipCtx(n)&&parts.some(p=>isText(p)||/[A-Za-zçğıöşü]{2}/.test(p))){ins(n.getStart(),/[\w$]/.test(src[n.getStart()-1]||'')?' Lt':'Lt');total++;}}
   ts.forEachChild(n,visit);};
  // HTML şablonu: etiket dışı metin koşularını ${L`...`} ile sar
  function htmlTpl(n,segs){let inTag=false,q='';let run=null;const runs=[];
@@ -69,6 +72,6 @@ for(const f of files){let src=fs.readFileSync(f,'utf8');const sf=ts.createSource
  function attr(si,s,raw,i){const m=/(title|aria-label|placeholder|alt)=$/.exec(raw.slice(Math.max(0,i-12),i));if(!m)return;const q=raw[i];const j=raw.indexOf(q,i+1);if(j<0)return;const v=raw.slice(i+1,j);if(v.includes('${')||!isText(v))return;ins(s+i+1,'${Lt`');ins(s+j,'`}');total++;}
  visit(sf);
  if(!ed.length)continue;ed.sort((a,b)=>b.pos-a.pos||0);for(const x of ed)src=src.slice(0,x.pos)+x.txt+src.slice(x.pos);
- if(!/import \{Lt\}/.test(src)){const rel=f.includes('/core/')?'./i18n':'../core/i18n';src=`import {Lt} from '${rel}';\n`+src;}
+ if(!/import \{Lt[,}]/.test(src)){const rel=f.includes('/core/')?'./i18n':'../core/i18n';src=`import {Lt} from '${rel}';\n`+src;}
  fs.writeFileSync(f,src);}
 console.log('sarılan',total,'karşılaştırma sabiti',cmp.size);

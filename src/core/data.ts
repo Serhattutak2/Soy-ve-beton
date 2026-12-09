@@ -52,17 +52,17 @@ export const TIERS=[Lt('Mahalle'),Lt('İlçe'),Lt('Şehir'),Lt('Büyük Oyuncu')
 export const STAGES:Stage[]=[
 S(Lt('Sıva, boya, tadilat'),Lt('Komşunun duvarıyla başlar her şey.'),0,2,'ihale',160,0,0,0,3,'tad'),
 S(Lt('Gecekondu üstüne kat'),Lt('Ruhsat soran olursa dua et.'),0,5,'ihale',140,0,2,8,2,'kat'),
-S('3-4 daireli ilk bina',Lt('Mahalle arasında kat karşılığı, adını taşıyan ilk bina.'),0,8,'sat',380,4,4,14,2),
-S('6 daireli apartman',Lt('Aynı sokakta ikinci iş, kendi usta ekibin.'),0,10,'sat',640,6,5,20,2),
+S(Lt('3-4 daireli ilk bina'),Lt('Mahalle arasında kat karşılığı, adını taşıyan ilk bina.'),0,8,'sat',380,4,4,14,2),
+S(Lt('6 daireli apartman'),Lt('Aynı sokakta ikinci iş, kendi usta ekibin.'),0,10,'sat',640,6,5,20,2),
 S(Lt('Köşe başı apartmanı'),Lt('Altta dükkânlar. Kira da getirir, kavga da.'),0,12,'sat',1000,8,6,25,1,'full',1,1.04,4),
 S(Lt('İlk ofis ve tabela'),Lt('Muhasebeci, vergi düzeni, kapıda adın.'),0,3,'kurum',0,0,0,28,1,'kurum',1,1,0,3e4),
-S('10-12 daireli apartman',Lt('Kiralık vinç ilk kez senin için dönüyor.'),1,14,'sat',1300,12,7,32,2),
+S(Lt('10-12 daireli apartman'),Lt('Kiralık vinç ilk kez senin için dönüyor.'),1,14,'sat',1300,12,7,32,2),
 S(Lt('Yan yana iki blok'),Lt('İki bina aynı anda, iki kat bela.'),1,18,'sat',2600,24,8,36,2),
 S(Lt('Belediye işleri'),Lt('Kaldırım, istinat duvarı, okul onarımı.'),1,10,'ihale',1600,0,0,38,2,'kaba'),
 S(Lt('Kooperatif evleri'),Lt('Üyeler, aidatlar, bitmeyen toplantılar.'),1,24,'ihale',4400,40,6,42,1),
 S(Lt('30 dairelik küçük site'),Lt('İlk kez bahçe duvarının içi senin.'),1,26,'sat',3400,30,6,45,1,'full',1.04,1.08),
 S(Lt('Kendi kamyon ve kepçelerin'),Lt('Kiradan kurtuluş, bakımın başlangıcı.'),1,6,'kurum',0,0,0,46,1,'kurum',1,1,0,4e5),
-S('60-100 daireli havuzlu site',Lt('Broşürü olan ilk işin.'),2,30,'sat',11000,90,10,50,2,'full',1.1,1.2),
+S(Lt('60-100 daireli havuzlu site'),Lt('Broşürü olan ilk işin.'),2,30,'sat',11000,90,10,50,2,'full',1.1,1.2),
 S(Lt('Satış ofisi ve reklam'),Lt('Maketten satış, televizyonda yüzün.'),2,4,'kurum',0,0,0,52,1,'kurum',1,1,0,5e5),
 S(Lt('Devlet okulu ve sağlık ocağı'),Lt('Hakediş geç gelir ama gelir.'),2,20,'ihale',6000,0,4,55,1),
 S(Lt('Küçük otel'),Lt('İnşaat bitince işletme derdi başlar.'),2,26,'sat',9000,60,9,57,1,'full',1.25,1.4),
@@ -70,7 +70,7 @@ S(Lt('İlk kentsel dönüşüm'),Lt('On iki malik, on iki ayrı dert.'),2,30,'sa
 S(Lt('Kendi hazır beton santralin'),Lt('Betonuna artık kimseye sormadan güvenirsin.'),2,18,'kurum',0,0,0,62,1,'kurum',1,1,0,5e6),
 S(Lt('İş hanı ya da küçük AVM'),Lt('Kiracı bulmak binayı dikmekten zor.'),2,30,'sat',30000,0,10,64,1,'full',1.3,1.5,80),
 S(Lt('Devlet arazisi ihalesi'),Lt('Kârı devletle paylaşırsın, sırtın yere gelmez.'),3,36,'sat',36000,300,14,66,1,'full',1.1,1.15),
-S('500-1000 konutluk toplu konut',Lt('Binlerce aile, binlerce şikâyet.'),3,44,'sat',90000,800,12,68,1),
+S(Lt('500-1000 konutluk toplu konut'),Lt('Binlerce aile, binlerce şikâyet.'),3,44,'sat',90000,800,12,68,1),
 S(Lt('Hastane ya da kampüs'),Lt('Şartnamesi kitap gibi, denetimi sert.'),3,44,'ihale',50000,0,8,70,1,'full',1.5),
 S(Lt('Büyük konut projesi'),Lt('Okuluyla çarşısıyla bir mahalle.'),3,54,'sat',150000,1200,18,73,1,'full',1.2,1.25),
 S(Lt('İlk rezidans'),Lt('Lobide kahve, asansörde parfüm kokusu.'),3,48,'sat',45000,300,28,75,1,'full',2.2,2.6),
@@ -169,7 +169,7 @@ export const MNAMES=['Ali','Veli','Hasan','Hüseyin','Mustafa','Mehmet','Ahmet',
 export const FNAMES=['Ayşe','Fatma','Hatice','Zeynep','Emine','Elif','Meryem','Sultan','Gülay','Nurten','Songül','Esra','Derya','Pınar','Selin','Ece','Defne','Nazlı','Asiye','Hacer','Leyla','Sevgi','Ceren','Melis','Gamze','Nihal','Şule','Yasemin','Havva','Dilek'];
 export const SURNAMES=['Yıldırım','Karaca','Demirtaş','Taşkın','Kalkan','Bozkurt','Çetin','Toprak','Akbulut','Sağlam','Korkmaz','Duman','Altıntaş','Güneş','Tekin','Kaplan','Ateş','Kılıç','Özdemir','Taşçı'];
 export const RIVALS=['Kartal','Sarıkaya','Bayraktaroğlu','Hancıoğlu','Vural','Eroğlu','Tuncel','Gökalp'];
-export const DREAMS:Record<string,string>={insaat:Lt('inşaatçı olmak'),doktor:'doktor olmak',ogretmen:Lt('öğretmen olmak'),muzik:Lt('müzisyen olmak'),mimar:'mimar olmak',avukat:'avukat olmak',gurbet:'uzaklara gitmek'};
+export const DREAMS:Record<string,string>={insaat:Lt('inşaatçı olmak'),doktor:Lt('doktor olmak'),ogretmen:Lt('öğretmen olmak'),muzik:Lt('müzisyen olmak'),mimar:Lt('mimar olmak'),avukat:Lt('avukat olmak'),gurbet:Lt('uzaklara gitmek')};
 export const TRAITS:Record<string,string>={hirsli:Lt('Hırslı'),durust:Lt('Dürüst'),savurgan:Lt('Savurgan'),sakin:Lt('Sakin'),kurnaz:Lt('Kurnaz')};
 // Pazarlık karakterleri
 export const OWNERS:Record<string,{n:string;open:string;}>={kurumsal:{n:Lt('kurumsal ve hesapçı'),open:Lt('"Gelir paylaşım tablonuzu gördük. Teminat ve takvim konuşalım."')},fon:{n:Lt('uluslararası yatırım fonu'),open:Lt('"Bizim için marka, getiri ve takvim önemli. Rakamlarınız iddialı değil."')},malik:{n:Lt('kat malikleri yönetimi'),open:Lt('"Yirmi daire sahibi var, yirmi ayrı fikir. Herkes büyük daire ve kira yardımı istiyor."')},hisseli:{n:Lt('hisseli mirasçılar'),open:Lt('"Yedi kardeşiz, ikisi Almanya\'da. Hepsinin imzası lazım, hepsinin de bir hesabı var."')},inat:{n:Lt('inatçı'),open:Lt('"Dedemin toprağı burası. Ucuza gitmez."')},para:{n:Lt('paraya sıkışmış'),open:Lt('"Çocuğun düğünü var, nakit lazım. Ama hakkımı da yedirmem."')},kavga:{n:Lt('mirasçılarla kavgalı'),open:Lt('"Kardeşlerimi ikna etmem lazım. En iyi katları görmek isterler."')},yasli:{n:Lt('yaşlı ve temkinli'),open:Lt('"Oğlum, ben bu yaştan sonra kandırılmak istemem."')}};
@@ -184,7 +184,7 @@ export const furnCost=(lv:number,home:number)=>[0,2500,9000,32000][lv]*(1+home*.
 // Başarımlar
 export const ACH:Record<string,{n:string;d:string}>={
  ilkbina:{n:Lt('İlk tapu'),d:Lt('Adını taşıyan ilk binayı bitir.')},vasiyet:{n:Lt('Sözünü tutan evlat'),d:Lt('Bir önceki kuşağın vasiyetini yerine getir.')},usta:{n:Lt('Usta eli'),d:Lt('Bir mini oyunda kusursuza yakın iş çıkar.')},gozu:{n:Lt('Usta gözü'),d:Lt('Denetimde bütün hataları bul.')},
- depremAyakta:{n:Lt('Ayakta kalan'),d:Lt('Büyük depremde tek binan bile yıkılmasın.')},onbina:{n:Lt('Mahallenin müteahhidi'),d:'10 bina bitir.'},ellibina:{n:Lt('Şehrin silüeti'),d:'50 bina bitir.'},
+ depremAyakta:{n:Lt('Ayakta kalan'),d:Lt('Büyük depremde tek binan bile yıkılmasın.')},onbina:{n:Lt('Mahallenin müteahhidi'),d:Lt('10 bina bitir.')},ellibina:{n:Lt('Şehrin silüeti'),d:Lt('50 bina bitir.')},
  asama12:{n:Lt('Havuzlu site'),d:Lt('12. aşamaya ulaş.')},asama20:{n:Lt('Büyük oyuncu'),d:Lt('20. aşamaya ulaş.')},kule:{n:Lt('Şehrin en yükseği'),d:Lt('Kuleyi bitir.')},
  kusak3:{n:Lt('Üç kuşak'),d:Lt('Şirketi üçüncü kuşağa devret.')},batmadan:{n:Lt('Sağlam kasa'),d:Lt('Hiç batmadan 30 yıl geçir.')},kazasiz:{n:Lt('Sıfır kaza'),d:Lt('20 yıl iş kazası olmadan çalış.')},
  kiraci:{n:Lt('Kira geliri'),d:Lt('Elinde 10 kiralık daire tut.')},meclis:{n:Lt('Meclis üyesi'),d:Lt('Belediye meclisine gir.')},sampiyon:{n:Lt('Rakibi geç'),d:Lt('Bütün rakip ailelerden yüksek aşamaya çık.')},yali:{n:Lt('Gecekondudan yalıya'),d:Lt('Koğuşta başlayıp yalıya taşın.')}};
@@ -217,5 +217,5 @@ export const DEALK:Record<DealKind,{t:string;step:number;pat:[number,number];ser
  miras:{t:Lt('Hisseli miras arsası'),step:.04,pat:[5,7],sert:-.05,hatir:8,cashK:.08,labels:{kat:Lt('"Her kardeşe ayrı kat, kura çekelim."'),para:Lt('"Almanya\'daki kardeşlere {c} peşin gönderelim."'),hatir:Lt('"Ailenin avukatıyla ben konuşurum." (hatır)'),sert:Lt('"Hisseli tapuya kimse yatırım yapmaz." (blöf)'),kalk:Lt('Aile toplantısından kalk')},lines:{kat:Lt('"Kura fikri hoşlarına gitti. Biraz yumuşadılar."'),para:Lt('"Euro ile mi? O başka." Ağabey telefona çıktı, döndüğünde pay inmişti.'),hatir:Lt('"Avukat da makul dedi." Bir tur indi.')}},
  malik:{t:Lt('Kentsel dönüşüm: kat malikleriyle'),step:.035,pat:[4,6],sert:-.1,hatir:10,cashK:.06,labels:{kat:Lt('"Herkese bir oda fazla, balkonlu."'),para:Lt('"İnşaat boyunca kira yardımı {c}."'),hatir:Lt('"Belediye dönüşüm müdürü de bu projeyi destekliyor." (hatır)'),sert:Lt('"Üçte iki imza tamam, gerisi mahkemeyle olur." (sert)'),kalk:Lt('Yönetim toplantısından kalk')},lines:{para:Lt('"Kira yardımı olunca iş değişir." Yönetici imza listesini çıkardı.'),kat:Lt('"Balkon önemli. Hanımlar sevindi." Pay biraz indi.'),hatir:Lt('"Belediye arkadaysa sorun yok." Bir tur indi.')}},
  kurum:{t:Lt('Kurumsal arsa sahibi: gelir paylaşımı'),step:.03,pat:[4,6],sert:.1,hatir:15,cashK:.12,labels:{kat:Lt('"Ticari katları size bırakalım, gelir payı inelim."'),para:Lt('"{c} teminat mektubu ve peşin ödeme."'),hatir:Lt('"Genel müdürünüzle bir akşam yemeği." (hatır)'),sert:Lt('"Fizibilite raporuna bakın: bu oran sürdürülemez." (rapor)'),kalk:Lt('Teklifi geri çek')},lines:{kat:Lt('"Ticari katlar değerli, haklısınız." Oran biraz düştü.'),para:Lt('"Teminat mektubu yönetim kurulunu rahatlatır." Oran indi.'),hatir:Lt('"Yemek güzeldi." Ertesi gün yeni tablo geldi, oran inmişti.'),sert:Lt('Raporu iki gün incelediler. "Rakamlarınız tutarlı." Oran düştü.')}},
- fon:{t:Lt('Yatırım fonu ortaklığı'),step:.025,pat:[3,4],sert:.15,hatir:20,cashK:.15,labels:{kat:Lt('"Uluslararası otel zinciriyle markalı rezidans."'),para:'"{c} sermaye koyuyorum, risk bende."',hatir:Lt('"Bakanlıktan destek mektubu getiririm." (hatır)'),sert:Lt('"Bu projeyi Dubai\'ye götürürüz." (blöf)'),kalk:Lt('Toplantıyı bitir')},lines:{kat:Lt('"Marka değeri yüzde yirmi fiyat demek." Fon oranı indirdi.'),para:'"Sermayeniz masada, ciddisiniz." Oran indi.',hatir:Lt('"Devlet desteği riski düşürür." Bir tur indi.'),sert:Lt('Yönetici gülümsedi: "Dubai\'de arsa daha pahalı." Ama oranı da indirdi.')}}};
+ fon:{t:Lt('Yatırım fonu ortaklığı'),step:.025,pat:[3,4],sert:.15,hatir:20,cashK:.15,labels:{kat:Lt('"Uluslararası otel zinciriyle markalı rezidans."'),para:Lt('"{c} sermaye koyuyorum, risk bende."'),hatir:Lt('"Bakanlıktan destek mektubu getiririm." (hatır)'),sert:Lt('"Bu projeyi Dubai\'ye götürürüz." (blöf)'),kalk:Lt('Toplantıyı bitir')},lines:{kat:Lt('"Marka değeri yüzde yirmi fiyat demek." Fon oranı indirdi.'),para:Lt('"Sermayeniz masada, ciddisiniz." Oran indi.'),hatir:Lt('"Devlet desteği riski düşürür." Bir tur indi.'),sert:Lt('Yönetici gülümsedi: "Dubai\'de arsa daha pahalı." Ama oranı da indirdi.')}}};
 export const dealKind=(s:number):DealKind=>s===16?'malik':[27,28,39,30,23].includes(s)?'fon':s>=18?'kurum':s>=10?'miras':'mahalle';

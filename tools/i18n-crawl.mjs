@@ -2,7 +2,7 @@
 // node tools/i18n-crawl.mjs en [yıl]   (önce: node tools/build.mjs)
 import {createRequire} from 'node:module';const {chromium}=createRequire(import.meta.url)('playwright');
 import {resolve} from 'node:path';import fs from 'node:fs';
-const lang=process.argv[2]||'en';const YEARS=+(process.argv[3]||40);const shots=process.env.SHOTS;
+const lang=process.argv[2]||'en';const YEARS=+(process.argv[3]||40);const STEP=+(process.argv[4]||4);const shots=process.env.SHOTS;
 const keys=JSON.parse(fs.readFileSync('i18n/keys.json','utf8'));const D=JSON.parse(fs.readFileSync(`i18n/${lang}.json`,'utf8'));
 const tok=s=>s.toLocaleLowerCase('tr').match(/[a-zçğıöşüâî]{3,}/g)||[];
 const inTr=new Set();for(const k of keys)for(const t of tok(k.replace(/<[^>]*>/g,' ')))inTr.add(t);
@@ -21,11 +21,11 @@ await pg.waitForTimeout(200);await grab('yeni');await snap('yeni');
 await pg.click('[data-a=pickS][data-v=koy]');await pg.click('[data-a=start]');await pg.waitForTimeout(2500);
 await pg.click('[data-a=spd][data-v="0"]').catch(()=>{});
 const TABS=['santiye','arsa','ekip','hayat','aile','para'];
-for(let y=0;y<YEARS;y+=2){
+for(let y=0;y<YEARS;y+=STEP){console.error('yil',y,texts.size);
  await grab('y'+y+'-kart');if(y%8===0)await snap('y'+y+'-kart');
  for(const t of TABS){await pg.evaluate(t=>window.__g.setTab(t),t);await pg.waitForTimeout(30);await grab('y'+y+'-'+t);if(y%10===0)await snap('y'+y+'-'+t);
   if(t==='santiye'){const s=await pg.$('[data-a=sel]');if(s){await s.click().catch(()=>{});await pg.waitForTimeout(40);await grab('y'+y+'-proje');if(y%10===0)await snap('y'+y+'-proje');}}}
- await pg.evaluate(()=>{const g=window.__g;const w=g.w;for(let i=0;i<24&&!w.over;i++){g.S.botTurn(w);g.S.advance(w);}g.set(w);});
+ await pg.evaluate(S=>{const g=window.__g;const w=g.w;for(let i=0;i<12*S&&!w.over;i++){g.S.botTurn(w);g.S.advance(w);}g.set(w);},STEP);
  if(await pg.evaluate(()=>!!window.__g.w.over))break;}
 await grab('son');await snap('son');
 await b.close();

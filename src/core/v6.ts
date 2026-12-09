@@ -23,7 +23,7 @@ const GTS:GT[]=[
  {k:'rutbe',ok:(w)=>!hasF(w)&&w.rank<3,mk:(w)=>({t:Lt`${[Lt('Kalfalığa'),Lt('Ustalığa'),Lt('Ustabaşılığa')][w.rank]} yüksel`,base:w.rank,target:w.rank+1,cash:0,rep:0,months:30})},
  {k:'birikim',ok:(w)=>!hasF(w),mk:(w)=>{const t=nice(Math.max(4000,w.cash*1.6+3000));return{t:Lt`Kenara ${money(t)} biriktir`,base:0,target:t,cash:0,rep:0,months:24};}},
  {k:'firma',ok:(w)=>!hasF(w)&&w.rank>=2,mk:()=>({t:Lt('Kendi firmanı kur'),base:0,target:1,cash:0,rep:0,months:36})},
- {k:'bitir',ok:(w)=>hasF(w),mk:(w)=>{const n=st(w)<6?1:2;return{t:n===1?Lt('Bir projeyi bitir ve teslim et'):`${n} projeyi bitir`,base:w.stats.projects,target:w.stats.projects+n,cash:scale(w)*.04*n,rep:1,months:18+n*6};}},
+ {k:'bitir',ok:(w)=>hasF(w),mk:(w)=>{const n=st(w)<6?1:2;return{t:n===1?Lt('Bir projeyi bitir ve teslim et'):Lt`${n} projeyi bitir`,base:w.stats.projects,target:w.stats.projects+n,cash:scale(w)*.04*n,rep:1,months:18+n*6};}},
  {k:'kazasiz',ok:(w)=>hasF(w)&&w.projects.some(p=>p.status==='insa'),mk:(w)=>({t:Lt('12 ay hiç iş kazası yaşama'),base:w.stats.accidents,target:w.stats.accidents,cash:scale(w)*.03,rep:2,months:12})},
  {k:'ihale',ok:(w)=>hasF(w)&&w.offers.some(o=>STAGES[o.stage].kind==='ihale'),mk:(w)=>({t:Lt('Bir ihale kazan'),base:w.flags.ihaleN||0,target:(w.flags.ihaleN||0)+1,cash:scale(w)*.03,rep:1,months:18})},
  {k:'itibar',ok:(w)=>hasF(w)&&w.firm!.rep<95,mk:(w)=>{const t=Math.min(100,Math.ceil(w.firm!.rep+5));return{t:Lt`İtibarını ${t} puana çıkar`,base:w.firm!.rep,target:t,cash:scale(w)*.03,rep:0,months:24};}},
@@ -40,7 +40,7 @@ function newGoal(w:World,have:Goal[]):Goal|null{const ks=new Set(have.map(g=>g.k
  return{id:t.k+w.m,k:t.k,t:m.t,base:m.base,target:m.target,until:w.m+m.months,cash:Math.round(m.cash/100)*100,rep:m.rep};}
 export function goalsMonth(w:World){const G:Goal[]=w.flags.goals||(w.flags.goals=[]);
  for(const g of G.slice()){if(g.done){if(w.m-g.done>=1)G.splice(G.indexOf(g),1);continue;}const p=progress(w,g);
-  if(p>=1){g.done=w.m;if((g as any).weekly)(w.flags.rozet=w.flags.rozet||[]).push(Lt`Haftalık mücadele ${(g as any).weekly%100}. hafta`);if(g.cash)cash(w,g.cash);if(g.rep&&w.firm)rep(w,g.rep);w.flags.goalN=(w.flags.goalN||0)+1;w.flags.goalToast=g.t+(g.cash?` · +${money(g.cash)}`:'')+(g.rep?` · itibar +${g.rep}`:'');log(w,Lt`Defterden bir hedef tamam: ${g.t}.`,'iyi');}
+  if(p>=1){g.done=w.m;if((g as any).weekly)(w.flags.rozet=w.flags.rozet||[]).push(Lt`Haftalık mücadele ${(g as any).weekly%100}. hafta`);if(g.cash)cash(w,g.cash);if(g.rep&&w.firm)rep(w,g.rep);w.flags.goalN=(w.flags.goalN||0)+1;w.flags.goalToast=g.t+(g.cash?` · +${money(g.cash)}`:'')+(g.rep?Lt` · itibar +${g.rep}`:'');log(w,Lt`Defterden bir hedef tamam: ${g.t}.`,'iyi');}
   else if(p<0||w.m>=g.until){G.splice(G.indexOf(g),1);}}
  // firma kurulunca işçi hedefleri anlamsızlaşır
  for(const g of G.slice())if(!g.done&&hasF(w)&&['rutbe','birikim','firma'].includes(g.k))G.splice(G.indexOf(g),1);
@@ -112,7 +112,7 @@ def({id:'yagmur_su',kind:'not',gap:110,c:(w)=>w.buildings.some(b=>b.state==='aya
  o:(w)=>[{t:Lt`Drenajı yeniden yap (${money(scale(w)*.006)})`,off:w.cash<scale(w)*.006,f:(w)=>{cash(w,-scale(w)*.006);rep(w,1);return Lt('Yeni drenaj döşendi. Bir dahaki yağmurda bodrum kuru kaldı.');}},
   {t:Lt('Garanti süresi doldu'),f:(w)=>{rep(w,-2);return Lt('Sakinler bir yorum yazdı: "Bu firmadan ev almayın." Satış ofisinde birkaç kişi sordu.');}}]});
 def({id:'eski_ev',kind:'not',gap:9999,c:(w)=>hasF(w)&&st(w)>=9,title:()=>Lt('Doğduğun evin önünden geçtin'),
- text:(w)=>Lt`Yolun düştü. Çocukluğunun evi hâlâ orada, ${w.flags.koy?Lt('köyün girişinde'):'mahallenin dibinde'}. Kiremitleri kırık, kapısı kilitli.`,
+ text:(w)=>Lt`Yolun düştü. Çocukluğunun evi hâlâ orada, ${w.flags.koy?Lt('köyün girişinde'):Lt('mahallenin dibinde')}. Kiremitleri kırık, kapısı kilitli.`,
  o:(w)=>[{t:Lt`Satın al, aslına uygun onar (${money(scale(w)*.015)})`,off:w.cash<scale(w)*.015,f:(w)=>{cash(w,-scale(w)*.015);stress(w,-10);w.flags.eskiEv=1;return Lt('Bahar geldiğinde avludaki asma yeniden yeşerdi. Bazı akşamlar oraya gidip oturuyorsun.');}},
   {t:Lt('Durup bir süre baktın'),f:(w)=>{stress(w,-3);return Lt('Arabaya bindin. Radyoyu açmadın.');}}]});
 export function v6Month(w:World){goalsMonth(w);rankMonth(w);}
@@ -128,7 +128,7 @@ def({id:'_gunluk',kind:'iyi',title:(w,a)=>Lt`Hoş geldin! ${a.d}. gün`,text:(w,
  o:(w,a)=>{const d=a.d;const c=Math.round((w.firm?scale(w)*.004:Math.max(150,w.cash*.05))*(d>=7?3:1+d*.25)/10)*10;const ind=(d===3||d===6)&&!!w.firm;return[{t:ind?Lt(`Malzemede 3 ay %10 indirim al`):d===5?Lt('Ekibe moral: işçilik kalitesi +2'):`${money(c)} al`,f:(w)=>{
   if(ind){w.flags.indirimUntil=w.m+3;return Lt('Tedarikçi üç ay boyunca %10 indirimle çalışacak.');}
   if(d===5){if(w.firm)w.firm.qual=Math.min(95,w.firm.qual+2);else for(const k in w.skills)w.skills[k as keyof typeof w.skills]=Math.min(100,w.skills[k as keyof typeof w.skills]+1);return Lt('Çaylar senden, ekip bugün şarkı söyleyerek çalıştı.');}
-  cash(w,c);if(d>=7){(w.flags.rozet=w.flags.rozet||[]).push(Lt('Haftanın ustası'));}return d>=7?Lt`Haftanın ustası rozeti ve ${money(c)} senin.`:`${money(c)} kasaya girdi.`;}}];}});
+  cash(w,c);if(d>=7){(w.flags.rozet=w.flags.rozet||[]).push(Lt('Haftanın ustası'));}return d>=7?Lt`Haftanın ustası rozeti ve ${money(c)} senin.`:Lt`${money(c)} kasaya girdi.`;}}];}});
 export function addWeekly(w:World,wk:number){const G:Goal[]=w.flags.goals||(w.flags.goals=[]);if(G.some(g=>(g as any).weekly===wk))return;for(const g of G.slice())if((g as any).weekly&&!g.done)G.splice(G.indexOf(g),1);
  const ks=new Set(G.map(g=>g.k));const c=GTS.filter(t=>!ks.has(t.k)&&t.ok(w)&&!['rutbe','firma'].includes(t.k));if(!c.length)return;const t=pick(w,c);const m=t.mk(w);
  G.unshift({id:'h'+wk,k:t.k,t:m.t,base:m.base,target:m.target,until:w.m+Math.max(12,m.months),cash:Math.round((m.cash*2||scale(w)*.02)/100)*100,rep:m.rep+1,weekly:wk} as any);}

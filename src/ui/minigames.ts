@@ -196,7 +196,7 @@ function seramik(o:MGOpts):Game{const C=4,Rw=4;const placed:{dx:number;dy:number
   // artı takozlar
   g.fillStyle='#e8eef3';placed.forEach((_,i)=>{const c=i%C,r=Math.floor(i/C);const x=x0+(c+1)*ts,y=y0+(r+1)*ts;g.fillRect(x-5,y-1.2,10,2.4);g.fillRect(x-1.2,y-5,2.4,10);});
   if(placed.length<C*Rw){const i=placed.length;const c=i%C,r=Math.floor(i/C);g.strokeStyle='rgba(242,185,15,.8)';g.setLineDash([5,4]);g.strokeRect(x0+c*ts+gap,y0+r*ts+gap,ts-gap*2,ts-gap*2);g.setLineDash([]);const q=this.cur();g.globalAlpha=.97;drawTile(x0+(c+.5)*ts+q.dx*ts,y0+(r+.5)*ts+q.dy*ts,q.rot,10);g.globalAlpha=1;}
-  label(g,Lt`Karo ${Math.min(placed.length+1,C*Rw)}/${C*Rw}`,16,30,14);label(g,'60x60 granit seramik',W-16,30,12,'#c9c2b3','right');
+  label(g,Lt`Karo ${Math.min(placed.length+1,C*Rw)}/${C*Rw}`,16,30,14);label(g,Lt('60x60 granit seramik'),W-16,30,12,'#c9c2b3','right');
   // su terazisi: son karonun açısı
   const lr=placed.length?placed[placed.length-1].rot:0;const lx=W/2,ly=H-26;g.fillStyle='#e7b928';g.fillRect(lx-70,ly-9,140,18);g.fillStyle='#bfe6c6';g.fillRect(lx-18,ly-6,36,12);g.fillStyle='#6a9';g.beginPath();g.arc(lx+clamp(lr*120,-15,15),ly,4.5,0,7);g.fill();g.strokeStyle='#333';g.strokeRect(lx-18,ly-6,36,12);},
  tick(dt:number){t+=dt;},
