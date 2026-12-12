@@ -432,6 +432,8 @@ body{background:
 .step .jin{width:52px;height:30px;text-align:center;border-radius:9px;border:1px solid #2bb5a5;background:#08121d;color:var(--t);font:700 14px Inter,system-ui;-moz-appearance:textfield}
 .step .jin::-webkit-outer-spin-button,.step .jin::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .step button[data-d="20"]{width:38px}
+.kvbar{display:block;height:5px;border-radius:3px;background:#0004;margin-top:5px;overflow:hidden}.kvbar i{display:block;height:100%;background:linear-gradient(90deg,#e8b04a,#ffe08a)}
+.mb.wide{width:100%;margin-top:8px;padding:10px}
 </style>
 </head>
 <body><div id="sbar"></div>
@@ -2403,7 +2405,7 @@ function startHtml(){const sv=load();
  <div class="field"><label>Cinsiyet</label><div class="seg" id="sx"><button data-v="m" class="${setup.sex==='m'?'on':''}">Erkek</button><button data-v="f" class="${setup.sex==='f'?'on':''}">Kadın</button></div></div>
  <div class="field"><label>Doğuştan yetenek</label><div class="seg" id="ar"><button data-v="avci" class="${setup.arch==='avci'?'on':''}">💪 Güçlü</button><button data-v="zeki" class="${setup.arch==='zeki'?'on':''}">🧠 Zeki</button><button data-v="sozcu" class="${setup.arch==='sozcu'?'on':''}">🗣️ Sözü dinlenir</button></div></div>
  <button class="big" id="go">OCAĞI YAK</button></div>
- <div class="note">Sürüm 1.4 · Tek kayıt, kararlar geri alınamaz.</div></div>`;}
+ <div class="note">Sürüm 1.5 · Tek kayıt, kararlar geri alınamaz.</div></div>`;}
 function bindStart(){
  document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{setup.sc=b.dataset.sc;document.querySelectorAll('[data-sc]').forEach(x=>x.classList.toggle('on',x===b));});
  document.querySelectorAll('#sx button').forEach(b=>b.onclick=()=>{setup.sex=b.dataset.v;document.querySelectorAll('#sx button').forEach(x=>x.classList.toggle('on',x===b));});
@@ -3444,6 +3446,137 @@ ACH.push(['komutan5','Usta komutan','Bir komutanı 5. seviyeye çıkar',()=>[S.p
 /* ---- sayfa sabit kalsın: yeniden çizimde kaydırma korunur ---- */
 let _lastTab=null;
 {const _rr=render;render=function(){const y=window.scrollY,t0=_lastTab;const r=_rr.apply(this,arguments);_lastTab=typeof tab!=='undefined'?tab:null;try{if(S&&t0===_lastTab){window.scrollTo(0,y);requestAnimationFrame(()=>window.scrollTo(0,y));}else if(S&&t0!==null)window.scrollTo(0,0);}catch(e){}return r;};}
+
+/* ============ v1.5: Diplomasi, casusluk, kervanlar, komşular arası savaşlar ============ */
+const KGOODS=[['Çakmaktaşı','Kürk','Deniz kabuğu'],['Obsidyen','Kürk','Kehribar'],['Obsidyen','Çanak','Tuz'],['Bakır','Lapis lazuli','Dokuma'],['Kalay','Lapis lazuli','Sedir'],['Kalay','Mor boya','Fildişi'],['Demir','Şarap','Zeytinyağı'],['İpek','Baharat','Cam'],['İpek','Kahve','Porselen'],['Tütün','Pamuk','Çay'],['Makine','Petrol','Elektronik']];
+function kGood(){return pick(KGOODS[clamp(S.era|0,0,KGOODS.length-1)]);}
+function dvInit(){S.nbw=S.nbw||[];S.kv=S.kv||[];S.dip=S.dip||{spy:0,pact:0,kv:0,med:0};return S;}
+function nbById(id){return S.nb.find(n=>n.id===id);}
+function freeNb(n){return n&&['bagimsiz','muttefik','sana'].includes(n.status);}
+function atWar(n){return (S.nbw||[]).find(w=>w.a===n.id||w.b===n.id);}
+function pactOn(n){return n&&n.pact&&n.pact>S.year;}
+function intelOn(n){return n&&n.intel&&n.intel>=S.year;}
+function spySkill(){return Math.round((eff('zeka')+eff('karizma'))*2+(S.realm&&S.realm.office==='elci'?10:0)+(S.tech.yazi?5:0));}
+function kvMax(){return 1+(S.tech.ticaret?1:0)+(S.era>=6?1:0)+(S.era>=9?1:0);}
+function kvCost(){return {h:3+S.era*2,f:10+S.era*3};}
+
+/* ---- casusluk sahnesi ---- */
+function spyScene(n){const sk=spySkill();const C=[];
+ const ops=[
+  ['keşif','🔍','Gizli keşif',`−${2+S.era} hazine · 4 yıl boyunca gücünü gerçek gör, savaşta onlara karşı +%8`,2+S.era,clamp(55+sk,20,95),()=>{n.intel=S.year+4;return `Casusların ${esc(n.name)} ordusunu saydı: <b>${nbPower(n)}</b> güç${n.sur?', surlar sağlam':''}. Zayıf noktalarını biliyorsun.`;}],
+  ['sabotaj','🔥','Sabotaj',`−${4+S.era} hazine · ordusu −%20${n.sur?', surları zayıflayabilir':''}`,4+S.era,clamp(35+sk,10,90),()=>{n.war=Math.round(n.war*.8);let t=`Erzak ambarları ve silahlıklar yandı. ${esc(n.name)} ordusu zayıfladı.`;if(n.sur&&chance(35)){n.sur=false;t+=' <b>Surlarında bir gedik açıldı!</b>';}return t;}],
+  ['bilgi','📜','Bilgi çal',`−${3+S.era} hazine · bilgi kazanırsın`,3+S.era,clamp(40+sk,10,90),()=>{const b=6+S.era*3;rs('bilgi',b);return `Ustalarının sırlarını kopyaladın: <b>+${b} bilgi</b>.`;}],
+  ['fitne','🐍','Fitne çıkar',`−${5+S.era} hazine · onları başka bir komşuyla savaştır`,5+S.era,clamp(30+sk,10,85),()=>{const o=S.nb.filter(x=>x!==n&&freeNb(x)&&!atWar(x));if(!o.length||atWar(n)){n.war=Math.round(n.war*.85);return 'Savaştıracak kimse bulamadın; ama sarayında kavga çıkardın. Ordusu bölündü.';}const b=o.sort((a,c)=>rDist(n.reg,a.reg)-rDist(n.reg,c.reg))[0];startNbWar(n,b,true);return `${S.era<3?'Fısıltılar ve dedikodular':'Sahte mektuplar'} işe yaradı: <b>${esc(n.name)}</b> ile <b>${esc(b.name)}</b> birbirine girdi!`;}]];
+ ops.forEach(([id,ic,t,sub,cost,pct,ok])=>C.push({t:`${ic} ${t}`,sub,pct,dis:S.res.hazine<cost,why:'Hazine yetersiz',f:()=>{rs('hazine',-cost);S.dip.spy++;if(chance(pct)){sfx&&sfx('good');return {text:ok()};}
+   const caught=chance(60);n.rel=clamp(n.rel-(caught?30:10),-100,100);if(caught)rs('itibar',-3);
+   return {text:caught?`<b class="bad">Casusun yakalandı!</b> ${esc(n.name)} öfkeli (ilişki −30). Adın kötüye çıktı.`:'Casusun eli boş döndü. Neyse ki kimse fark etmedi.'};}}));
+ C.push({t:'Vazgeç',f:()=>null});
+ return {icon:'🕵️',art:'council',title:`Casusluk: ${n.name}`,text:`Casus ağının ustalığı: <b>${sk}</b> (zeka, karizma${S.realm&&S.realm.office==='elci'?', elçilik makamı':''}${S.tech.yazi?', yazı':''}).<br>Başarısız olursan yakalanabilir; ilişki bozulur.`,choices:C};}
+
+/* ---- antlaşmalar ve diplomasi seçenekleri ---- */
+{const _ns=nbScene;nbScene=function(n){const o=_ns(n);if(!S.lead||!o||!o.choices||n.status==='ilhak')return o;dvInit();const C=o.choices;const last=C.pop();const ex=[];
+ if(intelOn(n))o.text+=`<br>🔍 Casus raporu (${n.intel-S.year+1} yıl): gerçek güç <b>${nbPower(n)}</b>`;
+ if(pactOn(n))o.text+=`<br>🕊️ Saldırmazlık antlaşması: ${n.pact-S.year} yıl daha`;
+ const w=atWar(n);if(w){const e=nbById(w.a===n.id?w.b:w.a);if(e)o.text+=`<br>⚔️ Şu an <b>${esc(e.name)}</b> ile savaşta (ordusu yıpranıyor)`;}
+ ex.push({t:'🕵️ Casus gönder',sub:'Keşif, sabotaj, bilgi çalma, fitne',f:()=>({go:()=>spyScene(n)})});
+ if(!pactOn(n)&&n.status!=='harac')ex.push({t:'📜 Saldırmazlık antlaşması',sub:'İlişki ≥ 20 · 10 yıl birbirinize saldırmazsınız',dis:n.rel<20,why:'İlişki yetersiz',f:()=>{n.pact=S.year+10;n.rel=clamp(n.rel+8,-100,100);S.dip.pact++;log(`${n.name} ile saldırmazlık antlaşması imzalandı.`);return {text:S.era<3?'Ateş başında el sıkışıldı; atalar tanık tutuldu. On yıl barış.':S.era>=9?'Antlaşma imzalandı ve gazetelerde ilan edildi. On yıl barış.':'Tabletler mühürlendi; tanrılar tanık tutuldu. On yıl barış.'};}});
+ if(n.status==='harac')ex.push({t:'🤝 Haracı kaldır, müttefik yap',sub:'Haraç biter · ilişki +35 · müttefik olur',f:()=>{n.status='muttefik';n.rel=clamp(n.rel+35,-100,100);rs('itibar',4);log(`${n.name} haraçtan azat edildi, müttefik oldu.`);return {text:`${esc(n.name)} halkı sevinçle karşıladı. Artık dost bir müttefik.`};}});
+ if(n.status==='muttefik'&&w){const e=nbById(w.a===n.id?w.b:w.a);if(e)ex.push({t:`⚔️ Müttefikine asker gönder`,sub:`${esc(e.name)} savaşında yardım · savaşçı −%10 · ilişki +20`,f:()=>{const V=S.vil;const l=Math.ceil(V.jobs.savasci*.1);V.jobs.savasci=Math.max(0,V.jobs.savasci-l);V.pop=Math.max(5,V.pop-Math.ceil(l/2));w.sup=(w.sup||0)+(w.a===n.id?1:-1);n.rel=clamp(n.rel+20,-100,100);rs('itibar',3);return {text:`${l} savaşçın yola çıktı. ${esc(n.name)} bunu unutmayacak.`};}});}
+ if(w&&!w.med)ex.push({t:'🕊️ Arabuluculuk yap',sub:'Savaşı bitirmeye çalış · başarırsan itibar',pct:clamp(30+eff('karizma')*4,10,90),f:()=>{w.med=1;if(chance(clamp(30+eff('karizma')*4,10,90))){endNbWar(w,true);rs('itibar',8);S.dip.med++;return {text:'İki hükümdar senin sofranda barıştı. Adın bilge diye anılıyor.'};}return {text:'Arabuluculuk reddedildi. Savaş sürüyor.'};}});
+ if(pactOn(n))C.forEach(c=>{if(/Savaş aç|Yağma|İlhak/.test(c.t))c.sub=(c.sub||'')+' · <b class="bad">antlaşmayı bozar: itibar −12</b>';});
+ o.choices=C.concat(ex,[last]);return o;};}
+{const _bs=battleScene;battleScene=function(n,mode){if(mode!=='savunma'&&pactOn(n)){n.pact=0;rs('itibar',-12);S.nb.forEach(x=>{if(x!==n)x.rel=clamp(x.rel-8,-100,100);});log(`${S.pc.name} ${n.name} ile antlaşmayı bozdu.`);}return _bs(n,mode);};}
+{const _np=nbPower;nbPower=function(n,d){let p=_np(n,d);if(intelOn(n))p*=.92;if(atWar(n))p*=.85;return Math.round(p);};}
+{const _mp=myPower;myPower=function(d){let p=_mp(d);if(!d&&S.nb)S.nb.forEach(n=>{if(n.status==='muttefik'&&n.rel>=60)p+=nbPower(n)*.15;});return Math.round(p);};}
+{const _eb=EV_baskin;EV_baskin=function(n){if(pactOn(n)||(n&&atWar(n)&&chance(70)))return null;return _eb(n);};}
+{const _eh=EV_haracTalep;EV_haracTalep=function(n){if(pactOn(n))return null;return _eh(n);};}
+
+/* ---- komşular arası savaşlar ---- */
+function startNbWar(a,b,quiet){dvInit();if(atWar(a)||atWar(b))return null;const w={a:a.id,b:b.id,y:S.year,end:S.year+ri(2,4),sup:0};S.nbw.push(w);a.rel=a.rel;log(`${a.name} ile ${b.name} arasında savaş çıktı.`);if(!quiet&&S.lead&&!S.fast)scene(()=>EV_komsuSavas(w));return w;}
+function endNbWar(w,peace){const a=nbById(w.a),b=nbById(w.b);S.nbw=S.nbw.filter(x=>x!==w);if(!a||!b)return '';
+ if(peace){a.rel=clamp(a.rel+10,-100,100);b.rel=clamp(b.rel+10,-100,100);return `${a.name} ile ${b.name} barış yaptı.`;}
+ const pa=a.war*a.mult*(1+.25*w.sup)*(.7+R()*.6),pb=b.war*b.mult*(1-.25*w.sup)*(.7+R()*.6);const [W,L]=pa>=pb?[a,b]:[b,a];
+ const take=Math.round(L.pop*.22);L.pop=Math.max(20,L.pop-take);W.pop+=Math.round(take*.7);W.war=Math.round(W.pop*.14);L.war=Math.round(L.pop*.12);
+ let t=`⚔️ <b>${esc(W.name)}</b>, ${esc(L.name)} karşısında savaşı kazandı.`;
+ if(w.sup&&((w.sup>0)===(W===a))){W.rel=clamp(W.rel+15,-100,100);const g=4+S.era*2;rs('hazine',g);t+=` Desteklediğin taraf kazandı: <b>+${g} hazine</b> ganimet payı.`;}
+ if(L.status==='muttefik'&&!w.sup)L.rel=clamp(L.rel-15,-100,100);
+ log(`${W.name}, ${L.name} karşısında savaşı kazandı.`);return t;}
+function EV_komsuSavas(w){const a=nbById(w.a),b=nbById(w.b);if(!a||!b||!S.nbw.includes(w))return null;const g=3+S.era;
+ const sup=(x,s)=>({t:`${esc(x.name)} tarafını tut`,sub:`−${g} hazine · ilişki +20, diğeri −15`,dis:S.res.hazine<g,why:'Hazine yetersiz',f:()=>{rs('hazine',-g);w.sup+=s;x.rel=clamp(x.rel+20,-100,100);const y=x===a?b:a;y.rel=clamp(y.rel-15,-100,100);return {text:`Silah ve erzak yüklü arabalar ${esc(x.name)} için yola çıktı.`};}});
+ return {icon:'⚔️',art:'war',title:`${yr()} · Komşular savaşta`,text:`<b>${esc(a.name)}</b> (güç ${nbPower(a)}) ile <b>${esc(b.name)}</b> (güç ${nbPower(b)}) birbirine girdi. İkisi de yıpranacak.<br>Bir tarafı destekleyebilir, arabulucu olabilir ya da savaşın sonunu bekleyip zayıf düşeni vurabilirsin.`,choices:[
+  sup(a,1),sup(b,-1),
+  {t:'Arabulucu ol',sub:'Karizma · başarırsan itibar +8',pct:clamp(30+eff('karizma')*4,10,90),f:()=>{w.med=1;if(chance(clamp(30+eff('karizma')*4,10,90))){endNbWar(w,true);rs('itibar',8);S.dip.med++;return {text:'İki taraf senin çadırında barıştı. Adın bilge diye anılıyor.'};}return {text:'İki taraf da seni dinlemedi.'};}},
+  {t:'Tarafsız kal, izle',sub:'Yıpranan taraf sonra kolay lokma olabilir',f:()=>({text:'Kapılarını kapattın, gözcülerini sınıra diktin.'})}]};}
+
+/* ---- kervanlar ---- */
+function kvTargets(){const W=worldInit();return S.nb.filter(n=>n.status!=='sana'&&n.rel>-20&&n.reg&&RG[n.reg]&&!S.kv.some(k=>k.id===n.id)).sort((a,b)=>rDist(W.home,a.reg)-rDist(W.home,b.reg));}
+function kvScene(){dvInit();const c=kvCost();const T=kvTargets().slice(0,6);const W=worldInit();
+ if(S.kv.length>=kvMax())return {icon:'🐫',art:'river',title:'Kervanlar',text:`Yolda zaten ${S.kv.length} kervanın var (en fazla ${kvMax()}). ${S.tech.ticaret?'':'Ticaret buluşu bir kervan daha açar.'}`,choices:[{t:'Tamam',f:()=>null}]};
+ if(!T.length)return {icon:'🐫',art:'river',title:'Kervanlar',text:'Kervan gönderebileceğin dost bir ülke yok. Önce keşfet ya da ilişkileri düzelt.',choices:[{t:'Tamam',f:()=>null}]};
+ return {icon:'🐫',art:'river',title:'Kervan çıkar',text:`Kervan nereye gitsin? Uzak yerler daha kârlı, ama yol uzun ve tehlikeli. Ticaret anlaşması olan yerlerde kâr +%30.<br>Maliyet: <b>${c.h} hazine, ${c.f} yiyecek</b>`,choices:T.map(n=>{const d=rDist(W.home,n.reg),yrs=clamp(1+Math.floor(d/120),1,4);return {t:`${esc(n.name)}`,sub:`${yrs} yıl · ${RG[n.reg].n}${n.trade?' · ticaret var':''}`,dis:S.res.hazine<c.h||S.res.food<c.f,why:'Yetersiz',f:()=>({go:()=>kvGuard(n,yrs,d)})};}).concat([{t:'Vazgeç',f:()=>null}])};}
+function kvGuard(n,yrs,d){const c=kvCost();const sv=S.vil.jobs.savasci||0;const opt=[[0,'Muhafızsız','haydut riski yüksek'],[Math.min(sv,5),'Az muhafız','5 savaşçı yolda'],[Math.min(sv,12),'Güçlü muhafız','12 savaşçı yolda']];
+ return {icon:'🛡️',art:'river',title:`Kervan: ${n.name}`,text:'Kervanı kimler korusun? Muhafızlar kervan dönene kadar köyde çalışmaz.',choices:opt.filter((o,i)=>i===0||o[0]>0).map(([g,t,s])=>({t,sub:`${s} · haydut riski %${kvRisk(g,yrs)}`,f:()=>{rs('hazine',-c.h);rs('food',-c.f);S.vil.jobs.savasci=Math.max(0,(S.vil.jobs.savasci||0)-g);S.kv.push({id:n.id,name:n.name,reg:n.reg,y0:S.year,ret:S.year+yrs,g,d:Math.round(d),good:kGood()});S.dip.kv++;return {text:`${S.era<3?'Sırtında yük taşıyan adamlar':S.era>=10?'Tırlar ve konteynerler':S.era>=9?'Trenler ve vagonlar':'Develer, katırlar ve arabalar'} yola çıktı. ${yrs} yıl sonra ${esc(n.name)} dönüşü bekleniyor.`};}})).concat([{t:'Vazgeç',f:()=>null}])};}
+function kvRisk(g,yrs){return clamp(Math.round(10+yrs*6-g*2.2),3,60);}
+function kvYear(L){dvInit();const done=S.kv.filter(k=>k.ret<=S.year);S.kv=S.kv.filter(k=>k.ret>S.year);
+ done.forEach(k=>{const n=nbById(k.id);S.vil.jobs.savasci=(S.vil.jobs.savasci||0)+k.g;const yrs=k.ret-k.y0;
+  if(chance(kvRisk(k.g,yrs))){if(chance(50)){L.push(`🐫 <b class="bad">${esc(k.name)} kervanı haydutlara yakalandı;</b> mallar yağmalandı.`);if(k.g)S.vil.jobs.savasci=Math.max(0,S.vil.jobs.savasci-Math.ceil(k.g/3));return;}L.push(`🐫 ${esc(k.name)} kervanı haydutlarla çarpıştı, malların yarısını kurtardı.`);k.half=1;}
+  let h=Math.round((7+S.era*3)*(1+k.d/250)*(n&&n.trade?1.3:1)*(k.half?.5:1)*(1+.1*(S.flags.kvusta||0)));rs('hazine',h);let t=`🐫 <b>${esc(k.name)} kervanı döndü:</b> ${k.good} getirdi, <b>+${h} hazine</b>`;
+  if(chance(35)){const b=3+S.era;rs('bilgi',b);t+=`, yeni fikirler (+${b} bilgi)`;}
+  if(n){n.rel=clamp(n.rel+5,-100,100);if(!n.trade&&n.rel>=10&&chance(40)){n.trade=true;t+=`. ${esc(n.name)} ile kalıcı ticaret başladı`;}}
+  if(chance(8)){S.flags.kvusta=Math.min(5,(S.flags.kvusta||0)+1);t+='. Kervanbaşın usta oldu (kervan kârı kalıcı +%10)';}
+  L.push(t+'.');});}
+
+/* ---- yıllık diplomasi ---- */
+function diploYear(L){dvInit();kvYear(L);
+ // süren savaşlar
+ S.nbw.slice().forEach(w=>{const a=nbById(w.a),b=nbById(w.b);if(!a||!b||!freeNb(a)&&a.status!=='harac'||!freeNb(b)&&b.status!=='harac'){S.nbw=S.nbw.filter(x=>x!==w);return;}[a,b].forEach(x=>{x.pop=Math.round(x.pop*(.94+R()*.03));x.war=Math.round(x.pop*.13);});if(S.year>=w.end){const t=endNbWar(w,false);if(t&&S.lead)L.push(t);}});
+ // yeni savaşlar
+ const fr=S.nb.filter(n=>freeNb(n)&&!atWar(n)&&n.reg);if(fr.length>=2&&S.nbw.length<2&&chance(S.era>=3?9:5)){const a=pick(fr);const b=fr.filter(x=>x!==a).sort((x,y)=>rDist(a.reg,x.reg)-rDist(a.reg,y.reg))[0];if(b){startNbWar(a,b);if(S.lead)L.push(`⚔️ <b>${esc(a.name)}</b> ile <b>${esc(b.name)}</b> savaşa tutuştu.`);}}
+ // diplomatik olaylar
+ if(S.lead&&!S.fast&&chance(9)){const f=pick([EV_sinir,EV_multeci,EV_mHelp,EV_evTeklif,EV_tuccarLonca]);scene(()=>f());}
+ if(S.dip.spy>=8)S.flags.casusbasi=1;if(S.dip.kv>=10)S.flags.kervanbasi=1;}
+{const _ry7=realmYear;realmYear=function(L){_ry7(L);try{diploYear(L);}catch(e){console.error(e);}};}
+
+function EV_sinir(){const n=pick(S.nb.filter(x=>freeNb(x)));if(!n)return null;const my=myPower(),th=nbPower(n);return {icon:'🪧',art:'council',title:`${yr()} · Sınır anlaşmazlığı`,text:`${esc(n.name)} sınırdaki otlakların ve pınarın kendilerine ait olduğunu söylüyor. Çobanlar arasında kavga çıktı.`,choices:[
+ {t:'Otlakları bırak',sub:'İlişki +15 · huzur −3',f:()=>{n.rel=clamp(n.rel+15,-100,100);S.vil.huzur=clamp(S.vil.huzur-3,0,100);return {text:'Otlakları onlara bıraktın. Komşu memnun; senin çobanların söyleniyor.'};}},
+ {t:'Pazarlık et: ortak kullanım',sub:'Karizma',pct:clamp(35+eff('karizma')*4,10,90),f:()=>{if(chance(clamp(35+eff('karizma')*4,10,90))){n.rel=clamp(n.rel+8,-100,100);rs('itibar',3);return {text:'Pınar iki halka da yetti. Taş bir sınır işareti dikildi.'};}n.rel=clamp(n.rel-10,-100,100);return {text:'Pazarlık bozuldu. Kırgınlık kaldı.'};}},
+ {t:'Güç göster',sub:`Senin gücün ${my}, onlarınki ${th}`,pct:winPct(my,th),f:()=>{if(chance(winPct(my,th))){rs('itibar',5);n.rel=clamp(n.rel-10,-100,100);return {text:'Savaşçıların sınıra dizildi. Onlar geri çekildi.'};}n.rel=clamp(n.rel-25,-100,100);return {text:'Geri adım atmadılar. Gerginlik tırmandı.',next:()=>EV_baskin(n)};}}]};}
+function EV_multeci(){const w=(S.nbw||[])[0];const n=w?nbById(pick([w.a,w.b])):pick(S.nb.filter(x=>freeNb(x)));if(!n)return null;const k=ri(6,14)+S.era;return {icon:'🧳',art:'village',title:`${yr()} · Kapıda göçmenler`,text:`${esc(n.name)} topraklarından ${w?'savaştan':'kıtlıktan'} kaçan ${k} kişi kapında. Çocuklar aç, yaşlılar yorgun.`,choices:[
+ {t:'Kabul et',sub:`Nüfus +${k} · −${k*2} yiyecek · huzur −2`,f:()=>{S.vil.pop+=k;rs('food',-k*2);S.vil.huzur=clamp(S.vil.huzur-2,0,100);rs('itibar',3);n.rel=clamp(n.rel+5,-100,100);return {text:'Yeni eller, yeni ağızlar. Zamanla senin halkından olacaklar.'};}},
+ {t:'Yalnızca ustaları al',sub:`Nüfus +${Math.ceil(k/3)} · bilgi +3`,f:()=>{S.vil.pop+=Math.ceil(k/3);rs('bilgi',3);return {text:'Demirciler, çömlekçiler ve bir yazıcı aldın. Gerisi yoluna devam etti.'};}},
+ {t:'Geri çevir',f:()=>{rs('itibar',-2);return {text:'Kapılar kapandı. Göçmenler başka bir yurda yürüdü.'};}}]};}
+function EV_mHelp(){const n=pick(S.nb.filter(x=>x.status==='muttefik'));if(!n)return null;const l=Math.ceil((S.vil.jobs.savasci||0)*.15);return {icon:'📯',art:'war',title:`${yr()} · Müttefik yardım istiyor`,text:`Müttefikin ${esc(n.name)} akıncılara karşı yardım istiyor. Elçisi “Kardeşlik sözü verilmişti” diyor.`,choices:[
+ {t:'Asker gönder',sub:`${l} savaşçı · bazıları dönmeyebilir · ilişki +25`,pct:70,f:()=>{if(chance(70)){n.rel=clamp(n.rel+25,-100,100);rs('itibar',5);rs('hazine',2+S.era);return {text:'Akıncılar dağıtıldı. Askerlerin ganimetle döndü.'};}S.vil.jobs.savasci=Math.max(0,(S.vil.jobs.savasci||0)-Math.ceil(l/2));S.vil.pop=Math.max(5,S.vil.pop-Math.ceil(l/2));n.rel=clamp(n.rel+15,-100,100);return {text:'Zafer kazanıldı ama kayıplar ağır oldu.'};}},
+ {t:'Erzak gönder',sub:`−${12+S.era*3} yiyecek · ilişki +10`,dis:S.res.food<12+S.era*3,why:'Yiyecek yetersiz',f:()=>{rs('food',-(12+S.era*3));n.rel=clamp(n.rel+10,-100,100);return {text:'Asker değil ama ekmek gönderdin. İdare ettiler.'};}},
+ {t:'Reddet',sub:'İttifak bozulabilir',f:()=>{n.rel=clamp(n.rel-30,-100,100);if(n.rel<30){n.status='bagimsiz';log(`${n.name} ittifakı bozdu.`);return {text:`<b class="bad">${esc(n.name)} ittifakı bozdu.</b>`};}return {text:'Elçi soğuk bir yüzle döndü.'};}}]};}
+function EV_evTeklif(){const n=pick(S.nb.filter(x=>freeNb(x)&&x.rel>-10));const ms=marriables();if(!n||!ms.length)return null;const m=pick(ms);return {icon:'💍',art:'council',title:`${yr()} · Evlilik teklifi`,text:`${esc(n.name)} hükümdar ailesi, ${relOf(m)} ${esc(m.name)} (${m.age}) için kendi soylarından bir eş öneriyor. Çeyiz ve armağanlarla.`,choices:[
+ {t:'Kabul et',sub:'İlişki +30 · hazine +'+(3+S.era),f:()=>{const w=marryInto(m,n.name);n.rel=clamp(n.rel+30,-100,100);rs('hazine',3+S.era);log(`${m.name}, ${w.name} ile evlendi (${n.name}).`);return {text:`Düğün yedi gün sürdü. ${esc(w.name)} artık ocağından.`};}},
+ {t:'Kibarca reddet',sub:'İlişki −5',f:()=>{n.rel=clamp(n.rel-5,-100,100);return {text:'Elçiye armağanlar verip uğurladın.'};}}]};}
+function EV_tuccarLonca(){const tr=S.nb.filter(n=>n.trade).length;const c=4+S.era*2;return {icon:'⚖️',art:'village',title:`${yr()} · Tüccar loncası`,text:`Uzak diyarlardan gelen tüccarlar bir han ve pazar kurmak istiyor. ${tr?`Ticaret yaptığın ${tr} ülkeden mallar buradan geçecek.`:'Henüz ticaret ortağın az; ama yol açılır.'}`,choices:[
+ {t:'Han yaptır',sub:`−${c} hazine · her ticaret ortağıyla ilişki +5 · yeni kervan imkânı`,dis:S.res.hazine<c,why:'Hazine yetersiz',f:()=>{rs('hazine',-c);S.nb.forEach(n=>{if(n.trade)n.rel=clamp(n.rel+5,-100,100);});S.flags.kvusta=Math.min(5,(S.flags.kvusta||0)+1);return {text:(S.era<6?'Han':'Kervansaray')+' yükseldi. Kervan kârların kalıcı olarak arttı.'};}},
+ {t:'Vergi al, izin ver',sub:`+${2+S.era} hazine`,f:()=>{rs('hazine',2+S.era);return {text:'Tüccarlar vergiyi ödeyip tezgâhlarını kurdu.'};}},
+ {t:'Yabancıları istemiyorum',f:()=>({text:'Tüccarlar başka bir şehre yöneldi.'})}]};}
+
+/* ---- Dünya sekmesinde diplomasi kartı ---- */
+function diploCard(){if(!S||!S.lead)return '';dvInit();const W=worldInit();
+ let h=`<div class="card diplo"><h3>🕊️ Diplomasi ve ticaret</h3>`;
+ h+=`<div class="vstats" style="margin:4px 0 8px"><div><b>${S.nb.filter(n=>n.status==='muttefik').length}</b>Müttefik</div><div><b>${S.nb.filter(n=>pactOn(n)).length}</b>Antlaşma</div><div><b>${S.nb.filter(n=>n.trade).length}</b>Ticaret</div><div><b>${S.kv.length}/${kvMax()}</b>Kervan</div></div>`;
+ if(S.nbw.length)h+=S.nbw.map(w=>{const a=nbById(w.a),b=nbById(w.b);return a&&b?`<div class="urow"><span class="pi">⚔️</span><span class="px"><b>${esc(a.name)} × ${esc(b.name)}</b><small>Savaş sürüyor · ${Math.max(1,w.end-S.year)} yıl daha${w.sup?` · sen ${esc((w.sup>0?a:b).name)} tarafındasın`:''}</small></span></div>`:'';}).join('');
+ h+=S.kv.map(k=>{const t=k.ret-k.y0,p=clamp((S.year-k.y0)/t,0,1);return `<div class="urow"><span class="pi">🐫</span><span class="px"><b>Kervan → ${esc(k.name)}</b><small>${k.good} · ${k.g?k.g+' muhafız':'muhafızsız'} · dönüş ${yr(k.ret)}</small><span class="kvbar"><i style="width:${Math.round(p*100)}%"></i></span></span></div>`;}).join('');
+ h+=`<button class="mb buy wide" id="kvgo" ${S.kv.length>=kvMax()?'disabled':''}>🐫 Kervan çıkar (${kvCost().h} hazine, ${kvCost().f} yiyecek)</button>`;
+ h+=`<div class="legend" style="margin-top:8px">Bir ülkeye dokunarak casus gönderebilir, saldırmazlık antlaşması imzalayabilir, haraççını azat edip müttefik yapabilir ya da savaşan komşular arasında arabuluculuk yapabilirsin. İlişkisi 60’ı geçen müttefikler saldırılarına da katılır.${S.flags.kvusta?` Kervan ustalığı: +%${S.flags.kvusta*10}.`:''}</div></div>`;
+ return h;}
+{const _th7=tabHtml;tabHtml=function(){let h=_th7.apply(this,arguments);if(tab==='harita'&&S&&!S.over){const k='<div class="card"><h3>Bilinen ülkeler</h3>';h=h.includes(k)?h.replace(k,diploCard()+k):h+diploCard();}return h;};}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#kvgo');if(b&&!b.disabled&&!cur&&S){scene(kvScene);pump();}},true);
+
+/* ---- haritada savaşlar ve kervanlar ---- */
+{const _ws=worldSvg;worldSvg=function(){let s=_ws.apply(this,arguments);try{dvInit();const W=worldInit(),H=RG[W.home];let o='';
+ S.nbw.forEach(w=>{const a=nbById(w.a),b=nbById(w.b);if(!a||!b||!RG[a.reg]||!RG[b.reg])return;const A=RG[a.reg],B=RG[b.reg];const mx=(A.x+B.x)/2,my=(A.y+B.y)/2;o+=`<path d="M${A.x} ${A.y}L${B.x} ${B.y}" stroke="#e0402a" stroke-width="2.2" stroke-dasharray="3 3" opacity=".9" pointer-events="none"/><text x="${mx}" y="${my+5}" font-size="14" text-anchor="middle" pointer-events="none">⚔️</text>`;});
+ S.kv.forEach(k=>{const r=RG[k.reg];if(!r)return;const t=k.ret-k.y0,p=clamp((S.year-k.y0+.5)/t,.1,.9);const x=H.x+(r.x-H.x)*p,y=H.y+(r.y-H.y)*p;o+=`<path d="M${H.x} ${H.y}L${r.x} ${r.y}" stroke="#ffe08a" stroke-width="1" opacity=".5" pointer-events="none"/><text x="${x}" y="${y+5}" font-size="13" text-anchor="middle" pointer-events="none">🐫</text>`;});
+ S.nb.forEach(n=>{if(pactOn(n)&&RG[n.reg]){const r=RG[n.reg];o+=`<text x="${r.x-13}" y="${r.y-7}" font-size="10" pointer-events="none">🕊️</text>`;}});
+ s=s.replace(/<\/svg>$/,o+'</svg>');}catch(e){console.error(e);}return s;};}
+
+ACH.push(['casus','Gölgelerin efendisi','8 casusluk görevi yürüt',()=>!!S.flags.casusbasi],['kervan','Kervanbaşı','10 kervan çıkar',()=>!!S.flags.kervanbasi],['barisci','Barışçı','İki komşuyu barıştır',()=>(S.dip&&S.dip.med)>=1],['antlasma3','Antlaşmalar ağı','Aynı anda 3 saldırmazlık antlaşması',()=>S.nb&&S.nb.filter(n=>pactOn(n)).length>=3]);
 
 render();
 </script>
