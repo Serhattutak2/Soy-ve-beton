@@ -397,6 +397,10 @@ def durum():
     if not a: print("Uygulama App Store Connect'te yok."); return
     st, r = api("GET", f"/v1/apps/{a['id']}/appStoreVersions?limit=5")
     for v in r.get("data", []): print("Sürüm", v["attributes"]["versionString"], v["attributes"]["appStoreState"])
+    iid, ist = iap_id(a["id"]); print("Satın alma ürünü:", ist)
+    if iid:
+        st, r = api("GET", f"/v2/inAppPurchases/{iid}/appStoreReviewScreenshot")
+        print("  inceleme görüntüsü:", json.dumps(((r.get("data") or {}).get("attributes") or {}).get("assetDeliveryState")))
     st, r = api("GET", f"/v1/builds?filter[app]={a['id']}&sort=-uploadedDate&limit=5")
     for b in r.get("data", []): print("Build", b["attributes"].get("version"), b["attributes"].get("processingState"), "şifreleme:", b["attributes"].get("usesNonExemptEncryption"))
     st, r = api("GET", f"/v1/apps/{a['id']}/appStoreVersions?limit=1")
