@@ -594,6 +594,15 @@ def iptal():
             st2, r2 = api("PATCH", f"/v1/reviewSubmissions/{s_['id']}", {"data": {"type": "reviewSubmissions", "id": s_["id"], "attributes": {"canceled": True}}})
             step(f"Gönderim geri çekildi ({s_['attributes'].get('state')})", st2 == 200, r2)
 
+def teslim():
+    """Hazır taslak gönderimi (sürüm + ürün) Apple incelemesine yollar"""
+    app_id = need_app()
+    st, r = api("GET", f"/v1/reviewSubmissions?filter[app]={app_id}&filter[state]=READY_FOR_REVIEW&limit=5")
+    for s_ in r.get("data", []):
+        st2, r2 = api("PATCH", f"/v1/reviewSubmissions/{s_['id']}", {"data": {"type": "reviewSubmissions", "id": s_["id"], "attributes": {"submitted": True}}})
+        step("Taslak gönderim incelemeye yollandı", st2 == 200, r2)
+        if st2 == 200: print("APPLE İNCELEMESİNE GÖNDERİLDİ ✓  Durum:", r2["data"]["attributes"].get("state"))
+
 def kesif():
     a = need_app(); aid = a if isinstance(a, str) else a["id"]
     for path in [f"/v1/apps/{aid}/appInfos", f"/v1/apps/{aid}/appDataUsages", f"/v1/apps/{aid}/dataUsages",
@@ -614,4 +623,4 @@ if __name__ == "__main__":
         print("      ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 ve IOS_TEAM_ID ekle (Miras FC'deki değerlerin aynısı).")
         sys.exit(1)
     cmd = sys.argv[1] if len(sys.argv) > 1 else "durum"
-    {"hazirlik": hazirlik, "bilgiler": bilgiler, "gonder": gonder, "durum": durum, "kesif": kesif, "ekle": ekle, "urun": urun, "gamecenter": gamecenter, "iptal": iptal}[cmd]()
+    {"hazirlik": hazirlik, "bilgiler": bilgiler, "gonder": gonder, "durum": durum, "kesif": kesif, "ekle": ekle, "urun": urun, "gamecenter": gamecenter, "iptal": iptal, "teslim": teslim}[cmd]()
