@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Canlı Tahmin Asistanı",
   "version": "2.1.0",
-  "description": "Flashscore ve SofaScore maç sayfalarındaki canlı verileri ve oranları okuyup olasılık, adil oran ve değer hesabı gösterir. Sunucu yok, ek istek yok.",
+  "description": "Flashscore ve SofaScore canlı verisinden olasılık, adil oran ve değer hesabı gösterir.",
   "permissions": [
     "storage"
   ],
