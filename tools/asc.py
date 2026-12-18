@@ -89,21 +89,30 @@ def davet():
     a = find_app()
     if not a: print("Uygulama kaydı yok"); return
     app_id = a["id"]
-    st, r = api("GET", f"/v1/builds?filter[app]={app_id}&sort=-uploadedDate&limit=3&include=buildBetaDetail")
-    for b in r.get("data", []):
-        at = b["attributes"]; print("  build", at.get("version"), "işlenme:", at.get("processingState"), "| şifreleme beyanı:", at.get("usesNonExemptEncryption"), "| süresi doldu:", at.get("expired"))
-    for inc in r.get("included", []):
-        if inc["type"] == "buildBetaDetails": print("  test durumu (iç):", inc["attributes"].get("internalBuildState"))
+    st, r = api("GET", f"/v1/builds?filter[app]={app_id}&sort=-uploadedDate&limit=5")
+    if st != 200: print("build listesi okunamadı ->", err(r))
+    builds = r.get("data", [])
+    if not builds: print("  HİÇ BUILD YOK (Apple yüklemeyi henüz göstermiyor ya da reddetti — e-postanı kontrol et)")
     st, r = api("GET", f"/v1/apps/{app_id}/betaGroups?limit=20")
-    for g in r.get("data", []):
-        print("  grup:", g["attributes"]["name"], "| iç:", g["attributes"].get("isInternalGroup"), "| tüm buildler:", g["attributes"].get("hasAccessToAllBuilds"))
-        st2, r2 = api("GET", f"/v1/betaGroups/{g['id']}/betaTesters?limit=50")
-        for t in r2.get("data", []):
-            mail = t["attributes"].get("email", "")
-            print("    testçi:", mask(mail), "| davet durumu:", t["attributes"].get("state"))
-            st3, r3 = api("POST", "/v1/betaTesterInvitations", {"data": {"type": "betaTesterInvitations",
-                "relationships": {"app": {"data": {"type": "apps", "id": app_id}}, "betaTester": {"data": {"type": "betaTesters", "id": t["id"]}}}}})
-            print("    davet e-postası:", "GÖNDERİLDİ" if st3 in (200, 201) else "gönderilemedi -> " + err(r3))
+    grp = next((g for g in r.get("data", []) if g["attributes"].get("isInternalGroup")), None)
+    for b in builds:
+        at = b["attributes"]
+        print("  build", at.get("version"), "| işlenme:", at.get("processingState"), "| şifreleme beyanı:", at.get("usesNonExemptEncryption"), "| süresi doldu:", at.get("expired"))
+        if at.get("processingState") == "VALID" and at.get("usesNonExemptEncryption") is None:
+            st2, r2 = api("PATCH", f"/v1/builds/{b['id']}", {"data": {"type": "builds", "id": b["id"], "attributes": {"usesNonExemptEncryption": False}}})
+            print("    şifreleme beyanı (yok) ->", "kaydedildi" if st2 == 200 else err(r2))
+        st2, r2 = api("GET", f"/v1/builds/{b['id']}/buildBetaDetail")
+        if st2 == 200: print("    iç test durumu:", r2["data"]["attributes"].get("internalBuildState"))
+        if grp and at.get("processingState") == "VALID":
+            st3, r3 = api("POST", f"/v1/betaGroups/{grp['id']}/relationships/builds", {"data": [{"type": "builds", "id": b["id"]}]})
+            print("    gruba eklendi:", "evet" if st3 in (200, 204) else err(r3))
+    if not grp: print("  iç grup yok"); return
+    st2, r2 = api("GET", f"/v1/betaGroups/{grp['id']}/betaTesters?limit=50")
+    for t in r2.get("data", []):
+        print("  testçi:", mask(t["attributes"].get("email", "")), "| durum:", t["attributes"].get("state"))
+        st3, r3 = api("POST", "/v1/betaTesterInvitations", {"data": {"type": "betaTesterInvitations",
+            "relationships": {"app": {"data": {"type": "apps", "id": app_id}}, "betaTester": {"data": {"type": "betaTesters", "id": t["id"]}}}}})
+        print("    davet e-postası:", "GÖNDERİLDİ" if st3 in (200, 201) else "gönderilemedi -> " + err(r3))
 
 if __name__ == "__main__":
     {"hazirlik": hazirlik, "tfgrup": tfgrup, "durum": durum, "davet": davet}[sys.argv[1]]()

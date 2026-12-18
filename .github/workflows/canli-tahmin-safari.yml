@@ -10,7 +10,29 @@ on:
 permissions:
   contents: write
 jobs:
+  davet:
+    # Hızlı App Store Connect işlemleri (derleme/yükleme yok): commit mesajında [davet]
+    if: contains(github.event.head_commit.message, '[davet]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      KID: ${{ secrets.ASC_KEY_ID }}
+      ISS: ${{ secrets.ASC_ISSUER_ID }}
+      P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Davet ve durum
+        run: |
+          pip install --quiet pyjwt cryptography
+          { echo "Canlı Tahmin davet/durum — $(date -u)"; python3 tools/asc.py tfgrup; python3 tools/asc.py davet; } > log.txt 2>&1 || true
+          ISSc=$(printf '%s' "$ISS" | LC_ALL=C tr -cd 'A-Za-z0-9-'); KIDc=$(printf '%s' "$KID" | LC_ALL=C tr -cd 'A-Za-z0-9')
+          [ -n "$ISSc" ] && sed -i "s/$ISSc/[ISSUER]/g" log.txt; [ -n "$KIDc" ] && sed -i "s/$KIDc/[KEYID]/g" log.txt; sed -i '/PRIVATE KEY/d' log.txt
+          cat log.txt; cp log.txt canli-tahmin-davet.txt
+          gh release upload ci-logs canli-tahmin-davet.txt --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
   build:
+    if: "!contains(github.event.head_commit.message, '[davet]')"
     runs-on: macos-26
     timeout-minutes: 45
     env:
@@ -54,11 +76,6 @@ jobs:
         run: |
           pip3 install --quiet --break-system-packages pyjwt cryptography 2>/dev/null || pip3 install --quiet pyjwt cryptography
           python3 tools/asc.py hazirlik 2>&1 | tee -a $RUNNER_TEMP/log.txt
-      - name: TestFlight daveti (yükleme yok)
-        if: env.HAS_KEYS == 'true' && contains(github.event.head_commit.message, '[davet]')
-        run: |
-          python3 tools/asc.py tfgrup 2>&1 | tee -a $RUNNER_TEMP/log.txt || true
-          python3 tools/asc.py davet 2>&1 | tee -a $RUNNER_TEMP/log.txt || true
       - name: TestFlight'a yükle
         if: env.HAS_KEYS == 'true' && env.DO_TF == 'true'
         env:
