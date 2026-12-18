@@ -54,6 +54,11 @@ jobs:
         run: |
           pip3 install --quiet --break-system-packages pyjwt cryptography 2>/dev/null || pip3 install --quiet pyjwt cryptography
           python3 tools/asc.py hazirlik 2>&1 | tee -a $RUNNER_TEMP/log.txt
+      - name: TestFlight daveti (yükleme yok)
+        if: env.HAS_KEYS == 'true' && contains(github.event.head_commit.message, '[davet]')
+        run: |
+          python3 tools/asc.py tfgrup 2>&1 | tee -a $RUNNER_TEMP/log.txt || true
+          python3 tools/asc.py davet 2>&1 | tee -a $RUNNER_TEMP/log.txt || true
       - name: TestFlight'a yükle
         if: env.HAS_KEYS == 'true' && env.DO_TF == 'true'
         env:
