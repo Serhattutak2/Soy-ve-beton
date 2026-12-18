@@ -92,7 +92,11 @@ def davet():
     st, r = api("GET", f"/v1/builds?filter[app]={app_id}&sort=-uploadedDate&limit=5")
     if st != 200: print("build listesi okunamadı ->", err(r))
     builds = r.get("data", [])
-    if not builds: print("  HİÇ BUILD YOK (Apple yüklemeyi henüz göstermiyor ya da reddetti — e-postanı kontrol et)")
+    if not builds:
+        print("  HİÇ BUILD YOK (Apple yüklemeyi henüz göstermiyor ya da reddetti)")
+        for path in (f"/v1/apps/{app_id}/builds?limit=5", f"/v1/apps/{app_id}/preReleaseVersions?limit=5", f"/v1/buildUploads?filter[app]={app_id}&limit=5", f"/v1/apps/{app_id}/buildUploads?limit=5"):
+            st0, r0 = api("GET", path)
+            print("  sorgu", path.split("?")[0].replace(app_id, "APP"), "->", st0, json.dumps(r0)[:700] if st0 == 200 else err(r0)[:300])
     st, r = api("GET", f"/v1/apps/{app_id}/betaGroups?limit=20")
     grp = next((g for g in r.get("data", []) if g["attributes"].get("isInternalGroup")), None)
     for b in builds:
