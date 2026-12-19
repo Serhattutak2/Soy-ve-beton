@@ -1,7 +1,7 @@
 // SofaScore okuyucu: hook.js'in ilettiği (sayfanın kendi çektiği) JSON verilerini modele uygun hale getirir.
 (function () {
   'use strict';
-  if (!/sofascore\.com$/.test(location.hostname)) return;
+  const IS_SOFA = /sofascore\.com$/.test(location.hostname); // Flashscore'da yalnız oran ayrıştırıcı kullanılır
   const C = window.CTA;
   const cache = { ev: {}, evTs: {}, stats: {}, statsTs: {}, odds: {}, oddsTs: {}, feat: {}, featTs: {}, inc: {}, mom: {}, stand: {} };
 
@@ -21,7 +21,13 @@
     }
     if (/standings\/total/.test(url)) { const k = url.match(/tournament\/(\d+)\/season\/(\d+)/); cache.stand[k ? k[1] + '/' + k[2] : url] = j; }
   }
-  window.addEventListener('message', e => { if (e.source === window && e.data && e.data.__cta === 'sofa') ingest(e.data.url, e.data.data); });
+  // Flashscore sekmesi için oran vekili: eklenti arka planı buraya sorar, istek sitenin kendi isteği olarak gider
+  if (IS_SOFA && window.chrome && chrome.runtime && chrome.runtime.onMessage) chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+    if (!msg || msg.type !== 'sofaProxy' || typeof msg.path !== 'string' || !/^\/api\/v1\/[A-Za-z0-9/_\-]+$/.test(msg.path)) return;
+    fetch(msg.path, { headers: { Accept: 'application/json' } }).then(async r => sendResponse(r.ok ? { data: await r.json() } : { code: r.status })).catch(e => sendResponse({ code: 'net' }));
+    return true;
+  });
+  if (IS_SOFA) window.addEventListener('message', e => { if (e.source === window && e.data && e.data.__cta === 'sofa') ingest(e.data.url, e.data.data); });
 
   function currentId() { const m = location.hash.match(/id:(\d+)/) || location.href.match(/[#&?]id[:=](\d+)/); return m ? m[1] : null; }
   function ssrEvent(id) {
@@ -179,5 +185,6 @@
     if (o.flagged.length) res.notes.push(`Şüpheli oranlar (baremler birbiriyle tutarsız, muhtemelen donmuş): ${o.flagged.join(', ')} — bunlara "Değerli" denmez`);
     return res;
   }
-  window.CTA_SOFA = { read, build, cache, sportOf };
+  window.CTA_SOFA_ODDS = { parseOdds, sportOf };
+  if (IS_SOFA) window.CTA_SOFA = { read, build, cache, sportOf };
 })();
