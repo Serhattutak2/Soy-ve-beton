@@ -49,7 +49,7 @@
     const out = { odds: {}, pre: {}, liveLines: {}, flagged: [] };
     if (!j || !j.markets) return out;
     const age = Date.now() - ts;
-    const tag = { src: 'iddaa (SofaScore)', ts, age };
+    const tag = { src: 'SofaScore oranı', ts, age };
     const ladders = {};
     for (const m of j.markets) {
       if (!m.choices || m.choices.some(c => !dec(c))) continue;
@@ -70,6 +70,7 @@
       }
       if (sport === 'futbol') {
         if (name === 'full time' && m.choices.length === 3) { const p = C.devigN(m.choices.map(dec)); put('ms_0', m.choices[0], p[0]); put('ms_2', m.choices[1], p[1]); put('ms_1', m.choices[2], p[2]); }
+        else if (name === 'double chance' && m.choices.length === 3) { const p = C.devigN(m.choices.map(dec)); m.choices.forEach((c, i) => { const k = { '1X': 'dc_1X', 'X2': 'dc_X2', '12': 'dc_12' }[String(c.name).toUpperCase()]; if (k) put(k, c, p[i]); }); }
         else if (name === 'draw no bet' && m.choices.length === 2) { const p = C.devigN(m.choices.map(dec)); put('dnb_0', m.choices[0], p[0]); put('dnb_1', m.choices[1], p[1]); }
         else if (/both teams to score/.test(name) && m.choices.length === 2) { const p = C.devigN(m.choices.map(dec)); const yi = /yes|var/i.test(m.choices[0].name) ? 0 : 1; put('btts_Y', m.choices[yi], p[yi]); put('btts_N', m.choices[1 - yi], p[1 - yi]); }
       } else if (sport === 'voleybol') {
@@ -120,6 +121,11 @@
     ssrEvent(id);
     const ev = cache.ev[id];
     if (!ev) return { id, key: 'sofa/' + id, wait: 'Maç verisi bekleniyor… (sayfayı yenilersen gelir)' };
+    return build({ id, ev, statsJ: cache.stats[id], statsTs: cache.statsTs[id], oddsJ: cache.odds[id], oddsTs: cache.oddsTs[id], featJ: cache.feat[id], featTs: cache.featTs[id], incJ: cache.inc[id], momJ: cache.mom[id], live: true });
+  }
+  // in: {id, ev, statsJ, statsTs, oddsJ, oddsTs, featJ, featTs, incJ, momJ, live}
+  function build(inp) {
+    const { id, ev } = inp;
     const sport = sportOf(ev);
     const key = 'sofa/' + id;
     const crumbArr = [sport === 'futbol' ? 'Futbol' : sport === 'basketbol' ? 'Basketbol' : sport === 'voleybol' ? 'Voleybol' : '', ev.tournament && ev.tournament.category && ev.tournament.category.name, ev.tournament && ((ev.tournament.uniqueTournament && ev.tournament.uniqueTournament.name) || ev.tournament.name)].filter(Boolean);
@@ -128,10 +134,10 @@
     const st = ev.status || {}, type = st.type, desc = (st.description || '').toLowerCase();
     const hs = ev.homeScore || {}, as = ev.awayScore || {};
     const now = Date.now() / 1000;
-    const o = parseOdds(sport, cache.odds[id], cache.oddsTs[id] || 0);
+    const o = parseOdds(sport, inp.oddsJ, inp.oddsTs || 0);
     // öne çıkan (yan panel) oranları da ekle (tam liste yoksa)
-    if (cache.feat[id] && cache.feat[id].featured) {
-      const fo = parseOdds(sport, { markets: Object.values(cache.feat[id].featured).filter(Boolean) }, cache.featTs[id] || 0);
+    if (inp.featJ && inp.featJ.featured) {
+      const fo = parseOdds(sport, { markets: Object.values(inp.featJ.featured).filter(Boolean) }, inp.featTs || 0);
       for (const [k, v] of Object.entries(fo.odds)) if (!o.odds[k] || o.odds[k].ts < v.ts) o.odds[k] = v;
       if (!o.pre.p1x2 && fo.pre.p1x2) o.pre.p1x2 = fo.pre.p1x2;
     }
@@ -149,19 +155,19 @@
       let minute = period === '2H' ? 45 : 0;
       if ((period === '1H' || period === '2H') && cps) minute = (t.initial != null ? t.initial / 60 : minute) + Math.max(0, (now - cps) / 60);
       const stats = {};
-      const sj = cache.stats[id];
+      const sj = inp.statsJ;
       if (sj && sj.statistics) {
         const all = sj.statistics.find(x => x.period === 'ALL') || sj.statistics[0];
         for (const g of (all.groups || [])) for (const it of (g.statisticsItems || [])) { const k = SK[it.key]; if (k && !stats[k] && typeof it.homeValue === 'number') stats[k] = [it.homeValue, it.awayValue]; }
-        const sAge = Date.now() - (cache.statsTs[id] || 0);
+        const sAge = Date.now() - (inp.statsTs || 0);
         if (period !== 'FT' && sAge > 180000) res.notes.push(`İstatistikler ${Math.round(sAge / 60000)} dk önce güncellendi — "İstatistikler" sekmesine geç`);
       } else if (period !== 'NS') res.notes.push('İstatistikler henüz okunmadı — sayfada "İstatistikler" sekmesine bir kez tıkla');
       let evCards = null;
-      const inc = cache.inc[id];
+      const inc = inp.incJ;
       if (inc && inc.incidents) { evCards = { yellow: 0, redH: 0, redA: 0 }; for (const i of inc.incidents) if (i.incidentType === 'card') { if (/red/i.test(i.incidentClass || '')) { if (i.isHome) evCards.redH++; else evCards.redA++; } else evCards.yellow++; } }
       res.data = { period, minute, sh: hs.current || 0, sa: as.current || 0, home, away, stats, evCards, crumb, statusLabel: `${st.description || ''}${period === '1H' || period === '2H' ? ' ' + Math.floor(minute) + "'" : ''}` };
       if (ev.referee && ev.referee.games >= 5) res.referee = { avg: ((ev.referee.yellowCards || 0) + (ev.referee.redCards || 0) + (ev.referee.yellowRedCards || 0)) / ev.referee.games, games: ev.referee.games, name: ev.referee.name };
-      const mom = cache.mom[id];
+      const mom = inp.momJ;
       if (mom && mom.graphPoints && mom.graphPoints.length && (period === '1H' || period === '2H')) {
         const last = mom.graphPoints.filter(p => p.minute > minute - 10 && p.minute <= minute + 1);
         if (last.length >= 4 && Math.abs(mom.graphPoints[mom.graphPoints.length - 1].minute - minute) <= 4) res.pressure = last.reduce((s, p) => s + p.value, 0) / last.length / 100;
@@ -184,5 +190,5 @@
     if (o.flagged.length) res.notes.push(`Şüpheli oranlar (baremler birbiriyle tutarsız, muhtemelen donmuş): ${o.flagged.join(', ')} — bunlara "Değerli" denmez`);
     return res;
   }
-  window.CTA_SOFA = { read, cache };
+  window.CTA_SOFA = { read, build, cache, sportOf };
 })();

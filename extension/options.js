@@ -23,6 +23,17 @@ const FIELDS = {
     ['sound', 'Değerli tahmin çıkınca ses çal', 'bool'],
     ['badge', 'Simgede değerli tahmin sayısını göster', 'bool'],
     ['volleyball.priorSd', 'Voleybol: takımlar arası güç belirsizliği (0.24 önerilir)', 'num', 0.01]
+  ],
+  g4: [
+    ['reliable.minOdds', 'En düşük oran (altındakiler listelenmez)', 'num', 0.05],
+    ['reliable.maxOdds', 'En yüksek oran (riskli yüksek oranları ele)', 'num', 0.05],
+    ['reliable.minProb', 'En düşük olasılık (0.60 = %60)', 'num', 0.01],
+    ['reliable.maxFootball', 'Taranacak en fazla futbol maçı', 'num', 1],
+    ['reliable.maxBasket', 'Taranacak en fazla basketbol maçı', 'num', 1],
+    ['reliable.maxVolley', 'Taranacak en fazla voleybol maçı', 'num', 1],
+    ['reliable.delayMs', 'İstekler arası bekleme (ms) — düşürme, SofaScore engelleyebilir', 'num', 100],
+    ['reliable.top', 'Listede gösterilecek tahmin sayısı', 'num', 1],
+    ['reliable.skipNCAA', 'NCAA (ABD kolej) basketbolunu atla', 'bool']
   ]
 };
 const getK = (o, k) => k.split('.').reduce((x, p) => x && x[p], o);
@@ -58,6 +69,8 @@ function merged(s) {
   if (!Array.isArray(o.football.leagues)) o.football.leagues = d.football.leagues;
   o.basketball = { ...d.basketball, ...(s.basketball || {}) }; if (!Array.isArray(o.basketball.leagues)) o.basketball.leagues = d.basketball.leagues;
   o.volleyball = { ...d.volleyball, ...(s.volleyball || {}) };
+  o.reliable = { ...d.reliable, ...(s.reliable || {}) };
+  o.reliable.delayMs = Math.max(800, o.reliable.delayMs);
   return o;
 }
 function collect() {
@@ -67,7 +80,7 @@ function collect() {
   s.football.defaultLeague = { goals: n($('dg').value, 2.7), corners: n($('dc').value, 9.8), cards: n($('dk').value, 4.4) };
   s.basketball.leagues = [...document.querySelectorAll('#bl tbody tr')].map(tr => ({ match: tr.querySelector('.m').value.trim(), total: n(tr.querySelector('.t').value, 162), nba: tr.querySelector('.nb').checked })).filter(l => l.match);
   s.basketball.defaultTotal = n($('bd').value, 162);
-  s.modelWeight = Math.min(1, Math.max(0, s.modelWeight)); s.edgePct = Math.max(0, s.edgePct);
+  s.modelWeight = Math.min(1, Math.max(0, s.modelWeight)); s.reliable.delayMs = Math.max(800, s.reliable.delayMs); s.edgePct = Math.max(0, s.edgePct);
   return s;
 }
 function flash(t) { $('msg').textContent = t; setTimeout(() => $('msg').textContent = '', 2500); }

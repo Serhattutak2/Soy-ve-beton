@@ -18,6 +18,8 @@
     // davranış
     allowCornersCards: false, // korner/kart "bilgi modu" dışında oynanabilir olsun mu
     momentum: true, sound: false, badge: true, maxMarkets: 7,
+    // "Güvenilir maçlar" taraması
+    reliable: { minOdds: 1.40, maxOdds: 2.60, minProb: 0.60, maxFootball: 35, maxBasket: 10, maxVolley: 10, delayMs: 1300, skipNCAA: true, top: 15 },
     football: {
       defaultLeague: { goals: 2.7, corners: 9.8, cards: 4.4 },
       fouls: 24,
@@ -256,6 +258,7 @@
       case 'team': { const g = spec.team === 0 ? st.h : st.a; return spec.side === 'O' ? (g > spec.line ? 'won' : fin ? 'lost' : null) : (g > spec.line ? 'lost' : fin ? 'won' : null); }
       case 'btts': { const y = st.h > 0 && st.a > 0; return spec.v ? (y ? 'won' : fin ? 'lost' : null) : (y ? 'lost' : fin ? 'won' : null); }
       case 'ms': { if (!fin) return null; const r = st.h > st.a ? 0 : st.h < st.a ? 1 : 2; return r === spec.r ? 'won' : 'lost'; }
+      case 'dc': { if (!fin) return null; const r = st.h > st.a ? 0 : st.h < st.a ? 1 : 2; return spec.rs.includes(r) ? 'won' : 'lost'; }
       case 'dnb': { if (!fin) return null; if (st.h === st.a) return 'void'; const r = st.h > st.a ? 0 : 1; return r === spec.team ? 'won' : 'lost'; }
       case 'cor': if (st.corners == null) return null; return spec.side === 'O' ? (st.corners > spec.line ? 'won' : fin ? 'lost' : null) : (st.corners > spec.line ? 'lost' : fin ? 'won' : null);
       case 'card': if (st.cards == null) return null; return spec.side === 'O' ? (st.cards > spec.line ? 'won' : fin ? 'lost' : null) : (st.cards > spec.line ? 'lost' : fin ? 'won' : null);
@@ -364,6 +367,9 @@
     add('ms_0', `${H} kazanır`, 'Maç Sonucu', { t: 'ms', r: 0 }, gTxt);
     add('ms_2', 'Beraberlik', 'Maç Sonucu', { t: 'ms', r: 2 }, gTxt);
     add('ms_1', `${A} kazanır`, 'Maç Sonucu', { t: 'ms', r: 1 }, gTxt);
+    add('dc_1X', `Çifte şans 1X (${H} veya X)`, 'Maç Sonucu', { t: 'dc', rs: [0, 2] }, gTxt);
+    add('dc_X2', `Çifte şans X2 (${A} veya X)`, 'Maç Sonucu', { t: 'dc', rs: [1, 2] }, gTxt);
+    add('dc_12', 'Çifte şans 12 (beraberlik olmaz)', 'Maç Sonucu', { t: 'dc', rs: [0, 1] }, gTxt);
     add('dnb_0', `${H} beraberlikte iade`, 'Maç Sonucu', { t: 'dnb', team: 0 }, gTxt);
     add('dnb_1', `${A} beraberlikte iade`, 'Maç Sonucu', { t: 'dnb', team: 1 }, gTxt);
     // kombineler (birleşik olasılık simülasyondan)
@@ -584,7 +590,15 @@
     return null;
   }
 
+  // Güven puanı (0-100): son olasılık × veri kalitesi × model-site uyumu
+  function confidence(pFinal, pModel, pMkt, dataQ) {
+    const gap = pMkt != null ? Math.abs(pModel - pMkt) : 0.1;
+    const agree = clamp(1 - Math.max(0, gap - 0.05) * 1.5, 0.6, 1);
+    return Math.round(100 * clamp(pFinal, 0, 1) * clamp(dataQ, 0.5, 1) * agree);
+  }
+
   root.CTA = {
+    confidence,
     VERSION, DEFAULT_SETTINGS, analyzeFootball, analyzeBasketball, analyzeVolleyball, settle, settleFootball,
     valueCalc, marketProb, devig2, devigN, footballPriorFromOdds, totalFromOver, pSetFromMatch, leagueMatches, stakePct, fairOdds, minOdds, fitIsotonic, applyIsotonic, metrics, reliability,
     footballPrior, basketPrior, volleyPriorSet, setWinProb, qFromSet, simFootball, segments, exposure,
