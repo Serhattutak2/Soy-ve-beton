@@ -25,6 +25,9 @@ function draw() {
     const m = C.metrics(rows);
     const avgP = rows.reduce((s, r) => s + r[0], 0) / rows.length, hit = rows.reduce((s, r) => s + r[1], 0) / rows.length;
     let status = rows.length >= S.provenAfter ? '<span class="win">kalibre</span>' : `öğreniyor ${rows.length}/${S.provenAfter}`;
+    const L = rows.length < S.provenAfter && S.learn !== false ? C.learnShift(rows.map(r => [r[0], r[1]])) : null;
+    if (L && Math.abs(L.shift) >= 0.02) { const ex = C.applyShift(0.65, L.shift); status += ` • öğrenme: model %65 dediğinde artık %${Math.round(ex * 100)} kullanılıyor`; }
+    else if (rows.length < 20) status += ' • öğrenme 20 sonuçtan sonra başlar';
     if (m.nMkt >= 100 && m.llModel > m.llMarket) status = '<span class="lose">bilgi modu (piyasa daha iyi)</span>';
     const ll = m.nMkt ? `${m.llModel.toFixed(3)} / ${m.llMarket.toFixed(3)} (${m.nMkt})` : '—';
     return `<tr><td>${esc(cat)}</td><td>${rows.length}</td><td>%${Math.round(avgP * 100)}</td><td>%${Math.round(hit * 100)}</td><td>${m.brier.toFixed(3)}</td><td>${ll}</td><td>${status}</td></tr>`;

@@ -13,6 +13,7 @@
     flatStakePct: 0.5,      // kalibrasyon kanıtlanana kadar sabit stake
     provenAfter: 300,       // market başına bu kadar sonuçlanmış kayıttan sonra kalibrasyon devreye girer
     hideBelow: 1.25,
+    learn: true,            // sonuçlanan tahminlerden olasılık düzeltmesi öğren
     maxValueOdds: 3.50,     // bunun üstündeki oranlara (sürprizlere) 'Değerli' denmez — tahmin hatası çok büyür        // adil oranı bunun altındaki marketleri gizle
     // disiplin
     dailyLossPct: 3, lossStreak: 3, cooldownMin: 30,
@@ -20,7 +21,7 @@
     allowCornersCards: false, // korner/kart "bilgi modu" dışında oynanabilir olsun mu
     momentum: true, sound: false, badge: true, maxMarkets: 7,
     // "Güvenilir maçlar" taraması
-    reliable: { minOdds: 1.40, maxOdds: 2.60, minProb: 0.60, maxFootball: 35, maxBasket: 10, maxVolley: 10, delayMs: 1300, skipNCAA: true, top: 15 },
+    reliable: { fsMinOdds: 1.30, minOdds: 1.40, maxOdds: 2.60, minProb: 0.60, maxFootball: 35, maxBasket: 10, maxVolley: 10, delayMs: 1300, skipNCAA: true, top: 15 },
     football: {
       defaultLeague: { goals: 2.7, corners: 9.8, cards: 4.4 },
       fouls: 24,
@@ -233,7 +234,7 @@
     const outH = new Int16Array(n), outA = new Int16Array(n), outC = new Int16Array(n), outK = new Int16Array(n);
     for (let i = 0; i < n; i++) {
       let h = P.sh, a = P.sa, c = P.corners, k = P.cards;
-      const gcH = P.cH > 0 ? gammaSample(20, rng) / 20 : 0, gcA = P.cA > 0 ? gammaSample(20, rng) / 20 : 0;
+      const gcH = P.cH > 0 ? gammaSample(10, rng) / 10 : 0, gcA = P.cA > 0 ? gammaSample(10, rng) / 10 : 0; // korner temposu belirsizliği (simülasyonda 20 fazla iyimserdi)
       const gk = gammaSample(10, rng) / 10;
       for (const s of segs) {
         const d = h - a;
@@ -634,6 +635,18 @@
 
   // Güven puanı (0-100): son olasılık × veri kalitesi × model-site uyumu
   // Her yerde (maç kartı, tarama, Flashscore, SofaScore) aynı formül kullanılır.
+  // Erken öğrenme: sonuçlanan tahminlerden olasılık kayması (logit) — az veride küçük, çok veride tam düzeltme
+  function learnShift(rows, k) { // rows: [[p, y]]
+    k = k == null ? 40 : k;
+    const n = rows.length; if (n < 20) return null;
+    const pbar = rows.reduce((s, r) => s + r[0], 0) / n, hits = rows.reduce((s, r) => s + r[1], 0);
+    const target = (hits + k * pbar) / (n + k); // gözlem ile modelin büzülmüş birleşimi
+    let lo = -1.5, hi = 1.5;
+    for (let i = 0; i < 50; i++) { const d = (lo + hi) / 2; const m = rows.reduce((s, r) => s + sigmoid(logit(clamp(r[0], 0.01, 0.99)) + d), 0) / n; if (m < target) lo = d; else hi = d; }
+    const shift = clamp((lo + hi) / 2, -0.6, 0.6);
+    return { n, pbar, hit: hits / n, shift };
+  }
+  const applyShift = (p, sh) => sh ? sigmoid(logit(clamp(p, 0.005, 0.995)) + sh) : p;
   function confidence(pFinal, pModel, pMkt, dataQ) {
     const gap = pMkt != null ? Math.abs(pModel - pMkt) : 0;
     const agree = clamp(1 - Math.max(0, gap - 0.08) * 1.2, 0.75, 1);
@@ -643,7 +656,7 @@
   root.CTA = {
     confidence,
     VERSION, DEFAULT_SETTINGS, analyzeFootball, analyzeBasketball, analyzeVolleyball, settle, settleFootball,
-    valueCalc, marketProb, devig2, devigN, footballPriorFromOdds, totalFromOver, pSetFromMatch, leagueMatches, stakePct, fairOdds, minOdds, fitIsotonic, applyIsotonic, metrics, reliability,
+    learnShift, applyShift, valueCalc, marketProb, devig2, devigN, footballPriorFromOdds, totalFromOver, pSetFromMatch, leagueMatches, stakePct, fairOdds, minOdds, fitIsotonic, applyIsotonic, metrics, reliability,
     footballPrior, basketPrior, volleyPriorSet, setWinProb, qFromSet, simFootball, segments, exposure,
     mulberry32, randn, gammaSample, poissonSample, normCdf, logit, sigmoid, clamp, findLeague, GW
   };

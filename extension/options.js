@@ -26,6 +26,8 @@ const FIELDS = {
   ],
   g4: [
     ['maxValueOdds', '"Değerli" denebilecek en yüksek oran', 'num', 0.1],
+    ['reliable.fsMinOdds', 'Flashscore taraması: sitede beklenen en düşük oran', 'num', 0.05],
+    ['learn', 'Kendi sonuçlarından öğren (20 sonuçtan sonra olasılıkları düzeltir)', 'bool'],
     ['reliable.minOdds', 'En düşük oran (altındakiler listelenmez)', 'num', 0.05],
     ['reliable.maxOdds', 'En yüksek oran (riskli yüksek oranları ele)', 'num', 0.05],
     ['reliable.minProb', 'En düşük olasılık (0.60 = %60)', 'num', 0.01],
