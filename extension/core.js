@@ -21,7 +21,7 @@
     allowCornersCards: false, // korner/kart "bilgi modu" dışında oynanabilir olsun mu
     momentum: true, sound: false, badge: true, maxMarkets: 7,
     // "Güvenilir maçlar" taraması
-    reliable: { fsMinOdds: 1.30, minOdds: 1.40, maxOdds: 2.60, minProb: 0.60, maxFootball: 35, maxBasket: 10, maxVolley: 10, delayMs: 1300, skipNCAA: true, top: 15 },
+    reliable: { minGuven: 70, maxGuven: 100, fsMinOdds: 1.25, minOdds: 1.40, maxOdds: 2.60, minProb: 0.60, maxFootball: 0, maxBasket: 0, maxVolley: 0, delayMs: 1300, skipNCAA: true, top: 40 },
     football: {
       defaultLeague: { goals: 2.7, corners: 9.8, cards: 4.4 },
       fouls: 24,

@@ -26,14 +26,16 @@ const FIELDS = {
   ],
   g4: [
     ['maxValueOdds', '"Değerli" denebilecek en yüksek oran', 'num', 0.1],
-    ['reliable.fsMinOdds', 'Flashscore taraması: sitede beklenen en düşük oran', 'num', 0.05],
+    ['reliable.fsMinOdds', 'Flashscore taraması: adil oranı bunun altındaki (çok düşük oranlı) tahminleri gösterme', 'num', 0.05],
     ['learn', 'Kendi sonuçlarından öğren (20 sonuçtan sonra olasılıkları düzeltir)', 'bool'],
     ['reliable.minOdds', 'En düşük oran (altındakiler listelenmez)', 'num', 0.05],
     ['reliable.maxOdds', 'En yüksek oran (riskli yüksek oranları ele)', 'num', 0.05],
     ['reliable.minProb', 'En düşük olasılık (0.60 = %60)', 'num', 0.01],
-    ['reliable.maxFootball', 'Taranacak en fazla futbol maçı', 'num', 1],
-    ['reliable.maxBasket', 'Taranacak en fazla basketbol maçı', 'num', 1],
-    ['reliable.maxVolley', 'Taranacak en fazla voleybol maçı', 'num', 1],
+    ['reliable.maxFootball', 'Taranacak en fazla futbol maçı (0 = sınırsız)', 'num', 1],
+    ['reliable.maxBasket', 'Taranacak en fazla basketbol maçı (0 = sınırsız)', 'num', 1],
+    ['reliable.maxVolley', 'Taranacak en fazla voleybol maçı (0 = sınırsız)', 'num', 1]
+    ,['reliable.minGuven', 'Listede gösterilecek en düşük güven puanı', 'num', 1],
+    ['reliable.maxGuven', 'Listede gösterilecek en yüksek güven puanı', 'num', 1],
     ['reliable.delayMs', 'İstekler arası bekleme (ms) — düşürme, SofaScore engelleyebilir', 'num', 100],
     ['reliable.top', 'Listede gösterilecek tahmin sayısı', 'num', 1],
     ['reliable.skipNCAA', 'NCAA (ABD kolej) basketbolunu atla', 'bool']

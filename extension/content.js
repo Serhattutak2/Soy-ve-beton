@@ -5,6 +5,7 @@
   if (window.__ctaLoaded) return; window.__ctaLoaded = true;
   const CTA = window.CTA;
   const hasChrome = typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local;
+  const SP_LABEL = { futbol: 'Futbol', basketbol: 'Basketbol', voleybol: 'Voleybol' };
   const SITE = /sofascore\.com$/.test(location.hostname) ? 'sofa' : 'fs';
   const K = { settings: 'cta_settings', fav: 'cta_fav', odds: 'cta_odds', lines: 'cta_lines', stand: 'cta_stand', hist: 'cta_history', track: 'cta_track', ui: 'cta_ui' };
 
@@ -515,11 +516,11 @@
 
   function onClick(e) {
     const t = e.target.closest('[data-act],[data-fav],[data-play],[data-scan],[data-go]'); if (!t) return;
-    if (t.dataset.scan === 'run') { runScan(); return; }
+    if (t.dataset.scan === 'run') { runScan(t.dataset.sp || null); return; }
     if (t.dataset.scan === 'stop') { scan.stop = true; return; }
     if (t.dataset.scan === 'toggle') { store.ui.scanCollapsed = !(store.ui.scanCollapsed !== false); set({ [K.ui]: store.ui }); renderScan(true); return; }
     if (t.dataset.go) { view = 'match'; try { sessionStorage.setItem('cta_view', view); } catch (e2) {} location.href = t.dataset.go; return; }
-    if (t.dataset.act === 'view-scan') { view = 'scan'; try { sessionStorage.setItem('cta_view', view); } catch (e2) {} store.ui.scanCollapsed = false; renderScan(true); if (!scan.ts && !scan.running) runScan(); return; }
+    if (t.dataset.act === 'view-scan') { view = 'scan'; try { sessionStorage.setItem('cta_view', view); } catch (e2) {} store.ui.scanCollapsed = false; renderScan(true); return; }
     if (t.dataset.act === 'view-match') { view = 'match'; try { sessionStorage.setItem('cta_view', view); } catch (e2) {} lastSig = ''; tick(); return; }
     if (t.dataset.act === 'toggle') { store.ui.collapsed = !store.ui.collapsed; set({ [K.ui]: store.ui }); lastSig = ''; tick(); return; }
     if (t.dataset.act === 'all') { showAll = !showAll; lastSig = ''; tick(); return; }
@@ -654,7 +655,7 @@
   let view = 'match'; try { view = sessionStorage.getItem('cta_view') || 'match'; } catch (e) {}
   const scan = { running: false, stop: false, done: 0, total: 0, found: 0, results: [], ts: 0, err: null, scanned: 0 };
   try { const sv = JSON.parse(sessionStorage.getItem('cta_scan') || 'null'); if (sv && Date.now() - sv.ts < 3600000) Object.assign(scan, sv, { running: false, stop: false }); } catch (e) {}
-  const saveScan = () => { try { sessionStorage.setItem('cta_scan', JSON.stringify({ ts: scan.ts, results: scan.results, scanned: scan.scanned, total: scan.total, done: scan.done, found: scan.found, err: scan.err })); } catch (e) {} };
+  const saveScan = () => { try { sessionStorage.setItem('cta_scan', JSON.stringify({ ts: scan.ts, sport: scan.sport, results: scan.results, scanned: scan.scanned, total: scan.total, done: scan.done, found: scan.found, err: scan.err })); } catch (e) {} };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   async function sofaGet(path) {
     const r = await fetch(path, { credentials: 'include', headers: { Accept: 'application/json' } });
@@ -707,21 +708,25 @@
     const picks = list.filter(m => m.v && m.odds && m.odds.o)
       .filter(m => m.odds.o >= R.minOdds && m.odds.o <= R.maxOdds && m.v.pFinal >= R.minProb && m.v.pFinal * m.odds.o >= 1 && !m.v.disagree && !m.v.blocked && !m.info);
     for (const m of picks) m.g = guvenOf(m, dataQ);
+    picks.splice(0, picks.length, ...picks.filter(m => guvenOk(m.g, R)));
     picks.sort((a, b) => b.g - a.g);
     const out = [], perCat = {};
     for (const m of picks) { if (out.length >= 2) break; if (perCat[m.cat]) continue; perCat[m.cat] = 1; out.push(m); }
     return out;
   }
-  async function runScan() {
+  const capOf = c => (c > 0 ? c : Infinity);
+  const guvenOk = (g, R) => g >= (R.minGuven || 0) && g <= (R.maxGuven || 100);
+  async function runScan(only) {
     if (scan.running) return;
-    if (SITE !== 'sofa') return runScanFs();
+    if (SITE !== 'sofa') return runScanFs(only);
     const R = S.reliable;
-    Object.assign(scan, { running: true, stop: false, done: 0, total: 0, found: 0, results: [], err: null, scanned: 0 });
+    Object.assign(scan, { running: true, stop: false, done: 0, total: 0, found: 0, results: [], err: null, scanned: 0, sport: only || null, t0: Date.now() });
     renderScan(true);
     try {
       const cands = [];
-      for (const [sport, slug, cap] of [['futbol', 'football', R.maxFootball], ['basketbol', 'basketball', R.maxBasket], ['voleybol', 'volleyball', R.maxVolley]]) {
-        if (!cap) continue;
+      for (const [sport, slug, cap0] of [['futbol', 'football', R.maxFootball], ['basketbol', 'basketball', R.maxBasket], ['voleybol', 'volleyball', R.maxVolley]]) {
+        if (only && only !== sport) continue;
+        const cap = capOf(cap0);
         const j = await sofaGet(`/api/v1/sport/${slug}/events/live`); await sleep(R.delayMs);
         const evs = ((j && j.events) || []).filter(ev => candidateOk(sport, ev, R));
         for (const ev of evs) ev.__sc = candScore(sport, ev);
@@ -781,23 +786,25 @@
   }
   function fsPicks(key, sport, data, res, R) {
     const dq = dataQuality(sport, data) * (data.clockKnown === false ? 0.95 : 1);
-    const pMax = 0.93 / Math.max(1.05, R.fsMinOdds);
+    const pMax = 1 / Math.max(1.01, R.fsMinOdds);
     const list = prepareMarkets(res, key).filter(m => !m.info && m.p >= R.minProb && m.p <= pMax && !(m.spec && m.spec.t === 'ng') && m.cat !== 'Kombine'); // simülasyonda kombineler bu bantta fazla iyimser (%65→%57)
     for (const m of list) m.g = guvenOf(m, dq);
+    list.splice(0, list.length, ...list.filter(m => guvenOk(m.g, R)));
     list.sort((a, b) => b.g - a.g);
     const out = [], perCat = {};
     for (const m of list) { if (out.length >= 2) break; if (perCat[m.cat]) continue; perCat[m.cat] = 1; out.push(m); }
     return out;
   }
-  async function runScanFs() {
+  async function runScanFs(only) {
     const FS = window.CTA_FS; if (!FS) return;
     const R = S.reliable;
-    Object.assign(scan, { running: true, stop: false, done: 0, total: 0, found: 0, results: [], err: null, scanned: 0 });
+    Object.assign(scan, { running: true, stop: false, done: 0, total: 0, found: 0, results: [], err: null, scanned: 0, sport: only || null, t0: Date.now() });
     renderScan(true);
     try {
       const cands = [];
-      for (const [sport, cap] of [['futbol', R.maxFootball], ['basketbol', R.maxBasket], ['voleybol', R.maxVolley]]) {
-        if (!cap) continue;
+      for (const [sport, cap0] of [['futbol', R.maxFootball], ['basketbol', R.maxBasket], ['voleybol', R.maxVolley]]) {
+        if (only && only !== sport) continue;
+        const cap = capOf(cap0);
         const evs = (await FS.liveList(sport)).filter(ev => fsCandidateOk(ev, R)); await sleep(R.delayMs);
         for (const ev of evs) ev.__sc = fsCandScore(ev);
         evs.sort((a, b) => b.__sc - a.__sc);
@@ -871,11 +878,23 @@
     let b = '';
     if (disc.block) b += `<div class="ban red">${esc(disc.block)}</div>`;
     const when = scan.ts ? new Date(scan.ts).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) : null;
-    if (scan.running) b += `<div class="ban yel">Taranıyor ${scan.done}/${scan.total || '…'} maç • ${scan.found} aday</div><button class="btn sec" data-scan="stop" style="width:100%">Durdur</button>`;
-    else b += `<button class="btn" data-scan="run" style="width:100%">${when ? 'Yeniden tara' : 'Taramayı başlat'}</button>${when ? `<div class="note">Son tarama ${when} • ${scan.scanned || 0} maç değerlendirildi</div>` : ''}`;
+    const spTxt = scan.sport ? SP_LABEL[scan.sport] : 'Tüm sporlar';
+    if (scan.running) {
+      let eta = '';
+      if (scan.done >= 3 && scan.total) { const per = (Date.now() - scan.t0) / scan.done; eta = ` • kalan ~${Math.max(1, Math.round(per * (scan.total - scan.done) / 60000))} dk`; }
+      b += `<div class="ban yel">${spTxt} taranıyor ${scan.done}/${scan.total || '…'} maç • ${scan.found} tahmin${eta}</div><button class="btn sec" data-scan="stop" style="width:100%">Durdur</button>`;
+    } else {
+      b += `<div class="sm" style="margin-bottom:4px">Hangi sporu tarayayım? (tüm canlı maçlar, sınır yok)</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+          <button class="btn" data-scan="run" data-sp="futbol">⚽ Futbol</button>
+          <button class="btn" data-scan="run" data-sp="basketbol">🏀 Basketbol</button>
+          <button class="btn" data-scan="run" data-sp="voleybol">🏐 Voleybol</button>
+          <button class="btn sec" data-scan="run" data-sp="">Hepsi</button>
+        </div>${when ? `<div class="note">Son tarama (${spTxt}) ${when} • ${scan.scanned || 0} maç değerlendirildi</div>` : ''}`;
+    }
     if (scan.err) b += `<div class="ban red">${esc(scan.err)}</div>`;
-    if (SITE !== 'sofa') b += `<div class="note">Kaynak: Flashscore canlı verisi (oran yok). Kriter: olasılık %${Math.round(R.minProb * 100)}–%${Math.round(93 / Math.max(1.05, R.fsMinOdds))}, yani sitede beklenen oran en az ${R.fsMinOdds}. Sıralama: güven puanı. Satırdaki "en az" oranı sitende yoksa oynama.</div>`;
-    else b += `<div class="note">Kriter: site oranı ${R.minOdds}–${R.maxOdds}, olasılık ≥ %${Math.round(R.minProb * 100)}, beklenen kazanç ≥ 0, model ile site uyumlu, veri taze. Sıralama: güven puanı (olasılık × veri kalitesi × uyum).</div>`;
+    if (SITE !== 'sofa') b += `<div class="note">Kaynak: Flashscore canlı verisi (oran yok). Sadece güven ${R.minGuven}–${R.maxGuven} arası tahminler. Adil oranı ${R.fsMinOdds} altındaki (sitede oynanamayacak kadar düşük oranlı) tahminler gösterilmez. Satırdaki "en az" oranı sitende yoksa oynama.</div>`;
+    else b += `<div class="note">Sadece güven ${R.minGuven}–${R.maxGuven} arası. Kriter: site oranı ${R.minOdds}–${R.maxOdds}, olasılık ≥ %${Math.round(R.minProb * 100)}, beklenen kazanç ≥ 0, model ile site uyumlu, veri taze. Sıralama: güven puanı (olasılık × veri kalitesi × uyum).</div>`;
     const top = scan.results.slice(0, R.top);
     if (top.length) {
       top.forEach((x, i) => {
@@ -885,10 +904,10 @@
           ${x.fs ? `<div class="sm">Olasılık %${Math.round(x.pFinal * 100)} • adil oran ${x.fair} • sitede beklenen ≈ ${x.expOdds.toFixed(2)}</div><div class="sm" style="color:#facc15">Oran en az ${x.min} değilse oynama${x.statsOk ? '' : ' • istatistik yok (düşük güven)'}</div>` : `<div class="sm">Oran <b>${Number(x.odds).toFixed(2)}</b> • olasılık %${Math.round(x.pFinal * 100)} • EV ${(x.ev * 100).toFixed(1)}%${x.value ? ' • <span style="color:#4ade80;font-weight:800">✓ DEĞERLİ</span>' : ''}</div>`}
           <div class="rs">${esc(x.league)} • ${esc(x.cat)} — maçı açmak için dokun</div></div>`;
       });
-    } else if (scan.ts && !scan.running) b += `<div class="stop">Şu an kriterlere uyan tahmin yok — oynama.</div><div class="note">Bu normal: site oranı çoğu zaman doğrudur. Birkaç dakika sonra yeniden tara.</div>`;
+    } else if (scan.ts && !scan.running) b += `<div class="stop">Şu an güven ${R.minGuven}–${R.maxGuven} arası tahmin yok — oynama.</div><div class="note">Bu normal: site oranı çoğu zaman doğrudur. Birkaç dakika sonra yeniden tara.</div>`;
     b += `<div class="note">Liste sadece bilgi içindir; hiçbir tahmin kesin değildir. Oynamadan önce maçı açıp oranı kendi sitende kontrol et.</div>`;
     if (matchKey()) b += `<div class="foot"><button class="lnk" data-act="view-match">← Bu maçın görünümüne dön</button></div>`;
-    root.innerHTML = `<style>${STYLE}</style><div class="box"><div class="hd" ${matchKey() ? 'data-act="toggle"' : 'data-scan="toggle"'}><span>★ Güvenilir maçlar</span><button ${matchKey() ? 'data-act="toggle"' : 'data-scan="toggle"'}>–</button></div><div class="bd">${b}</div></div>`;
+    root.innerHTML = `<style>${STYLE}</style><div class="box"><div class="hd" ${matchKey() ? 'data-act="toggle"' : 'data-scan="toggle"'}><span>★ Güvenilir maçlar${scan.sport ? ' — ' + SP_LABEL[scan.sport] : ''}</span><button ${matchKey() ? 'data-act="toggle"' : 'data-scan="toggle"'}>–</button></div><div class="bd">${b}</div></div>`;
   }
 
   function notify(key, shown, count, guard) {
