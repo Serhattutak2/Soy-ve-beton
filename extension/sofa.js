@@ -45,7 +45,7 @@
     for (let i = 1; i < s.length; i++) if (s[i].pO > s[i - 1].pO + 0.005) return false;
     return true;
   }
-  function parseOdds(sport, j, ts) {
+  function parseOdds(sport, j, ts, inp_score) {
     const out = { odds: {}, pre: {}, liveLines: {}, flagged: [] };
     if (!j || !j.markets) return out;
     const age = Date.now() - ts;
@@ -63,38 +63,22 @@
       }
       if (m.suspended) continue;
       const put = (id, c, pMkt, extra) => { out.odds[id] = { o: dec(c), pMkt, ...tag, ...(extra || {}) }; };
-      if (isOU(m) && line != null) {
-        const p = pairProbs(dec(m.choices[0]), dec(m.choices[1]));
-        (ladders[name] = ladders[name] || []).push({ line, pO: p[0], m, p });
-        continue;
-      }
+      // Barem/handikap oranları: SofaScore canlıda her bareme aynı oranı (≈1.83) veriyor, skordan
+      // bağımsız ve gerçek değil (Aralık 2026 kontrolü). Bu yüzden canlıda baremli oran KULLANILMAZ.
+      if (line != null || /handicap|spread/.test(name)) { if (isOU(m)) (ladders[name] = ladders[name] || []).push({ line }); continue; }
       if (sport === 'futbol') {
-        if (name === 'full time' && m.choices.length === 3) { const p = C.devigN(m.choices.map(dec)); put('ms_0', m.choices[0], p[0]); put('ms_2', m.choices[1], p[1]); put('ms_1', m.choices[2], p[2]); }
+        if (name === 'next goal' && m.choices.length === 3 && inp_score) { const p = C.devigN(m.choices.map(dec)); const b = `ng${inp_score[0]}${inp_score[1]}`; const ni = m.choices.findIndex(c => /no goal|gol yok/i.test(c.name)); const order = ni === 1 ? [0, 1, 2] : ni === 2 ? [0, 2, 1] : null; if (order) { put(b + '_0', m.choices[order[0]], p[order[0]]); put(b + '_n', m.choices[order[1]], p[order[1]]); put(b + '_1', m.choices[order[2]], p[order[2]]); } }
+        else if (name === 'full time' && m.choices.length === 3) { const p = C.devigN(m.choices.map(dec)); put('ms_0', m.choices[0], p[0]); put('ms_2', m.choices[1], p[1]); put('ms_1', m.choices[2], p[2]); }
         else if (name === 'double chance' && m.choices.length === 3) { const p = C.devigN(m.choices.map(dec)); m.choices.forEach((c, i) => { const k = { '1X': 'dc_1X', 'X2': 'dc_X2', '12': 'dc_12' }[String(c.name).toUpperCase()]; if (k) put(k, c, p[i]); }); }
         else if (name === 'draw no bet' && m.choices.length === 2) { const p = C.devigN(m.choices.map(dec)); put('dnb_0', m.choices[0], p[0]); put('dnb_1', m.choices[1], p[1]); }
         else if (/both teams to score/.test(name) && m.choices.length === 2) { const p = C.devigN(m.choices.map(dec)); const yi = /yes|var/i.test(m.choices[0].name) ? 0 : 1; put('btts_Y', m.choices[yi], p[yi]); put('btts_N', m.choices[1 - yi], p[1 - yi]); }
+      } else if (sport === 'basketbol') {
+        if (name === 'full time' && m.choices.length === 2) { const p = C.devigN(m.choices.map(dec)); put('bml_0', m.choices[0], p[0]); put('bml_1', m.choices[1], p[1]); }
       } else if (sport === 'voleybol') {
         if (name === 'full time' && m.choices.length === 2) { const p = C.devigN(m.choices.map(dec)); put('v_win_0', m.choices[0], p[0]); put('v_win_1', m.choices[1], p[1]); }
       }
     }
-    // Üst/Alt baremleri
-    for (const [name, list] of Object.entries(ladders)) {
-      const ok = checkLadder(list);
-      if (!ok) out.flagged.push(name);
-      let pfx = null;
-      if (sport === 'futbol') pfx = /corner/.test(name) ? 'cor' : /card|booking/.test(name) ? 'card' : /match goals|total goals|^goals/.test(name) ? 'tot' : null;
-      else if (sport === 'basketbol') pfx = 'bt';
-      else if (sport === 'voleybol') pfx = /set/.test(name) ? 'v_sets' : /point/.test(name) ? 'vpts' : null;
-      if (!pfx) continue;
-      // canlı ana barem: Üst/Alt olasılığı 0.5'e en yakın çizgi
-      const main = list.slice().sort((a, b) => Math.abs(a.pO - 0.5) - Math.abs(b.pO - 0.5))[0];
-      if (ok) out.liveLines[pfx] = main.line;
-      for (const x of list) {
-        const ids = pfx === 'v_sets' ? [`v_sets_O${x.line}`, `v_sets_U${x.line}`] : pfx === 'vpts' ? [`v_mp_O_${x.line}`, `v_mp_U_${x.line}`] : [`${pfx}_O_${x.line}`, `${pfx}_U_${x.line}`];
-        out.odds[ids[0]] = { o: dec(x.m.choices[0]), pMkt: x.p[0], ...tag, suspect: !ok };
-        out.odds[ids[1]] = { o: dec(x.m.choices[1]), pMkt: x.p[1], ...tag, suspect: !ok };
-      }
-    }
+    if (Object.keys(ladders).length) out.ladderIgnored = true;
     if (age > 120000) for (const k of Object.keys(out.odds)) out.odds[k].stale = true;
     return out;
   }
@@ -134,10 +118,10 @@
     const st = ev.status || {}, type = st.type, desc = (st.description || '').toLowerCase();
     const hs = ev.homeScore || {}, as = ev.awayScore || {};
     const now = Date.now() / 1000;
-    const o = parseOdds(sport, inp.oddsJ, inp.oddsTs || 0);
+    const o = parseOdds(sport, inp.oddsJ, inp.oddsTs || 0, [hs.current || 0, as.current || 0]);
     // öne çıkan (yan panel) oranları da ekle (tam liste yoksa)
     if (inp.featJ && inp.featJ.featured) {
-      const fo = parseOdds(sport, { markets: Object.values(inp.featJ.featured).filter(Boolean) }, inp.featTs || 0);
+      const fo = parseOdds(sport, { markets: Object.values(inp.featJ.featured).filter(Boolean) }, inp.featTs || 0, [hs.current || 0, as.current || 0]);
       for (const [k, v] of Object.entries(fo.odds)) if (!o.odds[k] || o.odds[k].ts < v.ts) o.odds[k] = v;
       if (!o.pre.p1x2 && fo.pre.p1x2) o.pre.p1x2 = fo.pre.p1x2;
     }
@@ -172,14 +156,18 @@
         const last = mom.graphPoints.filter(p => p.minute > minute - 10 && p.minute <= minute + 1);
         if (last.length >= 4 && Math.abs(mom.graphPoints[mom.graphPoints.length - 1].minute - minute) <= 4) res.pressure = last.reduce((s, p) => s + p.value, 0) / last.length / 100;
       }
-      if (o.pre.ou) { const g = o.pre.ou.find(x => /goal/.test(x.name) && x.line === 2.5); if (g) res.priorTotal = C.totalFromOver(g.pO, 2.5); }
+      if (o.pre.ou) { const g = o.pre.ou.find(x => /goal/.test(x.name) && x.line === 2.5); if (g) res.priorTotal = Math.min(3.8, Math.max(1.8, C.totalFromOver(g.pO, 2.5))); }
     } else if (sport === 'basketbol') {
       const t = ev.time || {};
       const pl = (t.periodLength || (ev.defaultPeriodLength || 10) * 60) / 60, cnt = t.totalPeriodCount || ev.defaultPeriodCount || 4;
       let elapsed = t.played != null ? t.played / 60 : null;
+      if (elapsed != null && t.clockRunning && t.playedLastUpdatedTimestamp) { // saat işliyorsa son güncellemeden beri geçen süreyi ekle (çeyrek sonunu geçmesin)
+        const run = Math.max(0, now - t.playedLastUpdatedTimestamp) / 60;
+        elapsed = Math.min(Math.ceil((elapsed + 1e-6) / pl) * pl, elapsed + run);
+      }
       if (elapsed == null) { const n = [1, 2, 3, 4].filter(i => hs['period' + i] != null).length; elapsed = n ? (n - 0.5) * pl : null; res.notes.push('Oyun saati okunamadı, yaklaşık süre kullanıldı'); }
       res.data = { home, away, sh: hs.current || 0, sa: as.current || 0, notStarted: type === 'notstarted', finished: type === 'finished', ot: /overtime|uzatma/.test(desc), elapsedMin: elapsed, periodLen: pl, totalMin: pl * cnt, crumb, statusLabel: `${st.description || ''}${elapsed != null && type === 'inprogress' ? ' • ' + Math.floor(elapsed) + '. dk' : ''}` };
-      if (o.pre.ou && o.pre.ou.length) res.priorTotal = o.pre.ou.slice().sort((a, b) => Math.abs(a.pO - 0.5) - Math.abs(b.pO - 0.5))[0].line;
+      if (o.pre.pMatch) res.priorMatchP = o.pre.pMatch;
     } else if (sport === 'voleybol') {
       const n = (hs.current || 0) + (as.current || 0);
       const sets = []; for (let i = 1; i <= n; i++) if (hs['period' + i] != null) sets.push([hs['period' + i], as['period' + i]]);
@@ -187,6 +175,7 @@
       res.data = { home, away, setsH: hs.current || 0, setsA: as.current || 0, sets, cur, finished: type === 'finished', notStarted: type === 'notstarted', statusLabel: st.description || '', favorite: null };
       if (o.pre.pMatch) res.priorMatchP = o.pre.pMatch;
     }
+    if (o.ladderIgnored && inp.live) res.notes.push('SofaScore\'un canlı alt/üst, korner, kart ve handikap oranları gerçek değil (her bareme aynı oran veriliyor). Bu marketlerde oranı kendi sitenden elle gir.');
     if (o.flagged.length) res.notes.push(`Şüpheli oranlar (baremler birbiriyle tutarsız, muhtemelen donmuş): ${o.flagged.join(', ')} — bunlara "Değerli" denmez`);
     return res;
   }

@@ -25,6 +25,7 @@ const FIELDS = {
     ['volleyball.priorSd', 'Voleybol: takımlar arası güç belirsizliği (0.24 önerilir)', 'num', 0.01]
   ],
   g4: [
+    ['maxValueOdds', '"Değerli" denebilecek en yüksek oran', 'num', 0.1],
     ['reliable.minOdds', 'En düşük oran (altındakiler listelenmez)', 'num', 0.05],
     ['reliable.maxOdds', 'En yüksek oran (riskli yüksek oranları ele)', 'num', 0.05],
     ['reliable.minProb', 'En düşük olasılık (0.60 = %60)', 'num', 0.01],

@@ -277,7 +277,7 @@
       else if (data.evCards) cards = data.evCards.yellow + data.evCards.redH + data.evCards.redA;
       return { h: data.sh, a: data.sa, corners, cards, finished: data.period === 'FT' };
     }
-    if (sport === 'basketbol') return { total: data.sh + data.sa, finished: data.finished };
+    if (sport === 'basketbol') return { total: data.sh + data.sa, h: data.sh, a: data.sa, finished: data.finished };
     if (sport === 'voleybol') {
       const sets = data.sets.slice(); // tamamlanmış setler
       return { setsH: data.setsH, setsA: data.setsA, sets, finished: data.finished };
@@ -412,6 +412,7 @@
     if (collapsed) { root.innerHTML = `<style>${STYLE}</style><div class="box" style="width:auto"><div class="hd" data-act="toggle">Tahmin ${state.valueCount ? '★' + state.valueCount : ''} <button data-act="toggle">+</button></div></div>`; return true; }
     let body = '';
     const { res, data, sport, key, err } = state;
+    curDQ = dataQuality(sport, data);
     if (state.standingsSaved) body += `<div class="ban grn">Puan durumu okundu ✓ ${esc(state.standingsSaved)} için takım gücü kaydedildi. Maç sayfasına dönebilirsin.</div>`;
     if (res && res.status === 'info') {
       // sadece puan durumu bilgisi
@@ -454,7 +455,7 @@
         if (!shown.length) body += `<div class="note">Gösterilecek market yok (adil oranı ${S.hideBelow} altında olanlar gizli). "Tüm marketler"e bakabilirsin.</div>`;
         for (const m of shown) body += cardHtml(m, disc, state.eventGuard);
         body += SITE === 'sofa'
-          ? `<div class="note">Oranlar SofaScore'daki İddaa oranlarından otomatik okunur (sitenin kâr payı çıkarılarak). Senin sitendeki oran farklıysa kutuya yaz, o kullanılır. Oranların güncel kalması için ara sıra "Oranlar" sekmesine geç.</div>`
+          ? `<div class="note">Maç sonucu, çifte şans, beraberlikte iade, karşılıklı gol ve sıradaki gol oranları SofaScore'dan otomatik okunur (sitenin kâr payı çıkarılarak). Alt/üst, korner ve kart oranlarını kendi sitenden yaz. Senin sitendeki oran farklıysa kutuya yaz, o kullanılır. Oranların güncel kalması için ara sıra "Oranlar" sekmesine geç.</div>`
           : `<div class="note">Değer için sitedeki oranı ilgili kutuya yaz. "Karşı oran" (ör. Üst için Alt oranı) girersen sitenin kâr payı çıkarılır.</div>`;
       }
       if (res.notes && res.notes.length) body += res.notes.map(n => `<div class="note">• ${esc(n)}</div>`).join('');
@@ -464,6 +465,16 @@
     root.innerHTML = `<style>${STYLE}</style><div class="box"><div class="hd" data-act="toggle"><span>Canlı Tahmin Asistanı</span><button data-act="toggle" title="Küçült">–</button></div><div class="bd">${body}</div></div>`;
     return true;
   }
+  // Veri kalitesi (0.5–1): maç kartı ve tarama aynı fonksiyonu kullanır
+  function dataQuality(sport, data) {
+    if (!data) return 0.85;
+    if (sport === 'futbol') { const st = data.stats || {}; let q = st.xg ? 1 : st.shots ? 0.93 : 0.82; if (data.period === '1H' && (data.minute || 0) < 20) q *= 0.95; return q; }
+    if (sport === 'basketbol') return data.elapsedMin != null ? 1 : (data.quarter ? 0.95 : 0.85);
+    if (sport === 'voleybol') { const pts = (data.sets || []).reduce((s2, x) => s2 + x[0] + x[1], 0) + ((data.cur || [0, 0])[0] + (data.cur || [0, 0])[1]); return pts >= 25 ? 1 : 0.92; }
+    return 0.9;
+  }
+  function guvenOf(m, dq) { const pf = m.v ? m.v.pFinal : m.p; return CTA.confidence(pf, m.p, m.v ? m.v.pMkt : null, dq); }
+  let curDQ = 0.9;
   function cardHtml(m, disc, guard) {
     const o = m.odds || {};
     let evHtml = '';
@@ -472,6 +483,7 @@
       const isVal = v.value && !m.info && !guard;
       evHtml = `<div class="ev">${o.src && o.src !== 'manual' ? `<span class="tag">${esc(o.src)}: ${o.o}</span> ` : ''}Piyasa %${pct(v.pMkt)} → son %${pct(v.pFinal)} • EV ${(v.ev * 100).toFixed(1)}% → ${isVal ? '<span class="ok">✓ DEĞERLİ</span>' : `<span class="no">✗ Oynama</span>`}</div>`;
       if (v.blocked) evHtml += `<div class="warn">${esc(v.blocked)}</div>`;
+      else if (v.tooHigh && v.ev > 0) evHtml += `<div class="sm">Oran ${o.o} çok yüksek (sürpriz): hesaba göre kârlı görünse de hata payı büyük, "Değerli" sayılmadı.</div>`;
       else if (v.disagree) evHtml += `<div class="warn">Model ile site çok farklı (%${pct(m.p)} / %${pct(v.pMkt)}): büyük ihtimalle veri ya da oran gecikmesi var — kontrol etmeden oynama.</div>`;
       if (m.info) evHtml += `<div class="sm">Bilgi modu: ${esc(m.infoWhy)}</div>`;
       if (isVal && !disc.block) {
@@ -484,7 +496,8 @@
     }
     const tags = (m.info ? '<span class="tag">bilgi</span>' : '') + (m.proven ? '<span class="tag">kalibre</span>' : '');
     return `<div class="card ${m.v && m.v.value && !m.info && !guard ? 'val' : ''} ${m.info ? 'inf' : ''}" data-id="${esc(m.id)}">
-      <div class="row"><span class="mk">${esc(m.label)}${tags}</span><span class="cf">%${pct(m.p)}</span></div>
+      <div class="row"><span class="mk">${esc(m.label)}${tags}</span><span class="cf">Güven ${guvenOf(m, curDQ)}</span></div>
+      <div class="sm">Model olasılığı %${pct(m.p)}${m.v ? ` • site ile birleşik %${pct(m.v.pFinal)}` : ''}</div>
       <div class="sm">Adil oran <b>${m.fair}</b> • değer için en az <b>${m.min}</b></div>
       <div class="inp"><input data-odds="${esc(m.id)}" value="${o.src === 'manual' ? (o.o || '') : ''}" placeholder="${o.src && o.src !== 'manual' ? 'Sitedeki: ' + o.o : 'Oran'}"><input data-oddsc="${esc(m.id)}" value="${o.src === 'manual' ? (o.oc || '') : ''}" placeholder="Karşı oran"></div>
       ${evHtml}
@@ -662,13 +675,11 @@
     return null;
   }
   function reliablePicks(key, r, res, R) {
-    const data = r.data, st = data.stats || {};
-    let dataQ = 1;
-    if (r.sport === 'futbol') { dataQ = st.xg ? 1 : st.shots ? 0.93 : 0.82; if ((data.minute || 0) < 20 && data.period === '1H') dataQ *= 0.95; }
+    const dataQ = dataQuality(r.sport, r.data);
     const list = prepareMarkets(res, key, r.odds);
     const picks = list.filter(m => m.v && m.odds && m.odds.o)
       .filter(m => m.odds.o >= R.minOdds && m.odds.o <= R.maxOdds && m.v.pFinal >= R.minProb && m.v.pFinal * m.odds.o >= 1 && !m.v.disagree && !m.v.blocked && !m.info);
-    for (const m of picks) m.g = CTA.confidence(m.v.pFinal, m.p, m.v.pMkt, dataQ);
+    for (const m of picks) m.g = guvenOf(m, dataQ);
     picks.sort((a, b) => b.g - a.g);
     const out = [], perCat = {};
     for (const m of picks) { if (out.length >= 2) break; if (perCat[m.cat]) continue; perCat[m.cat] = 1; out.push(m); }

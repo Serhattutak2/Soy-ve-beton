@@ -12,7 +12,8 @@
     maxStakePct: 1,         // bahis başına üst sınır (kasanın %)
     flatStakePct: 0.5,      // kalibrasyon kanıtlanana kadar sabit stake
     provenAfter: 300,       // market başına bu kadar sonuçlanmış kayıttan sonra kalibrasyon devreye girer
-    hideBelow: 1.25,        // adil oranı bunun altındaki marketleri gizle
+    hideBelow: 1.25,
+    maxValueOdds: 3.50,     // bunun üstündeki oranlara (sürprizlere) 'Değerli' denmez — tahmin hatası çok büyür        // adil oranı bunun altındaki marketleri gizle
     // disiplin
     dailyLossPct: 3, lossStreak: 3, cooldownMin: 30,
     // davranış
@@ -67,6 +68,7 @@
   function poissonSample(l, rng) { if (l <= 0) return 0; if (l > 30) return Math.max(0, Math.round(l + Math.sqrt(l) * randn(rng))); const L = Math.exp(-l); let k = 0, p = 1; do { k++; p *= rng(); } while (p > L); return k - 1; }
   function normCdf(x) { const t = 1 / (1 + 0.2316419 * Math.abs(x)); const d = 0.3989423 * Math.exp(-x * x / 2); const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? 1 - p : p; }
   const r2 = x => Math.round(x * 100) / 100;
+  function normInv(p) { let lo = -8, hi = 8; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (normCdf(m) < p) lo = m; else hi = m; } return (lo + hi) / 2; }
 
   // ---------------- oran / değer ----------------
   // İki seçenekli marj çıkarma: power ve additive(=Shin) — muhafazakâr olan (bizim taraf için düşük) seçilir
@@ -91,7 +93,7 @@
     return { p: clamp(1 / (o * 1.035), 0.01, 0.99), margin: null, method: 'tahmini %7 marj' };
   }
   // cat'e göre model belirsizliği (değer için alt sınır)
-  const UNC = { 'Gol Üst': 0.03, 'Gol Alt': 0.03, 'Takım Gol': 0.04, 'KG': 0.04, 'Maç Sonucu': 0.04, 'Kombine': 0.05, 'Korner': 0.06, 'Kart': 0.07, 'Basketbol Toplam': 0.05, 'Voleybol Maç': 0.04, 'Voleybol Set': 0.04, 'Voleybol Set Sayısı': 0.05, 'Voleybol Handikap': 0.05, 'Voleybol Sayı': 0.06 };
+  const UNC = { 'Gol Üst': 0.03, 'Gol Alt': 0.03, 'Takım Gol': 0.04, 'KG': 0.04, 'Maç Sonucu': 0.04, 'Kombine': 0.05, 'Korner': 0.06, 'Kart': 0.07, 'Basketbol Toplam': 0.05, 'Voleybol Maç': 0.04, 'Voleybol Set': 0.04, 'Voleybol Set Sayısı': 0.05, 'Voleybol Handikap': 0.05, 'Voleybol Sayı': 0.06, 'Basketbol Maç': 0.04, 'Sıradaki Gol': 0.05 };
   function valueCalc(p, o, oc, cat, S, pMktOverride) {
     const mk = pMktOverride ? { p: clamp(pMktOverride, 0.01, 0.99), margin: null, method: 'sitenin tüm seçenekleri' } : marketProb(o, oc); if (!mk) return null;
     const a = clamp(S.modelWeight, 0, 1);
@@ -100,9 +102,10 @@
     const evLow = (pf - (UNC[cat] || 0.05)) * o - 1;
     // model ile piyasa arasında çok büyük fark: genelde bedava fırsat değil, veri/oran gecikmesi işaretidir
     const disagree = Math.abs(clamp(p, 0.01, 0.99) - mk.p) > 0.25;
-    const value = ev * 100 >= S.edgePct && evLow > 0 && !disagree;
+    const tooHigh = o > (S.maxValueOdds || 3.5);
+    const value = ev * 100 >= S.edgePct && evLow > 0 && !disagree && !tooHigh;
     const fullKelly = (pf * o - 1) / (o - 1);
-    return { pMkt: mk.p, margin: mk.margin, method: mk.method, pFinal: pf, ev, evLow, value, disagree, kelly: Math.max(0, fullKelly) };
+    return { pMkt: mk.p, margin: mk.margin, method: mk.method, pFinal: pf, ev, evLow, value, disagree, tooHigh, kelly: Math.max(0, fullKelly) };
   }
   function stakePct(v, S, proven) {
     if (!v || !v.value) return 0;
@@ -258,7 +261,14 @@
       case 'team': { const g = spec.team === 0 ? st.h : st.a; return spec.side === 'O' ? (g > spec.line ? 'won' : fin ? 'lost' : null) : (g > spec.line ? 'lost' : fin ? 'won' : null); }
       case 'btts': { const y = st.h > 0 && st.a > 0; return spec.v ? (y ? 'won' : fin ? 'lost' : null) : (y ? 'lost' : fin ? 'won' : null); }
       case 'ms': { if (!fin) return null; const r = st.h > st.a ? 0 : st.h < st.a ? 1 : 2; return r === spec.r ? 'won' : 'lost'; }
-      case 'dc': { if (!fin) return null; const r = st.h > st.a ? 0 : st.h < st.a ? 1 : 2; return spec.rs.includes(r) ? 'won' : 'lost'; }
+      case 'ng': {
+      const dh = st.h - spec.h0, da = st.a - spec.a0;
+      if (dh > 0 && da > 0) return null; // ikisi de attı → sırayı bilemiyoruz, elle işaretle
+      if (dh > 0) return spec.team === 0 ? 'won' : 'lost';
+      if (da > 0) return spec.team === 1 ? 'won' : 'lost';
+      return fin ? (spec.team === 2 ? 'won' : 'lost') : null;
+    }
+    case 'dc': { if (!fin) return null; const r = st.h > st.a ? 0 : st.h < st.a ? 1 : 2; return spec.rs.includes(r) ? 'won' : 'lost'; }
       case 'dnb': { if (!fin) return null; if (st.h === st.a) return 'void'; const r = st.h > st.a ? 0 : 1; return r === spec.team ? 'won' : 'lost'; }
       case 'cor': if (st.corners == null) return null; return spec.side === 'O' ? (st.corners > spec.line ? 'won' : fin ? 'lost' : null) : (st.corners > spec.line ? 'lost' : fin ? 'won' : null);
       case 'card': if (st.cards == null) return null; return spec.side === 'O' ? (st.cards > spec.line ? 'won' : fin ? 'lost' : null) : (st.cards > spec.line ? 'lost' : fin ? 'won' : null);
@@ -372,6 +382,16 @@
     add('dc_12', 'Çifte şans 12 (beraberlik olmaz)', 'Maç Sonucu', { t: 'dc', rs: [0, 1] }, gTxt);
     add('dnb_0', `${H} beraberlikte iade`, 'Maç Sonucu', { t: 'dnb', team: 0 }, gTxt);
     add('dnb_1', `${A} beraberlikte iade`, 'Maç Sonucu', { t: 'dnb', team: 1 }, gTxt);
+    // sıradaki gol (kalan gol beklentisi oranında paylaşılır)
+    if (sim && d.period !== 'FT') {
+      let none = 0, eH = 0, eA = 0;
+      for (let i = 0; i < n; i++) { if (sim.H[i] === d.sh && sim.A[i] === d.sa) none++; eH += sim.H[i] - d.sh; eA += sim.A[i] - d.sa; }
+      const pNone = none / n, share = eH + eA > 0 ? eH / (eH + eA) : 0.5;
+      const ng = (id, label, team, p) => out.markets.push({ id, label, cat: 'Sıradaki Gol', spec: { t: 'ng', team, h0: d.sh, a0: d.sa }, p, reason: `skor ${d.sh}-${d.sa}; gol olmama %${Math.round(pNone * 100)}; ${gTxt}` });
+      ng(`ng${d.sh}${d.sa}_0`, `Sıradaki gol: ${H}`, 0, (1 - pNone) * share);
+      ng(`ng${d.sh}${d.sa}_1`, `Sıradaki gol: ${A}`, 1, (1 - pNone) * (1 - share));
+      ng(`ng${d.sh}${d.sa}_n`, 'Başka gol olmaz', 2, pNone);
+    }
     // kombineler (birleşik olasılık simülasyondan)
     if (!(d.sh > 0 && d.sa > 0)) { const L = Math.max(2.5, G + 1.5); add(`combo_btts_O${L}`, `KG Var + ${L} Üst`, 'Kombine', { t: 'combo', parts: [{ t: 'btts', v: true }, { t: 'tot', side: 'O', line: L }] }, 'İki olay birlikte simüle edildi (çarpılmadı)'); }
     const fav = gH >= gA ? 0 : 1;
@@ -412,6 +432,7 @@
     if (!stand || !stand.home || !stand.away) return { total: lgTotal, src: 'lig ortalaması' };
     const t = x => (x.a + x.b) / x.played;
     const teams = (t(stand.home) + t(stand.away)) / 2;
+    if (!(teams > 100 && teams < 300)) return { total: lgTotal, src: 'lig ortalaması' };
     const w = Math.min(stand.home.played, stand.away.played) / (Math.min(stand.home.played, stand.away.played) + 8);
     return { total: w * teams + (1 - w) * lgTotal, src: 'puan durumu' };
   }
@@ -453,6 +474,25 @@
     const sigma = Math.max(1.5, 1.04 * Math.sqrt(sg * sg * f + Math.pow(sp * f, 2) * (k / (t + k)) + Math.pow(4.5 * bw, 2) * pClose * (1 - pClose) + OTp * OTp * pOT * (1 - pOT)));
     out.info = { proj, sigma, t, L, Q, prior: pr, rate, league: lg, pOT };
     out.basket = { proj: Math.round(proj * 10) / 10, sigma: Math.round(sigma * 10) / 10, paceFull: t > 0 ? Math.round(T / t * L) : null, el: Math.round(t * 10) / 10, priorTotal: Math.round(pr.total * 10) / 10, priorSrc: pr.src };
+    // maç sonucu: fark = şimdiki fark + kalan sürede beklenen fark (öncül: maç öncesi oran)
+    {
+      const sigF = nba ? 15.8 : 14; // maç içi fark sapması (Stern 1994: NBA 48 dk ≈ 15.8)
+      const dm = d.sh - d.sa;
+      let mPr = 0, sdS = 8, msrc = 'bilgi yok';
+      if (ctx.priorMatchP > 0.02 && ctx.priorMatchP < 0.98) { mPr = sigF * normInv(ctx.priorMatchP); sdS = 4; msrc = 'maç öncesi oran'; }
+      // Bayes: takım gücü (dk başı fark) öncülü N(mPr/L, (sdS/L)²); gözlem: fark ~ N(güç·t, σ²·t/L)
+      const tau2 = (sdS / L) ** 2, s1 = sigF * sigF / L;
+      const postVar = 1 / (1 / tau2 + t / s1);
+      const postMean = postVar * (mPr / L / tau2 + dm / s1);
+      const remMean = postMean * rem;
+      const sdRem = Math.sqrt(s1 * rem + postVar * rem * rem) || 0.5;
+      const mu = dm + remMean;
+      const pH = rem <= 0 ? (dm > 0 ? 1 : dm < 0 ? 0 : 0.5) : normCdf(mu / sdRem);
+      out.basket.marginProj = Math.round(mu * 10) / 10;
+      const mtxt = `fark ${dm > 0 ? '+' : ''}${dm}, maç sonu beklenen ${mu > 0 ? '+' : ''}${r2(mu)} ± ${r2(sdRem)} (${msrc})`;
+      out.markets.push({ id: 'bml_0', label: `${d.home || 'Ev'} kazanır`, cat: 'Basketbol Maç', spec: { t: 'bml', team: 0 }, p: pH, reason: mtxt });
+      out.markets.push({ id: 'bml_1', label: `${d.away || 'Deplasman'} kazanır`, cat: 'Basketbol Maç', spec: { t: 'bml', team: 1 }, p: 1 - pH, reason: mtxt });
+    }
     const line = ctx.lines && ctx.lines.bt;
     if (line > 0) {
       const z = (line + (Number.isInteger(line) ? 0.5 : 0) - proj) / sigma;
@@ -464,8 +504,10 @@
     out.status = 'ok';
     return out;
   }
-  function settleBasket(spec, st) { // st: {total, finished}
-    if (spec.t !== 'btot' || !st.finished) return null;
+  function settleBasket(spec, st) { // st: {total, h, a, finished}
+    if (!st.finished) return null;
+    if (spec.t === 'bml') return st.h === st.a ? null : (spec.team === 0) === (st.h > st.a) ? 'won' : 'lost';
+    if (spec.t !== 'btot') return null;
     if (st.total === spec.line) return 'void';
     return (spec.side === 'O') === (st.total > spec.line) ? 'won' : 'lost';
   }
@@ -502,7 +544,7 @@
     if (d.finished) { out.status = 'Maç bitti'; return out; }
     if (d.setsH == null || d.setsA == null) { out.status = 'veri okunamadı'; return out; }
     let pr = volleyPriorSet(ctx.stand, d.favorite, S);
-    if (ctx.priorMatchP && !d.favorite) pr = { pSet: clamp(0.5 + 0.8 * (pSetFromMatch(ctx.priorMatchP) - 0.5), 0.2, 0.8), src: 'maç öncesi oranlar' };
+    if (ctx.priorMatchP && !d.favorite) pr = { pSet: clamp(0.5 + 0.92 * (pSetFromMatch(ctx.priorMatchP) - 0.5), 0.15, 0.85), src: 'maç öncesi oranlar' };
     const m0 = logit(qFromSet(pr.pSet, 25));
     const sd = pr.src === 'bilgi yok' ? S.volleyball.priorSd : S.volleyball.priorSd * (pr.src === 'maç öncesi oranlar' ? 0.6 : 0.8);
     // Bayes: parçacıklar (q dağılımı), oynanan sayılarla güncelle
@@ -591,9 +633,10 @@
   }
 
   // Güven puanı (0-100): son olasılık × veri kalitesi × model-site uyumu
+  // Her yerde (maç kartı, tarama, Flashscore, SofaScore) aynı formül kullanılır.
   function confidence(pFinal, pModel, pMkt, dataQ) {
-    const gap = pMkt != null ? Math.abs(pModel - pMkt) : 0.1;
-    const agree = clamp(1 - Math.max(0, gap - 0.05) * 1.5, 0.6, 1);
+    const gap = pMkt != null ? Math.abs(pModel - pMkt) : 0;
+    const agree = clamp(1 - Math.max(0, gap - 0.08) * 1.2, 0.75, 1);
     return Math.round(100 * clamp(pFinal, 0, 1) * clamp(dataQ, 0.5, 1) * agree);
   }
 
