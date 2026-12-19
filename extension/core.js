@@ -21,7 +21,7 @@
     allowCornersCards: false, // korner/kart "bilgi modu" dışında oynanabilir olsun mu
     momentum: true, sound: false, badge: true, maxMarkets: 7,
     // "Güvenilir maçlar" taraması
-    reliable: { minGuven: 70, maxGuven: 100, fsMinOdds: 1.25, minOdds: 1.40, maxOdds: 2.60, minProb: 0.60, maxFootball: 0, maxBasket: 0, maxVolley: 0, delayMs: 1300, skipNCAA: true, top: 40 },
+    reliable: { rv: 3, minGuven: 70, maxGuven: 100, fsMinOdds: 1.25, minOdds: 1.40, maxOdds: 2.60, minProb: 0.60, maxFootball: 0, maxBasket: 0, maxVolley: 0, delayMs: 1300, skipNCAA: true, top: 40 },
     football: {
       defaultLeague: { goals: 2.7, corners: 9.8, cards: 4.4 },
       fouls: 24,
@@ -647,6 +647,12 @@
     return { n, pbar, hit: hits / n, shift };
   }
   const applyShift = (p, sh) => sh ? sigmoid(logit(clamp(p, 0.005, 0.995)) + sh) : p;
+  // Eski kayıtlı tarama ayarlarını (35/10/10 = 55 maç sınırı vb.) yeni varsayılanlara taşı
+  function migrateReliable(r) {
+    r = { ...(r || {}) };
+    if (!(r.rv >= 3)) { for (const k of ['maxFootball', 'maxBasket', 'maxVolley', 'minGuven', 'maxGuven', 'fsMinOdds', 'top']) delete r[k]; r.rv = 3; }
+    return r;
+  }
   function confidence(pFinal, pModel, pMkt, dataQ) {
     const gap = pMkt != null ? Math.abs(pModel - pMkt) : 0;
     const agree = clamp(1 - Math.max(0, gap - 0.08) * 1.2, 0.75, 1);
@@ -656,7 +662,7 @@
   root.CTA = {
     confidence,
     VERSION, DEFAULT_SETTINGS, analyzeFootball, analyzeBasketball, analyzeVolleyball, settle, settleFootball,
-    learnShift, applyShift, valueCalc, marketProb, devig2, devigN, footballPriorFromOdds, totalFromOver, pSetFromMatch, leagueMatches, stakePct, fairOdds, minOdds, fitIsotonic, applyIsotonic, metrics, reliability,
+    migrateReliable, learnShift, applyShift, valueCalc, marketProb, devig2, devigN, footballPriorFromOdds, totalFromOver, pSetFromMatch, leagueMatches, stakePct, fairOdds, minOdds, fitIsotonic, applyIsotonic, metrics, reliability,
     footballPrior, basketPrior, volleyPriorSet, setWinProb, qFromSet, simFootball, segments, exposure,
     mulberry32, randn, gammaSample, poissonSample, normCdf, logit, sigmoid, clamp, findLeague, GW
   };

@@ -74,7 +74,7 @@ function merged(s) {
   if (!Array.isArray(o.football.leagues)) o.football.leagues = d.football.leagues;
   o.basketball = { ...d.basketball, ...(s.basketball || {}) }; if (!Array.isArray(o.basketball.leagues)) o.basketball.leagues = d.basketball.leagues;
   o.volleyball = { ...d.volleyball, ...(s.volleyball || {}) };
-  o.reliable = { ...d.reliable, ...(s.reliable || {}) };
+  o.reliable = { ...d.reliable, ...window.CTA.migrateReliable(s.reliable) };
   o.reliable.delayMs = Math.max(800, o.reliable.delayMs);
   return o;
 }
