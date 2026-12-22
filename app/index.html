@@ -507,6 +507,13 @@ body.eg7 .eraband{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://
 /* çağ özeti */
 .esum{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0}.esum .er{font:700 15px Cinzel,serif;color:var(--m);text-align:center}.esum .er.now{color:#ffd27a;font-size:17px}.esum .ea{font-size:22px;color:#e8a35a}
 body:has(#modal:not(.hidden)) .tuth,body:has(#pay:not(.hidden)) .tuth,body:has(#intro) .tuth{display:none}
+
+.rvrow,.monrow{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:inherit;font:inherit;cursor:pointer;padding:9px 0}
+.rvrow .chip,.monrow .chip{flex:none}
+.amb{border-color:rgba(255,210,122,.35)!important}
+.bigsc{font:700 40px Cinzel,serif;color:#ffd27a;text-align:center;text-shadow:0 0 20px rgba(255,170,70,.4)}
+.leg .lrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.leg .lrow.me{background:rgba(255,210,122,.08);border-radius:8px}
+.leg .lr{width:28px;text-align:center;font:700 15px Cinzel,serif;color:var(--m)}.leg .lx{flex:1;display:flex;flex-direction:column}.leg .lx small{font-size:11px;color:var(--m)}.leg .ls{font:700 16px Cinzel,serif;color:#ffd27a}
 </style>
 </head>
 <body><div id="sbar"></div>
@@ -3821,6 +3828,186 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 ACH.push(['miras5','Köklü soy','5 soy mirası biriktir',()=>Object.values(S.miras||{}).reduce((a,b)=>a+b,0)>=5],['alev','Alevli ocak','Ocağın ateşini 90’a çıkar',()=>fireVal()>=90],['gunluk7','Yedi gün','7 günün görevini tamamla',()=>(S.dstreak||0)>=7]);
 iapInit();
 {const _ss=skipScene;skipScene=function(){const o=_ss.apply(this,arguments);if(o&&!IAP.full&&o.choices){const opts=EPOCHS.filter(e=>e.y>S.year+30).slice(0,5);o.choices.forEach((c,i)=>{const e=opts[i];if(e&&e.era>FREE_ERA)c.t='🔒 '+c.t,c.sub=(c.sub||'')+' · Tam Sürüm';});}return o;};}
+
+/* ============ v1.7: rakip hanedanlar, varis yetiştirme, hırslar, anıtlar, felaket zincirleri, soy puanı ============ */
+{const _wl=warLog;warLog=function(B,res){S.winsN=(S.winsN||0)+(res==='zafer'?1:0);return _wl.apply(this,arguments);};}
+const wins=()=>S.winsN||0;
+function v17Init(){S.rivals=S.rivals||[];S.mon=S.mon||{};S.chainDone=S.chainDone||{};return S;}
+
+/* ---------------- rakip hanedanlar ---------------- */
+const RVN=[['Kızıl Kaya','Akbaba','Kurt Pınarı','Kara Toprak','Sarı Çam','Boz Ayı'],['Kızıl Kaya','Akbaba','Kurt Pınarı','Kara Toprak','Sarı Çam','Boz Ayı'],['Kızılkaya','Akbaba','Kurtpınar','Karatoprak','Sarıçam','Bozayı'],['Kızılkaya','Akbaba','Kurtpınar','Karatoprak','Sarıçam','Bozayı'],['Kızılkaya','Akbaba','Kurtpınar','Karatoprak','Sarıçam','Bozayı'],['Kızılkaya','Akbaba','Kurtpınar','Karatoprak','Sarıçam','Bozayı'],['Doukas','Phokas','Skleros','Bryennios','Argyros','Maleinos'],['Akbaşoğulları','Kızılkayalılar','Danişmendoğlu','Kurtoğulları','Karatoprak','Sarıçamlı'],['Kızılkayazade','Akbaşoğlu','Kurtpınarlı','Karatoprakzade','Sarıçamoğlu','Bozayıoğlu'],['Kızılkayalar','Akbaşlar','Kurtpınarlar','Karatoprak','Sarıçamlar','Bozayılar'],['Kızılkaya Holding','Akbaş Grubu','Kurtpınar Ailesi','Karatoprak Ailesi','Sarıçam Ailesi','Bozayı Grubu']];
+const RRANK=['Hane','Güçlü boy','Soylu ev','Hanedan'];
+function rvName(){const L=RVN[clamp(S.era,0,10)]||RVN[3];const used=(S.rivals||[]).map(r=>r.base);const f=L.map((n,i)=>i).filter(i=>!used.includes(i));const i=f.length?pick(f):ri(0,5);return [L[i],i];}
+function rvHead(){return {name:pick(NAMES[S.era]?NAMES[S.era].m:['Arkun']),age:ri(26,46)};}
+function rvNew(){const [n,i]=rvName();return {id:'rv'+ri(1,1e6),name:n,base:i,head:rvHead(),pow:ri(10,20)+S.era*4,rel:ri(-25,15),rank:0,feud:null,ties:0,gen:1,humbled:false};}
+function rvLabel(r){return r.feud?['Kan davası','bad']:r.rel>=40?['Dost','good']:r.rel>=10?['Ilımlı','']:r.rel>-20?['Soğuk','warnc']:['Düşman','bad'];}
+function rvSoy(r){return /Holding|Grubu|Ailesi|ları|leri|lar$|ler$|zade|oğlu|lı$|li$/.test(r.name)?r.name:r.name+' soyu';}
+function rvFeud(r,cause){if(r.feud)return;r.feud={g:S.gen,cause,y:S.year};r.rel=Math.min(r.rel,-40);log(`${rvSoy(r)} ile kan davası başladı: ${cause}`);}
+function rvYear(L){v17Init();const want=S.era>=3?3:2;if(S.rivals.length<want&&S.pc.age>=14)S.rivals.push(rvNew());
+ S.rivals.forEach(r=>{r.head.age++;r.pow=Math.round(clamp(r.pow+R()*1.4+S.era*.04-(r.humbled?.8:0)-(r.pow>30+S.era*10?1.2:0),3,60+S.era*14));r.rank=r.pow>=40+S.era*8?3:r.pow>=28+S.era*5?2:r.pow>=18+S.era*3?1:0;r.rel=clamp(r.rel+(r.rel<0?.6:-.4),-100,100);
+  if(r.head.age>ri(56,80)||chance(1.5)){const old=r.head.name;r.head=rvHead();r.head.age=ri(20,34);r.gen++;if(S.lead)L.push(`🏰 ${esc(rvSoy(r))}: ${esc(old)} öldü, yerine ${esc(r.head.name)} geçti.`);}
+  if(r.feud&&S.gen-r.feud.g>=3&&chance(8)){r.feud=null;r.rel=-10;L.push(`🕊️ ${esc(rvSoy(r))} ile kan davası, nesiller geçince unutuldu.`);}});
+ if(!S.fast&&S.pc.age>=16&&S.rivals.length&&chance(11)){const r=pick(S.rivals);const evs=[];if(r.feud)evs.push(EV_rFeud,EV_rFeud);else{evs.push(EV_rInsult);if(marriables().length)evs.push(EV_rMarry);if(r.rel>=35)evs.push(EV_rBetray,EV_rHelp);if(r.rank>=2&&S.lead)evs.push(EV_rRise);}scene(()=>pick(evs)(r));}}
+function EV_rFeud(r){const g=S.gen-r.feud.g;const my=Math.round(eff('guc')*6+(S.vil.jobs.savasci||0)*1.5+10),th=r.pow;
+ const what=pick(['sürünü dağıttı ve ağılını yaktı','ambarına sızıp erzak çaldı','kuyuna leş attı','pazarda adamlarını dövdü','tarlalarını ateşe verdi']);
+ return {icon:'🩸',art:'war',title:`${yr()} · Kan davası`,text:`${esc(rvSoy(r))} adamları ${what}.<br><small>${g?`Bu kan davası ${g} nesil önce başladı: ${esc(r.feud.cause)}`:esc(r.feud.cause)}</small>`,choices:[
+  {t:'Misilleme yap',sub:`Senin gücün ${my}, onlarınki ${th}`,pct:winPct(my,th),f:()=>{if(chance(winPct(my,th))){r.pow=Math.max(3,Math.round(r.pow*.75));rs('hazine',2+S.era);rs('itibar',3);if(r.pow<12&&!r.humbled){r.humbled=true;S.flags.rvHumble=(S.flags.rvHumble||0)+1;return {text:`<b>${esc(rvSoy(r))} dize geldi!</b> Reisleri ${esc(r.head.name)} önünde diz çöktü. Kan davası seninle bitti.`,next:()=>{r.feud=null;r.rel=-5;return null;}};}return {text:'Gece baskını başarılı oldu. Onların ambarı boşaldı, senin adın büyüdü.'};}
+   rs('food',-(8+S.era*3));S.pc.st.saglik=clamp(S.pc.st.saglik-12,0,100);return {text:'Baskın kötü bitti. Yaralandın, erzağın gitti.'};}},
+  {t:'Barış iste, kan bedeli öde',sub:`−${4+S.era*2} hazine · karizma`,pct:clamp(35+eff('karizma')*4,10,90),dis:S.res.hazine<4+S.era*2,why:'Hazine yetersiz',f:()=>{rs('hazine',-(4+S.era*2));if(chance(clamp(35+eff('karizma')*4,10,90))){r.feud=null;r.rel=0;rs('itibar',4);log(`${rvSoy(r)} ile kan davası barışla bitti.`);return {text:'Yaşlılar arasında kan bedeli ödendi, eller sıkıldı. Kan davası bitti.'};}return {text:'Bedeli aldılar ama barışı kabul etmediler.'};}},
+  {t:'Sabret',sub:'İtibar −3',f:()=>{rs('itibar',-3);return {text:'Dişini sıktın. Halk fısıldaşıyor: “Korkuyor mu?”'};}}]};}
+function EV_rInsult(r){return {icon:'🍷',art:'feast',title:`${yr()} · Şölende hakaret`,text:`Ortak şölende ${esc(rvSoy(r))} reisi ${esc(r.head.name)}, herkesin önünde senin atalarını aşağıladı: “Onların ocağı bizim külümüzle yandı.”`,choices:[
+  {t:'Düelloya çağır',sub:'Güç',pct:clamp(30+eff('guc')*6,10,90),f:()=>{if(chance(clamp(30+eff('guc')*6,10,90))){rs('itibar',8);r.rel-=10;return {text:`${esc(r.head.name)} yere serildi. Kimse bir daha atalarına dil uzatamayacak.`};}S.pc.st.saglik=clamp(S.pc.st.saglik-20,0,100);rs('itibar',-4);rvFeud(r,`${S.pc.name}, ${r.head.name} ile düelloda yenildi ve intikam yemini etti.`);return {text:'Yenildin ve yaralandın. Kalbinde bir kin büyüyor: kan davası başladı.'};}},
+  {t:'Gülüp geç',sub:'Karizma · ilişki düzelebilir',pct:clamp(40+eff('karizma')*4,10,90),f:()=>{if(chance(clamp(40+eff('karizma')*4,10,90))){r.rel+=15;rs('itibar',3);return {text:'Esprili bir karşılık verdin; şölen kahkahaya boğuldu. Gerginlik dağıldı.'};}rs('itibar',-3);return {text:'Sessizliğin zayıflık sanıldı.'};}},
+  {t:'Kan davası ilan et',sub:'Artık düşmansınız',f:()=>{rvFeud(r,`${S.pc.name}, şölende atalarına hakaret eden ${r.head.name}'e kan davası açtı.`);rs('itibar',2);return {text:'Kadehini yere çaldın. Bundan sonra iki soy arasında kan var.'};}}]};}
+function EV_rMarry(r){const m=pick(marriables());if(!m)return null;return {icon:'💍',art:'council',title:`${yr()} · ${r.name} evlilik istiyor`,text:`${esc(rvSoy(r))} reisi ${esc(r.head.name)}, ${relOf(m)} ${esc(m.name)} (${m.age}) için kendi soyundan bir eş öneriyor. İki soy birleşirse rekabet dostluğa dönebilir.`,choices:[
+  {t:'Kabul et',sub:'İlişki +35 · bağ kurulur',f:()=>{const w=marryInto(m,r.name);r.rel=clamp(r.rel+35,-100,100);r.ties++;r.feud=null;log(`${m.name}, ${rvSoy(r)} kızı/oğlu ${w.name} ile evlendi.`);return {text:`Düğünde iki soyun gençleri aynı ateşin çevresinde dans etti. ${esc(w.name)} artık ocağından.`};}},
+  {t:'Reddet',sub:'İlişki −15',f:()=>{r.rel-=15;return {text:'Elçiyi soğuk bir selamla gönderdin.'};}}]};}
+function EV_rBetray(r){if(chance(55))return EV_rHelp(r);const what=pick(['halkı sana karşı kışkırttı','senin adına borç alıp kaçtı','yaylandaki sürüyü sahiplendi']);return {icon:'🗡️',art:'night',title:`${yr()} · İhanet`,text:`Dost bildiğin ${esc(rvSoy(r))} seni sırtından vurdu: ${what}.`,choices:[
+  {t:'Kan davası',sub:'İlişki biter',f:()=>{rs('itibar',-3);rvFeud(r,`${r.head.name}, dostu ${S.pc.name}'e ihanet etti.`);return {text:'İhanet unutulmaz. Kan davası başladı.'};}},
+  {t:'Hesap sor, ama savaşma',sub:'Karizma',pct:clamp(35+eff('karizma')*4,10,90),f:()=>{if(chance(clamp(35+eff('karizma')*4,10,90))){r.rel-=10;rs('hazine',3+S.era);return {text:'Yaşlılar meclisinde haklı çıktın; zararını ödediler.'};}r.rel-=30;rs('itibar',-3);return {text:'Kimse seni dinlemedi. Hem zarar ettin hem itibar kaybettin.'};}}]};}
+function EV_rHelp(r){const f=10+S.era*4;return {icon:'🤝',art:'village',title:`${yr()} · Dost soy`,text:`${esc(rvSoy(r))} reisi ${esc(r.head.name)}, kıtlık zamanı için sana erzak ve adam gönderdi: “Soylarımız arasında dostluk sürsün.”`,choices:[
+  {t:'Minnetle kabul et',sub:`+${f} yiyecek · ilişki +5`,f:()=>{rs('food',f);r.rel+=5;return {text:'Ambarların doldu. Bu iyiliği unutmayacaksın.'};}},
+  {t:'Armağanla karşılık ver',sub:`−${2+S.era} hazine · ilişki +20`,dis:S.res.hazine<2+S.era,why:'Hazine yetersiz',f:()=>{rs('food',f);rs('hazine',-(2+S.era));r.rel+=20;return {text:'Armağanın gönderildi. İki soy arasında güven büyüdü.'};}}]};}
+function EV_rRise(r){return {icon:'👑',art:'throne',title:`${yr()} · ${r.name} yükseliyor`,text:`${esc(rvSoy(r))} artık bir ${RRANK[r.rank].toLowerCase()}. Senin yerine göz diktikleri, adamlarını önemli yerlere yerleştirdikleri konuşuluyor.`,choices:[
+  {t:'Adamlarını sürgün et',sub:'Güçleri −%30 · ilişki −40',f:()=>{r.pow=Math.round(r.pow*.7);r.rel-=40;if(r.rel<-60)rvFeud(r,`${S.pc.name}, ${r.name} adamlarını sürgün etti.`);return {text:'Mühürler alındı, adamlar yola çıkarıldı.'};}},
+  {t:'Onlara makam ver, yanına çek',sub:'İlişki +25 · güçleri artar',f:()=>{r.rel+=25;r.pow+=6;rs('itibar',2);return {text:'Rakibini yakınında tuttun. Dost mu olacak, yılan mı? Zaman gösterecek.'};}},
+  {t:'Casuslarla izlet',sub:`−${3+S.era} hazine`,dis:S.res.hazine<3+S.era,why:'Hazine yetersiz',f:()=>{rs('hazine',-(3+S.era));r.watch=S.year+5;return {text:'Her adımlarını öğreneceksin.'};}}]};}
+function rivalScene(r){const my=Math.round(eff('guc')*6+(S.vil.jobs.savasci||0)*1.5+10);const C=[];
+ C.push({t:'🎁 Armağan gönder',sub:`−${2+S.era} hazine · ilişki +15`,dis:S.res.hazine<2+S.era||!!r.feud,why:r.feud?'Kan davası var':'Hazine yetersiz',f:()=>{rs('hazine',-(2+S.era));r.rel+=15;return {text:'Armağanın memnuniyetle karşılandı.'};}});
+ if(marriables().length&&!r.feud)C.push({t:'💍 Evlilik bağı teklif et',sub:'İlişki ≥ 0',dis:r.rel<0,why:'İlişki yetersiz',f:()=>({go:()=>EV_rMarry(r)})});
+ if(r.feud)C.push({t:'🕊️ Barış iste',f:()=>({go:()=>Object.assign(EV_rFeud(r),{})})});
+ else C.push({t:'🩸 Kan davası ilan et',sub:'Artık düşmansınız',f:()=>{rvFeud(r,`${S.pc.name}, ${r.head.name}'e kan davası açtı.`);return {text:'Bundan sonra iki soy arasında kan var.'};}});
+ C.push({t:'⚔️ Baskın düzenle',sub:`Senin gücün ${my}, onlarınki ${r.pow}`,pct:winPct(my,r.pow),f:()=>{if(chance(winPct(my,r.pow))){r.pow=Math.max(3,Math.round(r.pow*.7));rs('hazine',3+S.era*2);if(!r.feud)rvFeud(r,`${S.pc.name}, ${r.name} topraklarına baskın yaptı.`);if(r.pow<12&&!r.humbled){r.humbled=true;S.flags.rvHumble=(S.flags.rvHumble||0)+1;r.feud=null;return {text:`<b>${esc(rvSoy(r))} dize geldi!</b>`};}return {text:'Baskın başarılı; ganimetle döndün.'};}rs('itibar',-3);S.pc.st.saglik=clamp(S.pc.st.saglik-15,0,100);if(!r.feud)rvFeud(r,`${S.pc.name}, ${r.name} topraklarına baskın yaptı ama yenildi.`);return {text:'Baskın püskürtüldü. Yaralandın.'};}});
+ C.push({t:'Kapat',f:()=>null});
+ const [l]=rvLabel(r);return {icon:'🏰',art:'council',title:rvSoy(r),text:`${RRANK[r.rank]} · Reis: <b>${esc(r.head.name)}</b> (${r.head.age}) · ${r.gen}. kuşak<br>Güç: <b>${r.pow}</b> · İlişki: <b>${Math.round(r.rel)}</b> (${l})${r.ties?` · ${r.ties} evlilik bağı`:''}${r.feud?`<br>🩸 Kan davası: ${esc(r.feud.cause)}${S.gen-r.feud.g?` (${S.gen-r.feud.g} nesil önce)`:''}`:''}`,choices:C};}
+function rivalCard(){v17Init();if(!S.rivals.length)return '';return `<div class="card"><h3>🏰 Rakip soylar</h3>${S.rivals.map((r,i)=>{const [l,c]=rvLabel(r);return `<button class="urow rvrow" data-rv="${i}"><span class="pi">${r.feud?'🩸':r.humbled?'🏳️':r.rel>=40?'🤝':'🏰'}</span><span class="px"><b>${esc(rvSoy(r))}</b><small>${RRANK[r.rank]} · ${esc(r.head.name)} (${r.head.age}) · güç ${r.pow}${r.ties?` · ${r.ties} bağ`:''}</small></span><span class="chip ${c}">${l}</span></button>`;}).join('')}<div class="legend">Rakip soylar da nesiller boyu yaşar, yükselir. Kan davaları torunlara kalır.</div></div>`;}
+
+/* ---------------- varis yetiştirme ---------------- */
+function EDU(){const pre=S.era<=2;return {savasci:['⚔️',pre?'Avcı-savaşçı':'Savaşçı','Güç +3, av +1',{guc:3,av:1},'Korkak'],alim:['📜',pre?'Şamanın çırağı':S.era>=9?'Okul ve üniversite':'Âlim','Zeka +3',{zeka:3},'Öfkeli'],tuccar:['🪙',pre?'Takasçı':'Tüccar','Karizma +2, zeka +1',{karizma:2,zeka:1},'Dürüst'],din:['🕯️',pre?'Ruhların hizmetkârı':S.era>=10?'Hukukçu':'Din adamı','Karizma +2, itibar',{karizma:2},'Acımasız']};}
+function eduCost(k){return k==='alim'||k==='tuccar'?2+S.era:0;}
+function EV_edu(k){const E=EDU();return {icon:'🧒',art:'family',title:`${yr()} · ${k.name} nasıl yetişsin?`,text:`${relOf(k)} <b>${esc(k.name)}</b> altı yaşına bastı. ${k.traits.length?`Huyu: ${k.traits.join(', ')}.`:''}<br>Onu nasıl yetiştireceğin, bir gün ocağı devralırsa nasıl bir reis olacağını belirler. Huyuna uymayan bir yol seçersen ters tepebilir.`,choices:Object.entries(E).map(([id,[ic,n,d,sk,bad]])=>({t:`${ic} ${n}`,sub:d+(eduCost(id)?` · −${eduCost(id)} hazine`:''),dis:S.res.hazine<eduCost(id),why:'Hazine yetersiz',f:()=>{rs('hazine',-eduCost(id));k.edu=id;const clash=k.traits.includes(bad)||(id==='savasci'&&k.traits.includes('Zayıf bünye'));
+   if(clash&&chance(45)){k.eduBad=1;Object.keys(sk).forEach(s=>k.sk[s]=(k.sk[s]||0)+1);if(!k.traits.includes('Melankolik')&&chance(50))k.traits.push('Melankolik');return {text:`${esc(k.name)} bu yolu hiç sevmedi. Öğretmenlerinden kaçtı, içine kapandı. Yine de bir şeyler öğrendi.`};}
+   Object.entries(sk).forEach(([s,v])=>k.sk[s]=(k.sk[s]||0)+v);return {text:`${esc(k.name)}, ${n.toLowerCase()} olarak yetişecek. ${id==='savasci'?'İlk tahta kılıcını eline aldı.':id==='alim'?'İlk işaretleri çizmeyi öğrendi.':id==='tuccar'?'İlk takasını yaptı ve kâr etti.':'İlk duasını ezberledi.'}`};}}))};}
+function eduName(id){const e=EDU()[id];return e?e[0]+' '+e[1]:'';}
+
+/* ---------------- reisin hırsı ---------------- */
+const AMBS=[
+ ['pop',p=>`Halkını ${p} kişiye çıkar`,()=>Math.round(S.vil.pop*1.4+15),()=>S.vil.pop,()=>S.lead],
+ ['hazine',p=>`Hazineyi ${p}’e çıkar`,()=>S.res.hazine+40+S.era*12,()=>S.res.hazine,()=>true],
+ ['kids',p=>`${p} çocuk sahibi ol`,()=>Math.max(3,S.kids.filter(k=>k.alive).length+3),()=>S.kids.filter(k=>k.alive).length,()=>S.pc.age<38],
+ ['bulus',p=>`${p} buluşa ulaş`,()=>Object.keys(S.tech).length+2,()=>Object.keys(S.tech).length,()=>true],
+ ['zafer',p=>`${p} savaş kazan`,()=>wins()+3,()=>wins(),()=>S.lead],
+ ['itibar',p=>`İtibarını ${p}’e çıkar`,()=>S.res.itibar+30,()=>S.res.itibar,()=>true],
+ ['anit',()=>'Bir anıt tamamla',()=>monDone()+1,()=>monDone(),()=>S.lead&&monAvail().length>0],
+ ['intikam',()=>'Kan davalı rakibini dize getir',()=>(S.flags.rvHumble||0)+1,()=>S.flags.rvHumble||0,()=>(S.rivals||[]).some(r=>r.feud&&!r.humbled)]];
+function ambNew(){const ok=AMBS.filter(a=>a[4]());const a=pick(ok);S.amb={k:a[0],t:a[2](),who:S.pc.id,done:false};}
+function ambCur(){if(!S.amb||S.amb.who!==S.pc.id)return null;const a=AMBS.find(x=>x[0]===S.amb.k);return a?{a,txt:a[1](S.amb.t),v:a[3](),t:S.amb.t}:null;}
+function ambCard(){const c=ambCur();if(!c)return '';const p=c.t?clamp(c.v/c.t,0,1):0;return `<div class="card daily amb"><div class="dl"><span class="di">🌟</span><span class="dx"><small>${esc(S.pc.name)}’in hayat hırsı</small><b>${c.txt}</b></span><span class="dp ${S.amb.done?'good':''}">${S.amb.done?'✓':`${Math.min(c.v,c.t)}/${c.t}`}</span></div><span class="kvbar"><i style="width:${Math.round((S.amb.done?1:p)*100)}%"></i></span></div>`;}
+function ambYear(L){if(S.pc.age<16)return;if(!S.amb||S.amb.who!==S.pc.id){ambNew();const c=ambCur();if(c&&!S.fast)L.push(`🌟 <b>${esc(S.pc.name)}’in hayat hırsı:</b> ${c.txt}`);return;}
+ const c=ambCur();if(c&&!S.amb.done&&c.v>=c.t){S.amb.done=true;S.ambN=(S.ambN||0)+1;rs('itibar',10);log(`${S.pc.name} hayat hırsına ulaştı: ${c.txt}.`);if(!S.fast)scene(()=>({icon:'🌟',art:'huntfire',title:'Hırs gerçekleşti',text:`<b>${esc(S.pc.name)}</b> hayat hırsına ulaştı: <i>${c.txt}</i>.<br>Ocağın ateşi harlandı (+10 itibar) ve soyuna yeni bir miras kaldı.`,choices:[{t:'Mirası seç',f:()=>({go:()=>mirasScene()})}]}));}}
+
+/* ---------------- anıtlar ---------------- */
+const MONS=[
+ ['dikili','Dikilitaş halkası','🗿',1,2,4,1,18,'Her yıl itibar +1, huzur +5'],
+ ['ziggurat','Basamaklı tapınak','🛕',3,4,6,5,14,'Her yıl bilgi +2, itibar +1'],
+ ['saray','Sütunlu saray','🏛️',5,6,6,9,14,'Her yıl hazine +3, savaş gücü +%5'],
+ ['kervansaray','Kervansaray','🐫',7,7,5,10,12,'Her yıl hazine +4, kervan kârı +%10'],
+ ['kulliye','Külliye','🕌',7,8,8,12,16,'Her yıl huzur +8, itibar +2, bilgi +2'],
+ ['fabrika','Fabrika','🏭',9,9,6,18,10,'Her yıl hazine +5, yiyecek +15'],
+ ['kule','Gökdelen','🏙️',10,10,5,28,0,'Her yıl hazine +6, itibar +3']];
+function monDef(id){return MONS.find(m=>m[0]===id);}
+function monDone(){return Object.values(S.mon||{}).filter(m=>m.done).length;}
+function monActive(){return Object.keys(S.mon||{}).find(k=>!S.mon[k].done);}
+function monAvail(){v17Init();return MONS.filter(m=>S.era>=m[3]&&!S.mon[m[0]]);}
+function monCard(){if(!S.lead)return '';v17Init();const act=monActive();const av=monAvail().filter(m=>S.era<=m[4]+1);const done=MONS.filter(m=>S.mon[m[0]]&&S.mon[m[0]].done);if(!act&&!av.length&&!done.length)return '';
+ let h=`<div class="card"><h3>🏛️ Anıtlar</h3>`;
+ if(act){const m=monDef(act),s=S.mon[act];h+=`<div class="urow"><span class="pi">${m[2]}</span><span class="px"><b>${m[1]} yapılıyor</b><small>${s.p}/${m[5]} yıl · her yıl ${m[6]} hazine${m[7]?`, ${m[7]} yiyecek`:''}${s.stall?' · <b class="bad">malzeme yok, durdu</b>':''}</small><span class="kvbar"><i style="width:${Math.round(s.p/m[5]*100)}%"></i></span></span></div>`;}
+ else h+=av.map(m=>`<button class="urow monrow" data-mon="${m[0]}"><span class="pi">${m[2]}</span><span class="px"><b>${m[1]}</b><small>${m[5]} yıl · yılda ${m[6]} hazine${m[7]?`, ${m[7]} yiyecek`:''} · ${m[8]}</small></span><span class="chip">Başlat</span></button>`).join('');
+ if(done.length)h+=`<div class="chips" style="margin-top:6px">${done.map(m=>`<span class="chip good">${m[2]} ${m[1]}</span>`).join('')}</div>`;
+ return h+`<div class="legend">Anıtlar yıllarca sürer; reis ölürse varisi tamamlar. Bitince kalıcı güç verir ve köyde görünür.</div></div>`;}
+function monYear(L){v17Init();const act=monActive();if(act){const m=monDef(act),s=S.mon[act];if(S.res.hazine>=m[6]&&S.res.food>=m[7]){rs('hazine',-m[6]);rs('food',-m[7]);s.p++;s.stall=false;if(s.p>=m[5]){s.done=true;s.y=S.year;if(typeof V3!=='undefined')V3.key=null;log(`${m[1]} tamamlandı.`);L.push(`🏛️ <b>${m[1]} tamamlandı!</b> ${m[8]}.`);if(!S.fast)scene(()=>({icon:m[2],art:'build',title:`${m[1]} tamamlandı`,text:`Yıllarca taş taşıyan, harç karan ellerin emeği bitti. <b>${m[1]}</b> artık ${esc(S.lineage)} soyunun adını çağlara taşıyacak.<br><br>${m[8]}.`,choices:[{t:'Kutla',f:()=>{S.vil.huzur=clamp(S.vil.huzur+5,0,100);return null;}}]}));}}else if(!s.stall){s.stall=true;L.push(`🏛️ ${m[1]} için malzeme yetmedi; iş durdu.`);}}
+ const D=k=>S.mon[k]&&S.mon[k].done;
+ if(D('dikili')){rs('itibar',1);S.vil.huzur=clamp(S.vil.huzur+1,0,100);}if(D('ziggurat')){rs('bilgi',2);rs('itibar',1);}if(D('saray'))rs('hazine',3);if(D('kervansaray'))rs('hazine',4);
+ if(D('kulliye')){S.vil.huzur=clamp(S.vil.huzur+2,0,100);rs('itibar',2);rs('bilgi',2);}if(D('fabrika')){rs('hazine',5);rs('food',15);}if(D('kule')){rs('hazine',6);rs('itibar',3);}}
+{const _mp=myPower;myPower=function(d){const p=_mp(d);return S.mon&&S.mon.saray&&S.mon.saray.done?Math.round(p*1.05):p;};}
+document.addEventListener('click',e=>{if(!S||cur)return;const m=e.target.closest&&e.target.closest('[data-mon]');if(m){const d=monDef(m.dataset.mon);scene(()=>({icon:d[2],art:'build',title:d[1],text:`${d[5]} yıl sürecek dev bir iş. Her yıl <b>${d[6]} hazine${d[7]?` ve ${d[7]} yiyecek`:''}</b> harcanacak.<br>Bitince: ${d[8]}.`,choices:[{t:'Temeli at',f:()=>{S.mon[d[0]]={p:0,done:false};log(`${d[1]} için temel atıldı.`);return {text:'İlk taş törenle yerine kondu.'};}},{t:'Vazgeç',f:()=>null}]}));pump();return;}
+ const r=e.target.closest&&e.target.closest('[data-rv]');if(r){const rv=S.rivals[+r.dataset.rv];if(rv){scene(()=>rivalScene(rv));pump();}}},true);
+/* 3D köyde anıtlar */
+function mon3(id){const g=new THREE.Group();const st=v3mat(0xc9b48a),st2=v3mat(0xa8936a),dk=v3mat(0x6b5a44),wh=v3mat(0xe8e0d0),tq=v3mat(0x2bb5a5),gl=v3mat(0x8fb8d8),rd=v3mat(0x8a3a2a);const M=(geo,m,x,y,z)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o;};
+ if(id==='dikili'){for(let i=0;i<8;i++){const a=i/8*Math.PI*2;const o=M(new THREE.BoxGeometry(.7,3.2,.4),st2,Math.cos(a)*3.2,1.6,Math.sin(a)*3.2);o.rotation.y=-a;}M(new THREE.BoxGeometry(1,4,.5),st,0,2,0);M(new THREE.BoxGeometry(2.2,.5,.6),st,0,4.1,0);}
+ else if(id==='ziggurat'){[[7,1.4],[5.2,1.3],[3.6,1.2],[2.2,1.2]].reduce((y,[w,h])=>{M(new THREE.BoxGeometry(w,h,w),y%2?st:st2,0,y+h/2,0);return y+h;},0);M(new THREE.BoxGeometry(1,5,.8),dk,0,2.3,3.6).rotation.x=-.6;}
+ else if(id==='saray'){M(new THREE.BoxGeometry(8,.6,5),st,0,.3,0);for(let i=0;i<8;i++)M(new THREE.CylinderGeometry(.22,.25,3,8),wh,-3.5+i,2.1,2);M(new THREE.BoxGeometry(7,2.8,3),st2,0,2,-.6);M(new THREE.CylinderGeometry(0,4.6,1.3,4),rd,0,4.2,.4).rotation.y=Math.PI/4;}
+ else if(id==='kervansaray'){const w=7;[[0,-w/2,w,.8],[0,w/2,w,.8],[-w/2,0,.8,w],[w/2,0,.8,w]].forEach(([x,z,a,b])=>M(new THREE.BoxGeometry(a,2.6,b),st,x,1.3,z));M(new THREE.BoxGeometry(2,3.4,1),st2,0,1.7,w/2+.2);M(new THREE.CylinderGeometry(.9,.9,.4,12),tq,0,.2,0);}
+ else if(id==='kulliye'){M(new THREE.BoxGeometry(6,3,6),wh,0,1.5,0);M(new THREE.SphereGeometry(2.6,16,10,0,Math.PI*2,0,Math.PI/2),gl,0,3,0);[[-3.6,-3.6],[3.6,-3.6]].forEach(([x,z])=>{M(new THREE.CylinderGeometry(.35,.4,8,10),wh,x,4,z);M(new THREE.ConeGeometry(.45,1.4,10),gl,x,8.7,z);});}
+ else if(id==='fabrika'){M(new THREE.BoxGeometry(8,3,5),rd,0,1.5,0);for(let i=0;i<3;i++)M(new THREE.BoxGeometry(2.6,1.2,5),dk,-2.7+i*2.7,3.4,0).rotation.z=.35;[-2.5,1.5].forEach(x=>M(new THREE.CylinderGeometry(.4,.55,8,10),rd,x,4,-1.5));}
+ else if(id==='kule'){M(new THREE.BoxGeometry(3,14,3),gl,0,7,0);M(new THREE.BoxGeometry(2.2,3,2.2),gl,0,15.5,0);M(new THREE.BoxGeometry(4,.4,4),dk,0,.2,0);}
+ return g;}
+{const _vb=v3Build;v3Build=function(){const before=V3.vil;const r=_vb.apply(this,arguments);try{if(V3.vil&&V3.vil!==before&&S.mon){const ids=Object.keys(S.mon).filter(k=>S.mon[k].done);const bb=new THREE.Box3().setFromObject(V3.vil);const rad=Math.max(9,Math.min(24,Math.max(bb.max.x,-bb.min.x,bb.max.z,-bb.min.z)-8));const ang=[.55,2.2,-.9,3.4,1.4,-2.3,4.4];ids.forEach((id,i)=>{const a=ang[i%ang.length];const x=Math.cos(a)*(rad+3),z=Math.sin(a)*(rad+3);const g=mon3(id);V3.vil.add(g);v3add(g,x,z,(i*1.3)%3,1);});}}catch(e){console.error(e);}return r;};}
+
+/* ---------------- felaket zincirleri ---------------- */
+const CHAINS={
+ kurak:{n:'Büyük Kuraklık',ic:'☀️',art:'drought',ok:()=>S.era<=2&&S.year>=-6450&&S.year<=-5900,st:[
+  ['Pınarlar azalıyor','Gökyüzü iki yıldır cimri. Pınarlar azaldı, ağaçlar sararıyor. Yaşlılar böyle bir kuraklığı hiç görmediklerini söylüyor.',[['Ambarı kilitle, karne başlat','Huzur −4 · sonra kolaylık',1,()=>{S.vil.huzur=clamp(S.vil.huzur-4,0,100);}],['Yağmur için büyük ayin','İtibar +3',0,()=>rs('itibar',3)],['Yeni pınar aramaya adam gönder','Av ustalığı',()=>chance(40+eff('av')*5)?1:-1,()=>{}]]],
+  ['Komşular kapıda','Uzak obalardan aç insanlar geliyor. Kimisi yalvarıyor, kimisi silahlı.',[['Paylaş','−15 yiyecek · itibar +5',0,()=>{rs('food',-15);rs('itibar',5);}],['Silahla geri çevir','Güç',()=>chance(40+eff('guc')*5)?1:-1,()=>{}],['Kapıları kapat','Huzur −3',0,()=>{S.vil.huzur=clamp(S.vil.huzur-3,0,100);}]]],
+  ['Bulutlar','Ve bir sabah, batıdan kara bulutlar yükseldi.',[['Halkı topla, yağmuru karşıla','',0,()=>{}]]]],
+  end:sc=>sc>=1?['Soyun kuraklıktan güçlenerek çıktı. Tutumlu ambarın ve kararlı ellerin konuşuluyor.',()=>{rs('itibar',8);rs('bilgi',4);S.vil.huzur=clamp(S.vil.huzur+6,0,100);}]:['Kuraklık acı bir iz bıraktı. Pek çok can gitti.',()=>{S.vil.pop=Math.max(6,Math.round(S.vil.pop*.85));rs('food',-20);}]},
+ tunc:{n:'Tunç Çağı’nın çöküşü',ic:'🌊',art:'war',ok:()=>S.era>=4&&S.year>=-1260&&S.year<=-1080,st:[
+  ['Kıyıdan kara haberler','Denizden gelen yabancı kavimler kıyı şehirlerini yakıyor. Ugarit düştü, Hattuşa’dan ses yok. Ticaret yolları kapanıyor.',[['Surları güçlendir','−'+'hazine 6',1,()=>rs('hazine',-6)],['Değerli şeyleri dağa gizle','',0,()=>{}],['Haberleri yalan say','',-1,()=>{}]]],
+  ['Kalay gelmiyor','Kervanlar artık gelmiyor. Kalay olmadan tunç dökülemiyor. Demircilerin bir sırrı var: kara taş.',[['Demir işlemeyi dene','Zeka',()=>chance(35+eff('zeka')*5)?2:0,()=>{}],['Eski tunçları erit, idare et','',0,()=>{}],['Hazine harca, kaçak kalay al','−8 hazine',1,()=>rs('hazine',-8)]]],
+  ['Yağmacılar kapıda','Sonunda onlar geldi: kalkanlı, boynuzlu miğferli savaşçılar.',[['Savaş','Ordunun gücü',()=>chance(winPct(myPower(true),20+S.era*12))?2:-2,()=>{}],['Haraç ver','−10 hazine',0,()=>rs('hazine',-10)],['Halkı dağlara kaçır','Huzur −5',0,()=>{S.vil.huzur=clamp(S.vil.huzur-5,0,100);}]]]],
+  end:sc=>sc>=2?['Dünyanın yandığı yıllarda soyun ayakta kaldı. Yıkılan krallıkların yerine yenisi doğacak: belki seninki.',()=>{rs('itibar',12);rs('bilgi',8);if(sc>=3)S.tech.demir=S.tech.demir||!!S.tech.tunc;}]:sc>=0?['Fırtına geçti; yaralı ama ayaktasın.',()=>rs('itibar',3)]:['Çöküş seni de vurdu. Evler yandı, insanlar dağıldı.',()=>{S.vil.pop=Math.max(8,Math.round(S.vil.pop*.75));rs('hazine',-10);}]},
+ goc:{n:'Kavimler Göçü',ic:'🐎',art:'war',ok:()=>S.era>=5&&S.era<=7&&S.year>=370&&S.year<=420,st:[
+  ['Doğudan atlılar','Hunlar diye bir halk bozkırdan çıkmış; önüne kattığı boylar batıya kaçıyor.',[['Atlı birlik kur','−6 hazine',1,()=>rs('hazine',-6)],['Elçi gönder, dostluk kur','Karizma',()=>chance(35+eff('karizma')*5)?1:0,()=>{}],['Bekle','',0,()=>{}]]],
+  ['Kaçan boylar','Yurtsuz kalmış bir Got boyu topraklarına yerleşmek istiyor: savaşçı ve aç.',[['Kabul et, asker yap','Nüfus +12',1,()=>{S.vil.pop+=12;rs('food',-12);}],['Reddet','',0,()=>{}],['Silahlarını al, köle yap','Huzur −6',-1,()=>{S.vil.pop+=8;S.vil.huzur=clamp(S.vil.huzur-6,0,100);}]]]],
+  end:sc=>sc>=1?['Göç dalgasını fırsata çevirdin; halkın ve ordun büyüdü.',()=>{rs('itibar',8);}]:['Göç yılları zorlu geçti.',()=>{S.vil.pop=Math.max(8,Math.round(S.vil.pop*.9));}]},
+ veba:{n:'Büyük Veba',ic:'💀',art:'sick',ok:()=>S.era>=6&&S.year>=541&&S.year<=560,st:[
+  ['Limandan gelen hastalık','İskenderiye’den gelen gemilerle bir hastalık yayılıyor. Koltuk altında şişlikler, ateş… üç günde ölüm.',[['Karantina: yolları kapat','−8 hazine · ticaret durur',2,()=>rs('hazine',-8)],['Dua ve oruç','İtibar +2',0,()=>rs('itibar',2)],['Hiçbir şey yapma','',-2,()=>{}]]],
+  ['Hastalık ocağına düştü','Ailenden biri ateşler içinde yatıyor.',[['Şifacıyı çağır','−5 hazine',1,()=>rs('hazine',-5)],['Ailenin geri kalanını uzağa gönder','',1,()=>{}],['Başında bekle','Sevgi',0,()=>{}]]]],
+  end:sc=>{if(sc<2){const v=S.fam.concat(S.kids).filter(m=>m.alive&&m!==S.pc&&m.age>50||m.alive&&m.age<6);if(v.length&&chance(70)){const m=pick(v);m.alive=false;m.died=S.year;log(`${m.name} vebadan öldü.`);}}return sc>=2?['Veba kapından döndü. Komşular yarı yarıya eridi, sen ayaktasın.',()=>{rs('itibar',8);rs('bilgi',4);}]:['Veba ağır vurdu. Halkın üçte biri öldü.',()=>{S.vil.pop=Math.max(8,Math.round(S.vil.pop*.68));}];}},
+ mogol:{n:'Moğol istilası',ic:'🏹',art:'war',ok:()=>S.era>=7&&S.year>=1235&&S.year<=1260,st:[
+  ['Doğudan yanık kokusu','Semerkant, Buhara, Nişabur… Moğollar şehirleri yerle bir ediyor. Kaçan tüccarlar dehşet anlatıyor.',[['Casus gönder','−5 hazine',1,()=>rs('hazine',-5)],['Surları onar','−8 hazine',1,()=>rs('hazine',-8)],['Bize dokunmazlar','',-1,()=>{}]]],
+  ['Moğol elçisi','Moğol elçisi geldi: “Teslim olursanız yaşarsınız. Direnirseniz tek can kalmaz.”',[['Boyun eğ, haraç öde','−12 hazine',1,()=>rs('hazine',-12)],['Diren','Ordunun gücü',()=>chance(winPct(myPower(true),60+S.era*10))?3:-3,()=>{}],['Elçiyi öldür','Delilik',-4,()=>{}]]],
+  ['Fırtınanın ardından','Atlılar geldi ve geçti. Geride ne kaldıysa o.',[['Yaraları sar','',0,()=>{}]]]],
+  end:sc=>sc>=2?['Moğol fırtınası seni yıkmadı. Hatta yeni düzende kendine yer buldun.',()=>{rs('itibar',10);rs('hazine',8);}]:['Moğollar ağır bir bedel aldı: evler yandı, insanlar kılıçtan geçti.',()=>{S.vil.pop=Math.max(8,Math.round(S.vil.pop*.6));rs('hazine',-15);}]},
+ seferberlik:{n:'Seferberlik',ic:'📯',art:'war',ok:()=>S.era>=9&&S.year>=1914&&S.year<=1920,st:[
+  ['Seferberlik ilanı','Davullar çalıyor: büyük bir savaş başladı. 15 ile 45 yaş arası bütün erkekler askere.',[['Oğullarını gönder','İtibar +5',1,()=>rs('itibar',5)],['Bedel öde, birini muaf tut','−10 hazine',0,()=>rs('hazine',-10)],['Dağa kaçır','İtibar −6',-1,()=>rs('itibar',-6)]]],
+  ['Cepheden mektuplar','Çanakkale’den, Kafkas’tan, Galiçya’dan mektuplar geliyor; bazıları hiç gelmiyor.',[['Köyde kadınlarla tarlaları sür','Yiyecek',1,()=>rs('food',10)],['Ordunun erzağına yardım et','−15 yiyecek · itibar +5',1,()=>{rs('food',-15);rs('itibar',5);}]]],
+  ['Mütareke','Savaş bitti. Geri dönenler var, dönmeyenler var.',[['Şehitleri an','',0,()=>{}]]]],
+  end:sc=>sc>=2?['Seferberlik yıllarını onurla atlattın; soyunun adı gazi ve şehit ocağı olarak anılıyor.',()=>{rs('itibar',12);}]:['Savaş yılları ocağını yordu.',()=>{S.vil.pop=Math.max(8,Math.round(S.vil.pop*.85));}]}};
+function chainScene(){const c=S.chain,C=CHAINS[c.id];if(!C)return null;const [t,x,ch]=C.st[c.st];
+ return {icon:C.ic,art:C.art,title:`${yr()} · ${C.n} (${c.st+1}/${C.st.length})`,text:x,choices:ch.map(([lab,sub,sc,fx])=>({t:lab,sub,f:()=>{fx();const d=typeof sc==='function'?sc():sc;c.sc+=d;c.st++;c.next=S.year+1;
+   const note=d>0?'Doğru bir hamle gibi görünüyor.':d<0?'İçine bir kurt düştü.':'Kader ne getirecek, bilinmez.';
+   if(c.st>=C.st.length){const [et,ef]=C.end(c.sc);ef();S.chainDone[c.id]=c.sc;S.chain=null;log(`${C.n}: ${et}`);return {text:`${note}<br><br><b>${C.n} sona erdi.</b> ${et}`};}return {text:note};}}))};}
+function chainYear(){v17Init();if(S.chain){if(S.year>=S.chain.next&&!S.fast)scene(chainScene);return;}if(S.fast)return;
+ for(const [id,C] of Object.entries(CHAINS)){if(S.chainDone[id]!=null||!C.ok())continue;if(chance(35)){S.chain={id,st:0,sc:0,next:S.year};scene(chainScene);}break;}}
+
+/* ---------------- soy puanı ve Efsane Soylar ---------------- */
+function soyScore(){const A=S.ancestors||[];const kings=A.filter(a=>isRuler(a.title)).length+(isRuler(title())?1:0),chiefs=A.filter(a=>isChief(a.title)).length;
+ const parts=[['Nesil',S.gen*120],['Yıl',Math.round(S.yearN/4)],['Buluş',Math.max(0,Object.keys(S.tech).length-((S.base||{}).t||0))*15],['Bölge',(typeof ownedRegs==='function'?Math.max(0,ownedRegs().length-1):0)*60],['Anıt',monDone()*250],['Hükümdar',kings*300],['Önder',chiefs*80],['Miras',Object.values(S.miras||{}).reduce((a,b)=>a+b,0)*40],['Hırs',(S.ambN||0)*100],['Zafer',wins()*20],['Çağ',Math.max(0,S.era-((S.base||{}).era||1))*150]];
+ return {total:parts.reduce((a,p)=>a+p[1],0),parts};}
+function legends(){try{return JSON.parse(localStorage.getItem('ocak_legends')||'[]');}catch(e){return [];}}
+function legSave(){if(S.scored)return;S.scored=true;const s=soyScore();const L=legends();L.push({lin:S.lineage,sc:s.total,gen:S.gen,y:S.yearN,from:S.year-S.yearN,to:S.year,era:ERA[S.era].name,d:todayStr(),id:S.seed||ri(1,1e9)});L.sort((a,b)=>b.sc-a.sc);try{localStorage.setItem('ocak_legends',JSON.stringify(L.slice(0,10)));}catch(e){}S.legRank=L.findIndex(x=>x.sc===s.total&&x.lin===S.lineage)+1;save();}
+function legHtml(hl){const L=legends();if(!L.length)return '';return `<div class="card leg" style="text-align:left"><h3>🏆 Efsane Soylar</h3>${L.map((x,i)=>`<div class="lrow${hl&&i+1===hl?' me':''}"><span class="lr">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="lx"><b>${esc(x.lin)} soyu</b><small>${x.gen} nesil · ${x.y.toLocaleString('tr-TR')} yıl · ${esc(x.era)}</small></span><span class="ls">${x.sc.toLocaleString('tr-TR')}</span></div>`).join('')}</div>`;}
+{const _oh=overHtml;overHtml=function(){legSave();const s=soyScore();let h=_oh.apply(this,arguments);const sc=`<div class="card score" style="text-align:left"><h3>🔥 Soy puanı</h3><div class="bigsc">${s.total.toLocaleString('tr-TR')}</div>${S.legRank?`<div class="sub" style="text-align:center">Efsane Soylar listesinde <b>${S.legRank}.</b> sırada</div>`:''}<div class="chips" style="margin-top:8px">${s.parts.filter(p=>p[1]).map(p=>`<span class="chip">${p[0]} ${p[1].toLocaleString('tr-TR')}</span>`).join('')}</div></div>`+legHtml(S.legRank);
+ const i=h.indexOf('<div class="card" style="text-align:left"><h3>Atalar</h3>');return i>0?h.slice(0,i)+sc+h.slice(i):h+sc;};}
+{const _sh=startHtml;startHtml=function(){let h=_sh.apply(this,arguments);h=h.replace(/Sürüm 1\.\d+/,'Sürüm 1.7');const lg=legHtml();if(lg){const m=h.match(/<button class="big" id="go">[^<]*<\/button>(<button class="s paylink"[^>]*>[^<]*<\/button>)?/);if(m)h=h.replace(m[0],m[0]+lg);else h+=lg;}return h;};}
+function scoreCard(){const s=soyScore();return `<div class="card"><h3>🔥 Soy puanı: ${s.total.toLocaleString('tr-TR')}</h3><div class="chips">${s.parts.filter(p=>p[1]).map(p=>`<span class="chip">${p[0]} ${p[1].toLocaleString('tr-TR')}</span>`).join('')}</div><div class="legend">Soy kuruduğunda puanın Efsane Soylar listesine yazılır.</div></div>`;}
+
+/* ---------------- kancalar ---------------- */
+{const _ry9=realmYear;realmYear=function(L){_ry9(L);try{v17Init();rvYear(L);ambYear(L);monYear(L);chainYear();
+ const k=S.kids.find(k=>k.alive&&k.age>=6&&k.age<=9&&!k.edu);if(k){if(S.fast){const ids=Object.keys(EDU());k.edu=pick(ids);Object.entries(EDU()[k.edu][3]).forEach(([s,v])=>k.sk[s]=(k.sk[s]||0)+v);}else scene(()=>EV_edu(k));}
+ if(S.pc.edu){const e=S.pc.edu;if(e==='alim')rs('bilgi',1+Math.floor(S.era/3));if(e==='tuccar')rs('hazine',1+Math.floor(S.era/3));if(e==='din'){rs('itibar',1);S.vil.huzur=clamp(S.vil.huzur+1,0,100);}}
+ }catch(e){console.error(e);}};}
+{const _mp2=myPower;myPower=function(d){const p=_mp2(d);return S.pc&&S.pc.edu==='savasci'?Math.round(p*1.08):p;};}
+{const _mh2=makeHeir;makeHeir=function(k){const old=S.pc,c=ambCur();if(c&&!S.amb.done){log(`${old.name} hayat hırsına ulaşamadan öldü: ${c.txt}.`);rs('itibar',-3);}return _mh2.apply(this,arguments);};}
+{const _th=tabHtml;tabHtml=function(){let h=_th.apply(this,arguments);if(!S||S.over)return h;
+ if(tab==='reis'){const a=ambCard();if(a){const k='<div class="card daily">';h=h.includes(k)?h.replace(k,a+k):a+h;}}
+ if(tab==='ocak'){h=h+rivalCard();const ks=S.kids.filter(k=>k.alive&&k.edu);if(ks.length)h+=`<div class="card"><h3>🧒 Varislerin yetişmesi</h3>${ks.map(k=>`<div class="urow"><span class="pi">${EDU()[k.edu][0]}</span><span class="px"><b>${esc(k.name)} (${k.age})</b><small>${eduName(k.edu)}${k.eduBad?' · <b class="bad">isteksiz</b>':''} · güç ${k.sk.guc} · zeka ${k.sk.zeka} · karizma ${k.sk.karizma}</small></span></div>`).join('')}${S.pc.edu?`<div class="legend">Reis ${esc(S.pc.name)}: ${eduName(S.pc.edu)} olarak yetişti (${S.pc.edu==='savasci'?'savaş gücü +%8':S.pc.edu==='alim'?'her yıl bilgi':S.pc.edu==='tuccar'?'her yıl hazine':'her yıl itibar ve huzur'}).</div>`:''}</div>`;}
+ if(tab==='koy')h=monCard()+h;
+ if(tab==='kitap')h=scoreCard()+h;
+ return h;};}
+{const _ng=newGame;newGame=function(){const r=_ng.apply(this,arguments);try{v17Init();S.base={t:Object.keys(S.tech).length,era:S.era};S.rivals=[];S.rivals.push(rvNew());S.rivals.push(rvNew());}catch(e){}return r;};}
+ACH.push(['rakip','Rakibini dize getir','Bir rakip soyu dize getir',()=>(S.flags.rvHumble||0)>=1],['anit1','Taşa yazılan ad','Bir anıt tamamla',()=>monDone()>=1],['anit3','Çağların mimarı','3 anıt tamamla',()=>monDone()>=3],['hirs3','Hırslı soy','3 reisin hırsını gerçekleştir',()=>(S.ambN||0)>=3],['felaket','Fırtınadan sağ çıkan','Bir felaket zincirini iyi bitir',()=>Object.values(S.chainDone||{}).some(v=>v>=1)]);
 
 render();
 </script>
