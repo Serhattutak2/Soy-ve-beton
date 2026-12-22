@@ -19,8 +19,8 @@
   "subtitle": "Buzul Çağından taht kavgasına",
   "keywords": "tarih,hanedan,aile,soy,strateji,simülasyon,köy,kral,taht,hitit,truva,göbeklitepe,çatalhöyük",
   "promotionalText": "Bir mamut avcısı ailesinden krallara: ocağının ateşini söndürmeden soyunu çağlar boyunca yaşat. Reklamsız.",
-  "description": "Ocak: Soyun Çağları, bir ailenin 12.000 yıllık hikâyesini yönettiğin tarihî bir hanedan oyunudur. Ocağın ateşi soyunun canıdır: sönmesine izin verme.\n\nBuzul Çağı'nın mamut avcılarından Göbeklitepe'ye, Çatalhöyük'ten Truva'ya, Roma'dan Malazgirt'e, Osmanlı'dan Cumhuriyet'e uzanan gerçek tarihî senaryolardan birini seç. Her yıl ne yapacağına sen karar ver; evlen, çocuklarını yetiştir, ölünce soyunu varisinle sürdür.\n\n• 10 çağ: Taş Devri'nden günümüze, her çağın kendi teması, müziği ve unvanları\n• Rakip hanedanlar: kan davaları, evlilik bağları, ihanetler; düşmanlıklar torunlara kalır\n• Varisini yetiştir: savaşçı, âlim, tüccar ya da din adamı\n• Her reisin bir hayat hırsı, her neslin bir mirası\n• Köy yönetimi, 3D köy ve çağlara özel anıtlar: dikilitaştan külliyeye, fabrikadan gökdelene\n• Savaş meydanı: taktik seç, komutan ata, ordunu geliştir\n• Dünya haritası: fetih, diplomasi, kervanlar, casusluk\n• Saray: soylu haneler, entrikalar, tahta çıkış\n• Tarihî felaketler: Tunç Çağı'nın çöküşü, Büyük Veba, Moğol istilası, Seferberlik\n• Günün görevi, başarımlar ve Efsane Soylar listesi\n\nReklam yok. Tunç Çağı'nın sonuna kadar ücretsiz; Tam Sürüm tek seferlik satın almayla tüm çağları ve senaryoları açar.",
-  "whatsNew": "Yeni: rakip hanedanlar ve kan davaları, varis yetiştirme, reislerin hayat hırsları, çağlara özel anıtlar, tarihî felaket zincirleri, soy puanı ve Efsane Soylar listesi. Ayrıca ocağın ateşi, açılış sahnesi, çağ temaları ve günün görevi."
+  "description": "Ocak: Soyun Çağları, bir ailenin 12.000 yıllık hikâyesini yönettiğin tarihî bir hanedan oyunudur. Ocağın ateşi soyunun canıdır: sönmesine izin verme.\n\nBuzul Çağı'nın mamut avcılarından Göbeklitepe'ye, Çatalhöyük'ten Truva'ya, Roma'dan Malazgirt'e, Osmanlı'dan Cumhuriyet'e uzanan gerçek tarihî senaryolardan birini seç. Her yıl ne yapacağına sen karar ver; evlen, çocuklarını yetiştir, ölünce soyunu varisinle sürdür.\n\n• 10 çağ: Taş Devri'nden günümüze, her çağın kendi teması, müziği ve unvanları\n• Rakip hanedanlar: kan davaları, evlilik bağları, ihanetler; düşmanlıklar torunlara kalır\n• Varisini yetiştir: savaşçı, âlim, tüccar ya da din adamı\n• Her reisin bir hayat hırsı, her neslin bir mirası\n• Köy yönetimi, 3D köy ve çağlara özel anıtlar: dikilitaştan külliyeye, fabrikadan gökdelene\n• Savaş meydanı: taktik seç, komutan ata, ordunu geliştir\n• Dünya haritası: fetih, diplomasi, kervanlar, casusluk\n• Saray: soylu haneler, entrikalar, tahta çıkış\n• Tarihî felaketler: Tunç Çağı'nın çöküşü, Büyük Veba, Moğol istilası, Seferberlik\n• Av, düello ve pazarlık mini oyunları\n• Vasiyet, hanedan arması, zorluk seçimi ve Demir Soy modu\n• Günün görevi, Game Center sıralaması ve başarımlar\n\nReklam yok. Tunç Çağı'nın sonuna kadar ücretsiz; Tam Sürüm tek seferlik satın almayla tüm çağları ve senaryoları açar.",
+  "whatsNew": "Yeni: av, düello ve pazarlık mini oyunları; vasiyet ve ocaktan ayrılan kollar; hanedan arması; zorluk seçimi ve Demir Soy modu; Game Center sıralaması ve başarımlar; günlük hatırlatma; çağın kroniği. Ayrıca rakip hanedanlar, varis yetiştirme, anıtlar ve tarihî felaketler."
  },
  "en": {
   "subtitle": "From the Ice Age to the throne",
@@ -44,5 +44,304 @@
     "description": "Unlocks every era from the Iron Age to today"
    }
   }
+ },
+ "gamecenter": {
+  "prefix": "com.serhattutak.ocak.",
+  "leaderboard": {
+   "id": "lb.soypuani",
+   "ref": "Soy puani",
+   "loc": {
+    "tr": {
+     "name": "Efsane soylar",
+     "suffix": " puan"
+    },
+    "en-US": {
+     "name": "Legendary dynasties",
+     "suffix": " pts"
+    }
+   }
+  },
+  "achievements": [
+   {
+    "k": "ilkav",
+    "points": 45,
+    "loc": {
+     "tr": {
+      "name": "İlk büyük av",
+      "desc": "Bir büyük av hayvanı devir."
+     },
+     "en-US": {
+      "name": "First big hunt",
+      "desc": "Bring down a big game animal."
+     }
+    }
+   },
+   {
+    "k": "evli",
+    "points": 45,
+    "loc": {
+     "tr": {
+      "name": "Ocak kuruldu",
+      "desc": "Evlen ve kendi ocağını kur."
+     },
+     "en-US": {
+      "name": "A hearth is lit",
+      "desc": "Get married and start your own hearth."
+     }
+    }
+   },
+   {
+    "k": "reis",
+    "points": 45,
+    "loc": {
+     "tr": {
+      "name": "Asa elinde",
+      "desc": "Reis ol."
+     },
+     "en-US": {
+      "name": "Staff in hand",
+      "desc": "Become the chief."
+     }
+    }
+   },
+   {
+    "k": "kurucu",
+    "points": 45,
+    "loc": {
+     "tr": {
+      "name": "Kurucu",
+      "desc": "Kendi köyünü kur."
+     },
+     "en-US": {
+      "name": "Founder",
+      "desc": "Found your own village."
+     }
+    }
+   },
+   {
+    "k": "nes5",
+    "points": 45,
+    "loc": {
+     "tr": {
+      "name": "Beş nesil",
+      "desc": "Soyunu 5. nesle ulaştır."
+     },
+     "en-US": {
+      "name": "Five generations",
+      "desc": "Reach the 5th generation of your line."
+     }
+    }
+   },
+   {
+    "k": "nes10",
+    "points": 45,
+    "loc": {
+     "tr": {
+      "name": "On nesil",
+      "desc": "Soyunu 10. nesle ulaştır."
+     },
+     "en-US": {
+      "name": "Ten generations",
+      "desc": "Reach the 10th generation of your line."
+     }
+    }
+   },
+   {
+    "k": "yuz",
+    "points": 45,
+    "loc": {
+     "tr": {
+      "name": "Asırlık soy",
+      "desc": "Soyun 100 yıl yaşasın."
+     },
+     "en-US": {
+      "name": "A century-old line",
+      "desc": "Keep your dynasty alive for 100 years."
+     }
+    }
+   },
+   {
+    "k": "tunc",
+    "points": 45,
+    "loc": {
+     "tr": {
+      "name": "Tunçtan kılıç",
+      "desc": "Tunç Çağı’na ulaş."
+     },
+     "en-US": {
+      "name": "Bronze blade",
+      "desc": "Reach the Bronze Age."
+     }
+    }
+   },
+   {
+    "k": "demir",
+    "points": 45,
+    "loc": {
+     "tr": {
+      "name": "Demir yumruk",
+      "desc": "Demir Çağı’na ulaş."
+     },
+     "en-US": {
+      "name": "Iron fist",
+      "desc": "Reach the Iron Age."
+     }
+    }
+   },
+   {
+    "k": "fetih",
+    "points": 45,
+    "loc": {
+     "tr": {
+      "name": "Fatih",
+      "desc": "Bir yerleşimi ilhak et."
+     },
+     "en-US": {
+      "name": "Conqueror",
+      "desc": "Annex a settlement."
+     }
+    }
+   },
+   {
+    "k": "sehir",
+    "points": 45,
+    "loc": {
+     "tr": {
+      "name": "Şehir",
+      "desc": "Köyünün nüfusu 500’ü geçsin."
+     },
+     "en-US": {
+      "name": "City",
+      "desc": "Grow your village past 500 people."
+     }
+    }
+   },
+   {
+    "k": "bilge",
+    "points": 45,
+    "loc": {
+     "tr": {
+      "name": "Bilgeler meclisi",
+      "desc": "25 buluşa ulaş."
+     },
+     "en-US": {
+      "name": "Council of sages",
+      "desc": "Reach 25 discoveries."
+     }
+    }
+   },
+   {
+    "k": "miras5",
+    "points": 45,
+    "loc": {
+     "tr": {
+      "name": "Köklü soy",
+      "desc": "5 soy mirası biriktir."
+     },
+     "en-US": {
+      "name": "Deep roots",
+      "desc": "Collect 5 dynasty heirlooms."
+     }
+    }
+   },
+   {
+    "k": "anit1",
+    "points": 45,
+    "loc": {
+     "tr": {
+      "name": "Taşa yazılan ad",
+      "desc": "Bir anıt tamamla."
+     },
+     "en-US": {
+      "name": "A name in stone",
+      "desc": "Complete a monument."
+     }
+    }
+   },
+   {
+    "k": "anit3",
+    "points": 45,
+    "loc": {
+     "tr": {
+      "name": "Çağların mimarı",
+      "desc": "3 anıt tamamla."
+     },
+     "en-US": {
+      "name": "Architect of ages",
+      "desc": "Complete 3 monuments."
+     }
+    }
+   },
+   {
+    "k": "rakip",
+    "points": 45,
+    "loc": {
+     "tr": {
+      "name": "Rakibini dize getir",
+      "desc": "Bir rakip soyu dize getir."
+     },
+     "en-US": {
+      "name": "Rival humbled",
+      "desc": "Bring a rival dynasty to its knees."
+     }
+    }
+   },
+   {
+    "k": "felaket",
+    "points": 45,
+    "loc": {
+     "tr": {
+      "name": "Fırtınadan sağ çıkan",
+      "desc": "Bir tarihî felaketi iyi atlat."
+     },
+     "en-US": {
+      "name": "Weathered the storm",
+      "desc": "Come through a historic disaster stronger."
+     }
+    }
+   },
+   {
+    "k": "hirs3",
+    "points": 45,
+    "loc": {
+     "tr": {
+      "name": "Hırslı soy",
+      "desc": "3 reisin hayat hırsını gerçekleştir."
+     },
+     "en-US": {
+      "name": "Ambitious line",
+      "desc": "Fulfil the life ambitions of 3 chiefs."
+     }
+    }
+   },
+   {
+    "k": "duello3",
+    "points": 45,
+    "loc": {
+     "tr": {
+      "name": "Kılıç ustası",
+      "desc": "3 düello ya da er meydanı kazan."
+     },
+     "en-US": {
+      "name": "Master of the blade",
+      "desc": "Win 3 duels or wrestling bouts."
+     }
+    }
+   },
+   {
+    "k": "avci3",
+    "points": 45,
+    "loc": {
+     "tr": {
+      "name": "Keskin göz",
+      "desc": "Avda üç mızrağın üçünü de isabet ettir."
+     },
+     "en-US": {
+      "name": "Eagle eye",
+      "desc": "Hit with all three spears in a hunt."
+     }
+    }
+   }
+  ]
  }
 }

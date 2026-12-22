@@ -514,6 +514,33 @@ body:has(#modal:not(.hidden)) .tuth,body:has(#pay:not(.hidden)) .tuth,body:has(#
 .bigsc{font:700 40px Cinzel,serif;color:#ffd27a;text-align:center;text-shadow:0 0 20px rgba(255,170,70,.4)}
 .leg .lrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.leg .lrow.me{background:rgba(255,210,122,.08);border-radius:8px}
 .leg .lr{width:28px;text-align:center;font:700 15px Cinzel,serif;color:var(--m)}.leg .lx{flex:1;display:flex;flex-direction:column}.leg .lx small{font-size:11px;color:var(--m)}.leg .ls{font:700 16px Cinzel,serif;color:#ffd27a}
+
+.mgwrap{position:fixed;inset:0;z-index:320;background:rgba(5,4,3,.88);display:flex;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top)) 12px 12px}
+.mgbox{width:100%;max-width:440px;background:radial-gradient(ellipse at 50% 0%,#3d2614 0%,#1b110a 70%);border:1px solid rgba(255,190,110,.35);border-radius:20px;padding:16px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.mgbox h2{font:700 21px Cinzel,serif;color:#ffd27a;margin:2px 0 6px}.mgsub{font-size:13px;color:#d8c8b0;margin-bottom:12px}
+.mgbox .big{width:100%;margin-top:12px}.mgskip{display:block;margin:10px auto 0;background:none;border:0;color:#a8957d;font:inherit;font-size:13px}
+.hfield{position:relative;height:170px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#9fc3d8 0%,#d8c79a 55%,#a08650 56%,#6f5a35 100%)}
+.hring{position:absolute;left:50%;top:58%;width:64px;height:64px;margin:-32px 0 0 -32px;border:3px dashed rgba(255,255,255,.85);border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.hanim{position:absolute;top:58%;font-size:44px;transform:translate(-50%,-50%);transition:filter .2s}.hanim.hit{filter:drop-shadow(0 0 8px #ff4a2a) brightness(1.3)}
+.hmsg{position:absolute;left:0;right:0;top:12px;font:700 18px Cinzel,serif;text-shadow:0 2px 6px #000}.hmsg.ok{color:#ffe08a}.hmsg.no{color:#fff}
+.hspears{margin-top:10px;font-size:18px;color:#f4e9d8}.hspears .used{opacity:.25}
+.dhp{display:flex;justify-content:space-around;margin:4px 0 10px}.dhp div{display:flex;flex-direction:column}.dhp small{color:#bda88f;font-size:12px}.dhp b{font-size:22px}
+.dtell{min-height:22px;font-style:italic;color:#ffe08a;font-size:14.5px}.dlog{min-height:40px;font-size:13.5px;margin:8px 0;color:#f4e9d8}
+.dbtns{display:flex;gap:8px;margin-top:8px}.dbtn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:linear-gradient(180deg,#3a2616,#24170d);border:1px solid rgba(255,190,110,.35);border-radius:14px;color:#f4e9d8;font:600 13px inherit;padding:12px 4px}
+.dbtn span{font-size:26px}.dbtn:active{transform:scale(.96)}.dbtn.ok{background:linear-gradient(180deg,#5a4a16,#3a300d);border-color:#e0b75e}
+.hgm{background:rgba(0,0,0,.25);border-radius:14px;padding:12px}.hgface{font-size:56px;line-height:1}.hgoff{font-size:15px;margin-top:4px}.hgoff b{font:700 24px Cinzel,serif;color:#ffd27a}
+.hgpat{height:8px;border-radius:4px;background:#0006;margin:8px 20px;overflow:hidden}.hgpat i{display:block;height:100%;background:linear-gradient(90deg,#e0402a,#e8b04a,#5fbf6a);transition:width .3s}
+.hglog{min-height:36px;font-style:italic;color:#e8d8c0;font-size:14px}
+.armab{background:none;border:0;padding:0 2px 0 0;margin:0;cursor:pointer;flex:none;display:flex;align-items:center}
+.arma{display:block;overflow:visible;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.row2{display:flex;gap:12px;align-items:center}
+.difs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dif{text-align:left;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:9px 10px;color:inherit;font:inherit;display:flex;flex-direction:column;gap:2px}
+.dif b{font-size:14px}.dif small{font-size:11px;color:var(--m)}.dif.on{border-color:#e0b75e;background:rgba(224,183,94,.14);box-shadow:0 0 0 1px #e0b75e inset}
+.kron{text-align:left;background:linear-gradient(180deg,#e9dcc0,#d6c39b);color:#3a2a18;border-radius:10px;padding:12px 14px;font-family:Georgia,serif;box-shadow:inset 0 0 30px rgba(120,80,30,.35)}
+.kron ul{list-style:none;padding:0;margin:8px 0}.kron li{padding:5px 0;border-bottom:1px dashed rgba(90,60,30,.3);font-size:13.5px}.kron li small{color:#7a5a30;font-weight:700;margin-right:4px}
+.kron .kkt{text-align:center;font:700 15px Cinzel,serif;color:#5a3a18}.kron .kw{font-size:12.5px;margin-top:6px;color:#4a3420}
+.kron.gz{background:#f2efe6;color:#1a1a1a;box-shadow:none;border:1px solid #888}.kgz{text-align:center;border-bottom:3px double #222;padding-bottom:6px}.kgt{font:900 22px Georgia,serif;letter-spacing:.04em}.kgd{font-size:11px;color:#555;border-top:1px solid #222;margin-top:4px;padding-top:2px}
+.leg .lrow .arma{flex:none}
 </style>
 </head>
 <body><div id="sbar"></div>
@@ -4008,6 +4035,145 @@ function scoreCard(){const s=soyScore();return `<div class="card"><h3>🔥 Soy p
  return h;};}
 {const _ng=newGame;newGame=function(){const r=_ng.apply(this,arguments);try{v17Init();S.base={t:Object.keys(S.tech).length,era:S.era};S.rivals=[];S.rivals.push(rvNew());S.rivals.push(rvNew());}catch(e){}return r;};}
 ACH.push(['rakip','Rakibini dize getir','Bir rakip soyu dize getir',()=>(S.flags.rvHumble||0)>=1],['anit1','Taşa yazılan ad','Bir anıt tamamla',()=>monDone()>=1],['anit3','Çağların mimarı','3 anıt tamamla',()=>monDone()>=3],['hirs3','Hırslı soy','3 reisin hırsını gerçekleştir',()=>(S.ambN||0)>=3],['felaket','Fırtınadan sağ çıkan','Bir felaket zincirini iyi bitir',()=>Object.values(S.chainDone||{}).some(v=>v>=1)]);
+
+/* ============ v1.8: mini oyunlar, vasiyet ve kollar, hanedan arması, zorluk, Game Center, bildirim, kronik ============ */
+
+/* ---------------- mini oyun çerçevesi ---------------- */
+let MG=null;
+function mgOpen(title,sub,body){let o=document.getElementById('mg');if(o)o.remove();o=document.createElement('div');o.id='mg';o.className='mgwrap';o.innerHTML=`<div class="mgbox"><h2>${title}</h2><div class="mgsub">${sub}</div>${body}</div>`;document.body.appendChild(o);return o;}
+function mgClose(res){const o=document.getElementById('mg');if(o)o.remove();if(MG&&MG.raf)cancelAnimationFrame(MG.raf);const cb=MG&&MG.done;MG=null;if(cb){cb(res);save();render();pump();}}
+function mgResult(icon,title,text){scene({icon,art:'huntfire',title,text,choices:[{t:'Devam',f:()=>null}]});}
+
+/* ---- 1) Av: doğru anda mızrak at ---- */
+const AVH=[['🦌','Geyik',1],['🐗','Yaban domuzu',1.25],['🐐','Dağ keçisi',1.1],['🦬','Bizon',.9],['🐇','Tavşan',1.5]];
+function huntGame(done,opt){opt=opt||{};const an=opt.an||pick(AVH.filter(a=>S.era<=4||a[0]!=='🦬'));const shots=3;
+ const o=mgOpen(`${an[0]} ${an[1]} avı`,`Hayvan hedef halkasının içindeyken <b>AT</b>’a dokun. ${shots} mızrağın var.`,`<div class="hfield" id="hf"><div class="hring"></div><div class="hanim" id="ha">${an[0]}</div><div class="hmsg" id="hm"></div></div><div class="hspears" id="hs"></div><button class="big" id="hgo">🗡️ AT</button><button class="s mgskip" id="hx">Avı bırak</button>`);
+ MG={done,hits:0,left:shots,x:-10,v:(.55+R()*.25)*an[2]*(1+(opt.hard||0)),dir:1,t:0,lock:0};
+ const ha=o.querySelector('#ha'),hm=o.querySelector('#hm'),hs=o.querySelector('#hs');const sp=()=>{hs.innerHTML='🗡️'.repeat(MG.left)+'<span class="used">'+'🗡️'.repeat(shots-MG.left)+'</span> · İsabet: <b>'+MG.hits+'</b>';};sp();
+ let last=performance.now();const tick=now=>{if(!MG)return;const dt=Math.min(50,now-last);last=now;MG.t+=dt;
+  if(!MG.lock){const wob=Math.sin(MG.t/260)*.35+Math.sin(MG.t/97)*.18;MG.x+=MG.dir*MG.v*(1+wob)*dt/16;if(MG.x>104){MG.dir=-1;}if(MG.x<-4){MG.dir=1;}if(R()<.004)MG.dir*=-1;}
+  ha.style.left=MG.x+'%';ha.style.transform=`translate(-50%,-50%) scaleX(${MG.dir>0?-1:1})`;MG.raf=requestAnimationFrame(tick);};MG.raf=requestAnimationFrame(tick);
+ o.querySelector('#hgo').onclick=()=>{if(!MG||MG.lock||MG.left<=0)return;MG.left--;const d=Math.abs(MG.x-50);const hit=d<(8+eff('av')*.6);MG.lock=1;
+  if(hit){MG.hits++;hm.textContent=d<4?'Tam isabet!':'İsabet!';hm.className='hmsg ok';ha.classList.add('hit');}else{hm.textContent=MG.x<50?'Önüne düştü…':'Arkasına düştü…';hm.className='hmsg no';}sp();
+  const ST=MG;setTimeout(()=>{if(MG!==ST)return;ha.classList.remove('hit');hm.textContent='';MG.lock=0;MG.v*=1.12;if(MG.left<=0||MG.hits>=2&&opt.two){const h=MG.hits;mgClose(h);}},700);};
+ o.querySelector('#hx').onclick=()=>mgClose(MG?MG.hits:0);}
+function huntReward(h){const base=8+S.era*3;const f=Math.round(base*h*(1+.04*(S.miras&&S.miras.toprak||0)));if(h)rs('food',f);if(h>=2)rs('deri',h);if(h===3){rs('itibar',3);S.flags.av3=(S.flags.av3||0)+1;}S.pc.st.mutluluk=clamp((S.pc.st.mutluluk||50)+h*3,0,100);
+ return h?`${h}/3 isabet. <b>+${f} yiyecek</b>${h>=2?`, +${h} deri`:''}${h===3?', +3 itibar. Herkes senin keskin gözünü konuşuyor.':'.'}`:'Hiçbir mızrak isabet etmedi. Av elinden kaçtı; eve eli boş döndün.';}
+
+/* ---- 2) Düello: saldır / savun / çalım ---- */
+const DMOVE={sal:['⚔️','Saldır'],sav:['🛡️','Savun'],cal:['💨','Çalım']};const DBEAT={sal:'cal',cal:'sav',sav:'sal'};
+const DTELL={sal:['Rakip kılıcını omzuna kaldırıyor…','Gözleri öfkeyle parlıyor…'],sav:['Rakip kalkanını göğsüne çekiyor…','Ağırlığını arka ayağına veriyor…'],cal:['Rakip hafifçe yana kayıyor…','Ayak uçlarında sekiyor…']};
+function duelGame(done,foe){foe=foe||{name:'Rakip',guc:5};const my=eff('guc');const o=mgOpen(`⚔️ Düello: ${esc(foe.name)}`,'İki tur kazanan düelloyu alır. Saldırı çalımı, çalım savunmayı, savunma saldırıyı yener. Rakibin hareketlerini oku.',
+ `<div class="dhp"><div><small>Sen</small><b id="dme">❤️❤️</b></div><div><small>${esc(foe.name)}</small><b id="dfo">❤️❤️</b></div></div><div class="dtell" id="dt"></div><div class="dlog" id="dl"></div><div class="dbtns">${Object.entries(DMOVE).map(([k,[i,n]])=>`<button class="dbtn" data-dm="${k}"><span>${i}</span>${n}</button>`).join('')}</div>`);
+ MG={done,me:2,fo:2,hist:[],r:1};const ST=MG;const dt=o.querySelector('#dt'),dl=o.querySelector('#dl');
+ const plan=()=>{const h=MG.hist;let m;if(h.length&&chance(45))m=Object.keys(DBEAT).find(k=>DBEAT[k]===h[h.length-1]);else if(h.length>1&&h[h.length-1]===h[h.length-2]&&chance(60))m=Object.keys(DBEAT).find(k=>DBEAT[k]===h[h.length-1]);else m=pick(Object.keys(DMOVE));MG.next=m;const tell=chance(55+my*2)?m:pick(Object.keys(DMOVE));dt.textContent=`Tur ${MG.r}: `+pick(DTELL[tell]);};plan();
+ const hp=()=>{o.querySelector('#dme').textContent='❤️'.repeat(Math.max(0,MG.me))+'🖤'.repeat(2-Math.max(0,MG.me));o.querySelector('#dfo').textContent='❤️'.repeat(Math.max(0,MG.fo))+'🖤'.repeat(2-Math.max(0,MG.fo));};
+ o.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{if(!MG||MG.busy)return;MG.busy=1;const me=b.dataset.dm,fo=MG.next;MG.hist.push(me);MG.r++;let t=`Sen ${DMOVE[me][0]} ${DMOVE[me][1]} · O ${DMOVE[fo][0]} ${DMOVE[fo][1]} → `;
+  if(DBEAT[me]===fo){MG.fo--;t+='<b class="good">Vurdun!</b>';}else if(DBEAT[fo]===me){MG.me--;t+='<b class="bad">Yara aldın!</b>';}else{const w=chance(clamp(50+(my-foe.guc)*6,15,85));if(w){MG.fo--;t+='Kılıçlar çarpıştı; gücün ağır bastı.';}else{MG.me--;t+='Kılıçlar çarpıştı; onun kolu daha güçlüydü.';}}
+  dl.innerHTML=t;hp();setTimeout(()=>{if(MG!==ST)return;MG.busy=0;if(MG.fo<=0||MG.me<=0){const win=MG.fo<=0;if(win)S.flags.duelW=(S.flags.duelW||0)+1;mgClose(win);}else plan();},900);});}
+
+/* ---- 3) Pazarlık ---- */
+function haggleGame(done,item){const base=item.v;const o=mgOpen(`⚖️ Pazarlık: ${item.n}`,'Fiyatı yükselt ama tüccarın sabrını taşırma. Yüzüne bak.',
+ `<div class="hgm"><div class="hgface" id="gf">😊</div><div class="hgoff">Teklif: <b id="go2">${base}</b> hazine</div><div class="hgpat"><i id="gp" style="width:100%"></i></div><div class="hglog" id="gl">“${item.n} için ${base} veririm, dostum.”</div></div><div class="dbtns"><button class="dbtn" id="gu1"><span>⬆️</span>Biraz artır</button><button class="dbtn" id="gu2"><span>⏫</span>Çok iste</button><button class="dbtn ok" id="gok"><span>🤝</span>Anlaş</button></div>`);
+ MG={done,p:base,pat:100,lim:ri(55,95)+eff('karizma')*3};const F=()=>{const r=MG.pat;o.querySelector('#gf').textContent=r>70?'😊':r>45?'🙂':r>25?'😐':'😠';o.querySelector('#gp').style.width=Math.max(0,r)+'%';o.querySelector('#go2').textContent=MG.p;};
+ const up=(k,cost)=>{if(!MG||MG.busy)return;MG.busy=1;const ask=Math.round(MG.p*(1+k));MG.pat-=cost*(ask/base>1.5?1.4:1);const gl=o.querySelector('#gl');
+  if(MG.pat<=0||ask>base*(1+MG.lim/100)){gl.innerHTML='<b class="bad">“Benimle alay mı ediyorsun?”</b> Tüccar mallarını toplayıp gitti.';F();const ST=MG;setTimeout(()=>{if(MG===ST)mgClose(0);},1100);return;}
+  if(chance(clamp(70-(ask/base-1)*90,10,90))){MG.p=ask;gl.textContent=pick(['“Peki, peki… ama bu son.”','“Sen zor bir pazarlıkçısın.”','“Çocuklarım aç kalacak ama… olsun.”']);}else{MG.pat-=10;gl.textContent=pick(['“O kadar etmez!”','“Hah! Başka kapıya.”','“Gülerim buna.”']);}F();const ST=MG;setTimeout(()=>{if(MG===ST)MG.busy=0;},350);};
+ o.querySelector('#gu1').onclick=()=>up(.1,14);o.querySelector('#gu2').onclick=()=>up(.28,30);o.querySelector('#gok').onclick=()=>{if(!MG||MG.busy)return;mgClose(MG.p);};F();}
+function tradeGoods(){const C=[];if(S.res.deri>=6)C.push({n:'6 deri',r:'deri',a:6,v:3+S.era*2});if(S.res.malzeme>=12)C.push({n:'12 malzeme',r:'malzeme',a:12,v:3+S.era*2});if(S.res.alet>=4)C.push({n:'4 alet',r:'alet',a:4,v:4+S.era*2});if(S.res.food>=40)C.push({n:'40 yiyecek',r:'food',a:40,v:3+S.era*2});return C;}
+
+/* ---- fırsatlar (Yıl sekmesi) ---- */
+OPPS.push(
+ {id:'nisan',n:'Avda nişan al',ic:'spear',d:'Kendi elinle av: doğru anda mızrağı at',cost:18,w:2,cd:2,cond:()=>S.pc.age<14?'Çok küçük':has('Topal')?'Topal':S.era>=9?'Bu çağda av yok':null,run:()=>{const sp=S.era>=6;huntGame(h=>mgResult('🗡️',sp?'Av partisi':'Av',huntReward(h)),sp?{an:pick([AVH[0],AVH[1],AVH[4]])}:{});}},
+ {id:'pazar',n:'Pazarlığa otur',ic:'takas',d:'Malını en iyi fiyata sat',cost:12,w:2,cd:2,cond:()=>S.era<2?'Henüz pazar yok':S.pc.age<14?'Çok küçük':!tradeGoods().length?'Satacak mal yok':null,run:()=>{const G=tradeGoods();scene({icon:'⚖️',art:'trader',title:'Pazar',text:'Bir tüccar tezgâhını kurdu. Neyi satacaksın?',choices:G.map(g=>({t:g.n,sub:`Başlangıç teklifi: ${g.v} hazine`,f:()=>{haggleGame(p=>{if(p){rs(g.r,-g.a);rs('hazine',p);if(p>=g.v*1.4)S.flags.hag=(S.flags.hag||0)+1;mgResult('⚖️','Pazarlık bitti',`${g.n} <b>${p} hazineye</b> satıldı.${p>=g.v*1.4?' Usta bir pazarlıkçısın!':''}`);}else mgResult('⚖️','Pazarlık bozuldu','Tüccar gitti. Malın elinde kaldı.');},g);return null;}})).concat([{t:'Vazgeç',f:()=>null}])});}},
+ {id:'guresh',n:'Er meydanına çık',ic:'kilic',d:'Bayramda güreş ya da kılıç oyunu',cost:20,w:1,cd:3,cond:()=>S.pc.age<16||S.pc.age>50?'Yaş uygun değil':null,run:()=>{const foe={name:pick(NAMES[S.era]?NAMES[S.era].m:['Pehlivan'])+' Pehlivan',guc:ri(4,8)};duelGame(w=>{if(w){rs('itibar',5);rs('hazine',2+S.era);mgResult('🏆','Er meydanı',`${esc(foe.name)} sırtüstü yere serildi! <b>+5 itibar, +${2+S.era} hazine</b>. Bayram boyunca adın dilden düşmedi.`);}else{S.pc.st.saglik=clamp(S.pc.st.saglik-6,0,100);rs('itibar',-1);mgResult('🤕','Er meydanı','Bu sefer yenildin. Ellerini öpüp meydandan çekildin.');}},foe);}});
+
+/* ---- rakip düellolarını mini oyuna bağla ---- */
+{const _ri=EV_rInsult;EV_rInsult=function(r){const o=_ri(r);if(o&&o.choices&&o.choices[0])o.choices[0]=Object.assign({},o.choices[0],{pct:null,sub:'Kılıç ustalığın konuşsun',f:()=>{duelGame(w=>{if(w){rs('itibar',8);r.rel-=10;mgResult('⚔️','Düello',`${esc(r.head.name)} yere serildi. Kimse bir daha atalarına dil uzatamayacak.`);}else{S.pc.st.saglik=clamp(S.pc.st.saglik-20,0,100);rs('itibar',-4);rvFeud(r,`${S.pc.name}, ${r.head.name} ile düelloda yenildi ve intikam yemini etti.`);mgResult('🩸','Düello','Yenildin ve yaralandın. Kalbinde bir kin büyüyor: kan davası başladı.');}},{name:r.head.name,guc:clamp(Math.round(r.pow/8),3,9)});return null;}});return o;};}
+{const _rs=rivalScene;rivalScene=function(r){const o=_rs(r);if(o&&o.choices&&S.pc.age>=16&&S.pc.age<=55){const i=o.choices.length-1;o.choices.splice(i,0,{t:'🤺 Reislerini düelloya çağır',sub:'Kazanırsan güçleri ve itibarları düşer',f:()=>{duelGame(w=>{if(w){r.pow=Math.max(3,Math.round(r.pow*.85));rs('itibar',6);if(!r.feud)r.rel-=15;mgResult('⚔️','Düello',`${esc(r.head.name)} yenildi. ${esc(rvSoy(r))} bu utancı kolay unutmayacak.`);}else{S.pc.st.saglik=clamp(S.pc.st.saglik-15,0,100);rs('itibar',-4);r.pow+=3;mgResult('🩸','Düello','Yenildin. Onların adı yükseldi, seninki düştü.');}},{name:r.head.name,guc:clamp(Math.round(r.pow/8),3,9)});return null;}});}return o;};}
+
+/* ---------------- vasiyet ve kollar ---------------- */
+const WILL={tek:['Her şey varise','Kardeşler küsebilir, kendi kolunu kurabilir'],cogu:['Çoğu varise, kalanı kardeşlere','Mal biraz azalır, küsme riski düşük'],esit:['Eşit pay','Kimse küsmez, mal epey bölünür']};
+function willScene(){const ks=S.kids.filter(k=>k.alive);if(!ks.length)return {icon:'📜',art:'council',title:'Vasiyet',text:'Vasiyet yazmak için önce bir çocuğun olmalı.',choices:[{t:'Tamam',f:()=>null}]};
+ return {icon:'📜',art:'council',title:'Vasiyet: varis kim olsun?',text:`Öldüğünde ocağı kimin devralacağını şimdiden yaz. Vasiyete uyulmazsa itibar düşer.${S.will?`<br><i>Şu anki vasiyet: ${esc((ks.find(k=>k.id===S.will.heir)||{}).name||'?')} · ${WILL[S.will.share][0]}</i>`:''}`,
+  choices:ks.map(k=>({t:`${k.name} (${k.age})`,html:face(k,40),sub:`${k.traits.join(', ')}${k.edu?' · '+eduName(k.edu):''} · güç ${k.sk.guc} · zeka ${k.sk.zeka}`,f:()=>({go:()=>({icon:'📜',art:'council',title:'Vasiyet: miras nasıl bölünsün?',text:`Varis: <b>${esc(k.name)}</b>. Kardeşlerine ne kalacak?`,choices:Object.entries(WILL).map(([id,[t,s]])=>({t,sub:s,f:()=>{S.will={by:S.pc.id,heir:k.id,share:id,y:S.year};log(`${S.pc.name} vasiyetini yazdı: varis ${k.name}.`);return {text:'Vasiyet mühürlendi ve sandığa kondu.'};}}))})})})).concat([{t:'Vazgeç',f:()=>null}])};}
+{const _ss=successionScene;successionScene=function(){const o=_ss.apply(this,arguments);try{const w=S.will;if(w&&w.by===S.pc.id&&o&&o.choices){const k=S.kids.find(x=>x.id===w.heir&&x.alive);if(k){o.text=`📜 <b>Vasiyet okundu:</b> ocak ${esc(k.name)}’e kalacak.<br>`+o.text;o.choices.forEach(c=>{if(c.t.includes(k.name+' ('))c.t='📜 '+c.t+' · vasiyetteki varis';else if(c.f&&!/bitir/.test(c.t)){const f0=c.f;c.sub=(c.sub||'')+' · <b class="bad">vasiyete aykırı: itibar −6</b>';c.f=function(){rs('itibar',-6);k.kuskun=true;k.sevgi=clamp((k.sevgi||50)-30,0,100);return f0.apply(this,arguments);};}});}}}catch(e){console.error(e);}return o;};}
+{const _is=inheritScene;inheritScene=function(k,others){const w=S.will;if(w&&w.by===S.pc.id&&w.share){const sh=w.share;return {icon:'📜',art:'council',title:'Vasiyet uygulanıyor',text:`Vasiyete göre miras: <b>${WILL[sh][0]}</b>. Kardeşler: ${others.map(o=>esc(o.name)).join(', ')}.`,choices:[{t:'Vasiyete uy',f:()=>{
+  if(sh==='esit'){['food','deri','alet','hazine'].forEach(r=>S.res[r]=Math.floor(S.res[r]*.65));others.forEach(o=>o.sevgi=clamp(o.sevgi+12,0,100));}
+  else if(sh==='cogu'){['food','deri','alet','hazine'].forEach(r=>S.res[r]=Math.floor(S.res[r]*.85));others.forEach(o=>{o.sevgi=clamp(o.sevgi-6,0,100);if(chance(25))o.kuskun=true;});}
+  else others.forEach(o=>{o.kuskun=true;o.sevgi=clamp(o.sevgi-25,0,100);});
+  S.will=null;makeHeir(k);return {text:sh==='esit'?'Herkes payını aldı. Ocak barışık.':sh==='cogu'?'Kardeşler sustu; çoğu razı oldu.':'Kardeşler eli boş kaldı. Bu iş burada bitmeyecek.'};}}]};}return _is.apply(this,arguments);};}
+function branchYear(L){const sib=S.fam.filter(m=>m.alive&&!m.left&&m.kuskun&&m.age>=18&&BLOOD.includes(relOf(m))&&/kardeş|Ağabey|Abla|Amca|Dayı/i.test(relOf(m)));
+ sib.forEach(m=>{if(!chance(5))return;m.left=true;m.alive=false;S.branches=S.branches||[];S.branches.push({name:m.name,rel:relOf(m),why:'küsüp kendi kolunu kurdu',y:S.year});
+  const nm=S.era>=8?m.name+'oğulları':S.era>=3?m.name+' kolu':m.name+'’in obası';const r={id:'rv'+ri(1,1e6),name:nm,base:-1,head:{name:m.name,age:m.age},pow:ri(8,16)+S.era*3,rel:-35,rank:0,feud:null,ties:1,gen:1,humbled:false,branch:true};
+  if(chance(50))r.feud={g:S.gen,cause:`${m.name}, mirastan payını alamayınca ${S.pc.name}’e küsüp ayrıldı.`,y:S.year};v17Init();S.rivals.push(r);
+  log(`${m.name} küsüp ocaktan ayrıldı ve kendi kolunu kurdu: ${nm}.`);if(!S.fast)scene(()=>({icon:'🚪',art:'quarrel',title:`${yr()} · Ocak bölündü`,text:`${relOf(m)||'Kardeşin'} <b>${esc(m.name)}</b>, mirastan payını alamamanın kinini yıllarca taşıdı. Sonunda karısını, çocuklarını ve ona bağlı adamları alıp gitti.<br>Artık <b>${esc(nm)}</b> diye ayrı bir kol var ve sana dost değil.`,choices:[{t:'Bırak gitsin',f:()=>null},{t:'Ardından elçi gönder',sub:'Karizma',pct:clamp(30+eff('karizma')*4,10,90),f:()=>{if(chance(clamp(30+eff('karizma')*4,10,90))){r.rel=10;r.feud=null;return {text:'Kardeşin kapıyı tamamen kapatmadı. Belki bir gün barışırsınız.'};}return {text:'Elçin kapıdan çevrildi.'};}}]}));});}
+
+/* ---------------- hanedan arması ---------------- */
+const ASYM=['🐺','🦅','🌳','☀️','🏹','🐂','🦁','🌙','🐎','🔥','🗝️','⚒️'];const ACOL=[['#8c1c1c','Kızıl'],['#1c3f8c','Lacivert'],['#1f6b3a','Yeşil'],['#5b2a86','Mor'],['#1a1a1a','Kara'],['#b8860b','Altın']];
+function armaRank(){const t=title();return isRuler(t)?2:(isChief(t)||S.lead)?1:0;}
+function armaSvg(a,h,rank){a=a||{s:'🔥',c:ACOL[0][0]};h=h||34;rank=rank==null?(S?armaRank():0):rank;const W=h*.84;
+ return `<svg class="arma" viewBox="0 0 50 60" style="height:${h}px;width:${W}px">${rank>=1?'<path d="M6 44C1 34 2 20 8 12M44 44C49 34 48 20 42 12" stroke="#7fae5a" stroke-width="2.6" fill="none" stroke-dasharray="3 2.4"/>':''}
+ <path d="M25 8L42 13V30C42 42 34 50 25 54C16 50 8 42 8 30V13Z" fill="${a.c}" stroke="#e0b75e" stroke-width="2.2"/><path d="M25 12L38 16V30C38 39 32 45 25 49" fill="#fff" opacity=".09"/>
+ <text x="25" y="37" font-size="18" text-anchor="middle">${a.s}</text>${rank>=2?'<path d="M15 8L17 1L21 6L25 0L29 6L33 1L35 8Z" fill="#ffd27a" stroke="#8a6a1a" stroke-width=".8"/>':''}</svg>`;}
+function armaScene(){const a=S.arma||{s:'🔥',c:ACOL[0][0]};return {icon:'🛡️',art:'council',title:'Hanedan arması',text:`<div style="display:flex;justify-content:center;margin:4px 0 8px">${armaSvg(a,90)}</div>Soyunun simgesini seç. Arma, unvanın yükseldikçe defne ve taçla süslenir.`,choices:[
+ {t:'Simgeyi değiştir',sub:ASYM.join(' '),f:()=>({go:()=>({icon:'🛡️',art:'council',title:'Simge seç',text:'',choices:ASYM.map(s=>({t:s,f:()=>{S.arma=Object.assign({},a,{s});return {go:armaScene};}}))})})},
+ {t:'Rengi değiştir',sub:ACOL.map(c=>c[1]).join(' · '),f:()=>({go:()=>({icon:'🛡️',art:'council',title:'Renk seç',text:'',choices:ACOL.map(([c,n])=>({t:n,html:`<span style="display:inline-block;width:30px;height:30px;border-radius:8px;background:${c};border:2px solid #e0b75e"></span>`,f:()=>{S.arma=Object.assign({},a,{c});return {go:armaScene};}}))})})},
+ {t:'Tamam',f:()=>{S.arma=a;return null;}}]};}
+
+/* ---------------- zorluk ---------------- */
+const DIF={kolay:['Kolay','Bol erzak, zayıf düşman · puan ×0,7',.7],normal:['Normal','Dengeli · puan ×1',1],zor:['Zor','Kıt erzak, güçlü düşman · puan ×1,25',1.25],demir:['Demir Soy','Zor + tek kayıt, geri dönüş yok · puan ×1,5',1.5]};
+setup.dif=setup.dif||'normal';
+function difK(){return (S&&S.dif)||'normal';}
+{const _jy=jobYield;jobYield=function(j){const y=_jy(j);const d=difK();if(y&&y.food)y.food*=d==='kolay'?1.2:d==='normal'?1:.88;return y;};}
+{const _np=nbPower;nbPower=function(n,d){const p=_np(n,d);const k=difK();return Math.round(p*(k==='kolay'?.85:k==='normal'?1:1.15));};}
+{const _sc=soyScore;soyScore=function(){const s=_sc();const m=DIF[difK()][2];if(m!==1){s.parts.push([DIF[difK()][0],Math.round(s.total*(m-1))]);s.total=Math.round(s.total*m);}return s;};}
+{const _sh=startHtml;startHtml=function(){let h=_sh.apply(this,arguments);h=h.replace(/Sürüm 1\.\d+/,'Sürüm 1.8');
+ const card=`<div class="card difc"><h3>Zorluk</h3><div class="difs">${Object.entries(DIF).map(([k,[n,d]])=>`<button class="dif${setup.dif===k?' on':''}" data-dif="${k}"><b>${k==='demir'?'⛓️ ':''}${n}</b><small>${d}</small></button>`).join('')}</div></div>`;
+ const k='<button class="big" id="go">';const i=h.indexOf(k);return i>0?h.slice(0,i)+card+h.slice(i):h+card;};}
+{const _bs=bindStart;bindStart=function(){_bs.apply(this,arguments);document.querySelectorAll('[data-dif]').forEach(b=>b.onclick=()=>{setup.dif=b.dataset.dif;document.querySelectorAll('[data-dif]').forEach(x=>x.classList.toggle('on',x===b));});};}
+
+/* ---------------- Game Center ---------------- */
+const GCP='com.serhattutak.ocak.';const GCL=GCP+'lb.soypuani';
+const GC_ACH=['ilkav','evli','reis','kurucu','nes5','nes10','yuz','tunc','demir','fetih','sehir','bilge','miras5','anit1','anit3','rakip','felaket','hirs3','duello3','avci3'];
+const GCo={ok:false,sent:{}};const GCg=()=>window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.GameCenter;
+const gcAvail=()=>!!(GCg()&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+async function gcSignIn(){if(!gcAvail())return;try{const r=await GCg().signIn();GCo.ok=!!(r&&r.ok);}catch(e){GCo.ok=false;}}
+function gcSync(){if(!GCo.ok||!S)return;try{const ids=GC_ACH.filter(k=>S.ach&&S.ach[k]&&!GCo.sent[k]);if(ids.length){ids.forEach(k=>GCo.sent[k]=1);GCg().report({ids:ids.map(k=>GCP+'ach.'+k)}).catch(()=>{});}}catch(e){}}
+function gcScore(){if(!GCo.ok||!S)return;try{GCg().score({id:GCL,value:Math.max(0,Math.round(soyScore().total))}).catch(()=>{});}catch(e){}}
+async function gcShow(){if(!gcAvail()){scene({icon:'🎮',art:'title',title:'Game Center',text:'Game Center yalnızca iPhone uygulamasında çalışır.',choices:[{t:'Tamam',f:()=>null}]});if(S)pump();return;}if(!GCo.ok)await gcSignIn();if(GCo.ok)GCg().show().catch(()=>{});}
+ACH.push(['duello3','Kılıç ustası','3 düello ya da er meydanı kazan',()=>(S.flags.duelW||0)>=3],['avci3','Keskin göz','Avda üç mızrağın üçü de isabet etsin',()=>(S.flags.av3||0)>=1],['pazarci','Çetin pazarlıkçı','Pazarlıkta malını çok iyi fiyata sat',()=>(S.flags.hag||0)>=1],['kol','Bölünen ocak','Bir kardeşin kendi kolunu kursun',()=>(S.rivals||[]).some(r=>r.branch)]);
+
+/* ---------------- günlük bildirim ---------------- */
+const LNg=()=>window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications;
+const ntfAvail=()=>!!(LNg()&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+function ntfOn(){try{return localStorage.getItem('ocak_ntf')==='1';}catch(e){return false;}}
+async function ntfSet(on){try{localStorage.setItem('ocak_ntf',on?'1':'0');localStorage.setItem('ocak_ntf_asked','1');}catch(e){}if(!ntfAvail())return on;const LN=LNg();
+ try{await LN.cancel({notifications:[{id:7001}]});}catch(e){}
+ if(!on)return false;try{let p=await LN.checkPermissions();if(p.display!=='granted')p=await LN.requestPermissions();if(p.display!=='granted'){localStorage.setItem('ocak_ntf','0');return false;}
+  await LN.schedule({notifications:[{id:7001,title:'🔥 Ocağın seni bekliyor',body:'Günün görevi hazır. Soyunun ateşini harla!',schedule:{on:{hour:19,minute:0},repeats:true,allowWhileIdle:true}}]});return true;}catch(e){return false;}}
+{const _dc=dailyCheck;dailyCheck=function(){const was=S.daily&&S.daily.done;_dc.apply(this,arguments);let asked=true;try{asked=localStorage.getItem('ocak_ntf_asked')==='1';}catch(e){}
+ if(!was&&S.daily&&S.daily.done&&!asked&&ntfAvail())setTimeout(()=>{if(cur)return;scene({icon:'🔔',art:'huntfire',title:'Her gün hatırlatayım mı?',text:'Yeni görev her gün çıkıyor. Akşam 19.00’da küçük bir hatırlatma gönderebilirim.',choices:[{t:'Evet, hatırlat',f:()=>{ntfSet(true).then(()=>render());return null;}},{t:'Hayır',f:()=>{ntfSet(false);return null;}}]});pump();},900);};}
+
+/* ---------------- çağın kroniği ---------------- */
+function kronScene(y0){const ents=S.book.filter(e=>e.y>y0&&e.y<=S.year&&!/Başarım|Günün görevi/.test(e.t));const pick5=ents.slice(-6);let pol=null;try{pol=polityAt(worldInit().home,S.year);}catch(e){}const paper=S.era>=9;
+ const head=paper?`<div class="kgz"><div class="kgt">${esc(S.lineage).toUpperCase()} GAZETESİ</div><div class="kgd">${yr()} · Fiyatı 5 kuruş</div></div>`:`<div class="kkt">✦ ${esc(S.lineage)} soyunun kitabesi ✦<br><small>${yr(y0)} – ${yr()}</small></div>`;
+ const body=pick5.length?pick5.map(e=>`<li><small>${yr(e.y)}</small> ${e.t}</li>`).join(''):'<li>Sakin yıllar geçti; ocak sessizce yandı.</li>';
+ return {icon:paper?'📰':'📜',art:ERAART&&ERAART[S.era]||'title',title:paper?'Gazete: son 25 yıl':'Çağın kroniği',text:`<div class="kron ${paper?'gz':''}">${head}${pol?`<div class="kw">🌍 Topraklarında: <b>${esc(pol)}</b></div>`:''}<ul>${body}</ul><div class="kw">👥 Halk: ${S.vil.pop} · 🔥 Ateş: ${fireVal()} · 👑 Reis: ${esc(S.pc.name)} (${S.pc.age})</div></div>`,choices:[{t:'Sayfayı çevir',f:()=>null}]};}
+{const _ry=realmYear;realmYear=function(L){_ry(L);try{branchYear(L);if(S.kronY==null)S.kronY=S.year;if(!S.fast&&S.year-S.kronY>=25&&!cur){const y0=S.kronY;S.kronY=S.year;scene(()=>kronScene(y0));}if(S.yearN%10===0)gcScore();}catch(e){console.error(e);}};}
+
+/* ---------------- arayüz kancaları ---------------- */
+{const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(S&&!S.over){const lg=document.querySelector('#app .top .logo');if(lg&&!document.getElementById('armab')){lg.insertAdjacentHTML('beforebegin',`<button id="armab" class="armab">${armaSvg(S.arma,36)}</button>`);document.getElementById('armab').onclick=()=>{if(!cur){scene(armaScene);pump();}};}gcSync();}}catch(e){console.error(e);}return r;};}
+{const _th=tabHtml;tabHtml=function(){let h=_th.apply(this,arguments);if(!S||S.over)return h;
+ if(tab==='ocak'){const ks=S.kids.filter(k=>k.alive);const w=S.will&&S.will.by===S.pc.id?S.will:null;h+=`<div class="card"><h3>📜 Vasiyet ve arma</h3><div class="row2">${armaSvg(S.arma,64)}<div style="flex:1"><div class="sub">${w?`Varis: <b>${esc((ks.find(k=>k.id===w.heir)||{}).name||'—')}</b> · ${WILL[w.share][0]}`:'Henüz vasiyet yazılmadı. Ölürsen miras kavgası çıkabilir.'}</div><div class="setb" style="margin-top:6px"><button class="s" id="willb">📜 ${w?'Vasiyeti değiştir':'Vasiyet yaz'}</button><button class="s" id="armb2">🛡️ Arma</button></div></div></div>${(S.branches||[]).length?`<div class="legend">Ocaktan ayrılan kollar: ${S.branches.map(b=>esc(b.name)).join(', ')}</div>`:''}</div>`;}
+ if(tab==='kitap'){h+=`<div class="card"><h3>🎮 Game Center ve bildirim</h3><div class="setb"><button class="s" id="gcb">🏆 Sıralama ve başarımlar</button><button class="s ${ntfOn()?'on':''}" id="ntfb">🔔 Günlük hatırlatma: ${ntfOn()?'açık':'kapalı'}</button></div><div class="legend">Zorluk: <b>${DIF[difK()][0]}</b>. Soy puanın Game Center’daki dünya sıralamasına gönderilir.</div></div>`;}
+ return h;};}
+document.addEventListener('click',e=>{if(!S||cur)return;const t=e.target.closest&&e.target.closest('#willb,#armb2,#gcb,#ntfb');if(!t)return;
+ if(t.id==='willb'){scene(willScene);pump();}else if(t.id==='armb2'){scene(armaScene);pump();}else if(t.id==='gcb')gcShow();else if(t.id==='ntfb'){ntfSet(!ntfOn()).then(()=>render());}},true);
+{const _ng=newGame;newGame=function(){const r=_ng.apply(this,arguments);try{S.dif=setup.dif||'normal';S.arma={s:pick(ASYM),c:pick(ACOL)[0]};S.kronY=S.year;save();}catch(e){}return r;};}
+{const _ls=legSave;legSave=function(){const had=S.scored;_ls.apply(this,arguments);if(!had){try{const L=legends();const x=L.find(x=>x.lin===S.lineage&&!x.arma);if(x){x.arma=S.arma;x.dif=difK();localStorage.setItem('ocak_legends',JSON.stringify(L));}}catch(e){}gcScore();}};}
+{const _lh=legHtml;legHtml=function(hl){let h=_lh.apply(this,arguments);if(!h)return h;const L=legends();let i=0;h=h.replace(/<span class="lx">/g,()=>{const x=L[i++];return (x&&x.arma?armaSvg(x.arma,30,0):'')+'<span class="lx">';});return h;};}
+setTimeout(()=>{gcSignIn().then(()=>{gcSync();});},1500);
 
 render();
 </script>

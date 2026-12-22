@@ -3,6 +3,7 @@
 #   bilgiler : açıklama, kategori, yaş, fiyat, ülkeler, ekran görüntüleri
 #   gonder   : son TestFlight build'ini Apple incelemesine gönderir
 #   durum    : sürüm ve build durumunu yazar
+#   gamecenter: Game Center başarımları ve soy puanı sıralaması
 #   urun     : Tam Sürüm satın alma ürününü oluşturur (49,99 TL)
 name: App Store
 on:
@@ -11,7 +12,7 @@ on:
       adim:
         description: "Adım"
         type: choice
-        options: [hazirlik, bilgiler, gonder, durum, kesif, tf, davet, urun]
+        options: [hazirlik, bilgiler, gonder, durum, kesif, tf, davet, urun, gamecenter]
         default: durum
   push:
     branches: [ocak]
@@ -26,7 +27,7 @@ jobs:
       KID: ${{ secrets.ASC_KEY_ID }}
       ISS: ${{ secrets.ASC_ISSUER_ID }}
       P8: ${{ secrets.ASC_KEY_P8 }}
-      ADIM: ${{ github.event.inputs.adim || 'urun' }}
+      ADIM: ${{ github.event.inputs.adim || 'gamecenter' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
