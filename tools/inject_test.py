@@ -15,6 +15,8 @@ tail = r"""<script>
   var fr=0,t1=performance.now(),worst=0,last=performance.now();
   function loop(){var n=performance.now();worst=Math.max(worst,n-last);last=n;fr++;if(n-t1>=2000){var f=Math.round(fr*1000/(n-t1));fpsEl.textContent='FPS '+f+'  en uzun kare '+Math.round(worst)+'ms';console.log('SIMFPS '+((Date.now()-__t0)/1000).toFixed(0)+'s fps='+f+' worst='+Math.round(worst)+'ms');fr=0;t1=n;worst=0;}requestAnimationFrame(loop);}
   requestAnimationFrame(loop);
+  var lt=document.getElementById('loadtxt');if(lt)new MutationObserver(function(){__lg('yükleme: '+lt.textContent);}).observe(lt,{childList:true,characterData:true,subtree:true});
+  setInterval(function(){__lg('nabız');},5000);
   function key(c,down){window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code:c,key:c,bubbles:true}));}
   var started=false,tStart=0;
   setInterval(function(){
