@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Ocak — App Store Connect otomasyonu (API anahtarıyla).
+# Park Et Usta — App Store Connect otomasyonu (API anahtarıyla).
 # Kullanım: python3 tools/asc.py hazirlik | bilgiler | gonder | durum
 #   hazirlik : Paket kimliğini (bundle id) Apple Developer'a kaydeder.
 #   bilgiler : Açıklama, anahtar kelimeler, kategori, yaş sınırı, fiyat (ücretsiz),
@@ -10,8 +10,8 @@
 import os, sys, time, json, hashlib, glob, urllib.request, urllib.error
 import jwt
 
-BUNDLE = "com.serhattutak.ocak"
-NAME = "Ocak: Soyun Çağları"
+BUNDLE = "com.serhattutak.parketusta"
+NAME = "Park Et Usta"
 VER = os.environ.get("VER", "1.0").strip() or "1.0"
 KID = "".join(c for c in os.environ.get("KID", "") if c.isalnum())
 ISS = "".join(c for c in os.environ.get("ISS", "") if c.isalnum() or c == "-")
@@ -87,7 +87,7 @@ def hazirlik():
         print("Paket kimliği zaten kayıtlı:", BUNDLE)
     else:
         st, r = api("POST", "/v1/bundleIds", {"data": {"type": "bundleIds",
-            "attributes": {"identifier": BUNDLE, "name": "Ocak", "platform": "IOS"}}})
+            "attributes": {"identifier": BUNDLE, "name": "Park Et Usta", "platform": "IOS"}}})
         step("Paket kimliği kaydedildi: " + BUNDLE, st in (200, 201), r)
     a = find_app()
     print("App Store Connect uygulaması:", "VAR (" + a["attributes"]["name"] + ")" if a else "YOK — App Store Connect'te Yeni Uygulama oluştur ve bu paket kimliğini seç.")

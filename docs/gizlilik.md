@@ -1,7 +1,9 @@
-# Ocak: Soyun Çağları — Gizlilik Politikası
+# Park Et Usta — Gizlilik Politikası
 
-Ocak tek oyunculu, çevrimdışı bir oyundur. Hiçbir kişisel veri toplanmaz, sunucuya gönderilmez ya da üçüncü kişilerle paylaşılmaz. Hesap, reklam ve uygulama içi satın alma yoktur. Oyun kayıtları yalnızca cihazınızda tutulur ve uygulamayı sildiğinizde silinir.
+Park Et Usta tek oyunculu, çevrimdışı bir araba sürme ve park etme oyunudur. Hiçbir kişisel veri toplanmaz, sunucuya gönderilmez ya da üçüncü kişilerle paylaşılmaz. Hesap ve reklam yoktur. Oyun kayıtları (para, araçlar, ayarlar) yalnızca cihazınızda tutulur ve uygulamayı sildiğinizde silinir.
 
-İletişim: Serhat Tutak — GitHub: Serhattutak2
+İletişim: GitHub üzerinden (Serhattutak2).
 
-*Ocak is an offline single-player game. It collects no personal data; saves stay on your device.*
+---
+
+*Park Et Usta is an offline single-player driving and parking game. It collects no personal data; saves stay on your device.*

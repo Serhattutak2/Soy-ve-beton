@@ -1,25 +1,36 @@
-# Simülatör testi için: hata/donma göstergesi + otomatik oynatma kancası ekler (sadece test derlemesinde).
+# Park Et Usta — simülatör testi için: hata göstergesi + FPS sayacı + otomatik sürüş (sadece test derlemesinde).
 import sys
-p=sys.argv[1];h=open(p,encoding='utf8').read()
-head=r"""<script>
-window.__E=[];window.__L=[];window.__noIntro=true;try{localStorage.setItem('ocak_full','1');}catch(e){}var __t0=Date.now();
-function __show(){var d=document.getElementById('__dbg');if(!d){d=document.createElement('div');d.id='__dbg';d.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:42%;overflow:auto;background:rgba(150,0,0,.9);color:#fff;font:11px monospace;z-index:2147483647;padding:6px;white-space:pre-wrap;pointer-events:none';(document.body||document.documentElement).appendChild(d);}d.textContent='⏱ '+((Date.now()-__t0)/1000).toFixed(1)+'s\n'+__E.concat(__L).join('\n');}
-window.onerror=function(m,s,l,c,e){__E.push('HATA: '+m+' @'+l+':'+c+(e&&e.stack?'\n'+String(e.stack).slice(0,300):''));__show();};
-window.addEventListener('unhandledrejection',function(e){__E.push('REJ: '+(e.reason&&e.reason.stack||e.reason));__show();});
-function __log(x){__L.push(((Date.now()-__t0)/1000).toFixed(1)+'s '+x);__show();}
-setInterval(__show,500);
+p = sys.argv[1]
+h = open(p, encoding='utf8').read()
+head = r"""<script>
+var __t0=Date.now();window.__E=[];
+function __lg(x){try{console.log('SIMLOG '+((Date.now()-__t0)/1000).toFixed(1)+'s '+x);}catch(e){}}
+function __box(){var d=document.getElementById('__dbg');if(!d){d=document.createElement('div');d.id='__dbg';d.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:40%;overflow:auto;background:rgba(150,0,0,.9);color:#fff;font:11px monospace;z-index:2147483647;padding:6px;white-space:pre-wrap;pointer-events:none';(document.body||document.documentElement).appendChild(d);}d.textContent=__E.join('\n');}
+window.onerror=function(m,s,l,c,e){var t='HATA: '+m+' @'+l+':'+c+(e&&e.stack?' '+String(e.stack).slice(0,300):'');__E.push(t);console.log('SIMERR '+t);__box();};
+window.addEventListener('unhandledrejection',function(e){var t='REJ: '+(e.reason&&e.reason.stack||e.reason);__E.push(t);console.log('SIMERR '+t);__box();});
 </script>"""
-tail=r"""<script>
-__log('script sonu, ekran: '+(document.getElementById('go')?'başlangıç':'?')+' sayfa='+document.documentElement.scrollHeight+' pencere='+innerHeight);
-function __step(n,f,ms){setTimeout(function(){try{f();__log('OK '+n);}catch(e){__log('ERR '+n+': '+e+(e.stack?' '+String(e.stack).slice(0,200):''));}},ms);}
-__step('senaryo+başla',function(){document.querySelector('[data-sc=tanzimat]').click();document.getElementById('go').click();},6000);
-__step('seçimler',function(){for(var i=0;i<6;i++){var b=document.querySelector('#sheet .choice:not([disabled])');if(b)b.click();}__log('yıl='+S.year+' modal='+!!cur);},11000);
-__step('bir yıl',function(){var b=document.querySelector('[data-live]')||null;liveYear(1);},16000);
-__step('seçimler2',function(){for(var i=0;i<12;i++){var b=document.querySelector('#sheet .choice:not([disabled])');if(b)b.click();}__log('yıl='+S.year);},21000);
-__step('saray',function(){tab='saray';render();},26000);
-__step('harita',function(){tab='harita';render();__log('hücre='+document.querySelectorAll('[data-reg]').length);},36000);
-__step('pazar',function(){tab='koy';render();var b=document.querySelector('[data-mkt]');__log('pazar satırı='+document.querySelectorAll('.mrow').length);window.scrollTo(0,document.documentElement.scrollHeight);},31000);
+tail = r"""<script>
+(function(){
+  var fpsEl=document.createElement('div');fpsEl.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:4px;z-index:2147483646;background:rgba(0,0,0,.7);color:#3f3;font:bold 14px monospace;padding:2px 8px;border-radius:6px;pointer-events:none';document.body.appendChild(fpsEl);
+  var fr=0,t1=performance.now(),worst=0,last=performance.now();
+  function loop(){var n=performance.now();worst=Math.max(worst,n-last);last=n;fr++;if(n-t1>=2000){var f=Math.round(fr*1000/(n-t1));fpsEl.textContent='FPS '+f+'  en uzun kare '+Math.round(worst)+'ms';console.log('SIMFPS '+((Date.now()-__t0)/1000).toFixed(0)+'s fps='+f+' worst='+Math.round(worst)+'ms');fr=0;t1=n;worst=0;}requestAnimationFrame(loop);}
+  requestAnimationFrame(loop);
+  function key(c,down){window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code:c,key:c,bubbles:true}));}
+  var started=false,tStart=0;
+  setInterval(function(){
+    var ld=document.getElementById('loading');
+    var loaded=ld&&getComputedStyle(ld).display==='none';
+    if(loaded&&!started){started=true;tStart=Date.now();__lg('yükleme bitti');setTimeout(function(){var b=document.getElementById('bfree');b&&b.click();__lg('serbest sürüş');},2500);}
+    if(!started||!tStart)return;
+    var s=(Date.now()-tStart)/1000;
+    if(s>5&&s<40){key('KeyW',true);var ph=Math.floor(s)%10;key('KeyD',ph===6||ph===7);key('KeyA',ph===2);}
+    if(s>=40&&s<41){key('KeyW',false);key('KeyD',false);key('KeyA',false);var c=document.getElementById('bcam');c&&c.click();__lg('kamera');}
+    if(s>=41&&s<70){key('KeyW',true);key('KeyA',Math.floor(s)%8===3);}
+  },250);
+})();
 </script>"""
-h=h.replace('<head>','<head>'+head,1)
-i=h.rfind('</body>');h=h[:i]+tail+h[i:]
-open(p,'w',encoding='utf8').write(h);print('injected')
+h = h.replace('<head>', '<head>' + head, 1)
+i = h.rfind('</body>')
+h = h[:i] + tail + h[i:]
+open(p, 'w', encoding='utf8').write(h)
+print('injected')

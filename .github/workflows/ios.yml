@@ -1,4 +1,4 @@
-# Ocak iOS derlemesi (Soy ve Beton / Miras FC düzeninin aynısı) — ocak dalı. v1.3
+# Park Et Usta iOS derlemesi (Soy ve Beton / Miras FC düzeninin aynısı) — parketusta dalı. v1.0
 # - Her push'ta imzasız derleme yapar (hata var mı diye kontrol).
 # - Commit mesajında [testflight] varsa ya da elle "testflight: evet" seçilirse
 #   App Store Connect API anahtarıyla imzalayıp TestFlight'a yükler.
@@ -6,7 +6,7 @@
 name: iOS
 on:
   push:
-    branches: [ocak]
+    branches: [parketusta]
     paths: ['app/**', 'mobile/**', '.github/workflows/ios.yml']
   workflow_dispatch:
     inputs:
@@ -102,6 +102,6 @@ jobs:
           f=$RUNNER_TEMP/tf.log; [ -f "$f" ] || exit 0
           ISS=$(printf '%s' "$ISS" | LC_ALL=C tr -cd 'A-Za-z0-9-'); KID=$(printf '%s' "$KID" | LC_ALL=C tr -cd 'A-Za-z0-9')
           sed -i '' -e "s/$ISS/[ISSUER]/g" -e "s/$KID/[KEYID]/g" -e '/PRIVATE KEY/d' "$f" || true
-          cp "$f" ocak-testflight-log.txt
+          cp "$f" parketusta-testflight-log.txt
           gh release view ci-logs >/dev/null 2>&1 || gh release create ci-logs --prerelease --title "CI günlükleri" --notes "Derleme günlükleri"
-          gh release upload ci-logs ocak-testflight-log.txt --clobber
+          gh release upload ci-logs parketusta-testflight-log.txt --clobber

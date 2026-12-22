@@ -1,8 +1,8 @@
 {
-  "name": "ocak-mobile",
+  "name": "parketusta-mobile",
   "version": "1.0.0",
   "private": true,
-  "description": "Ocak iOS sarmalay\u0131c\u0131 (Capacitor)",
+  "description": "Park Et Usta iOS sarmalay\u0131c\u0131 (Capacitor)",
   "dependencies": {
     "@capacitor/cli": "8.5.3",
     "@capacitor/core": "8.5.3",
