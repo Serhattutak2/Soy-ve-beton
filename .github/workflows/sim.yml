@@ -44,10 +44,13 @@ jobs:
           T=0; for t in 10 30 60 90 120 150 180 220 260 300 340 380; do sleep $((t-T)); T=$t; xcrun simctl io "$UDID" screenshot "shots/pu-sim-$t.png"; done
           { grep -a -E "SIMERR|SIMLOG|PREC|context" shots/console.txt | grep -v nabız | head -120; echo ====; grep -a SIMFPS shots/console.txt | awk "NR%5==1" | tail -60; echo ----; tail -c 600000 shots/log.txt | grep -a -i -E "error|crash|terminat|jetsam|exception|memory" | tail -80; } > shots/pu-sim-log.txt || true
           wc -l shots/log.txt
-      - name: Yayınla
+      - name: Sonuçları sim-sonuc dalına koy
         if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view ci-logs >/dev/null 2>&1 || gh release create ci-logs --prerelease --title "CI günlükleri" --notes "Derleme günlükleri"
-          for f in shots/pu-sim-*; do gh release upload ci-logs "$f" --clobber; done
+          mkdir -p /tmp/out && cp shots/pu-sim-* /tmp/out/ 2>/dev/null || true
+          cp shots/console.txt /tmp/out/console.txt 2>/dev/null || true
+          cd /tmp/out && ls -la
+          for f in pu-sim-*.png; do [ -f "$f" ] && sips -Z 900 "$f" >/dev/null 2>&1 || true; done
+          git init -q && git checkout -q -b sim-sonuc
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add -A && git commit -qm "sim $GITHUB_SHA" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" sim-sonuc
