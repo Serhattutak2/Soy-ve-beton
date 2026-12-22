@@ -1,4 +1,4 @@
-# Park Et Usta — iOS simülatöründe açılış + sürüş testi: ekran görüntüleri + günlük (TestFlight kotası harcamaz). (v2)
+# Park Et Usta — iOS simülatöründe açılış + sürüş testi: ekran görüntüleri + günlük (TestFlight kotası harcamaz). (v3, intel)
 name: Simulator
 on:
   push:
@@ -8,7 +8,7 @@ permissions:
   contents: write
 jobs:
   sim:
-    runs-on: macos-26
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
