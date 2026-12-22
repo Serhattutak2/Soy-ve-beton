@@ -3,6 +3,7 @@
 #   bilgiler : açıklama, kategori, yaş, fiyat, ülkeler, ekran görüntüleri
 #   gonder   : son TestFlight build'ini Apple incelemesine gönderir
 #   durum    : sürüm ve build durumunu yazar
+#   urun     : Tam Sürüm satın alma ürününü oluşturur (49,99 TL)
 name: App Store
 on:
   workflow_dispatch:
@@ -10,7 +11,7 @@ on:
       adim:
         description: "Adım"
         type: choice
-        options: [hazirlik, bilgiler, gonder, durum, kesif, tf, davet]
+        options: [hazirlik, bilgiler, gonder, durum, kesif, tf, davet, urun]
         default: durum
   push:
     branches: [ocak]
@@ -25,7 +26,7 @@ jobs:
       KID: ${{ secrets.ASC_KEY_ID }}
       ISS: ${{ secrets.ASC_ISSUER_ID }}
       P8: ${{ secrets.ASC_KEY_P8 }}
-      ADIM: ${{ github.event.inputs.adim || 'davet' }}
+      ADIM: ${{ github.event.inputs.adim || 'urun' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

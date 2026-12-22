@@ -2,7 +2,7 @@
   "name": "ocak-mobile",
   "version": "1.0.0",
   "private": true,
-  "description": "Ocak iOS sarmalayıcı (Capacitor)",
+  "description": "Ocak iOS sarmalay\u0131c\u0131 (Capacitor)",
   "dependencies": {
     "@capacitor/cli": "8.5.3",
     "@capacitor/core": "8.5.3",
@@ -10,6 +10,7 @@
     "@capacitor/ios": "8.5.3",
     "@capacitor/preferences": "8.0.1",
     "@capacitor/splash-screen": "8.0.2",
-    "@capacitor/status-bar": "8.0.4"
+    "@capacitor/status-bar": "8.0.4",
+    "@capgo/native-purchases": "8.9.16"
   }
 }

@@ -14,13 +14,13 @@
   "datingAndRelationships": false,
   "sharedLocation": false
  },
- "reviewNotes": "Ocak: Soyun Çağları tek oyunculu, çevrimdışı bir tarihî hanedan simülasyonudur. Hesap/giriş gerekmez, reklam ve uygulama içi satın alma yoktur, ağ isteği yapılmaz; kayıtlar cihazda tutulur. Başlamak için bir senaryo seçip 'Başla'ya dokunun.\n\nOcak is a single-player, offline historical dynasty simulation. No login, no ads, no in-app purchases, no network requests; saves stay on device. Pick a scenario and tap 'Başla' to start.",
+ "reviewNotes": "Ocak: Soyun Çağları tek oyunculu, çevrimdışı bir tarihî hanedan simülasyonudur. Hesap/giriş gerekmez, reklam yoktur. Ücretsiz sürüm Tunç Çağı'nın sonuna kadardır; 'Tam Sürüm' tek seferlik uygulama içi satın almadır (Kitap sekmesi > Tam Sürüm; geri yükleme düğmesi aynı yerde).\n\nOcak is a single-player, offline historical dynasty simulation. No login, no ads. The free version runs until the end of the Bronze Age; 'Full Version' is a one-time non-consumable in-app purchase (Kitap tab > Tam Sürüm card, which also has a Restore Purchases button).",
  "tr": {
   "subtitle": "Buzul Çağından taht kavgasına",
   "keywords": "tarih,hanedan,aile,soy,strateji,simülasyon,köy,kral,taht,hitit,truva,göbeklitepe,çatalhöyük",
-  "promotionalText": "Bir avcı-toplayıcı ailesinden krallara: soyunu yaşat, köyünü büyüt, tahtı savaşla, siyasetle ya da entrikayla al.",
+  "promotionalText": "Bir mamut avcısı ailesinden krallara: ocağının ateşini söndürmeden soyunu çağlar boyunca yaşat. Reklamsız.",
   "description": "Ocak: Soyun Çağları, bir ailenin kuşaklar boyu hikâyesini yönettiğin tarihî bir hanedan oyunudur.\n\nBuzul Çağı'nın mamut avcılarından Göbeklitepe'ye, Çatalhöyük'ten Kaniş'e ve Truva'ya (Wilusa) uzanan gerçek tarihî senaryolardan birini seç. Her yıl ne iş yapacağına sen karar ver; evlen, çocuk büyüt, ölünce soyunu varisinle sürdür.\n\n• Stres, öfke, sevgi, sağlık: her kararın karakterine iz bırakır\n• Üvey anne, amca, yeğen: gerçekçi aile bağları, kavgalar, hak talepleri\n• Önce hane reisi ol, sonra köyün başına geç ya da kendi köyünü kur\n• Köy yönetimi: işler, binalar, yasalar, inanç, ticaret kervanları\n• 36'dan fazla buluşla taş devrinden tunca ilerle\n• Komşularla savaş, ittifak, haraç ve fetih\n• Saray: soylu haneler, kralın lütfu, evlilik ittifakları, rüşvet, zehir, isyan ve darbe. Tahta çık, hanedanını kur\n• 3D köy görünümü, mevsimler ve hava durumu\n• Sürgün, salgın, deprem, kıtlık... ve başarımlar",
-  "whatsNew": "Büyük güncelleme: Buzul Çağı’ndan günümüze 10 çağ ve çağ atlama. 7 yeni senaryo, 90’dan fazla devlet, 44 tarihî olay. Ordu bölükleri, çağ binaları, meslekler ve rütbeler, mülkler, vezirlik. Çağa göre müzik, soy ağacı, yeni çini teması."
+  "whatsNew": "Yeni: Ocağın ateşi, açılış sahnesi ve rehber, her çağa özel tema, soy mirası, çağ sonu özetleri, günün görevi. Reklamsız; Tunç Çağı'nın sonuna kadar ücretsiz, Tam Sürüm tek seferlik satın alma."
  },
  "en": {
   "subtitle": "From the Ice Age to the throne",
@@ -28,5 +28,21 @@
   "promotionalText": "From a hunter-gatherer family to kings: keep your bloodline alive and seize the throne by war, politics or intrigue.",
   "description": "Ocak is a historical dynasty game where you guide one family across generations, from Ice Age mammoth hunters to the Bronze Age kingdoms of Anatolia. Manage your household, lead your village, research new technologies, wage wars and climb to the throne through war, diplomacy or intrigue. (The game is in Turkish.)",
   "whatsNew": "First release."
+ },
+ "iap": {
+  "productId": "com.serhattutak.ocak.tamsurum",
+  "refName": "Tam Surum",
+  "priceTRY": "49.99",
+  "reviewNote": "Non-consumable 'Full Version' unlock. The free version includes the first three scenarios (Mamut Avcıları, Tepedeki Tapınak, Çatalhöyük) and every era up to the end of the Bronze Age. When the player's dynasty enters the Iron Age, or taps a locked scenario on the start screen, a card offers the Full Version. It can also be bought or restored at any time from the 'Kitap' (Book) tab > 'Tam Sürüm' card, which has a 'Satın alımı geri yükle' (Restore Purchases) button. Buying unlocks all remaining eras (Iron Age to the present day), all scenarios and era skipping.",
+  "loc": {
+   "tr": {
+    "name": "Tam Sürüm",
+    "description": "Demir Çağı'ndan günümüze tüm çağlar açılır"
+   },
+   "en-US": {
+    "name": "Full Version",
+    "description": "Unlocks every era from the Iron Age to today"
+   }
+  }
  }
 }

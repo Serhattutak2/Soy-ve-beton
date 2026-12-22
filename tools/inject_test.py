@@ -2,7 +2,7 @@
 import sys
 p=sys.argv[1];h=open(p,encoding='utf8').read()
 head=r"""<script>
-window.__E=[];window.__L=[];var __t0=Date.now();
+window.__E=[];window.__L=[];window.__noIntro=true;try{localStorage.setItem('ocak_full','1');}catch(e){}var __t0=Date.now();
 function __show(){var d=document.getElementById('__dbg');if(!d){d=document.createElement('div');d.id='__dbg';d.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:42%;overflow:auto;background:rgba(150,0,0,.9);color:#fff;font:11px monospace;z-index:2147483647;padding:6px;white-space:pre-wrap;pointer-events:none';(document.body||document.documentElement).appendChild(d);}d.textContent='⏱ '+((Date.now()-__t0)/1000).toFixed(1)+'s\n'+__E.concat(__L).join('\n');}
 window.onerror=function(m,s,l,c,e){__E.push('HATA: '+m+' @'+l+':'+c+(e&&e.stack?'\n'+String(e.stack).slice(0,300):''));__show();};
 window.addEventListener('unhandledrejection',function(e){__E.push('REJ: '+(e.reason&&e.reason.stack||e.reason));__show();});
