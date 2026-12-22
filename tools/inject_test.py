@@ -25,6 +25,7 @@ tail = r"""<script>
     if(loaded&&!started){started=true;tStart=Date.now();__lg('yükleme bitti');setTimeout(function(){var b=document.getElementById('bfree');b&&b.click();__lg('serbest sürüş');},2500);}
     if(!started||!tStart)return;
     var s=(Date.now()-tStart)/1000;
+    var tk=document.getElementById('tutok');if(tk&&tk.offsetParent){tk.click();__lg('ipucu kapatıldı');}
     if(s>5&&s<40){key('KeyW',true);var ph=Math.floor(s)%10;key('KeyD',ph===6||ph===7);key('KeyA',ph===2);}
     if(s>=40&&s<41){key('KeyW',false);key('KeyD',false);key('KeyA',false);var c=document.getElementById('bcam');c&&c.click();__lg('kamera');}
     if(s>=41&&s<70){key('KeyW',true);key('KeyA',Math.floor(s)%8===3);}
