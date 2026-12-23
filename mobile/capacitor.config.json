@@ -1,0 +1,23 @@
+{
+  "appId": "com.serhattutak.uzunyol",
+  "appName": "Uzun Yol",
+  "webDir": "www",
+  "backgroundColor": "#0b4fa3",
+  "loggingBehavior": "production",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0b4fa3",
+    "scrollEnabled": false,
+    "limitsNavigationsToAppBoundDomains": false,
+    "allowsLinkPreview": false,
+    "preferredContentMode": "mobile"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "launchAutoHide": true,
+      "backgroundColor": "#0b4fa3",
+      "showSpinner": false
+    }
+  }
+}
