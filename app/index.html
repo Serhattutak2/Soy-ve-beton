@@ -26,6 +26,15 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:-ap
 #money{position:fixed;top:calc(16px + env(safe-area-inset-top));right:calc(22px + env(safe-area-inset-right));font-size:22px;font-weight:800;color:#8dff8d;z-index:30;text-shadow:0 1px 6px #000}
 #hud{display:none;position:fixed;inset:0;z-index:10;pointer-events:none}
 #hud>*{pointer-events:auto}
+#photo{display:none;position:fixed;inset:0;z-index:30;touch-action:none;-webkit-user-select:none;user-select:none}
+body.photo #photo{display:block}
+body.photo #hud,body.photo #msg,body.photo #fps{visibility:hidden!important}
+#phhint{position:absolute;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);background:#000a;color:#fff;font:600 14px sans-serif;padding:8px 16px;border-radius:14px;transition:opacity .8s;pointer-events:none;white-space:nowrap}
+#phclose{position:absolute;right:calc(16px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));transition:opacity .6s}
+#phbar{position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:10px;transition:opacity .6s}
+#photo .rb{position:static;width:52px;height:52px;font-size:22px}
+#phclose.rb{position:absolute}
+#photo.idle #phbar,#photo.idle #phclose{opacity:0}
 #chase{position:fixed;top:calc(64px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);min-width:200px;text-align:center;font-weight:800;font-size:17px;padding:6px 14px;border-radius:12px;background:rgba(10,20,60,.72);border:2px solid #3b6dff;pointer-events:none;text-shadow:0 1px 4px #000}#chase.blink{border-color:#ff3b3b}#chase .cb{height:6px;background:rgba(255,255,255,.18);border-radius:3px;margin-top:5px;overflow:hidden}#chase .cb i{display:block;height:100%}
 #info{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);text-align:center;font-weight:700;font-size:18px;text-shadow:0 1px 6px #000;pointer-events:none!important}
 #msg{position:fixed;top:30%;left:50%;transform:translateX(-50%);font-size:46px;font-weight:900;text-align:center;text-shadow:0 3px 14px #000;opacity:0;transition:opacity .3s;pointer-events:none;z-index:40;white-space:nowrap}
@@ -159,7 +168,7 @@ body.rot #root{position:fixed;top:0;left:0;transform:rotate(90deg) translateY(-1
       <div style="font-size:11px;opacity:.65;max-width:300px;line-height:1.35">Emeği geçenler: Spor araba modeli vicent091036 (Sketchfab, CC BY) • Konsept araba Khronos glTF örnekleri • Doku, gökyüzü ve eşyalar Poly Haven (CC0)</div>
     <div class="row"><span class="lbl">Grafik</span><button class="btn sm" data-q="0">Düşük</button><button class="btn sm" data-q="1">Orta</button><button class="btn sm" data-q="2">Yüksek</button></div>
     <div class="row"><span class="lbl">Zaman</span><button class="btn sm" data-t="0">Gündüz</button><button class="btn sm" data-t="1">Gün batımı</button><button class="btn sm" data-t="2">Gece</button></div>
-    <div class="row"><span class="lbl">Hava</span><button class="btn sm" data-w="0">Açık</button><button class="btn sm" data-w="1">Yağmurlu</button></div>
+    <div class="row"><span class="lbl">Hava</span><button class="btn sm" data-w="0">Açık</button><button class="btn sm" data-w="1">Yağmurlu</button><button class="btn sm" data-w="2">Karlı</button></div>
     </div>
   </div>
   <div class="row" style="align-self:center;margin-bottom:6px"><button class="btn" id="bfree">SERBEST SÜRÜŞ</button><button class="btn" id="bpark">PARK GÖREVLERİ</button><button class="btn" id="btasks" style="border-color:#5bd16a">📋 GÖREVLER</button><button class="btn" id="bexam" style="border-color:#33ddff">🪪 EHLİYET SINAVI</button></div>
@@ -187,10 +196,13 @@ body.rot #root{position:fixed;top:0;left:0;transform:rotate(90deg) translateY(-1
 </div>
 <div id="msg"></div>
 <div id="pause" class="ov" style="background:rgba(0,0,0,.6)"><div class="panel col"><div class="title" style="font-size:28px">Duraklatıldı</div>
-  <button class="btn" id="presume">Devam</button><button class="btn" id="preset">Arabayı düzelt</button>
+  <div class="row"><button class="btn" id="presume">Devam</button><button class="btn" id="pphoto">📷 Foto modu</button></div>
   <div class="row"><button class="btn sm" data-t="0">Gündüz</button><button class="btn sm" data-t="1">Gün batımı</button><button class="btn sm" data-t="2">Gece</button></div>
-  <div class="row"><button class="btn sm" data-w="0">Açık</button><button class="btn sm" data-w="1">Yağmurlu</button></div>
-  <button class="btn" id="pgarage">Ana menü</button></div></div>
+  <div class="row"><button class="btn sm" data-w="0">Açık</button><button class="btn sm" data-w="1">Yağmurlu</button><button class="btn sm" data-w="2">Karlı</button></div>
+  <div class="row"><button class="btn" id="preset">Arabayı düzelt</button><button class="btn" id="pgarage">Ana menü</button></div></div></div>
+<div id="photo"><div id="phhint">Sürükle: döndür • İki parmak: yakınlaştır • 📸 ile kaydet</div>
+  <button class="rb" id="phclose">✕</button>
+  <div id="phbar"><button class="rb" id="phtime" title="Saat">☀</button><button class="rb" id="phwx" title="Hava">☁</button><button class="rb" id="phfov" title="Lens">◎</button><button class="rb" id="phreset" title="Sıfırla">↺</button><button class="rb" id="phsave" title="Kaydet">📸</button></div></div>
 <div id="flash"></div>
 <div id="tut" class="ov" style="background:rgba(0,0,0,.45);z-index:42"><div class="panel col" style="max-width:420px"><div style="display:flex;justify-content:space-between"><div class="title" id="tutt" style="font-size:24px"></div><span id="tutn" style="opacity:.6"></span></div><div id="tutx" style="font-size:16px;line-height:1.5"></div><button class="btn" id="tutok">Anladım</button></div></div>
 <div id="fp" class="ov" style="background:rgba(0,0,0,.5)"><div class="panel col" style="max-width:380px"><div class="title" style="font-size:26px;color:#5bd16a">⛽ AKARYAKIT</div><div id="fptxt" style="font-size:17px;line-height:1.5"></div><button class="btn" id="fpfill">DEPOYU DOLDUR</button><button class="btn" id="fpclose">Kapat</button></div></div>
