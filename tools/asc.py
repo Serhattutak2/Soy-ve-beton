@@ -378,6 +378,7 @@ def tf():
     st, r = api("GET", "/v1/users?limit=50")
     for u in r.get("data", []):
         em = (u["attributes"].get("username") or "").lower()
+        if "ACCOUNT_HOLDER" not in (u["attributes"].get("roles") or []): continue
         if not em or em in have: continue
         st2, r2 = api("POST", "/v1/betaTesters", {"data": {"type": "betaTesters", "attributes": {"email": em,
               "firstName": u["attributes"].get("firstName") or "Serhat", "lastName": u["attributes"].get("lastName") or "Tutak"},
