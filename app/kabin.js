@@ -64,7 +64,7 @@ const FAR = {
 export const CAM = k => { const y = Math.min(2.84, k.H - .28); return y; };
 let SPOT = null;
 function atlas(o, k, q) {
-  SPOT = null; const PX = o.kucuk ? 190 : 340;
+  SPOT = null; const PX = o.px || (o.kucuk ? 190 : 340);
   const w = Math.round(UW * PX), h = Math.round(VH * PX), mk = (s, bg) => { const c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s); const x = c.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height); x.setTransform(PX * s, 0, 0, -PX * s, 0, (h + V0 * PX) * s); x.lineJoin = x.lineCap = 'round'; return x; };
   const C = mk(1, o.color), O = mk(.5, orm(1, .34, .28)), Hh = mk(1, '#808080'), E = mk(.5, '#000'), old = k.old, top = CAM(k), rake = y => q.zs(y) - ZR;
   const put = (p, { c, m, b, e, lw }) => { for (const [x, v] of [[C, c], [O, m], [Hh, b], [E, e]]) if (v !== undefined) { if (lw) { x.strokeStyle = v; x.lineWidth = lw; x.stroke(p); } else { x.fillStyle = v; x.fill(p); } } };
