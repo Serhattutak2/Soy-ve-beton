@@ -1,13 +1,13 @@
 // Türkiye haritası: duran katman (kara, yollar, şehirler) + hareketli katman (tırlar, hava)
 import { PROV, TR, NB, LAKE } from './geo.js';
-import { CITY, EDGES } from './data.js';
+import { CITY, EDGES, yd, IL_ILCE } from './data.js';
 import * as G from './sim.js';
 
 const P = {}; for (const i in PROV) P[i] = new Path2D(PROV[i]);
 const tr = new Path2D(TR), nb = new Path2D(NB), lk = new Path2D(LAKE);
 const roadD = [], roadM = []; const pD = new Path2D(), pM = new Path2D();
-const pT = new Path2D(), pF = new Path2D(), epath = EDGES.map(e => { const p = new Path2D(); e.pts.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); (e.fer ? pF : e.mot ? pM : e.k === 'tek' ? pT : pD).addPath(p); return p; });
-const UL = [['BULGARİSTAN', 25.2, 42.55], ['ROMANYA', 24.8, 45.9], ['YUNANİSTAN', 22, 39.4], ['SIRBİSTAN', 20.8, 43.9], ['HIRVATİSTAN', 16.4, 45.3], ['MACARİSTAN', 19.4, 46.9], ['AVUSTURYA', 14.3, 47.5], ['ALMANYA', 10.2, 51.1], ['ÇEKYA', 15.6, 49.7], ['POLONYA', 19, 51.8], ['İTALYA', 11.8, 43.4], ['FRANSA', 2.6, 46.8], ['İSPANYA', -3.6, 41.4], ['HOLLANDA', 5.9, 52.5], ['UKRAYNA', 31, 48.6], ['GÜRCİSTAN', 43.4, 42.2], ['AZERBAYCAN', 47.6, 40.6], ['İRAN', 47.6, 36.6], ['IRAK', 43.2, 35.2], ['SURİYE', 38.4, 35], ['RUSYA', 41, 46], ['İNGİLTERE', -1.5, 52.4], ['BELÇİKA', 4.6, 50.6], ['İSVİÇRE', 8, 46.8]].map(([n, lo, la]) => [n, (lo - 25.5) * 51.8, (42.3 - la) * 66.7]);
+const pT = new Path2D(), pF = new Path2D(), pI = new Path2D(), KUCUK = Object.values(IL_ILCE).flat().map(i => CITY[i]), epath = EDGES.map(e => { const p = new Path2D(); e.pts.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); (e.loc ? pI : e.fer ? pF : e.mot ? pM : e.k === 'tek' ? pT : pD).addPath(p); return p; });
+const UL = [['BULGARİSTAN', 25.2, 42.55], ['ROMANYA', 24.8, 45.9], ['YUNANİSTAN', 22, 39.4], ['SIRBİSTAN', 20.8, 43.9], ['HIRVATİSTAN', 16.4, 45.3], ['MACARİSTAN', 19.4, 46.9], ['AVUSTURYA', 14.3, 47.5], ['ALMANYA', 10.2, 51.1], ['ÇEKYA', 15.6, 49.7], ['POLONYA', 19, 51.8], ['İTALYA', 11.8, 43.4], ['FRANSA', 2.6, 46.8], ['İSPANYA', -3.6, 41.4], ['HOLLANDA', 5.9, 52.5], ['UKRAYNA', 31, 48.6], ['GÜRCİSTAN', 43.4, 42.2], ['AZERBAYCAN', 47.6, 40.6], ['İRAN', 47.6, 36.6], ['IRAK', 43.2, 35.2], ['SURİYE', 38.4, 35], ['RUSYA', 41, 46], ['İNGİLTERE', -1.5, 52.4], ['BELÇİKA', 4.6, 50.6], ['İSVİÇRE', 8, 46.8], ['PORTEKİZ', -8.1, 39.8], ['İSVEÇ', 14.6, 58.4], ['DANİMARKA', 9.3, 56.1], ['LİTVANYA', 23.6, 55.5], ['LETONYA', 25.6, 57], ['BELARUS', 28, 53.4], ['BOSNA', 17.7, 44.4], ['ARNAVUTLUK', 20, 40.7], ['MOLDOVA', 28.5, 47.4]].map(([n, lo, la]) => [n, (lo - 25.5) * 51.8, (42.3 - la) * 66.7]);
 const LAND = { MA: '#cfdc9c', EG: '#dfe0a0', AK: '#d3dc98', IC: '#f0dfa6', KA: '#a9cc8c', DO: '#e0cda0', GD: '#f1d6a0' };
 const HILL = []; { let s = 99; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, z = { KA: 5, DO: 8, AK: 5, IC: 2, EG: 3, MA: 1, GD: 2 }; for (const c of Object.values(CITY)) for (let i = 0; i < z[c.reg]; i++) { const a = r() * 6.28, d = 13 + r() * 17, x = c.x + Math.cos(a) * d * 1.3, y = c.y + Math.sin(a) * d; if (EDGES.every(e => Math.hypot((CITY[e.a].x + CITY[e.b].x) / 2 - x, (CITY[e.a].y + CITY[e.b].y) / 2 - y) > 8)) HILL.push([x, y, 3 + r() * 4, c.reg === 'KA', x]); } HILL.sort((a, b) => a[1] - b[1]); }
 
@@ -24,7 +24,7 @@ export function init(base, top, tap) {
 }
 function size() { D = Math.min(devicePixelRatio || 1, 2.5); W = b.clientWidth; H = b.clientHeight; for (const c of [a, b]) { c.width = W * D; c.height = H * D; } lim(); }
 const minK = () => Math.min(W / 2500, H / 1100);
-function lim() { view.k = Math.max(minK(), Math.min(5, view.k)); view.x = Math.max(-1560, Math.min(1260, view.x)); view.y = Math.max(-820, Math.min(470, view.y)); dirty = true; }
+function lim() { view.k = Math.max(minK(), Math.min(5, view.k)); view.x = Math.max(-1800, Math.min(1420, view.x)); view.y = Math.max(-1150, Math.min(790, view.y)); dirty = true; }
 export function zoom(f, sx = W / 2, sy = H / 2) { const wx = view.x + (sx - W / 2) / view.k, wy = view.y + (sy - H / 2) / view.k; view.k = Math.max(minK(), Math.min(5, view.k * f)); view.x = wx - (sx - W / 2) / view.k; view.y = wy - (sy - H / 2) / view.k; lim(); }
 export function flyTo(x, y, k) { fly = { x, y, k: k || view.k }; }
 export function all() { const k = Math.min(W / 1080, H / 520); if (Math.abs(view.k - k) < .04 && Math.abs(view.x - 500) < 60) flyTo(-330, -150, Math.min(W / 1950, H / 1100)); else flyTo(500, 205, k); }
@@ -48,6 +48,7 @@ function base(night) {
   for (const [x, y, s, gr] of hillOK) { c.fillStyle = gr ? '#7fae6b' : '#cdb27a'; c.beginPath(); c.moveTo(x - s * 1.1, y); c.lineTo(x, y - s * 1.25); c.lineTo(x + s * 1.1, y); c.fill(); c.fillStyle = gr ? '#5f9354' : '#ac9058'; c.beginPath(); c.moveTo(x, y - s * 1.25); c.lineTo(x + s * 1.1, y); c.lineTo(x + s * .15, y); c.fill(); if (s > 5) { c.fillStyle = '#fff'; c.beginPath(); c.moveTo(x - s * .35, y - s * .85); c.lineTo(x, y - s * 1.25); c.lineTo(x + s * .35, y - s * .85); c.lineTo(x, y - s * .7); c.fill(); } }
   c.fillStyle = '#5fb0d3'; c.fill(lk); c.strokeStyle = '#3a86ad'; c.lineWidth = .5; c.stroke(lk); c.strokeStyle = '#8a7a45'; c.lineWidth = 1.1 / view.k ** .4; c.stroke(tr);
   const z = view.k ** -.55 * (view.k < .5 ? .7 : 1); c.setLineDash([7 * z, 6 * z]); c.strokeStyle = '#eaf6ff'; c.lineWidth = 2 * z; c.stroke(pF); c.setLineDash([]);
+  if (view.k > 1.45) { c.strokeStyle = 'rgba(120,108,70,.75)'; c.lineWidth = 1.15 * z; c.stroke(pI); c.strokeStyle = '#fbf3da'; c.lineWidth = .6 * z; c.stroke(pI); }
   c.strokeStyle = '#9c8a55'; c.lineWidth = 2.1 * z; c.stroke(pT); c.strokeStyle = '#fff3c4'; c.lineWidth = 1.2 * z; c.stroke(pT); c.strokeStyle = '#fff'; c.lineWidth = 3.4 * z; c.stroke(pD); c.strokeStyle = '#d2492f'; c.lineWidth = 2.1 * z; c.stroke(pD);
   c.strokeStyle = '#fff'; c.lineWidth = 4.6 * z; c.stroke(pM); c.strokeStyle = '#00803f'; c.lineWidth = 3.3 * z; c.stroke(pM); c.strokeStyle = '#ffe45c'; c.lineWidth = .5 * z; c.stroke(pM);
   if (night > 0) { c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = `rgba(12,24,66,${night * .52})`; c.fillRect(0, 0, a.width, a.height); }
@@ -59,9 +60,11 @@ function base(night) {
     if (view.k < .62 && q.pop < 3 && q.id !== S.hq && !S.depots.includes(q.id)) continue; const big = q.pop >= 6, r = big ? 4.6 : q.pop >= 3 ? 3.6 : 2.7, own = q.id === S.hq || S.depots.includes(q.id);
     if (night > 0) { const gl = c.createRadialGradient(x, y, 0, x, y, 9 + q.pop * 2.4); gl.addColorStop(0, `rgba(255,214,120,${night * .8})`); gl.addColorStop(1, 'rgba(255,190,80,0)'); c.fillStyle = gl; c.fillRect(x - 40, y - 40, 80, 80); }
     if (own) { c.fillStyle = q.id === S.hq ? '#c8201f' : '#0b4fa3'; c.strokeStyle = '#fff'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - 8, y + 6); c.lineTo(x - 8, y - 3); c.lineTo(x, y - 9); c.lineTo(x + 8, y - 3); c.lineTo(x + 8, y + 6); c.closePath(); c.stroke(); c.fill(); c.fillStyle = '#fff'; c.fillRect(x - 3, y, 6, 6); }
-    else { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = q.id > 100 ? '#ffd100' : '#fff'; c.fill(); c.lineWidth = 1.8; c.strokeStyle = '#23303e'; c.stroke(); }
-    if (own || q.pop * view.k > 5.2 || (q.id > 100 && view.k < .4 && q.pop > 4)) { const fs = big ? 14 : 12.5; c.font = `${big || own ? 900 : 700} ${fs}px Overpass, Arial`; const w = c.measureText(q.n).width / 2 + 3, ty = y + (own ? 21 : 17); if (!used.some(u => Math.abs(u[0] - x) < u[2] + w && Math.abs(u[1] - ty) < 14)) { used.push([x, ty, w]); c.lineWidth = 3.4; c.lineJoin = 'round'; c.strokeStyle = night > .5 ? 'rgba(12,22,50,.85)' : 'rgba(255,255,255,.88)'; c.strokeText(q.n, x, ty); c.fillStyle = night > .5 ? '#fff' : '#17263a'; c.fillText(q.n, x, ty); } }
-  }
+    else { c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = yd(q.id) ? '#ffd100' : '#fff'; c.fill(); c.lineWidth = 1.8; c.strokeStyle = '#23303e'; c.stroke(); }
+    if (own || q.pop * view.k > (yd(q.id) ? 2.6 : 5.2) || (yd(q.id) && view.k < .4 && q.pop > 5)) { const fs = big ? 14 : 12.5; c.font = `${big || own ? 900 : 700} ${fs}px Overpass, Arial`; const w = c.measureText(q.n).width / 2 + 3, ty = y + (own ? 21 : 17); if (!used.some(u => Math.abs(u[0] - x) < u[2] + w && Math.abs(u[1] - ty) < 14)) { used.push([x, ty, w]); c.lineWidth = 3.4; c.lineJoin = 'round'; c.strokeStyle = night > .5 ? 'rgba(12,22,50,.85)' : 'rgba(255,255,255,.88)'; c.strokeText(q.n, x, ty); c.fillStyle = night > .5 ? '#fff' : '#17263a'; c.fillText(q.n, x, ty); } }
+    // İlçeler
+  if (view.k > 1.75) { c.font = '700 11.5px Overpass, Arial'; const ns = view.k > 2.35; for (const q of KUCUK) { const x = (q.x - view.x) * view.k + W / 2, y = (q.y - view.y) * view.k + H / 2; if (x < -20 || y < -10 || x > W + 20 || y > H + 10) continue; const v = S.ilc[q.id]; c.beginPath(); c.arc(x, y, 2.3, 0, 7); c.fillStyle = v ? '#c8201f' : '#fff'; c.fill(); c.lineWidth = 1.3; c.strokeStyle = '#4b5866'; c.stroke(); if (!ns) continue; const w = c.measureText(q.n).width / 2 + 2, ty = y - 6; if (used.some(u => Math.abs(u[0] - x) < u[2] + w && Math.abs(u[1] - ty) < 12)) continue; used.push([x, ty, w]); c.lineWidth = 3; c.strokeStyle = night > .5 ? 'rgba(12,22,50,.8)' : 'rgba(255,255,255,.85)'; c.strokeText(q.n, x, ty); c.fillStyle = night > .5 ? '#dfe8f5' : '#3a4858'; c.fillText(q.n, x, ty); } }
+}
 }
 const trace = (c, r, X, Y) => { let f = 1; for (const l of r.legs) { const e = EDGES[l.e], P = e.a === l.from ? e.pts : [...e.pts].reverse(); for (const q of P) { f ? c.moveTo(X(q[0]), Y(q[1])) : c.lineTo(X(q[0]), Y(q[1])); f = 0; } } };
 /* Yük ekranındaki küçük güzergâh haritası */

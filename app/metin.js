@@ -106,7 +106,59 @@ export const NOT = {};
 123|Avrupa’nın en yüksek başkentlerinden. Akşam yemeği gece onda başlar.
 124|Elbe üstünde liman, kırmızı tuğla ambarlar. Yağmurluk şart.
 125|Akropolis tepede. Pire limanına inen yol dik ve dardır.
-126|Ro-Ro gemisi burada yanaşır. Kahvesi İtalya’nın en ciddisidir.`.split('\n').forEach(l => { const [i, t] = l.split('|'); NOT[i] = t; });
+126|Ro-Ro gemisi burada yanaşır. Kahvesi İtalya’nın en ciddisidir.
+127|Roma tiyatrosu yolun altından çıktı. Eski mahallesi taş döşeli.
+128|Karadeniz’in öbür kıyısı. Yazın sahil yolu ağır akar.
+129|Limanı küçük, kumsalı uzun. Kırklareli’nin deniz komşusu.
+130|Köstence limanı Tuna’nın denize açılan kapısı sayılır.
+131|Üniversite şehri. Karpatlar buradan sonra başlar.
+132|Taş Köprü Vardar’ın üstünde. Türk Çarşısı’nda tahinli var.
+133|Renkli cepheler, kalabalık meydan. Dağ yolu sabır ister.
+134|Genç bir başkent. Macchiato’su dillere destan.
+135|Başçarşı’da kahve bakır cezvede gelir. Ćevapi yemeden geçme.
+136|Ejderhalı köprüsü var. Şehir merkezi araçsız, dışından dolan.
+137|Kırmızı kiremitli çatılar, tepede saat kulesi.
+138|Tuna kıyısında, Viyana’ya bir saat. Otomobil fabrikaları burada.
+139|Meydanı Orta Çağ’dan kalma. Tuz madeni yerin altında şehir gibi.
+140|Vinçler ve kehribar. Baltık rüzgârı dorseyi iter.
+141|Belediye saatinde iki keçi tokuşur. Fuar haftası yer bulunmaz.
+142|Bach’ın şehri. Havalimanı kargosu gece de çalışır.
+143|İki kuleli katedral uzaktan görünür. Ren köprüleri akşam tıkanır.
+144|Otomobilin doğduğu yer. Yedek parça yükü eksik olmaz.
+145|Kalesi, oyuncağı, zencefilli çöreği meşhur.
+146|Her şey dakik. Sen de dakik ol.
+147|Göldeki fıskiye yüz kırk metre. Gümrüğü ayrı, evrakı tam tut.
+148|Kavşakların başkenti. Çikolata yükü güneş sevmez.
+149|Kanallar dar, bisikletler hızlı. Merkeze tırla girilmez.
+150|Tünele giden yolun son büyük durağı.
+151|Akdeniz’in eski limanı. Balıkçılar sabah beşte bağırır.
+152|Uçak parçaları özel izinle taşınır. Şehir pembe tuğladan.
+153|Bağların arasından geçersin. Şişe yükü titreşim sevmez.
+154|Portakalın İspanyası. Pilavı koca tavada pişer.
+155|Rüzgârı sert eser. Madrid ile Barselona’nın tam ortası.
+156|Yazın kırk beş derece. Lastiğin havasını sabah ölç.
+157|Kıtanın ucu sayılır. Buradan öte yol denize gider.
+158|Köprüleri yüksek, yokuşları dik. Mantar tıpa yükü hafiftir.
+159|Alplerin eteğinde otomobil şehri. Kahvenin içine çikolata koyarlar.
+160|Kemer altları kilometrelerce sürer. Motor fabrikaları çevresinde.
+161|Bütün yollar buraya çıkar derler. Çevre yolunda anlarsın.
+162|Pizzanın doğduğu yer. Kornaya burada kimse alınmaz.
+163|Köprü ile tünel aynı yolda. Rüzgâr levhasına bak.
+164|On dört ada üstünde bir şehir. Kışın gündüz kısa sürer.
+165|Tersaneler ve kamyon fabrikaları. Balık pazarı kilise gibi.
+166|Direksiyon sağda, trafik solda. İlk dönelde derin nefes al.
+167|Barok kiliseler, geniş ormanlar. Kışın çamurluk zinciri taşı.
+168|Baltık’ın büyük limanlarından. Çatılarda horoz döner.
+169|Ren’in iki yakasında iki ülke. Köprüyü geçerken dil değişir.
+170|Üzüm bağları ve geniş bulvarlar. Yol yer yer sabır ister.
+171|Nizami’nin şehri. Şişe evi görmeden geçme.
+172|Eski Kolhis diyarı. Dağ yolu virajlı, manzarası bol.
+173|Gölü pembe olur. Sınırdan sonra ilk büyük durak.
+174|Dağın eteğinde koca şehir. Trafiği saatle ölçülür.
+175|Dicle kıyısında. Kapı kuyruğundan sonra ilk mola.
+176|Dicle ikiye böler. Kontrol noktaları için evrakı elde tut.
+177|Dağların arasında serin bir şehir. Kitapçıları boldur.
+178|Körfezin kapısı. Yazın asfalt kaynar, gece sür.`.split('\n').forEach(l => { const [i, t] = l.split('|'); NOT[i] = t; });
 
 // Telsiz: w şartı: kar, yağmur, sis, gece, tek, sehir, eu, radar
 export const TELSIZ = [
@@ -136,7 +188,7 @@ export const KISA = ['Bolu’da aşçılar yarıştı, tır şoförleri jüri ol
 // Rozetler
 export const ROZET = [
   ['ilk', 'Kontak', 'İlk teslimatını yap', s => s.st.del >= 1], ['elli', 'Elli sefer', '50 teslimat yap', s => s.st.del >= 50], ['bes', 'Beş yüz sefer', '500 teslimat yap', s => s.st.del >= 500], ['ekv', 'Dünya turu', 'Filonla 40.000 km yap', s => s.st.km >= 40000], ['ay', 'Aya kadar', 'Filonla 384.000 km yap', s => s.st.km >= 384000],
-  ['paz', 'Pazarlıkçı', '25 kez fiyat yükselt', s => s.st.hag >= 25], ['iha', 'Zarf kurdu', '10 ihale kazan', s => s.st.win >= 10], ['agr', 'Ağır abi', '10 lowbed işi bitir', s => s.st.low >= 10], ['sin', 'Pasaportlu', '10 yurt dışı işi bitir', s => s.st.exp >= 10], ['il20', 'Yol defteri', '20 şehre teslimat yap', s => Object.keys(s.pas).length >= 20], ['il81', 'Seksen bir il', 'Bütün illere teslimat yap', s => Object.keys(s.pas).filter(k => k < 100).length >= 81], ['eu18', 'Avrupa fatihi', 'Bütün Avrupa şehirlerine git', s => Object.keys(s.pas).filter(k => k > 108).length >= 18],
+  ['paz', 'Pazarlıkçı', '25 kez fiyat yükselt', s => s.st.hag >= 25], ['iha', 'Zarf kurdu', '10 ihale kazan', s => s.st.win >= 10], ['agr', 'Ağır abi', '10 lowbed işi bitir', s => s.st.low >= 10], ['sin', 'Pasaportlu', '10 yurt dışı işi bitir', s => s.st.exp >= 10], ['il20', 'Yol defteri', '20 şehre teslimat yap', s => Object.keys(s.pas).length >= 20], ['il81', 'Seksen bir il', 'Bütün illere teslimat yap', s => Object.keys(s.pas).filter(k => k < 100).length >= 81], ['eu18', 'Avrupa fatihi', '30 yabancı şehre yük götür', s => Object.keys(s.pas).filter(k => k > 100).length >= 30],
   ['sol', 'Sol şerit', '300 araç solla', s => s.st.pass >= 300], ['yil', 'Usta ehliyeti', 'Sürüşte 24 yıldız topla', s => s.yld >= 24], ['son', 'Sonsuz yolcu', 'Sonsuz yolda 5 km git', s => (s.drv.best.sonsuz0?.sc || 0) >= 5000], ['son2', 'Ufuk çizgisi', 'Sonsuz yolda 12 km git', s => (s.drv.best.sonsuz0?.sc || 0) >= 12000], ['fil', 'Onluk filo', '10 araca ulaş', s => s.trucks.length >= 10], ['zen', 'Kasa dolu', 'Kasada 10 milyon ₺ tut', s => s.cash >= 1e7], ['bor', 'Borçsuz', 'Rıfat Usta’nın senetlerini bitir', s => !s.senet.left], ['rep', 'Sözünün eri', 'İtibarı 95 yap', s => s.rep >= 95],
 ];
 // Haftanın işleri: anahtar, yazı, hedef, sayaç

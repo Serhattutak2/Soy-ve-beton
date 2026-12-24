@@ -9,17 +9,22 @@ window.addEventListener('unhandledrejection',function(e){console.log('SIMERR REJ
 </script>"""
 tail = r"""<script>
 (function(){var fr=0,t1=performance.now(),last=t1,worst=0;(function loop(){var n=performance.now();worst=Math.max(worst,n-last);last=n;fr++;if(n-t1>=2000){console.log('SIMFPS '+((Date.now()-__t0)/1000).toFixed(0)+'s fps='+Math.round(fr*1000/(n-t1))+' worst='+Math.round(worst)+'ms');fr=0;t1=n;worst=0;}requestAnimationFrame(loop);})();
-var st=0,q=function(s){return document.querySelector(s);};
-function close(){for(var i=0;i<8&&!q('#modal').hidden;i++){var b=q('#mb [data-x],#mb .opt');b&&b.click();}}
+var st=0,sur=0,q=function(s){return document.querySelector(s);};
+function close(){for(var i=0;i<8&&!q('#modal').hidden;i++){var b=[].slice.call(document.querySelectorAll('#mb [data-x],#mb .opt')).pop();if(!b)break;b.click();}}
 function key(k,d){dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{key:k,bubbles:true}));}
+function tir(m,c){var t=UY.G.S.trucks[0];t.m=m;t.color=c;t.job=null;t.till=0;return t;}
+function yol(m,c,cam,w){var x=q('#road .x');sur=0;x&&x.click();setTimeout(function(){close();UY.play('sonsuz',0,{t:tir(m,c)});UY.V.pickF({cam:cam});UY.V.setWorld(w);key('ArrowUp',true);sur=1;__lg('yol '+m+' '+(w.place||w.reg)+' '+cam);setTimeout(function(){try{__lg('cizim '+JSON.stringify(UY.V.bilgi()));}catch(e){}},9000);},900);}
 setInterval(function(){var s=(Date.now()-__t0)/1000;try{
- if(st===0&&window.UY&&q('#intro form')&&s>14){st=1;var n=q('#nm');if(n){n.value='Bereket Nakliyat';n.oninput&&n.oninput();q('#intro form .btn.g').click();}else q('#ct').click();setTimeout(function(){q('#ok')&&q('#ok').click();__lg('oyun kuruldu');},600);}
- if(st===1&&s>34){st=2;close();var l=q('.load[data-o]');l&&l.click();setTimeout(function(){var g=q('#go');g&&g.click();__lg('sefer');},9000);}
- if(st===2&&s>64){st=3;close();UY.a({});UY.open('surus');setTimeout(function(){q('[data-oz=sonsuz]').click();key('ArrowUp',true);__lg('sonsuz yol');},1500);}
- if(st===3&&s>125){st=4;UY.V.pickF({cam:'ic'});__lg('kabin');}
- if(st===4&&s>185){st=5;var x=q('#road .x');x&&x.click();setTimeout(function(){close();UY.a({s:'arac'});UY.open('filo');__lg('filo');},1500);}
- if(st===5&&s>215){st=6;UY.open(null);var t=UY.G.S.trucks[0];UY.play('kirik',1,{t:t});key('ArrowUp',true);__lg('kapadokya');}
- if(st===6&&s>270){st=7;var y=q('#road .x');y&&y.click();setTimeout(function(){close();UY.a({s:'pas'});UY.open('ofis');__lg('pasaport');},1500);}
+ if(sur){var D=UY.V.drv;D.hit=0;D.load=100;D.gas=true;}else if(st>1)close();
+ if(st===0&&window.UY&&q('#intro form')&&s>14){st=1;var n=q('#nm');if(n){n.value='Bereket Nakliyat';n.oninput&&n.oninput();q('#intro form .btn.g').click();}else q('#ct').click();setTimeout(function(){close();UY.G.S.nextTel=1e9;__lg('oyun kuruldu');},900);}
+ if(st===1&&s>26){st=2;close();UY.open(null);UY.garage(tir('skanyas','#c8201f'));__lg('garaj');}
+ if(st===2&&s>50){st=3;yol('volva','#0b56a8','arka',{reg:'AKD',place:null,wx:'açık',road:'oto'});}
+ if(st===3&&s>100){st=4;UY.V.pickF({cam:'ic'});__lg('kabin');}
+ if(st===4&&s>128){st=5;UY.V.pickF({cam:'arka'});UY.V.setWorld({reg:'AV',place:'SEHIRAV:120',wx:'açık',road:'oto'});__lg('paris');}
+ if(st===5&&s>180){st=6;yol('fmaks','#e2641b','arka',{reg:'HOL',place:null,wx:'açık',road:'bol'});}
+ if(st===6&&s>222){st=7;sur=0;var y=q('#road .x');y&&y.click();setTimeout(function(){close();UY.open(null);UY.M.flyTo((8-25.5)*51.8,(42.3-48.5)*66.7,.7);__lg('harita');},900);}
+ if(st===7&&s>250){st=8;close();UY.a({});UY.open('yuk');__lg('yukler');}
+ if(st===8&&s>280){st=9;UY.a({s:'pazar',k:'ust'});UY.open('filo');__lg('arac al');}
 }catch(e){console.log('SIMERR test '+(e.stack||e));}},500);})();
 </script>"""
 h = h.replace('<head>', '<head>' + head, 1)

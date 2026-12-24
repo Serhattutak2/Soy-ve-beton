@@ -1,5 +1,5 @@
 // Oyun kuralları. Ekranla işi yok; Node içinde de çalışıp test edilebilir.
-import { CITY, ADJ, EDGES, TRAILER, MODEL, PROD, GENEL, SHIPPER, LEVEL, SAY, NAMES, SUR, WOMEN, TRAIT, RIVAL, EVENT, CHAP, REG, REGX, TRC, GATE, ESKI, TUN, UP, SEZON, ARC, HAMLE, DRIVE, FIRMA, SHIPEU, SEK, TEL, ZOR } from './data.js';
+import { CITY, ADJ, EDGES, TRAILER, MODEL, PROD, GENEL, SHIPPER, LEVEL, SAY, NAMES, SUR, WOMEN, TRAIT, RIVAL, EVENT, CHAP, REG, REGX, TRC, GATE, ESKI, TUN, UP, SEZON, ARC, HAMLE, DRIVE, FIRMA, SHIPEU, SEK, TEL, ZOR, yd, il, IL_ILCE } from './data.js';
 import { ROZET, GOREV } from './metin.js';
 
 export const START = new Date(2026, 3, 6, 7);
@@ -23,12 +23,15 @@ const inSeason = p => { if (!p.s) return true; const m = month(), [a, b] = p.s; 
 const memo = {}, HIZ = { oto: 86, bol: 75, tek: 58, gemi: 37 };
 export function route(a, b, mode = 'oto') {
   const key = a + '-' + b + mode; if (memo[key]) return memo[key]; if (a === b) return memo[key] = { a, b, mode, legs: [], len: 0, mot: 0, toll: 0 };
+  if (a >= 1000 || b >= 1000) { // ilçeden ilçeye: uçlara il yolu eklenir
+    const A = il(a), B = il(b), c = A === B ? { legs: [] } : route(A, B, mode), lf = (q, out) => ({ e: CITY[q].e.i, from: out ? q : il(q), to: out ? il(q) : q, km: CITY[q].e.km, mot: false, fer: false }), legs = [...(a >= 1000 ? [lf(a, 1)] : []), ...c.legs.map(l => ({ ...l })), ...(b >= 1000 ? [lf(b, 0)] : [])]; let len = 0, mot = 0, toll = 0; for (const l of legs) { l.at = len; len += l.km; if (l.mot) mot += l.km; toll += tollOf(l); } return memo[key] = { a, b, mode, legs, len, mot, toll: Math.round(toll) };
+  }
   const used = mode === 'alt' ? new Set(route(a, b, 'oto').legs.map(l => l.e)) : null, D = { [a]: 0 }, P = {}, Q = new Set([a]);
   while (Q.size) {
     let u = null; for (const q of Q) if (u === null || D[q] < D[u]) u = q;
     Q.delete(u); if (u === b) break;
     for (const e of ADJ[u]) {
-      const v = e.a === u ? e.b : e.a; if (v > 100 && v !== b && !(a > 100 || b > 100)) continue; if (e.fer && mode !== 'gemi') continue;
+      const v = e.a === u ? e.b : e.a; if (yd(v) && v !== b && !(yd(a) || yd(b))) continue; if (e.fer && mode !== 'gemi') continue;
       const w = D[u] + e.km / HIZ[e.k] * (e.fer ? .04 : mode === 'dev' && e.mot ? 2.6 : used?.has(e.i) ? 2 : mode === 'alt' && e.k === 'tek' ? .9 : 1);
       if (D[v] === undefined || w < D[v]) { D[v] = w; P[v] = [u, e]; Q.add(v); }
     }
@@ -38,7 +41,7 @@ export function route(a, b, mode = 'oto') {
   for (const l of legs) { l.at = len; len += l.km; if (l.mot) mot += l.km; toll += tollOf(l); }
   return memo[key] = { a, b, mode, legs, len, mot, toll: Math.round(toll) };
 }
-const tollOf = l => l.fer ? 64000 : l.mot ? l.km * (l.to > 100 || l.from > 100 ? 5.6 : 4.2) : 0;
+const tollOf = l => l.fer ? 64000 : l.mot ? l.km * (yd(l.to) || yd(l.from) ? 5.6 : 4.2) : 0;
 export const YOLAD = { oto: 'En hızlı', dev: 'Ücretsiz yol', alt: 'Diğer güzergâh', gemi: 'Ro-Ro ile' };
 export function routes(a, b) { const seen = new Set(), o = []; let best = 0; for (const m of ['oto', 'dev', 'alt', ...(CITY[a].reg === 'AV' || CITY[b].reg === 'AV' ? ['gemi'] : [])]) { const r = route(a, b, m), k = r.legs.map(l => l.e).join(); if (!best) best = r.len; if (seen.has(k) || (r.len > best * 1.7 && m !== 'gemi') || (m === 'gemi' && (!r.legs.some(l => l.fer) || r.len > best * 1.9))) continue; seen.add(k); o.push(r); } return o; }
 export const roadNos = r => { const o = []; for (const l of r.legs) { const n = EDGES[l.e].no; if (o.at(-1) !== n) o.push(n); } return [...new Set(o)]; };
@@ -70,19 +73,19 @@ const priceFor = (km, f, ton, to, from) => {
 };
 export function makeOffer(from, forced, dest) {
   const lv = level(), own = new Set(S.trucks.map(t => t.tr));
-  let P = PROD.filter(p => p.from.includes(from) && inSeason(p) && TRAILER[p.t].lv <= lv + 1);
+  let P = PROD.filter(p => p.from.includes(il(from)) && inSeason(p) && TRAILER[p.t].lv <= lv + 1);
   let G = GENEL.filter(p => TRAILER[p.t].lv <= lv + 1);
   if (forced) { P = P.filter(p => p.t === forced); G = G.filter(p => p.t === forced); }
   else if (R() < .7) { const a = P.filter(p => own.has(p.t)), b = G.filter(p => own.has(p.t)); P = a; G = b.length ? b : G; }
   const pr = P.length && R() < .65 ? pick(P) : pick(G.length ? G : GENEL);
-  const ab = from > 100, out = Object.values(CITY).filter(c => (c.reg === 'YD' && S.izin) || (c.reg === 'AV' && S.ab)), x0 = R(), all = (dest ? Object.values(CITY).filter(c => c.reg === dest) : ab ? (x0 < .6 || !out.length ? TRC : CITY[from].reg === 'AV' ? out.filter(c => c.reg === 'AV') : out) : out.length && lv >= 3 && x0 < (S.ab ? .24 : .15) ? out : TRC).filter(c => c.id !== from);
+  const ab = yd(from), out = Object.values(CITY).filter(c => (c.reg === 'YD' && S.izin) || (c.reg === 'AV' && S.ab)), x0 = R(), all = (dest ? Object.values(CITY).filter(c => c.reg === dest) : ab ? (x0 < .6 || !out.length ? TRC : CITY[from].reg === 'AV' ? out.filter(c => c.reg === 'AV') : out) : out.length && lv >= 3 && x0 < (S.ab ? .24 : .15) ? out : TRC).filter(c => c.id !== il(from));
   let to, k = 0, r;
   do {
     let x = R() * all.reduce((s, c) => s + c.pop ** 1.3, 0); for (const c of all) { x -= c.pop ** 1.3; if (x <= 0) { to = c; break; } }
-    to ??= all[0]; r = route(from, to.id);
+    to ??= all[0]; const Q = IL_ILCE[to.id]; if (Q && R() < .52) to = CITY[pick(Q)]; r = route(from, to.id);
   } while (((r.len < 120 && !dest) || (lv < 3 && r.len > 900)) && k++ < 14);
-  const exp = ab || to.id > 100, gates = r.legs.filter(l => l.gate).length, sz = sezon()?.f(pr, CITY[from].reg, to.reg) || 1, kir = S.kir && S.kir.t > S.t && S.kir.r === CITY[from].reg ? .85 : 1;
-  const who = pick(from > 100 && CITY[from].reg === 'AV' ? SHIPEU : SHIPPER), vade = exp ? pick([0, 15, 30]) : pick([0, 0, 0, 7, 15]); const ton = Math.max(4, Math.round(pr.ton * rf(.75, 1.05))), hot = R() < .12;
+  const exp = ab || yd(to.id), gates = r.legs.filter(l => l.gate).length, sz = sezon()?.f(pr, CITY[from].reg, to.reg) || 1, kir = S.kir && S.kir.t > S.t && S.kir.r === CITY[from].reg ? .85 : 1;
+  const who = pick(CITY[from].reg === 'AV' ? SHIPEU : SHIPPER), vade = exp ? pick([0, 15, 30]) : pick([0, 0, 0, 7, 15]); const ton = Math.max(4, Math.round(pr.ton * rf(.75, 1.05))), hot = R() < .12;
   return {
     id: id(), from, to: to.id, p: pr.n, t: pr.t, ton, km: r.len, f: pr.f, hot,
     pay: Math.round(priceFor(r.len, pr.f, ton, to.id, from) * rf(.56, 1.36) * (hot ? 1.3 : 1) * (1 + vade * .006) * sz * kir * (exp ? 1.32 * S.eur / 52 : 1) / 100) * 100, x: exp ? 1 : 0, sz: sz > 1.1 ? 1 : 0,
@@ -93,13 +96,14 @@ const from0 = c => c < 100;
 export const sezon = () => S.sez && S.sez.end > S.t ? SEZON.find(z => z.id === S.sez.id) : null;
 export function fillOffers() {
   S.offers = S.offers.filter(o => o.exp > S.t || o.con);
-  const cities = new Set([S.hq, ...S.depots, ...S.trucks.map(t => t.job ? t.job.to : t.city)]);
+  const cities = new Set([S.hq, ...S.depots, ...S.trucks.map(t => t.job ? t.job.to : t.city), ...S.trucks.map(t => il(t.job ? t.job.to : t.city))]);
   for (const c of cities) {
+    if (c >= 1000) { for (const t of S.trucks.filter(t => (t.job ? t.job.to : t.city) === c)) for (let n = S.offers.filter(o => o.from === c && o.t === t.tr).length; n < 2; n++) S.offers.push(makeOffer(c, t.tr)); continue; }
     const want = 4 + Math.min(3, Math.floor(CITY[c].pop / 3)) + (S.depots.includes(c) ? 3 : 0) + S.up.simsar * 2;
     let have = S.offers.filter(o => o.from === c && !o.con).length;
     // Şehirde duran aracın dorsesine uygun en az iki yük olsun
     for (const t of S.trucks.filter(t => (t.job ? t.job.to : t.city) === c)) for (let n = S.offers.filter(o => o.from === c && o.t === t.tr).length; n < 2; n++) { S.offers.push(makeOffer(c, t.tr)); have++; }
-    for (; have < want; have++) S.offers.push(makeOffer(c));
+    for (; have < want; have++) { const Q = IL_ILCE[c]?.filter(q => CITY[q].d < 75); S.offers.push(makeOffer(Q?.length && R() < .45 ? pick(Q) : c)); }
     // Yakın şehirler
     for (const e of ADJ[c]) { const v = e.a === c ? e.b : e.a; if (v < 100 && from0(c) && e.km < 260 && S.offers.filter(o => o.from === v).length < 2) S.offers.push(makeOffer(v)); }
   }
@@ -119,7 +123,7 @@ export function newDriver() {
 }
 export function newGame(name, hq, color, zor = 'normal') {
   const Z = ZOR[zor];
-  S = { v: 3, sek: null, debt: [], vis: {}, fis: [], ab: false, nextTel: 40, up: { tamir: 0, tank: 0, yikama: 0, oda: 0, simsar: 0 }, izin: false, eur: 52, sez: null, kir: null, used: [], drv: { best: {}, day: {} }, uid: 1, name, hq, t: 0, zor, zk: Z.k, pas: {}, roz: {}, gor: [], yld: 0, cash: Z.c, xp: 0, rep: 50, fuel: 58.4, fuelH: [58.4], trucks: [], drivers: [], cands: [], offers: [], cons: [], tender: null, nextTen: 24 * 9, loan: 0, senet: { left: 20, amt: Z.s }, depots: [], fame: {}, chap: 0, log: [], wk: blank(), weeks: [], day: 0, wx: {}, mgr: false, neg: 0,
+  S = { v: 3, sek: null, debt: [], vis: {}, fis: [], ab: false, nextTel: 40, up: { tamir: 0, tank: 0, yikama: 0, oda: 0, simsar: 0 }, izin: false, eur: 52, sez: null, kir: null, used: [], drv: { best: {}, day: {} }, uid: 1, name, hq, t: 0, zor, zk: Z.k, pas: {}, ilc: {}, roz: {}, gor: [], yld: 0, cash: Z.c, xp: 0, rep: 50, fuel: 58.4, fuelH: [58.4], trucks: [], drivers: [], cands: [], offers: [], cons: [], tender: null, nextTen: 24 * 9, loan: 0, senet: { left: 20, amt: Z.s }, depots: [], fame: {}, chap: 0, log: [], wk: blank(), weeks: [], day: 0, wx: {}, mgr: false, neg: 0,
     st: { del: 0, km: 0, empty: 0, hag: 0, senet: 0, win: 0, low: 0, late: 0, pass: 0, exp: 0 }, rivals: RIVAL.map(r => ({ n: r.n, reg: r.reg, c: r.c, p: r.p, own: false })), lastEv: -9 };
   S.drivers.push({ id: id(), me: true, n: 'Sen', k: 'kaptan', age: 34, sk: 62, eco: 60, care: 64, lo: 100, mo: 80, w: 0, face: 7 });
   const t = newTruck('m1924', 'tente', color, hq); t.drv = S.drivers[0].id; S.trucks.push(t);
@@ -133,14 +137,14 @@ export function note(x) { S.log.unshift({ t: S.t, x }); S.log.length = Math.min(
 
 /* Eski kayıtları yeni sürüme taşı */
 export function migrate(s) {
-  if (!s) return s; const b = { up: { tamir: 0, tank: 0, yikama: 0, oda: 0, simsar: 0 }, izin: false, eur: 52, sez: null, kir: null, used: [], drv: { best: {}, day: {} } }; for (const k in b) s[k] ??= b[k]; s.st.exp ??= 0; s.wx.YD ??= 'açık'; s.wx.AV ??= 'açık'; s.sek ??= null; s.debt ??= []; s.vis ??= {}; s.fis ??= []; s.ab ??= false; s.nextTel ??= s.t + 24; s.pas ??= Object.fromEntries(Object.keys(s.vis).map(k => [k, Math.round(s.t)])); s.roz ??= {}; s.gor ??= []; s.yld ??= 0; s.zk ??= 1;
+  if (!s) return s; const b = { up: { tamir: 0, tank: 0, yikama: 0, oda: 0, simsar: 0 }, izin: false, eur: 52, sez: null, kir: null, used: [], drv: { best: {}, day: {} } }; for (const k in b) s[k] ??= b[k]; s.st.exp ??= 0; s.wx.YD ??= 'açık'; s.wx.AV ??= 'açık'; s.sek ??= null; s.debt ??= []; s.vis ??= {}; s.fis ??= []; s.ab ??= false; s.nextTel ??= s.t + 24; s.pas ??= Object.fromEntries(Object.keys(s.vis).map(k => [k, Math.round(s.t)])); s.roz ??= {}; s.ilc ??= {}; s.gor ??= []; s.yld ??= 0; s.zk ??= 1;
   for (const t of s.trucks) { t.m = ESKI[t.m] || t.m; if (!MODEL[t.m]) t.m = 'mann'; t.tun ??= {}; t.liv ??= 'dalga'; t.rim ??= ''; t.dirt ??= .2; } for (const d of s.drivers.concat(s.cands)) if (!d.me) { d.arc ??= Object.keys(ARC)[d.id % 5]; d.as ??= 0; d.an ??= 4; } if ((s.v || 1) < 2) { if (s.chap > 6) s.chap++; if (s.chap > 14) s.chap += 2; } if ((s.v || 1) < 3) { s.offers = s.offers.filter(o => o.con); s.v = 3; } return s;
 }
 /* Haftanın işleri, rozetler, şehir pasaportu */
 export function makeTasks() { const L = [...GOREV].sort(() => R() - .5).slice(0, 3), i = Math.min(2, Math.floor(level() / 3)); S.gor = L.map(([k, , n]) => { const g = GOREV.find(q => q[0] === k), b = g[3](S); return { k, n: n[i], b, r: Math.round([14, 34, 90][i] * rf(.8, 1.3)) * 1000 }; }); }
 export const taskOf = g => { const q = GOREV.find(x => x[0] === g.k); return { t: q[1].replace('{n}', g.n.toLocaleString('tr-TR')), v: Math.max(0, Math.min(g.n, Math.floor(q[3](S) - g.b))) }; };
 export function checks() { S.yld = Object.values(S.drv.best).reduce((a, b) => a + b.st, 0); for (const g of S.gor) if (!g.ok && taskOf(g).v >= g.n) { g.ok = 1; pay(g.r, 'diger'); bus.task(taskOf(g).t, g.r); } for (const r of ROZET) if (!S.roz[r[0]] && r[3](S)) { S.roz[r[0]] = Math.round(S.t); bus.badge(r); } }
-function stamp(c) { if (S.pas[c]) return; S.pas[c] = Math.round(S.t); const m = c > 100 ? 12000 : 3000; pay(m, 'diger'); let b = 0; const reg = CITY[c].reg, A = Object.values(CITY).filter(q => q.reg === reg); if (A.every(q => S.pas[q.id])) { b = reg === 'AV' ? 900000 : 150000; pay(b, 'diger'); } bus.pas(c, m, b); }
+function stamp(c) { c = il(c); if (S.pas[c]) return; S.pas[c] = Math.round(S.t); const m = yd(c) ? 12000 : 3000; pay(m, 'diger'); let b = 0; const reg = CITY[c].reg, A = Object.values(CITY).filter(q => q.reg === reg); if (A.every(q => S.pas[q.id])) { b = reg === 'AV' ? 900000 : 150000; pay(b, 'diger'); } bus.pas(c, m, b); }
 export const packSave = () => ({ ...S, offers: S.offers.filter(o => o.con) });
 /* İkinci el pazarı */
 export function usedLot() { S.used = S.used.filter(() => R() < .35); const K = Object.keys(MODEL).filter(k => MODEL[k].s !== 'dev' && MODEL[k].lv <= level() + 1); while (S.used.length < 6) { const m = pick(K), c = ri(38, 92), tr = pick(Object.keys(TRAILER).filter(k => TRAILER[k].lv <= level())); S.used.push({ id: id(), m, tr, cond: c, km: Math.round(rf(180, 1300)) * 1000, color: pick(['#c8201f', '#0b56a8', '#f1efe8', '#8b9299', '#22262b', '#2f5d3a', '#e2641b']), p: Math.round((MODEL[m].p * (.34 + c / 260) + TRAILER[tr].p * .5) * rf(.8, 1.12) / 1000) * 1000, hid: R() < .3 }); } }
@@ -212,8 +216,8 @@ function breakdown(t) {
 function deliver(t) {
   const j = t.job, d = driverOf(t), late = Math.max(0, S.t - j.dl);
   const cut = clamp(late * .02, 0, .4) + j.dmg / 100, got = Math.round(j.pay * (1 - cut));
-  if (j.vade) S.debt.push({ n: j.who, a: got, t: S.t + j.vade * 24 }); else pay(got, 'nav'); S.st.del++; S.vis[j.to] = (S.vis[j.to] || 0) + 1; S.vis[j.from] = (S.vis[j.from] || 0) + 1;
-  S.fis.unshift({ a: j.from, b: j.to, p: j.p, pay: got, c: Math.round(j.cost || 0), h: Math.round(S.t - (j.t1 ?? S.t)) }); S.fis.length = Math.min(8, S.fis.length); if (j.to > 100 || j.from > 100) S.st.exp++; story(d); if (j.t === 'lowbed') S.st.low++; if (late > 0) S.st.late++;
+  if (j.vade) S.debt.push({ n: j.who, a: got, t: S.t + j.vade * 24 }); else pay(got, 'nav'); S.st.del++; S.vis[il(j.to)] = (S.vis[il(j.to)] || 0) + 1; S.vis[il(j.from)] = (S.vis[il(j.from)] || 0) + 1; if (j.to >= 1000) S.ilc[j.to] = 1;
+  S.fis.unshift({ a: j.from, b: j.to, p: j.p, pay: got, c: Math.round(j.cost || 0), h: Math.round(S.t - (j.t1 ?? S.t)) }); S.fis.length = Math.min(8, S.fis.length); if (yd(j.to) || yd(j.from)) S.st.exp++; story(d); if (j.t === 'lowbed') S.st.low++; if (late > 0) S.st.late++;
   const reg = CITY[j.to].reg, rg = CITY[j.from].reg, xp = 6 + j.km / 60; S.fame[reg] = (S.fame[reg] || 0) + xp / 2; S.fame[rg] = (S.fame[rg] || 0) + xp / 2;
   S.rep = clamp(S.rep + (late > 0 ? -2 - late * .12 : 1 - S.rep / 115) - j.dmg * .1, 0, 100); d.mo = clamp(d.mo + 2, 0, 100); d.sk = Math.min(98, d.sk + .25); d.eco = Math.min(98, d.eco + .15);
   const c = S.cons.find(c => c.id === j.con); if (c) { c.done++; if (c.done >= c.n) { pay(c.bonus, 'nav'); S.rep = Math.min(100, S.rep + 4); S.cons = S.cons.filter(x => x !== c); note(`${c.p} sözleşmesi tamam, prim ${tl(c.bonus)}`); bus.toast(`Sözleşme bitti, prim ${tl(c.bonus)}`, 'good'); } }
@@ -239,7 +243,7 @@ export function repair(t) { const c = repCost(t); if (S.cash < c || t.job) retur
 /* ---- Yol olayları ---- */
 const inWinter = c => S.wx[CITY[c].reg] === 'kar';
 function tryEvent(t, l) {
-  const d = driverOf(t), can = EVENT.filter(e => !e.w || (e.w === 'yuk' && t.ph === 'yolda') || (e.w === 'eski' && t.cond < 65) || (e.w === 'sofor' && !d.me) || (e.w === 'kis' && inWinter(l.to)) || (e.w === 'yagmur' && S.wx[CITY[l.to].reg] === 'yağmur') || (e.w === 'dis' && (l.to > 100 || l.from > 100)) || ((e.w === 'frigo' || e.w === 'tente') && t.tr === e.w && t.ph === 'yolda')).filter(e => !(t.tun.takip && ['hirsiz', 'elden'].includes(e.id)) && !(e.id === 'kaza' && CITY[l.to].reg === 'YD'));
+  const d = driverOf(t), can = EVENT.filter(e => !e.w || (e.w === 'yuk' && t.ph === 'yolda') || (e.w === 'eski' && t.cond < 65) || (e.w === 'sofor' && !d.me) || (e.w === 'kis' && inWinter(l.to)) || (e.w === 'yagmur' && S.wx[CITY[l.to].reg] === 'yağmur') || (e.w === 'dis' && (yd(l.to) || yd(l.from))) || ((e.w === 'frigo' || e.w === 'tente') && t.tr === e.w && t.ph === 'yolda')).filter(e => !(t.tun.takip && ['hirsiz', 'elden'].includes(e.id)) && !(e.id === 'kaza' && CITY[l.to].reg === 'YD'));
   if (d.me) can.splice(0, can.length, ...can.filter(e => !['cay'].includes(e.id)));
   const e = pick(can.filter(e => e.id !== S.lastId)); S.lastId = e.id;
   const rv = pick(S.rivals.filter(r => !r.own)) || { n: 'Rakip' };
