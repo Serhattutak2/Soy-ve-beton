@@ -1,4 +1,4 @@
-# Park Et Usta — simülatör testi için: hata göstergesi + FPS sayacı + otomatik sürüş (sadece test derlemesinde).
+# Park Et Usta — simülatör testi için (A/B: önce önceki sürüm, sonra ?yeni ile yeni sürüm): hata göstergesi + FPS sayacı + otomatik sürüş (sadece test derlemesinde).
 import sys
 p = sys.argv[1]
 h = open(p, encoding='utf8').read()
@@ -29,7 +29,7 @@ tail = r"""<script>
     if(s>9&&!window.__benchOn){window.__benchOn=1;bench();}
   },250);
   // --- sabit ölçüm: aynı yerler, aynı süreler; önce yeni sürüm, sonra ?prev ile önceki sürüm ---
-  var TAG=location.search.indexOf('prev')>=0?'ONCEKI':'YENI';
+  var TAG=location.search.indexOf('yeni')>=0?'YENI':'ONCEKI';
   function meas(name,sec,setup,done){
     try{setup&&setup();}catch(e){__lg('bench hata '+e);}
     setTimeout(function(){var fr=0,worst=0,t0=performance.now(),last=t0;
@@ -49,7 +49,7 @@ tail = r"""<script>
         key('KeyW',false);key('KeyD',false);key('Space',false);
         meas('gece',8,function(){g.setTime&&g.setTime(2);put(-36.75,-200,0);key('KeyW',true);},function(){
          key('KeyW',false);__lg('bench bitti '+TAG);
-         if(TAG==='YENI')setTimeout(function(){location.href=location.pathname+'?prev';},1500);
+         if(TAG==='ONCEKI')setTimeout(function(){location.href=location.pathname+'?yeni';},1500);
         });});});});});
   }
 })();
@@ -57,7 +57,7 @@ tail = r"""<script>
 h = h.replace('<head>', '<head>' + head, 1)
 old_tag = '<script type="module" src="game.js"></script>'
 assert old_tag in h
-h = h.replace(old_tag, '<script>document.write(\'<script type="module" src="\'+(location.search.indexOf("prev")>=0?"game_prev.js":"game.js")+\'"><\\/script>\');</script>')
+h = h.replace(old_tag, '<script>document.write(\'<script type="module" src="\'+(location.search.indexOf("yeni")>=0?"game.js":"game_prev.js")+\'"><\\/script>\');</script>')
 i = h.rfind('</body>')
 h = h[:i] + tail + h[i:]
 open(p, 'w', encoding='utf8').write(h)
