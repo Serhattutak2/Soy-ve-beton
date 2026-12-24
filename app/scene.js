@@ -1,6 +1,6 @@
 // 3B sahne: dünya, kameralar, garaj, sürüş ve yanaşma fiziği
 import * as T from './three.module.min.js';
-import { V3, BEND, DIRT, SNOW, TIME, OFF, CLOUD, SKYA, loadDetail, S, mats, mat, mesh, box, cyl, rbox, bake, canvas, loft, buildTruck, parkTrailer, interior, gauges, trafficCar } from './truck.js';
+import { V3, BEND, DIRT, PAS, SNOW, TIME, OFF, CLOUD, SKYA, loadDetail, S, mats, mat, mesh, box, cyl, rbox, bake, canvas, loft, buildTruck, parkTrailer, interior, gauges, trafficCar } from './truck.js';
 import { landmarks, manzara, simgeOf, NIGHT } from './yurt.js';
 
 let R, scene, cam, sun, hemi, truck, cab3, cfg = {}, cv, Q = { px: 2, sh: true, fx: true };
@@ -124,7 +124,7 @@ function skyAt(h) { h = ((h % 24) + 24) % 24; const k = Object.keys(SKY).map(Num
 /* ---- Kurulum ---- */
 export function quality(q) { Q = q === 'orta' ? { px: 1.25, sh: false, fx: false } : { px: 2, sh: true, fx: true }; if (R) { R.setPixelRatio(Math.min(devicePixelRatio || 1, Q.px)); sun.castShadow = Q.sh; } }
 export function init(el) {
-  cv = el; R = new T.WebGLRenderer({ canvas: el, antialias: true, powerPreference: 'high-performance' }); R.setPixelRatio(Math.min(devicePixelRatio || 1, Q.px)); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.04;
+  if (R) return; cv = el; R = new T.WebGLRenderer({ canvas: el, antialias: true, powerPreference: 'high-performance' }); R.setPixelRatio(Math.min(devicePixelRatio || 1, Q.px)); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.04;
   scene = new T.Scene(); cam = new T.PerspectiveCamera(42, 1, .1, 900); scene.fog = new T.Fog('#cfe6f2', 60, 330); scene.add(cam); mats();
   world.win = mat('#27323c', { emissive: '#ffc766', emissiveIntensity: 0, roughness: .2 }); world.lamp = mat('#fff', { emissive: '#ffe2a8', emissiveIntensity: .2 }); world.tl = mat('#fff', { emissive: '#ffc877', emissiveIntensity: 2.6 });
   sun = new T.DirectionalLight('#fff', 3); sun.castShadow = Q.sh; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 17, bottom: -17, near: 1, far: 90 }); sun.shadow.bias = -.0005; sun.shadow.normalBias = .035; hemi = new T.HemisphereLight('#cfe6ff', '#8a7a5a', 1); scene.add(sun, sun.target, hemi);
@@ -199,7 +199,7 @@ async function rgbe(u, mx) {
 async function loadEnv(pm) { world.pm = pm; try { const e = await rgbe('./ortam.png', 60); world.envT = e; world.env = 1; if (cfg.mode !== 'foto') scene.environment = e; } catch (e) { console.log('ortam', e.message); } }
 /* ---- Fotoğraf sahneleri ----
    Arka plan gerçek fotoğraf, araç aynı fotoğrafın ışığıyla aydınlanır. Kamera, fotoğrafın çekildiği nokta (1,55 m). */
-export const FOTO = { hangar: { fov: 78, sy: .06, w: 1290, h: 2580, sun: [-8, 13, -9], sc: '#fff3e2', si: 1.3, sh: .16 } };
+export const FOTO = { hangar: { fov: 78, sy: .06, w: 1290, h: 2580, sun: [-8, 13, -9], sc: '#fff3e2', si: 1.3, sh: .16 }, servis: { fov: 78, sy: .06, w: 1290, h: 2580, sun: [4, 16, 2], sc: '#ffffff', si: 1.1, sh: .1 }, depo: { fov: 78, sy: .06, w: 1290, h: 2580, sun: [11, 11, -5], sc: '#fff1d8', si: 2.2, sh: .2 } };
 const fz = {};
 export async function fotoYukle(ad) {
   if (fz[ad]) return fz[ad]; const F = { ad, ...FOTO[ad] }; const [t, e] = await Promise.all([new T.TextureLoader().loadAsync(`./f_${ad}.jpg`), rgbe(`./f_${ad}.png`, 26)]); t.colorSpace = T.SRGBColorSpace; t.generateMipmaps = false; t.minFilter = T.LinearFilter; F.t = t; F.e = e; return fz[ad] = F;
@@ -229,11 +229,13 @@ function yardSet() {
 }
 let key = '', worldKey = '', two = 0, kind = 'oto', cabKey = '', nf = 0; const LOOK = { x: 0, y: 0, dn: null };
 const free = g => g?.traverse(x => { if (x.userData.shared) return; if (x.isMesh && !x.userData.wheel) { const ww = x.parent?.userData.wheel; if (!ww) x.geometry?.dispose(); } const m = x.material; if (m && !m.userData.keep) for (const k of ['map', 'bumpMap', 'emissiveMap', 'roughnessMap', 'metalnessMap', 'clearcoatMap']) m[k]?.dispose(); });
-export function setTruck(o) { const k = JSON.stringify(o); if (k === key) return; key = k; DIRT.value = clamp((o.dirt || 0), 0, 1); if (truck) { golge.q?.removeFromParent(); scene.remove(truck); free(truck); } truck = buildTruck(o); truck.userData.o = o; scene.add(truck); }
+export function setTruck(o) { const k = JSON.stringify(o); if (k === key) return; key = k; DIRT.value = clamp((o.dirt || 0), 0, 1); PAS.value = o.pas || 0; S.chrome.userData.c0 ??= [S.chrome.color.getHex(), S.chrome.roughness]; S.chrome.color.set(o.pas ? '#6f6a62' : S.chrome.userData.c0[0]); S.chrome.roughness = o.pas ? .36 : S.chrome.userData.c0[1]; if (truck) { golge.q?.removeFromParent(); scene.remove(truck); free(truck); } truck = buildTruck(o); truck.userData.o = o; scene.add(truck); }
 export async function foto(ad, o = {}) { // hazır olunca gerçek döner
-  setMode('foto', { ...o, yer: ad }); const F = await fotoYukle(ad); if (cfg.mode !== 'foto' || cfg.yer !== ad) return false; if (!world.zem) { world.zem = new T.Mesh(new T.PlaneGeometry(90, 90).rotateX(-Math.PI / 2), new T.ShadowMaterial({ opacity: .3 })); world.zem.receiveShadow = true; world.zem.position.y = .004; world.zem.renderOrder = -2; scene.add(world.zem); } world.zem.material.opacity = F.sh; world.zem.visible = true; scene.environment = F.e; if (!(post.on && Q.fx)) scene.background = F.t; golge.ciz(); return true;
+  setMode('foto', { ...o, yer: ad }); const F = await fotoYukle(ad); if (cfg.mode !== 'foto' || cfg.yer !== ad) return false; if (!world.zem) { world.zem = new T.Mesh(new T.PlaneGeometry(90, 90).rotateX(-Math.PI / 2), new T.ShadowMaterial({ opacity: .3 })); world.zem.receiveShadow = true; world.zem.position.y = .004; world.zem.renderOrder = -2; scene.add(world.zem); } world.zem.material.opacity = F.sh; world.zem.visible = true; scene.environment = F.e; if (!(post.on && Q.fx)) scene.background = F.t; truck.userData.trailer.visible = !o.solo; surucu(false); golge.ciz(); return true;
 }
+const surucu = v => { for (const k of ['skin', 'shirt']) if (S[k]) S[k].visible = v; };
 export function setMode(m, o = {}) {
+  surucu(true);
   cfg = { ...cfg, poster: false, stage: null, ...o, mode: m, lock: m === 'drive' || m === 'dock' }; ORB.z = 1; cfg.snap = 1; const gar = m === 'garaj', yard = m === 'dock', fot = m === 'foto', road = !gar && !yard && !fot; world.gar.visible = gar; world.yard.visible = yard; for (const k of ['road', 'shoulder', 'far', 'far2', 'sign']) world[k].visible = road; world.sky.visible = !gar && !fot; if (world.envT) scene.environment = fot && fz[cfg.yer]?.e || world.envT; if (world.zem) world.zem.visible = fot; if (golge.q) golge.q.visible = fot; if (fot) { world.sea.visible = false; ORB.a = ORB.ta = 0; } world.ch?.forEach(c => c.visible = road); (world.cars || []).forEach(c => c.g.visible = road); world.fall.visible = world.rain.visible = world.gate.visible = false; cab3.visible = false; LOOK.x = LOOK.y = 0; if (world.agri) world.agri.visible = false; world.spray.visible = false; BEND.value.set(0, 0); SNOW.value = cfg.wx === 'kar' ? 1 : 0; scene.background = gar ? C('#8d9196') : null; scene.fog.near = 200; if (gar) { ORB.ta = ORB.a = .72; ORB.th = ORB.h = .2; world.sea.visible = false; scene.fog.near = 200; scene.fog.far = 900; }
   if (truck) { truck.visible = true; truck.userData.cab.visible = true; truck.rotation.set(0, 0, 0); truck.userData.trailer.rotation.y = 0; truck.position.set(gar ? 0 : 5.6, 0, gar ? -4 : 0); }
   if (road) { setWorld(o); if (m === 'yol') { ORB.ta = .62; ORB.th = .15; clearCars(); } if (m === 'drive') startDrive(cfg.stage); } if (yard) startDock(cfg.stage);
@@ -249,7 +251,7 @@ export function setWorld(o) {
 }
 function light(h) {
   const s = skyAt(h), wet = cfg.wx && cfg.wx !== 'açık', night = clamp(h < 12 ? (6.6 - h) / 1.4 : (h - 18.8) / 1.4, 0, 1), tun = world.b?.tunnel && cfg.mode !== 'garaj' && cfg.mode !== 'dock' && inTunnel(); world.night = night;
-  if (cfg.mode === 'foto') { const F = fz[cfg.yer], p = truck.position; sun.color.set(F.sc); sun.intensity = F.si; sun.target.position.set(p.x, 0, p.z); sun.position.set(p.x + F.sun[0] * 2, F.sun[1] * 2, p.z + F.sun[2] * 2); hemi.intensity = 0; scene.environmentIntensity = 1; S.head.emissiveIntensity = 4; S.tail.emissiveIntensity = 1; S.led.emissiveIntensity = .7; S.drl.emissiveIntensity = 2.4; S.amber.emissiveIntensity = .6; world.beam.intensity = 0; world.glow.forEach(g => g.material.opacity = 0); return; }
+  if (cfg.mode === 'foto') { const F = fz[cfg.yer], p = truck.position; sun.color.set(F.sc); sun.intensity = F.si; sun.target.position.set(p.x, 0, p.z); sun.position.set(p.x + F.sun[0] * 2, F.sun[1] * 2, p.z + F.sun[2] * 2); hemi.intensity = 0; scene.environmentIntensity = 1; { const on = PAS.value ? .04 : 1; S.head.emissiveIntensity = 4 * on; S.tail.emissiveIntensity = on; S.led.emissiveIntensity = .7 * on; S.drl.emissiveIntensity = 2.4 * on; } S.amber.emissiveIntensity = .6; world.beam.intensity = 0; world.glow.forEach(g => g.material.opacity = 0); return; }
   if (cfg.mode === 'garaj') { sun.color.set('#fff6e6'); sun.intensity = 2.5; sun.position.set(12, 26, -6); sun.target.position.set(0, 0, 2); hemi.intensity = .32; hemi.color.set('#fff'); hemi.groundColor.set('#9a958c'); scene.environmentIntensity = .95; S.head.emissiveIntensity = .9; S.tail.emissiveIntensity = .5; S.led.emissiveIntensity = 2; world.beam.intensity = 0; world.glow.forEach(g => g.material.opacity = 0); return; }
   if (wet) { const g = C(cfg.wx === 'kar' ? '#c3ccd6' : '#8a97a3').multiplyScalar(1 - night * .82); s.top.lerp(g, .8); s.hor.lerp(g, .8); s.i *= .42; }
   const u = world.sky.material.uniforms, az = (h - 6) / 13 * Math.PI, dir = night > .5 ? V3(-.5, .7, -.5) : V3(Math.cos(az) * .9, Math.max(.16, Math.sin(az)) * .95, -.42).normalize(); u.a.value.copy(s.top); u.b.value.copy(s.hor); u.s.value.copy(s.sun).multiplyScalar(wet ? .1 : 1); u.d.value.copy(dir); u.n.value = night; u.w.value = wet ? 1 : .15; u.t.value = tm; const td = tun ? .12 : 1, cx = truck?.position.x || 5, cz = cfg.mode === 'dock' ? truck.position.z : 4;
