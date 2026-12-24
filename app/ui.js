@@ -85,7 +85,7 @@ function open(t) { if (view !== 'map') closeGL(); tab = t; $('sheet').hidden = !
 function render() { if (!tab) return; const [h, c, body, wire] = SCR[tab](); $('sh').textContent = h; $('shc').textContent = c || ''; $('sc').innerHTML = body; wire?.($('sc')); thumbs($('sc')); }
 const on = (r, s, f) => r.querySelectorAll(s).forEach(b => b.onclick = () => f(b.dataset, b));
 const cnn = c => CITY[c].il ? `${CITY[c].n}<small>${CITY[CITY[c].il].n}</small>` : `${CITY[c].n}${CITY[c].ul ? `<small>${CITY[c].ul}</small>` : ''}`;
-const routeSign = (a, b, km, m) => `<div class="s ${m ? 'm' : ''}"><span class="rs"><span>${cnn(a)}</span><i>→</i><span>${cnn(b)}</span></span><span>${kfmt(km)} km</span></div>`;
+const uz = n => n > 28 ? ' u3' : n > 23 ? ' u2' : n > 17 ? ' u1' : '', routeSign = (a, b, km, m) => `<div class="s ${m ? 'm' : ''}${uz(CITY[a].n.length + CITY[b].n.length)}"><span class="rs"><span>${cnn(a)}</span><i>→</i><span>${cnn(b)}</span></span><span>${kfmt(km)} km</span></div>`;
 const SCR = {
   yuk() {
     const S = G.S, idle = S.trucks.filter(t => !t.job && !t.till && t.drv); let t = idle.find(t => t.id === arg.t) || idle[0];
