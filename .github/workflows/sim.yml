@@ -3,7 +3,7 @@ name: Simulator
 on:
   push:
     branches: [parketusta]
-    paths: ['app/**', '.github/workflows/sim.yml', 'tools/inject_test.py']
+    paths: ['app/**', '.github/workflows/sim.yml', 'tools/inject_test.py', 'tools/bench/**']
 permissions:
   contents: write
 jobs:
@@ -21,6 +21,7 @@ jobs:
       - name: Uygulama dosyaları (test kancalı)
         run: |
           rm -rf mobile/www && mkdir -p mobile/www && cp -R app/. mobile/www/
+          cp tools/bench/game_prev.js mobile/www/game_prev.js
           python3 tools/inject_test.py mobile/www/index.html
       - name: Capacitor
         working-directory: mobile
@@ -42,7 +43,7 @@ jobs:
           (xcrun simctl spawn "$UDID" log stream --style compact --predicate 'process == "App" OR process CONTAINS "WebContent" OR process CONTAINS "GPU"' > shots/log.txt 2>&1 &)
           (xcrun simctl launch --console-pty "$UDID" com.serhattutak.parketusta > shots/console.txt 2>&1 &)
           T=0; for t in 10 30 60 90 120 150 180 220 260 300 340 380; do sleep $((t-T)); T=$t; xcrun simctl io "$UDID" screenshot "shots/pu-sim-$t.png"; done
-          { grep -a -E "SIMERR|SIMLOG|PREC|context" shots/console.txt | grep -v nabız | head -120; echo ====; grep -a SIMFPS shots/console.txt | awk "NR%5==1" | tail -60; echo ----; tail -c 600000 shots/log.txt | grep -a -i -E "error|crash|terminat|jetsam|exception|memory" | tail -80; } > shots/pu-sim-log.txt || true
+          { grep -a -E "SIMERR|SIMLOG|SIMBENCH|PREC|context" shots/console.txt | grep -v nabız | head -120; echo ====; grep -a SIMFPS shots/console.txt | awk "NR%5==1" | tail -60; echo ----; tail -c 600000 shots/log.txt | grep -a -i -E "error|crash|terminat|jetsam|exception|memory" | tail -80; } > shots/pu-sim-log.txt || true
           wc -l shots/log.txt
       - name: Sonuçları sim-sonuc-parketusta dalına koy
         if: always()

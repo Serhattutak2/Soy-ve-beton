@@ -26,13 +26,38 @@ tail = r"""<script>
     if(!started||!tStart)return;
     var s=(Date.now()-tStart)/1000;
     var tk=document.getElementById('tutok');if(tk&&tk.offsetParent){tk.click();__lg('ipucu kapatıldı');}
-    if(s>5&&s<40){key('KeyW',true);var ph=Math.floor(s)%10;key('KeyD',ph===6||ph===7);key('KeyA',ph===2);}
-    if(s>=40&&s<41){key('KeyW',false);key('KeyD',false);key('KeyA',false);var c=document.getElementById('bcam');c&&c.click();__lg('kamera');}
-    if(s>=41&&s<70){key('KeyW',true);key('KeyA',Math.floor(s)%8===3);}
+    if(s>9&&!window.__benchOn){window.__benchOn=1;bench();}
   },250);
+  // --- sabit ölçüm: aynı yerler, aynı süreler; önce yeni sürüm, sonra ?prev ile önceki sürüm ---
+  var TAG=location.search.indexOf('prev')>=0?'ONCEKI':'YENI';
+  function meas(name,sec,setup,done){
+    try{setup&&setup();}catch(e){__lg('bench hata '+e);}
+    setTimeout(function(){var fr=0,worst=0,t0=performance.now(),last=t0;
+      function f(){var n=performance.now();worst=Math.max(worst,n-last);last=n;fr++;
+        if(n-t0<sec*1000)requestAnimationFrame(f);else{console.log('SIMBENCH '+TAG+' '+name+' fps='+(fr*1000/(n-t0)).toFixed(1)+' worst='+Math.round(worst)+'ms');done&&done();}}
+      requestAnimationFrame(f);},1500);
+  }
+  function bench(){
+    var g=window.__game(),T=g.THREE,P=g.city&&g.city.parkRect;
+    function put(x,z,yaw){g.car.place(new T.Vector3(x,0.6,z),yaw);g.car.setDrive&&g.car.setDrive('D');}
+    __lg('bench basla '+TAG);
+    meas('yol',10,function(){window.__camOverride=null;put(-36.75,-200,0);key('KeyW',true);},function(){
+     key('KeyW',false);
+     meas('park',8,function(){put(P.cx-P.w*0.36,P.cz-P.w*0.2,Math.PI*0.5);window.__camOverride=function(){var k=g.camera;k.position.set(P.cx+P.w*0.5+4,1.7,P.cz+P.w*0.18);k.lookAt(P.cx,0.2,P.cz-P.w*0.1);k.fov=55;k.updateProjectionMatrix();};},function(){
+      meas('deniz',8,function(){window.__camOverride=function(){var k=g.camera;k.position.set(-40,5,256);k.lookAt(60,12,900);k.fov=60;k.updateProjectionMatrix();};},function(){
+       meas('drift',8,function(){window.__camOverride=null;put(-36.75,-200,0);key('KeyW',true);setTimeout(function(){key('KeyD',true);key('Space',true);},3000);},function(){
+        key('KeyW',false);key('KeyD',false);key('Space',false);
+        meas('gece',8,function(){g.setTime&&g.setTime(2);put(-36.75,-200,0);key('KeyW',true);},function(){
+         key('KeyW',false);__lg('bench bitti '+TAG);
+         if(TAG==='YENI')setTimeout(function(){location.href=location.pathname+'?prev';},1500);
+        });});});});});
+  }
 })();
 </script>"""
 h = h.replace('<head>', '<head>' + head, 1)
+old_tag = '<script type="module" src="game.js"></script>'
+assert old_tag in h
+h = h.replace(old_tag, '<script>document.write(\'<script type="module" src="\'+(location.search.indexOf("prev")>=0?"game_prev.js":"game.js")+\'"><\\/script>\');</script>')
 i = h.rfind('</body>')
 h = h[:i] + tail + h[i:]
 open(p, 'w', encoding='utf8').write(h)
