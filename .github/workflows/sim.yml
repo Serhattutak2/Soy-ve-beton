@@ -4,6 +4,7 @@ on:
   push:
     branches: [uzun-yol]
     paths: ['app/**', '.github/workflows/sim.yml', 'tools/inject_test.py']
+concurrency: { group: sim, cancel-in-progress: true }
 permissions:
   contents: write
 jobs:
@@ -41,7 +42,7 @@ jobs:
           xcrun simctl install "$UDID" "$APP"
           (xcrun simctl spawn "$UDID" log stream --style compact --predicate 'process == "App" OR process CONTAINS "WebContent" OR process CONTAINS "GPU"' > shots/log.txt 2>&1 &)
           (xcrun simctl launch --console-pty "$UDID" com.serhattutak.uzunyol > shots/console.txt 2>&1 &)
-          T=0; for t in 12 30 44 66 90 118 142 172 200 222 248 275 305; do sleep $((t-T)); T=$t; xcrun simctl io "$UDID" screenshot "shots/uy-sim-$t.png"; done
+          S=$(date +%s); for t in 12 34 46 70 92 112 124 146 170 200 216 240 266 300; do N=$(( $(date +%s) - S )); [ "$t" -gt "$N" ] && sleep $((t-N)); xcrun simctl io "$UDID" screenshot "shots/uy-sim-$t.png"; echo "ekran $t gercek $(( $(date +%s) - S ))"; done
           { grep -a -E "SIMERR|SIMLOG|PREC|context" shots/console.txt | grep -v nabız | head -120; echo ====; grep -a SIMFPS shots/console.txt | awk "NR%5==1" | tail -60; echo ----; tail -c 600000 shots/log.txt | grep -a -i -E "error|crash|terminat|jetsam|exception|memory" | tail -80; } > shots/uy-sim-log.txt || true
           wc -l shots/log.txt
       - name: Sonuçları sim-sonuc dalına koy

@@ -10,7 +10,7 @@ window.addEventListener('unhandledrejection',function(e){console.log('SIMERR REJ
 tail = r"""<script>
 (function(){var fr=0,t1=performance.now(),last=t1,worst=0;(function loop(){var n=performance.now();worst=Math.max(worst,n-last);last=n;fr++;if(n-t1>=2000){console.log('SIMFPS '+((Date.now()-__t0)/1000).toFixed(0)+'s fps='+Math.round(fr*1000/(n-t1))+' worst='+Math.round(worst)+'ms');fr=0;t1=n;worst=0;}requestAnimationFrame(loop);})();
 var st=0,sur=0,q=function(s){return document.querySelector(s);};
-function close(){for(var i=0;i<8&&!q('#modal').hidden;i++){var b=[].slice.call(document.querySelectorAll('#mb [data-x],#mb .opt')).pop();if(!b)break;b.click();}}
+function close(){var k=q('#bk2');if(k&&!q('#modal').hidden)k.click();for(var i=0;i<8&&!q('#modal').hidden;i++){var b=[].slice.call(document.querySelectorAll('#mb [data-x],#mb .opt')).pop();if(!b)break;b.click();}}
 function key(k,d){dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{key:k,bubbles:true}));}
 function tir(m,c){var t=UY.G.S.trucks[0];t.m=m;t.color=c;t.job=null;t.till=0;return t;}
 function yol(m,c,cam,w){var x=q('#road .x');sur=0;x&&x.click();setTimeout(function(){close();UY.play('sonsuz',0,{t:tir(m,c)});UY.V.pickF({cam:cam});UY.V.setWorld(w);key('ArrowUp',true);sur=1;__lg('yol '+m+' '+(w.place||w.reg)+' '+cam);setTimeout(function(){try{__lg('cizim '+JSON.stringify(UY.V.bilgi()));}catch(e){}},9000);},900);}

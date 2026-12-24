@@ -3,7 +3,7 @@ import * as T from './three.module.min.js';
 import { S, V3, mat, mesh, box, cyl, rbox, loft, smooth } from './truck.js';
 
 const W = 2.46, HW = W / 2, RF = .34, F = -2.62, B = -.42, BUL = .1, FL = HW - RF, AR = RF * Math.PI / 2, U1 = FL + AR, ZR = F + RF + BUL * (FL / HW) ** 2, UE = U1 + B - ZR;
-const UW = 3.4, V0 = .3, VH = 3.8, PX = 340, AX = -1.28, UA = U1 + AX - ZR, DOOR = -1.0, UD = U1 + DOOR - ZR;
+const UW = 3.4, V0 = .3, VH = 3.8, AX = -1.28, UA = U1 + AX - ZR, DOOR = -1.0, UD = U1 + DOOR - ZR;
 const lerp = (a, b, t) => a + (b - a) * t, cl = (x, a, b) => Math.max(a, Math.min(b, x));
 
 /* Kabuk yüzeyi: u ön ortadan yana açılmış mesafe (m), y yükseklik */
@@ -64,7 +64,7 @@ const FAR = {
 export const CAM = k => { const y = Math.min(2.84, k.H - .28); return y; };
 let SPOT = null;
 function atlas(o, k, q) {
-  SPOT = null;
+  SPOT = null; const PX = o.kucuk ? 190 : 340;
   const w = Math.round(UW * PX), h = Math.round(VH * PX), mk = (s, bg) => { const c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s); const x = c.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height); x.setTransform(PX * s, 0, 0, -PX * s, 0, (h + V0 * PX) * s); x.lineJoin = x.lineCap = 'round'; return x; };
   const C = mk(1, o.color), O = mk(.5, orm(1, .34, .28)), Hh = mk(1, '#808080'), E = mk(.5, '#000'), old = k.old, top = CAM(k), rake = y => q.zs(y) - ZR;
   const put = (p, { c, m, b, e, lw }) => { for (const [x, v] of [[C, c], [O, m], [Hh, b], [E, e]]) if (v !== undefined) { if (lw) { x.strokeStyle = v; x.lineWidth = lw; x.stroke(p); } else { x.fillStyle = v; x.fill(p); } } };

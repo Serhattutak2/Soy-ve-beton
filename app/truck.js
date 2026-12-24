@@ -129,7 +129,8 @@ function band(c, w, h, col) {
 }
 const lum = c => { const k = new T.Color(c); return k.r * .3 + k.g * .59 + k.b * .11; };
 function sideTex(o, base, folds) {
-  return canvas(2048, 512, (c, w, h) => {
+  const kc = o.kucuk ? .5 : 1; return canvas(2048 * kc, 512 * kc, (c, w, h) => {
+    w /= kc; h /= kc; c.scale(kc, kc);
     c.fillStyle = base; c.fillRect(0, 0, w, h); const ink = lum(base) > .35 ? '#17202b' : '#fff', acc = base === o.color ? (o.color2 || '#f2c21a') : o.color, k = o.liv || 'dalga'; c.fillStyle = acc;
     if (k === 'dalga') { c.beginPath(); c.moveTo(0, h * .72); c.bezierCurveTo(w * .3, h * .5, w * .5, h * 1.02, w, h * .62); c.lineTo(w, h * .76); c.bezierCurveTo(w * .5, h * 1.1, w * .3, h * .66, 0, h * .84); c.fill(); }
     if (k === 'serit') { c.fillRect(0, h * .7, w, h * .05); c.fillRect(0, h * .78, w, h * .1); }
