@@ -40,7 +40,8 @@ function motorKur() {
 /* m: motor.js'teki ortak durum (devir, yük, turbo, fren, hız, dinleyen uzaklığı) */
 export function engine(on, m = null, wx = '') {
   if (!ac) return; if (!E) { if (!on || !m) { hazirMotor(); return; } if (HZ.length < 3 && hazT) { clearTimeout(hazT); hazT = 0; } E = motorKur(); }
-  const n = ac.currentTime, A2 = (p, v, t = .06) => p.setTargetAtTime(v, n, t), k = on && !A.mute ? 1 : 0; if (!k || !m) { for (const g of [E.cik, E.hava, rain]) A2(g.gain, 0, .12); if (m) m.ol.length = 0; return; }
+  const n = ac.currentTime, A2 = (p, v, t = .06) => { const s = p._son; if (s !== undefined && Math.abs(v - s) <= Math.abs(s) * .004 + 1e-5) return; p._son = v; p.setTargetAtTime(v, n, t); }, k = on && !A.mute ? 1 : 0; // değişmeyen değer yeniden yazılmaz if (!k || !m) { E.k = 0; for (const g of [E.cik, E.hava, rain]) A2(g.gain, 0, .12); if (m) m.ol.length = 0; return; }
+  if (E.k && !m.ol.length && n - E.t < .03) return; E.t = n; E.k = 1; // saniyede en çok otuz ayar
   const ic = m.ic ? 1 : 0, uz = m.uz ?? 1, dp = m.dop || 1, v = m.v || 0, y = Math.max(0, m.y), r = m.n, h = v / 90;
   if (m.el) { for (const [, g] of E.M) A2(g.gain, 0); const f = 60 + v * 11.5; A2(E.e1.frequency, f * dp); A2(E.e2.frequency, f * 1.5 * dp); A2(E.e3.frequency, f * 4.02 * dp); A2(E.eg.gain, (v > 1 ? .012 : 0) + Math.abs(m.y) * .03 * Math.min(1, v / 20)); A2(E.tg.gain, 0); A2(E.tn.gain, 0); A2(E.jg.gain, 0); A2(E.s2.frequency, ic ? 1500 : 5200); A2(E.cik.gain, .9 * uz, .1); }
   else {
