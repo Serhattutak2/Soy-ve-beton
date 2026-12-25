@@ -31,12 +31,17 @@ tail = r"""<script>
   },250);
   // --- sabit ölçüm: aynı yerler, aynı süreler; önce yeni sürüm, sonra ?prev ile önceki sürüm ---
   var Q=location.search, TAG=(Q.indexOf('yeni')>=0?'YENI':'ONCEKI')+(Q.indexOf('2')>=0?'2':'1');
-  function meas(name,sec,setup,done){
+  function meas(name,sec,setup,done,now){
+    // takilma50/100: 50/100 ms'den uzun kare sayısı (gözle görülen takılma)
+    var fr=0,worst=0,l50=0,l100=0,t0=0,last=0,did=!now;
+    function out(n){console.log('SIMBENCH '+TAG+' '+name+' fps='+(fr*1000/(n-t0)).toFixed(1)+' worst='+Math.round(worst)+'ms takilma50='+l50+' takilma100='+l100);done&&done();}
+    function f(){var n=performance.now(),d=n-last;
+      if(!did){did=true;try{setup&&setup();}catch(e){__lg('bench hata '+e);}last=performance.now();requestAnimationFrame(f);return;}
+      worst=Math.max(worst,d);d>50&&l50++;d>100&&l100++;last=n;fr++;
+      if(n-t0<sec*1000)requestAnimationFrame(f);else out(n);}
+    if(now){t0=last=performance.now();requestAnimationFrame(f);return;}
     try{setup&&setup();}catch(e){__lg('bench hata '+e);}
-    setTimeout(function(){var fr=0,worst=0,t0=performance.now(),last=t0;
-      function f(){var n=performance.now();worst=Math.max(worst,n-last);last=n;fr++;
-        if(n-t0<sec*1000)requestAnimationFrame(f);else{console.log('SIMBENCH '+TAG+' '+name+' fps='+(fr*1000/(n-t0)).toFixed(1)+' worst='+Math.round(worst)+'ms');done&&done();}}
-      requestAnimationFrame(f);},1500);
+    setTimeout(function(){t0=last=performance.now();requestAnimationFrame(f);},1500);
   }
   function bench(){
     var g=window.__game(),T=g.THREE,P=g.city&&g.city.parkRect;
@@ -49,11 +54,16 @@ tail = r"""<script>
       meas('deniz',4,function(){window.__camOverride=function(){var k=g.camera;k.position.set(-40,5,256);k.lookAt(60,12,900);k.fov=60;k.updateProjectionMatrix();};},function(){
        meas('drift',6,function(){window.__camOverride=null;put(-36.75,-200,0);key('KeyW',true);setTimeout(function(){key('KeyD',true);key('Space',true);},3000);},function(){
         key('KeyW',false);key('KeyD',false);key('Space',false);
-        meas('gece',5,function(){g.setTime&&g.setTime(2);put(-36.75,-200,0);key('KeyW',true);},function(){
-         key('KeyW',false);__lg('bench bitti '+TAG);
-         var nx={ONCEKI1:'?yeni',YENI1:'?prev2',ONCEKI2:'?yeni2'}[TAG];
-         nx&&setTimeout(function(){location.href=location.pathname+nx;},1500);
-        });});});});});
+        meas('gece',5,function(){put(-36.75,-200,0);key('KeyW',true);g.setTime&&g.setTime(2);},function(){
+         key('KeyW',false);
+         meas('kar',5,function(){put(-36.75,-200,0);key('KeyW',true);var b=document.querySelector('[data-w="2"]');b&&b.click();},function(){
+          key('KeyW',false);
+          meas('kokpit',5,function(){put(-36.75,-200,0);key('KeyW',true);var c=document.getElementById('bcam');c&&(c.click(),c.click());},function(){
+           key('KeyW',false);var c=document.getElementById('bcam');c&&c.click();var b=document.querySelector('[data-w="0"]');b&&b.click();g.setTime&&g.setTime(0);
+           __lg('bench bitti '+TAG);
+           var nx={ONCEKI1:'?yeni',YENI1:'?prev2',ONCEKI2:'?yeni2'}[TAG];
+           nx&&setTimeout(function(){location.href=location.pathname+nx;},1500);
+          },true);},true);},true);});});});});
   }
 })();
 </script>"""
