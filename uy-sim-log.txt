@@ -1,0 +1,225 @@
+######## yeni1 (deneme 1, açılış 11 s)
+-- 30 s
+COMMAND          %CPU MEM   
+kernel_task      36.0 816K+ 
+SimMetalHost     18.1 598M- 
+diagnosticd      11.2 36M-  
+apsd             7.7  17M   
+diagnosticd      7.5  1953K 
+MTLCompilerServi 6.9  6230K-
+SimRenderServer  6.0  1158M+
+-- 66 s
+COMMAND          %CPU MEM   
+kernel_task      24.8 416K- 
+SimMetalHost     22.6 598M+ 
+com.apple.WebKit 21.9 505M+ 
+com.apple.WebKit 19.8 245M+ 
+SimRenderServer  9.5  2341M-
+PassbookWidgetsE 9.1  30M+  
+FitnessWidget    8.6  26M+  
+⚡️  [log] - SIMFPS 2s acilis fps=13 worst=1263ms px=2.00 prg=0
+⚡️  [log] - SIMFPS 5s acilis fps=0 worst=2952ms px=2.00 prg=33
+⚡️  [log] - SIMLOG 5.6s form
+⚡️  [log] - SIMFPS 7s form fps=21 worst=1052ms px=2.00 prg=33
+⚡️  [log] - SIMLOG 9.4s merkez
+⚡️  [log] - SIMFPS 9s merkez fps=57 worst=109ms px=2.00 prg=33
+⚡️  [log] - SIMFPS 12s merkez fps=26 worst=751ms px=2.00 prg=33
+⚡️  [log] - SIMFPS 15s merkez fps=2 worst=3322ms px=2.00 prg=38
+⚡️  [log] - SIMLOG 16.3s sehir surusu
+⚡️  [log] - SIMFPS 18s sehir_surusu fps=6 worst=1820ms px=2.00 prg=40
+⚡️  [log] - SIMFPS 20s sehir_surusu fps=53 worst=188ms px=2.00 prg=66
+⚡️  [log] - SIMFPS 22s sehir_surusu fps=60 worst=28ms px=2.00 prg=66
+⚡️  [log] - SIMFPS 24s sehir_surusu fps=60 worst=26ms px=2.00 prg=66
+⚡️  [log] - SIMFPS 29s sehir_surusu fps=3 worst=4157ms px=2.00 prg=66
+⚡️  [log] - SIMFPS 31s sehir_surusu fps=0 worst=2196ms px=2.00 prg=66
+⚡️  [log] - SIMFPS 33s sehir_surusu fps=25 worst=143ms px=2.00 prg=66
+⚡️  [log] - SIMFPS 35s sehir_surusu fps=30 worst=75ms px=2.00 prg=66
+⚡️  [log] - SIMLOG 36.3s kabin
+⚡️  [log] - SIMFPS 38s kabin fps=18 worst=1052ms px=1.70 prg=66
+⚡️  [log] - SIMFPS 40s kabin fps=17 worst=1771ms px=1.70 prg=68
+⚡️  [log] - SIMFPS 42s kabin fps=16 worst=809ms px=1.70 prg=68
+⚡️  [log] - SIMFPS 44s kabin fps=24 worst=111ms px=1.70 prg=68
+⚡️  [log] - SIMFPS 46s kabin fps=27 worst=77ms px=1.45 prg=68
+⚡️  [log] - SIMFPS 48s kabin fps=28 worst=88ms px=1.45 prg=68
+⚡️  [log] - SIMFPS 50s kabin fps=29 worst=154ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 52s kabin fps=29 worst=88ms px=1.05 prg=68
+⚡️  [log] - SIMLOG 54.0s kapadokya
+⚡️  [log] - SIMFPS 55s kapadokya fps=20 worst=949ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 57s kapadokya fps=8 worst=899ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 59s kapadokya fps=38 worst=47ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 61s kapadokya fps=33 worst=62ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 63s kapadokya fps=38 worst=55ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 65s kapadokya fps=44 worst=58ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 67s kapadokya fps=44 worst=91ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 69s kapadokya fps=40 worst=180ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 71s kapadokya fps=43 worst=62ms px=1.25 prg=68
+⚡️  [log] - SIMLOG 72.1s sefer filmi
+⚡️  [log] - SIMFPS 73s sefer_filmi fps=19 worst=597ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 75s sefer_filmi fps=52 worst=122ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 77s sefer_filmi fps=55 worst=56ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 79s sefer_filmi fps=53 worst=105ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 81s sefer_filmi fps=51 worst=104ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 84s sefer_filmi fps=59 worst=42ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 86s sefer_filmi fps=56 worst=67ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 88s sefer_filmi fps=50 worst=126ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 90s sefer_filmi fps=53 worst=73ms px=1.25 prg=68
+⚡️  [log] - SIMLOG 90.3s rampa
+⚡️  [log] - SIMFPS 92s rampa fps=8 worst=1341ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 95s rampa fps=0 worst=2506ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 97s rampa fps=37 worst=353ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 99s rampa fps=56 worst=40ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 101s rampa fps=52 worst=46ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 103s rampa fps=44 worst=49ms px=1.25 prg=68
+⚡️  [log] - SIMLOG 104.3s bitti
+⚡️  [log] - SIMFPS 105s bitti fps=49 worst=154ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 107s bitti fps=60 worst=27ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 109s bitti fps=59 worst=35ms px=1.25 prg=68
+⚡️  [log] - SIMFPS 111s bitti fps=60 worst=22ms px=1.25 prg=68
+######## eski (deneme 2, açılış 5 s)
+-- 30 s
+COMMAND          %CPU MEM  
+SimMetalHost     40.0 546M+
+com.apple.WebKit 27.3 160M+
+com.apple.WebKit 24.8 293M-
+kernel_task      15.5 176K-
+BackgroundShortc 15.5 11M+ 
+diagnosticd      15.0 37M  
+apsd             11.9 22M- 
+-- 66 s
+COMMAND          %CPU MEM  
+SimMetalHost     28.8 556M+
+com.apple.WebKit 27.2 237M+
+com.apple.WebKit 25.1 384M+
+diagnosticd      13.2 37M  
+apsd             10.4 22M- 
+SimRenderServer  10.4 353M-
+provjobd32739947 10.4 17M  
+⚡️  [log] - SIMFPS 2s acilis fps=10 worst=1234ms px=2.00 prg=0
+⚡️  [log] - SIMLOG 5.2s form
+⚡️  [log] - SIMFPS 6s form fps=1 worst=3683ms px=2.00 prg=30
+⚡️  [log] - SIMFPS 8s form fps=53 worst=228ms px=2.00 prg=30
+⚡️  [log] - SIMLOG 9.2s merkez
+⚡️  [log] - SIMFPS 10s merkez fps=46 worst=260ms px=2.00 prg=30
+⚡️  [log] - SIMFPS 13s merkez fps=21 worst=2095ms px=2.00 prg=34
+⚡️  [log] - SIMFPS 15s merkez fps=43 worst=329ms px=2.00 prg=34
+⚡️  [log] - SIMLOG 16.1s sehir surusu
+⚡️  [log] - SIMFPS 18s sehir_surusu fps=19 worst=1579ms px=2.00 prg=36
+⚡️  [log] - SIMFPS 20s sehir_surusu fps=54 worst=169ms px=2.00 prg=53
+⚡️  [log] - SIMFPS 22s sehir_surusu fps=60 worst=27ms px=2.00 prg=53
+⚡️  [log] - SIMFPS 25s sehir_surusu fps=8 worst=2895ms px=2.00 prg=54
+⚡️  [log] - SIMFPS 27s sehir_surusu fps=1 worst=1875ms px=2.00 prg=54
+⚡️  [log] - SIMFPS 29s sehir_surusu fps=29 worst=74ms px=2.00 prg=54
+⚡️  [log] - SIMFPS 31s sehir_surusu fps=40 worst=74ms px=2.00 prg=54
+⚡️  [log] - SIMFPS 33s sehir_surusu fps=30 worst=142ms px=2.00 prg=54
+⚡️  [log] - SIMFPS 35s sehir_surusu fps=42 worst=50ms px=2.00 prg=54
+⚡️  [log] - SIMLOG 36.1s kabin
+⚡️  [log] - SIMFPS 42s kabin fps=5 worst=5224ms px=2.00 prg=60
+⚡️  [log] - SIMFPS 44s kabin fps=13 worst=569ms px=2.00 prg=60
+⚡️  [log] - SIMFPS 46s kabin fps=22 worst=140ms px=1.65 prg=60
+⚡️  [log] - SIMFPS 48s kabin fps=24 worst=126ms px=1.65 prg=60
+⚡️  [log] - SIMFPS 50s kabin fps=25 worst=120ms px=1.30 prg=60
+⚡️  [log] - SIMFPS 52s kabin fps=24 worst=109ms px=1.30 prg=60
+⚡️  [log] - SIMFPS 54s kabin fps=28 worst=106ms px=1.00 prg=60
+⚡️  [log] - SIMLOG 54.4s kapadokya
+⚡️  [log] - SIMFPS 57s kapadokya fps=3 worst=1451ms px=1.00 prg=60
+⚡️  [log] - SIMFPS 59s kapadokya fps=39 worst=362ms px=1.00 prg=60
+⚡️  [log] - SIMFPS 61s kapadokya fps=41 worst=67ms px=1.00 prg=60
+⚡️  [log] - SIMFPS 63s kapadokya fps=39 worst=75ms px=1.00 prg=60
+⚡️  [log] - SIMFPS 65s kapadokya fps=50 worst=43ms px=1.00 prg=60
+⚡️  [log] - SIMFPS 67s kapadokya fps=48 worst=67ms px=1.00 prg=60
+⚡️  [log] - SIMFPS 69s kapadokya fps=41 worst=60ms px=1.00 prg=60
+⚡️  [log] - SIMFPS 71s kapadokya fps=28 worst=91ms px=1.00 prg=60
+⚡️  [log] - SIMLOG 72.3s sefer filmi
+⚡️  [log] - SIMFPS 73s sefer_filmi fps=38 worst=192ms px=1.00 prg=60
+⚡️  [log] - SIMFPS 75s sefer_filmi fps=17 worst=876ms px=1.00 prg=60
+⚡️  [log] - SIMFPS 77s sefer_filmi fps=48 worst=56ms px=1.00 prg=60
+⚡️  [log] - SIMFPS 79s sefer_filmi fps=57 worst=72ms px=1.00 prg=60
+⚡️  [log] - SIMFPS 81s sefer_filmi fps=54 worst=67ms px=1.00 prg=60
+⚡️  [log] - SIMFPS 83s sefer_filmi fps=32 worst=101ms px=1.00 prg=60
+⚡️  [log] - SIMFPS 85s sefer_filmi fps=29 worst=133ms px=1.00 prg=60
+⚡️  [log] - SIMFPS 87s sefer_filmi fps=42 worst=72ms px=1.00 prg=60
+⚡️  [log] - SIMFPS 89s sefer_filmi fps=45 worst=112ms px=1.00 prg=60
+⚡️  [log] - SIMLOG 90.1s rampa
+⚡️  [log] - SIMFPS 91s rampa fps=33 worst=349ms px=1.00 prg=61
+⚡️  [log] - SIMFPS 93s rampa fps=29 worst=1064ms px=1.00 prg=61
+⚡️  [log] - SIMFPS 95s rampa fps=39 worst=324ms px=1.00 prg=61
+⚡️  [log] - SIMFPS 97s rampa fps=46 worst=60ms px=1.00 prg=61
+⚡️  [log] - SIMFPS 99s rampa fps=47 worst=45ms px=1.00 prg=61
+⚡️  [log] - SIMFPS 101s rampa fps=43 worst=103ms px=1.00 prg=61
+⚡️  [log] - SIMFPS 103s rampa fps=45 worst=74ms px=1.00 prg=61
+⚡️  [log] - SIMLOG 104.0s bitti
+⚡️  [log] - SIMFPS 105s bitti fps=48 worst=155ms px=1.00 prg=61
+⚡️  [log] - SIMFPS 107s bitti fps=60 worst=19ms px=1.00 prg=61
+⚡️  [log] - SIMFPS 109s bitti fps=60 worst=22ms px=1.00 prg=61
+######## yeni2 (deneme 1, açılış 8 s)
+-- 30 s
+COMMAND          %CPU MEM   
+MTLCompilerServi 25.5 6406K+
+MobileCal        21.0 43M+  
+com.apple.WebKit 16.2 198M+ 
+diagnosticd      14.7 36M+  
+SimMetalHost     14.4 450M+ 
+kernel_task      13.4 96K   
+apsd             10.9 24M+  
+-- 66 s
+COMMAND          %CPU MEM  
+SimMetalHost     29.2 585M-
+com.apple.WebKit 21.3 240M+
+diagnosticd      20.2 36M  
+com.apple.WebKit 18.7 494M+
+apsd             16.9 27M- 
+diagnosticd      14.0 1953K
+SimRenderServer  11.8 517M-
+⚡️  [log] - SIMFPS 3s acilis fps=1 worst=2232ms px=2.00 prg=0
+⚡️  [log] - SIMLOG 8.4s form
+⚡️  [log] - SIMFPS 9s form fps=0 worst=6560ms px=2.00 prg=33
+⚡️  [log] - SIMLOG 9.3s merkez
+⚡️  [log] - SIMFPS 12s merkez fps=21 worst=603ms px=2.00 prg=33
+⚡️  [log] - SIMFPS 14s merkez fps=39 worst=586ms px=2.00 prg=33
+⚡️  [log] - SIMFPS 16s merkez fps=60 worst=31ms px=2.00 prg=33
+⚡️  [log] - SIMLOG 16.0s sehir surusu
+⚡️  [log] - SIMFPS 22s sehir_surusu fps=3 worst=5484ms px=2.00 prg=35
+⚡️  [log] - SIMFPS 24s sehir_surusu fps=47 worst=302ms px=2.00 prg=61
+⚡️  [log] - SIMFPS 26s sehir_surusu fps=60 worst=33ms px=2.00 prg=61
+⚡️  [log] - SIMFPS 28s sehir_surusu fps=59 worst=35ms px=2.00 prg=61
+⚡️  [log] - SIMLOG 38.8s kabin
+⚡️  [log] - SIMFPS 39s kabin fps=3 worst=10497ms px=2.00 prg=66
+⚡️  [log] - SIMFPS 42s kabin fps=0 worst=2918ms px=2.00 prg=66
+⚡️  [log] - SIMFPS 44s kabin fps=53 worst=139ms px=2.00 prg=66
+⚡️  [log] - SIMFPS 46s kabin fps=60 worst=18ms px=2.00 prg=66
+⚡️  [log] - SIMFPS 48s kabin fps=59 worst=38ms px=2.00 prg=66
+⚡️  [log] - SIMFPS 50s kabin fps=60 worst=30ms px=2.00 prg=66
+⚡️  [log] - SIMFPS 52s kabin fps=60 worst=26ms px=2.00 prg=66
+⚡️  [log] - SIMFPS 54s kabin fps=59 worst=32ms px=2.00 prg=66
+⚡️  [log] - SIMLOG 54.4s kapadokya
+⚡️  [log] - SIMFPS 56s kapadokya fps=18 worst=1262ms px=2.00 prg=66
+⚡️  [log] - SIMFPS 58s kapadokya fps=1 worst=1290ms px=2.00 prg=66
+⚡️  [log] - SIMFPS 60s kapadokya fps=24 worst=241ms px=2.00 prg=66
+⚡️  [log] - SIMFPS 62s kapadokya fps=35 worst=49ms px=2.00 prg=66
+⚡️  [log] - SIMFPS 64s kapadokya fps=31 worst=147ms px=1.70 prg=66
+⚡️  [log] - SIMFPS 66s kapadokya fps=26 worst=177ms px=1.45 prg=66
+⚡️  [log] - SIMFPS 68s kapadokya fps=41 worst=76ms px=1.25 prg=66
+⚡️  [log] - SIMFPS 70s kapadokya fps=45 worst=56ms px=1.25 prg=66
+⚡️  [log] - SIMLOG 72.0s sefer filmi
+⚡️  [log] - SIMFPS 72s sefer_filmi fps=47 worst=138ms px=1.05 prg=66
+⚡️  [log] - SIMFPS 75s sefer_filmi fps=19 worst=916ms px=1.05 prg=68
+⚡️  [log] - SIMFPS 77s sefer_filmi fps=47 worst=103ms px=1.05 prg=68
+⚡️  [log] - SIMFPS 79s sefer_filmi fps=51 worst=52ms px=1.05 prg=68
+⚡️  [log] - SIMFPS 81s sefer_filmi fps=57 worst=48ms px=1.05 prg=68
+⚡️  [log] - SIMFPS 83s sefer_filmi fps=52 worst=64ms px=1.05 prg=68
+⚡️  [log] - SIMFPS 85s sefer_filmi fps=52 worst=62ms px=1.05 prg=68
+⚡️  [log] - SIMFPS 87s sefer_filmi fps=56 worst=81ms px=1.05 prg=68
+⚡️  [log] - SIMFPS 89s sefer_filmi fps=52 worst=64ms px=1.05 prg=68
+⚡️  [log] - SIMLOG 90.2s rampa
+⚡️  [log] - SIMFPS 92s rampa fps=22 worst=1159ms px=1.05 prg=68
+⚡️  [log] - SIMFPS 94s rampa fps=49 worst=175ms px=1.05 prg=68
+⚡️  [log] - SIMFPS 96s rampa fps=55 worst=57ms px=1.05 prg=68
+⚡️  [log] - SIMFPS 98s rampa fps=59 worst=34ms px=1.05 prg=68
+⚡️  [log] - SIMFPS 100s rampa fps=56 worst=52ms px=1.05 prg=68
+⚡️  [log] - SIMFPS 102s rampa fps=39 worst=92ms px=1.05 prg=68
+⚡️  [log] - SIMFPS 104s rampa fps=40 worst=102ms px=1.05 prg=68
+⚡️  [log] - SIMLOG 104.2s bitti
+⚡️  [log] - SIMFPS 106s bitti fps=54 worst=173ms px=1.05 prg=68
+⚡️  [log] - SIMFPS 108s bitti fps=60 worst=20ms px=1.05 prg=68
+⚡️  [log] - SIMFPS 110s bitti fps=60 worst=23ms px=1.05 prg=68
+⚡️  [log] - SIMFPS 112s bitti fps=60 worst=25ms px=1.05 prg=68
