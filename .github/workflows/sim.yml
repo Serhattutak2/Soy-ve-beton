@@ -3,7 +3,7 @@ name: Simulator
 on:
   push:
     branches: [uzun-yol]
-    paths: ['app/**', '.github/workflows/sim.yml', 'tools/inject_test.py']
+    paths: ['tools/sim.txt']  # yalnız istenince: bu dosyayı değiştirip gönder
 concurrency: { group: sim, cancel-in-progress: true }
 permissions:
   contents: write
