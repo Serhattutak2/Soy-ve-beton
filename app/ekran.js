@@ -7,6 +7,7 @@ import * as V from './scene.js';
 import * as M from './map.js';
 import { $, U, AU, esc, tl, kisa, cn, cek, kf, ond, on, hap, cap, opt, setOpt, KEY, save, pack, unpack, toast, show, next, sor, ek, gunSaat, sure, tarih, ik, uyIk, plaka, dash, cub, sat, reqs, para, yil, sec, sek, lev, anaYol, tir, tirCiz, yolFoto, yuz, sekYuz, durum, bosta, huyu } from './ortak.js';
 import { YAPI, yapiAlinir, sezonResim } from './salon.js';
+import { EK2 } from './ekran2.js';
 
 const A = (...a) => U.fn[a[0]](...a.slice(1)), F = f => `<img src="${f}.webp" alt="" loading="lazy" decoding="async">`, adU = n => n.length > 15 ? 'u' : '', il = c => CITY[c].il || c;
 /* ---- Sayfa çizimi ---- */
@@ -64,7 +65,7 @@ export const SCR = {
   surus(a) {
     const S = G.S, t = S.trucks.find(t => t.id === (a.t || U.sel)) || S.trucks[0], lv = G.level(), gun = Math.floor((S.t + 7) / 24), gl = A('gunluk'), rk = S.drv.best.sonsuz0?.sc || 0;
     return {
-      kok: 1, yatay: '.kuc .on', h: `<div class="yb"><h1>Sürüş</h1><div>${G.stars()} / 24 yıldız<b>${MODEL[t.m].n}</b></div></div>${S.trucks.length > 1 ? `<div class="kuc">${S.trucks.slice(0, 16).map(x => `<button data-t="${x.id}" class="${x === t ? 'on' : ''}">${tir(x)}${x.plate.split(' ').slice(1).join(' ')}</button>`).join('')}</div>` : ''}
+      kok: 1, yatay: '.kuc .on', h: `<div class="yb"><h1>Sürüş</h1><div>${G.stars()} / ${Object.values(DRIVE).filter(m => !m.ozel).length * 9} yıldız<b>${MODEL[t.m].n}</b></div></div>${S.trucks.length > 1 ? `<div class="kuc">${S.trucks.slice(0, 16).map(x => `<button data-t="${x.id}" class="${x === t ? 'on' : ''}">${tir(x)}${x.plate.split(' ').slice(1).join(' ')}</button>`).join('')}</div>` : ''}
       <button class="kart bu" data-oz="sonsuz">${F('m_sonsuz')}<div class="a"><span>Üç can</span></div><div class="b"><div><b>Sonsuz yol</b><small>Her kilometrede memleket değişir,<br>trafik hızlanır</small></div><div><small>rekorun</small><b>${kf(rk)} m</b></div></div></button>
       <button class="kart" data-oz="gun">${F('m_' + (gl.m || 'sol'))}<div class="a"><span class="haf">${S.drv.gun === gl.d ? 'Bugün tamam' : 'Üç kat prim'}</span></div><div class="b"><div><b>Günün sürüşü</b><small>${gl.ad}</small></div><div><b>${S.drv.gun === gl.d ? '' : tl(G.drivePrize('sol', 1, 3) * 3)}</b></div></div></button>
       <div class="bol"><h2>Kademeler</h2><small>Yıldız topladıkça zor kademeler açılır. Tam prim oyun gününde bir kere ödenir, tekrarı üçte bir verir.</small></div>
@@ -99,7 +100,7 @@ export const SCR = {
     if (s === 'kasa') {
       const w = S.wk, net = Object.values(w).reduce((a, b) => a + b, 0), mx = Math.max(1, ...S.weeks.map(x => Math.abs(x.net))), al = [...S.debt].sort((a, b) => a.t - b.t), vg = [2, 5, 8, 11].map(m => { const D = G.dateOf(); return new Date(D.getFullYear(), m - 1, 17); }).find(d => d > G.dateOf());
       b += `<div class="kap"><div class="sat"><h3>${L.n}</h3><small>${N ? `Sonraki: ${N.n}` : 'En üst unvan'}</small></div>${cub(N ? (S.xp - L.xp) / (N.xp - L.xp) * 100 : 100)}<div class="sat"><h3>İtibar</h3><small>${Math.round(S.rep)} / 100</small></div>${cub(S.rep, 'w')}</div>
-      <div class="bol"><h2>Bu hafta</h2><div class="gr">${[['nav', 'Navlun'], ['yakit', 'Yakıt'], ['hgs', 'Geçiş ücretleri'], ['maas', 'Maaş ve harcırah'], ['tamir', 'Bakım ve tamir'], ['borc', 'Senet, taksit, kredi'], ['diger', 'Diğer']].map(([k, n]) => sat(n, tl(w[k]))).join('')}${sat('Net', para(net), 'top')}</div></div>
+      <div class="bol"><h2>Bu hafta</h2><div class="gr">${[['nav', 'Navlun'], ['yakit', 'Yakıt'], ['hgs', 'Geçiş ücretleri'], ['maas', 'Maaş ve harcırah'], ['tamir', 'Bakım ve tamir'], ['borc', 'Senet, taksit, kredi'], ['tes', 'İstasyon ve yol yardım'], ['diger', 'Diğer']].map(([k, n]) => sat(n, tl(w[k] || 0))).join('')}${sat('Net', para(net), 'top')}</div></div>
       ${S.weeks.length > 1 ? `<div class="bol"><h2>Haftalık sonuç, bin ₺</h2><div class="gra">${S.weeks.slice(-8).map(x => `<div>${kf(x.net / 1000)}<u class="${x.net < 0 ? 'n' : ''}" style="height:${Math.abs(x.net) / mx * 80}px"></u></div>`).join('')}</div></div>` : ''}
       ${al.length ? `<div class="bol"><h2>Alacakların, ${tl(al.reduce((a, d) => a + d.a, 0))}</h2><div class="gr">${al.slice(0, 8).map(d => sat(`${esc(d.n)}<small>${d.late ? '<span class="eks">Gecikti, </span>' : ''}${gunSaat(d.t).replace(/ \S+$/, '')}</small>`, tl(d.a))).join('')}</div></div>` : ''}
       <div class="bol"><h2>Vergi</h2><div class="gr">${sat('Sıradaki geçici vergi', vg ? vg.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }) : '17 Şubat')}${sat('Şu ana kadarki matrah', tl(Math.max(0, S.kz || 0)))}${sat('Taşıt vergisi, ocak ve temmuz', tl(S.trucks.length * 4600))}</div></div>`;
@@ -184,3 +185,5 @@ export function cevap(tur, t, reg) {
   show(`<div class="kisi">${yuz(sekYuz(S.sek.k))}<div><h2>${k.n}</h2><small>“${de}”</small></div></div>${L.map(x => `<button class="opt" data-o="${x.o.id}"><b>${cn(x.o.from)}, ${cn(x.o.to)}</b><span>${esc(x.o.p)}, ${tl(x.o.pay)}, ${vade(x.o)}${G.route(t.city, x.o.from).len ? `, önce ${kf(G.route(t.city, x.o.from).len)} km boş` : ''}</span><span>Kalan yaklaşık ${para(x.q.net)}, ${sure(x.q.h)}${x.q.late ? ', yetişmez' : ''}</span>${x.back ? `<span style="margin-top:4px">Dönüşte ${cek(x.back.o.to, 'e')} ${esc(x.back.o.p.toLocaleLowerCase('tr'))}. İkisi birden ${para(x.sum)}</span>` : ''}</button>`).join('')}${k.err ? '<small>Rakamlar tahminidir, sekreter yanılabilir.</small>' : ''}<button class="iki" data-x>Kapat</button>`, '', b => on(b, '[data-o]', d => { next(); A('ac', 'teklif', { o: +d.o, t: t.id }); })); if (U.view === 'sayfa') re();
 }
 export { cal, kart, etiket };
+
+Object.assign(SCR, EK2);

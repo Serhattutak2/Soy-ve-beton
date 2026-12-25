@@ -12,7 +12,16 @@ function malz() {
   const bos = new T.DataTexture(new Uint8Array([90, 90, 90, 255]), 1, 1); bos.needsUpdate = true; TM.map = TM.emissiveMap = YM.map = IM.emissiveMap = bos; for (const m of [TM, YM, IM]) m.userData.keep = 1; NIGHT.push([TM, .8], [IM, .55]);
   bek = Promise.all([resim('./y_tesis.webp', { mip: 1, an: 6 }), resim('./y_tesisy.webp', { mip: 1, an: 8 })]).then(([a, b]) => { TM.map = TM.emissiveMap = IM.emissiveMap = a; YM.map = b; }).catch(e => console.warn('tesis dokusu', e));
 }
-export const tesisHazir = () => bek;
+export const tesisHazir = () => Promise.all([bek, tbek]);
+/* Kendi istasyonun: alın yazısı ve totem şirketinin adıyla yeniden boyanır */
+let tbek = null, asil = null, tabAd = '';
+export function tabela(ad, fiyat) {
+  const k = ad ? ad + fiyat : ''; if (k === tabAd) return; tabAd = k; malz(); if (!ad) { if (asil) { const e = TM.map; TM.map = TM.emissiveMap = asil; asil = null; e.dispose(); } return; }
+  tbek = (async () => { await bek; const im = new Image(); im.src = './y_tesis.webp'; await im.decode(); if (tabAd !== k) return; const c = document.createElement('canvas'); c.width = c.height = 1024; const x = c.getContext('2d'), A = '#0b5d43', B = '#ffc21a', R = (a, b, w, h, f) => { x.fillStyle = f; x.fillRect(a, b, w, h); }, Y = (t, X, y, s, f, w, d = 'center') => { x.fillStyle = f; x.font = `900 ${s}px Overpass, Arial`; x.textAlign = d; x.textBaseline = 'middle'; x.fillText(t, X, y, w); }; x.drawImage(im, 0, 0); const AD = ad.toLocaleUpperCase('tr'), P = AD.split(' ');
+    R(0, 256, 1024, 64, A); R(0, 300, 1024, 8, B); R(0, 308, 1024, 12, '#eef0ee'); for (const X of [256, 768]) { x.save(); x.translate(X, 280); x.scale(.72, 1); Y(AD, 0, 0, 38, '#fff', 600); x.restore(); }
+    R(0, 384, 320, 150, A); R(0, 534, 320, 8, B); if (P.length > 1) { Y(P[0], 160, 428, 60, '#fff', 290); Y(P.slice(1).join(' '), 160, 490, 60, '#fff', 290); } else Y(AD, 160, 462, 76, '#fff', 290); R(128, 588, 172, 40, '#060809'); Y(fiyat.toFixed(2).replace('.', ','), 292, 605, 44, '#ffb22e', 160, 'right'); R(10, 926, 300, 86, A); Y('MARKET  LOKANTA', 160, 949, 25, '#fff', 280); Y('TIR PARKI  DUŞ', 160, 985, 25, B, 280);
+    const t = new T.CanvasTexture(c); t.flipY = false; t.colorSpace = T.SRGBColorSpace; t.anisotropy = 6; if (asil) TM.map.dispose(); else asil = TM.map; TM.map = TM.emissiveMap = t; })().catch(e => console.warn('tabela', e));
+}
 /* Dokudan parça: p = [x0, y0, x1, y1] piksel */
 function pano(w, h, p, x, y, z, a, m = TM) { const g = new T.PlaneGeometry(w, h), u = g.attributes.uv; for (let i = 0; i < 4; i++) u.setXY(i, (p[0] + (p[2] - p[0]) * u.getX(i)) / 1024, (p[1] + (p[3] - p[1]) * (1 - u.getY(i))) / 1024); const o = mesh(g, m, x, y, z, false); o.rotation.y = a; return o; }
 /* Zemin: yola giriş ve çıkış kollarıyla. x yola uzaklık (0-36), z tesis ortasına göre */
