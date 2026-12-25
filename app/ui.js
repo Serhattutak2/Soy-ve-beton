@@ -120,7 +120,7 @@ function yolTik(dt, n) {
   const b = D.board(); if (!b) return; const { t, i } = b, S = G.S, dur = t.rest > S.t || t.till > S.t, sur = U.view === 'drive';
   if (U.tik % 20 === 0) { V.pickF({ gun: i.gun, lat: i.lat, yon: i.yon }); const w = i.reg + i.wx + i.place + i.road; if (w === sonW || n - sonT > 6000) { if (w !== sonW) { sonW = w; sonT = n; } V.setWorld({ reg: i.reg, wx: i.wx, place: i.place, road: i.road, sign: U.tik % 600 === 0 ? i.sign : undefined }, sur ? 2 : 0); } }
   if (sur && dur && !U.modal) { D.endDrive(t.rest > S.t ? 'Mola vakti geldi' : 'Araç durdu'); return; }
-  if (!U.modal) V.frame(dt, { h: G.hour(), nav: [i.c.n, `${i.sign[1]} km`], v: (t.v || 75) * (U.hiz ? 1 : 0), stop: dur || !U.hiz }); if (!dur) D.telsiz(D.telCtx(i, G.hour())); if (sur) D.hud(`${tl(D.kazanc())}<small>${V.drv.combo ? `${V.drv.combo} seri sollama` : 'sollama primi'}</small>`, i.road); AU.engine(!U.modal && !dur && U.hiz, sur ? V.drv.v : t.v || 70, sur ? (V.drv.gas || V.drv.turboOn ? 1 : .25) : .4, i.wx);
+  if (!U.modal) V.frame(dt, { h: G.hour(), nav: [i.c.n, `${i.sign[1]} km`], v: (t.v || 75) * (U.hiz ? 1 : 0), stop: dur || !U.hiz }); if (!dur) D.telsiz(D.telCtx(i, G.hour())); if (sur) D.hud(`${tl(D.kazanc())}<small>${V.drv.combo ? `${V.drv.combo} seri sollama` : 'sollama primi'}</small>`, i.road); D.ses(!U.modal && !dur && !!U.hiz, i.wx);
 }
 function loop(n) {
   requestAnimationFrame(loop); const dt = Math.min(.1, (n - last) / 1000), v = U.view; last = n; U.tik++;

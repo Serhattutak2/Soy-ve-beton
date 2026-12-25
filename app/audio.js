@@ -1,6 +1,6 @@
 // Bütün sesler WebAudio ile üretilir: motor, korna, yağmur, radyo
 let ac = null, E = null, rain = null, master = null; export const A = { mute: false, radio: 0 };
-export function wake() { try { if (!ac) { ac = new (window.AudioContext || webkitAudioContext)(); master = ac.createDynamicsCompressor(); master.connect(ac.destination); } ac.resume(); } catch {} }
+export function wake() { try { if (!ac) { ac = new (window.AudioContext || webkitAudioContext)(); master = ac.createDynamicsCompressor(); master.connect(ac.destination); hazirMotor(); } ac.resume(); } catch {} }
 const noise = s => { const b = ac.createBuffer(1, ac.sampleRate * s, ac.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; l = (l + .04 * w) / 1.04; d[i] = w * .4 + l * 4; } return b; };
 export function beep(f, d, t = 'sine', v = .08, at = 0) { if (!ac || A.mute) return; const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime + at; o.type = t; o.frequency.value = f; g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(.0001, n + d); o.connect(g).connect(master); o.start(n); o.stop(n + d); }
 export const cash = () => { beep(880, .12, 'triangle'); beep(1320, .22, 'triangle', .08, .09); };
@@ -13,11 +13,54 @@ function korna(k) {
 }
 export function crash() { if (!ac || A.mute) return; const s = ac.createBufferSource(), g = ac.createGain(), f = ac.createBiquadFilter(); s.buffer = noise(.7); f.type = 'lowpass'; f.frequency.value = 1300; g.gain.setValueAtTime(.7, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .65); s.connect(f).connect(g).connect(master); s.start(); beep(58, .5, 'square', .16); beep(2100, .18, 'triangle', .05, .04); }
 export function hiss() { if (!ac || A.mute) return; const s = ac.createBufferSource(), g = ac.createGain(), f = ac.createBiquadFilter(); s.buffer = noise(.5); f.type = 'highpass'; f.frequency.value = 2600; g.gain.setValueAtTime(.16, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .45); s.connect(f).connect(g).connect(master); s.start(); }
-export function engine(on, v = 0, load = .5, wx = '') {
-  if (!ac) return; if (!E) { if (!on) return; const g = ac.createGain(), f = ac.createBiquadFilter(), sh = ac.createWaveShaper(), c = new Float32Array(257); for (let i = 0; i < 257; i++) c[i] = Math.tanh((i / 128 - 1) * 2.6); sh.curve = c; f.type = 'lowpass'; g.gain.value = 0; const os = [[1, 'sawtooth', .5], [.5, 'square', .4], [1.5, 'sawtooth', .16], [3, 'triangle', .12]].map(([m, t, a]) => { const o = ac.createOscillator(), h = ac.createGain(); o.type = t; h.gain.value = a; o.connect(h).connect(sh); o.start(); return [o, m]; }); const lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 13; lg.gain.value = .22; const am = ac.createGain(); am.gain.value = .8; lfo.connect(lg).connect(am.gain); lfo.start(); sh.connect(f).connect(am).connect(g).connect(master);
-    const nb = ac.createBufferSource(); nb.buffer = noise(2); nb.loop = true; const nf = ac.createBiquadFilter(), ng = ac.createGain(); nf.type = 'bandpass'; nf.frequency.value = 420; nf.Q.value = .4; ng.gain.value = 0; nb.connect(nf).connect(ng).connect(master); nb.start(); const rf = ac.createBiquadFilter(); rf.type = 'highpass'; rf.frequency.value = 1500; rain = ac.createGain(); rain.gain.value = 0; nb.connect(rf).connect(rain).connect(master); E = { g, f, os, ng, nf, lfo, gear: 0 }; }
-  const n = ac.currentTime, k = on && !A.mute ? 1 : 0, gr = Math.min(7, Math.floor(v / 15)); if (k && gr !== E.gear) { if (gr < E.gear) hiss(); E.gear = gr; } const rpm = 34 + (v < 5 ? 0 : 8 + ((v % 15) / 15) * 19 + gr * 1.7) + load * 5; for (const [o, m] of E.os) o.frequency.setTargetAtTime(rpm * m, n, .07); E.lfo.frequency.setTargetAtTime(rpm / 3, n, .1); E.f.frequency.setTargetAtTime(170 + load * 330 + v * 1.6, n, .1); E.g.gain.setTargetAtTime(k * (.055 + load * .055), n, .15); E.ng.gain.setTargetAtTime(k * v / 100 * .1, n, .3); E.nf.frequency.setTargetAtTime(260 + v * 5, n, .3); rain.gain.setTargetAtTime(k && wx === 'yağmur' ? .07 : 0, n, .4);
+/* ---- Motor sesi ----
+   Altı silindirli dizel: her silindirin vuruşu ayrı üretilir, üç devirde döngü hâline getirilir; çalarken devire göre hızlanıp birbirine karışır.
+   Üstüne turbo ıslığı, emiş, motor freni, rüzgâr ve lastik sesi biner. */
+const REF = [640, 1050, 1620];
+function dongu(rpm, no) {
+  const sr = ac.sampleRate, cv = 120 / rpm, nC = Math.max(4, Math.round(1.7 / cv)), N = Math.round(nC * cv * sr), b = ac.createBuffer(1, N, sr), d = b.getChannelData(0), L = Math.min(N, Math.round(.09 * sr)); let q = 11 + no * 7; const r = () => (q = (q * 16807) % 2147483647) / 2147483647, V = [];
+  // Silindir vuruşu: egzoz gümbürtüsü, blok tınısı, yanma tıkırtısı
+  for (let c = 0; c < 6; c++) { const p = new Float32Array(L), g = (c % 2 ? .88 : 1) * (1 + (r() - .5) * .3), k = 1 + (r() - .5) * .08; for (let i = 0; i < L; i++) { const t = i / sr, w = 6.2832 * t * k, a = Math.min(1, t / .0012); p[i] = g * a * (.6 * Math.sin(w * 84) * Math.exp(-t * 28) + .8 * Math.sin(w * 168 + .4) * Math.exp(-t * 34) + .8 * Math.sin(w * 292 + 1.1) * Math.exp(-t * 46) + .6 * Math.sin(w * 534 + .3) * Math.exp(-t * 74) + .3 * Math.sin(w * 1010) * Math.exp(-t * 140) + (no ? .09 : .16) * (r() * 2 - 1) * Math.exp(-t * (no ? 190 : 120))); } V.push(p); }
+  for (let y = 0; y < nC; y++) for (let c = 0; c < 6; c++) { const p = V[c], g = 1 + (r() - .5) * .16; let o = Math.round((y + (c + (r() - .5) * .05) / 6) * cv * sr); if (o < 0) o += N; for (let i = 0; i < L; i++) d[(o + i) % N] += p[i] * g; }
+  let mx = 0, or = 0; for (let i = 0; i < N; i++) or += d[i]; or /= N; for (let i = 0; i < N; i++) mx = Math.max(mx, Math.abs(d[i] -= or)); for (let i = 0; i < N; i++) d[i] *= .85 / mx; return b;
 }
+const HZ = []; let hazT = 0;
+/* Döngüler boş anlarda birer birer hazırlanır */
+function hazirMotor() { if (!ac || HZ.length >= 3 || hazT) return; hazT = setTimeout(() => { hazT = 0; try { HZ.push(dongu(REF[HZ.length], HZ.length)); hazirMotor(); } catch {} }, 60); }
+const sur = (b, x) => { const s = ac.createBufferSource(); s.buffer = b; s.loop = true; s.connect(x); s.start(0, Math.random() * b.duration); return s; }, kz = (v, x) => { const g = ac.createGain(); g.gain.value = v; g.connect(x); return g; }, sz = (t, f, q, x) => { const n = ac.createBiquadFilter(); n.type = t; n.frequency.value = f; n.Q.value = q; n.connect(x); return n; };
+function motorKur() {
+  while (HZ.length < 3) HZ.push(dongu(REF[HZ.length], HZ.length)); const cik = kz(0, master), hava = kz(0, master), s2 = sz('lowpass', 900, .6, cik), sh = ac.createWaveShaper(), c = new Float32Array(257); for (let i = 0; i < 257; i++) { const x = i / 128 - 1; c[i] = Math.tanh(x * 1.7) / .94; } sh.curve = c; sh.connect(s2); const gir = kz(1, sh);
+  const M = HZ.map(b => { const g = kz(0, gir); return [sur(b, g), g]; }), gb = noise(2.3), nb = ac.createBufferSource(); nb.buffer = gb; nb.loop = true; nb.start();
+  const tg = kz(0, cik), t1 = ac.createOscillator(), t2 = ac.createOscillator(), t2g = kz(.35, tg); t1.type = t2.type = 'sine'; t1.connect(tg); t2.connect(t2g); t1.start(); t2.start(); const tn = kz(0, cik), tf = sz('bandpass', 3000, 2.2, tn); nb.connect(tf);
+  const jg = kz(0, cik), jm = kz(0, jg), jf = sz('bandpass', 340, 1.1, jm), jo = ac.createOscillator(), jd = kz(.5, jm.gain); jo.type = 'sawtooth'; jo.connect(jd); jo.start(); nb.connect(jf);
+  const lg = kz(0, hava), lf = sz('bandpass', 260, .45, lg), rg2 = kz(0, hava), rf = sz('bandpass', 900, .4, rg2), sg = kz(0, hava), sf = sz('highpass', 2600, .5, sg); nb.connect(lf); nb.connect(rf); nb.connect(sf); rain = kz(0, master); nb.connect(sz('highpass', 1500, .5, rain));
+  const eg = kz(0, cik), e1 = ac.createOscillator(), e2 = ac.createOscillator(), e3 = ac.createOscillator(); e1.type = 'triangle'; for (const [o, v] of [[e1, .6], [e2, .4], [e3, .22]]) { o.connect(kz(v, eg)); o.start(); }
+  return { cik, hava, s2, gir, M, t1, t2, tg, tn, tf, jg, jo, lg, lf, rg2, rf, sg, eg, e1, e2, e3 };
+}
+/* m: motor.js'teki ortak durum (devir, yük, turbo, fren, hız, dinleyen uzaklığı) */
+export function engine(on, m = null, wx = '') {
+  if (!ac) return; if (!E) { if (!on || !m) { hazirMotor(); return; } if (HZ.length < 3 && hazT) { clearTimeout(hazT); hazT = 0; } E = motorKur(); }
+  const n = ac.currentTime, A2 = (p, v, t = .06) => p.setTargetAtTime(v, n, t), k = on && !A.mute ? 1 : 0; if (!k || !m) { for (const g of [E.cik, E.hava, rain]) A2(g.gain, 0, .12); if (m) m.ol.length = 0; return; }
+  const ic = m.ic ? 1 : 0, uz = m.uz ?? 1, dp = m.dop || 1, v = m.v || 0, y = Math.max(0, m.y), r = m.n, h = v / 90;
+  if (m.el) { for (const [, g] of E.M) A2(g.gain, 0); const f = 60 + v * 11.5; A2(E.e1.frequency, f * dp); A2(E.e2.frequency, f * 1.5 * dp); A2(E.e3.frequency, f * 4.02 * dp); A2(E.eg.gain, (v > 1 ? .012 : 0) + Math.abs(m.y) * .03 * Math.min(1, v / 20)); A2(E.tg.gain, 0); A2(E.tn.gain, 0); A2(E.jg.gain, 0); A2(E.s2.frequency, ic ? 1500 : 5200); A2(E.cik.gain, .9 * uz, .1); }
+  else {
+    const W = REF.map((q, i) => { const a = i ? REF[i - 1] : 0, b = REF[i + 1] || 9e9; return r <= q ? (i ? Math.max(0, Math.min(1, (r - a) / (q - a))) : 1) : i < 2 ? Math.max(0, 1 - (r - q) / (b - q)) : 1; });
+    E.M.forEach(([s, g], i) => { A2(s.playbackRate, Math.max(.4, r / REF[i]) * dp, .03); A2(g.gain, Math.sqrt(W[i]) * (.55 + y * .6)); }); A2(E.eg.gain, 0);
+    A2(E.s2.frequency, (ic ? 330 : 520) + y * (ic ? 700 : 1900) + r * .32, .08); A2(E.cik.gain, (.085 + y * .07) * (ic ? .8 : 1) * uz, .08);
+    const tb = m.tb || 0; A2(E.t1.frequency, (1900 + tb * 5200) * dp, .12); A2(E.t2.frequency, (2860 + tb * 7600) * dp, .12); A2(E.tg.gain, tb * tb * (ic ? .035 : .11), .1); A2(E.tf.frequency, 1500 + tb * 3600, .12); A2(E.tn.gain, tb * (ic ? .12 : .34), .1);
+    A2(E.jo.frequency, r / 20 * dp); A2(E.jg.gain, m.fr && v > 25 && r > 850 ? (ic ? .9 : 1.7) * Math.min(1, r / 1500) : 0, .07);
+  }
+  A2(E.hava.gain, uz * (ic ? .55 : 1), .2); A2(E.lf.frequency, 170 + v * 3.2, .2); A2(E.lg.gain, Math.pow(h, 1.4) * .095, .2); A2(E.rf.frequency, 520 + v * 7, .2); A2(E.rg2.gain, Math.pow(h, 2.4) * .045, .2); A2(E.sg.gain, wx === 'yağmur' ? h * .06 : 0, .3); A2(rain.gain, wx === 'yağmur' ? (ic ? .1 : .06) : 0, .4);
+  for (const o of m.ol.splice(0)) { if (o[0] === 'gec') gecis(o[1], o[2], o[3], ic); else if (!m.el) vitesSes(o[0], m.tb, ic); }
+}
+/* Vites: kavrama havası ve turbonun boşalması */
+function vitesSes(k, tb, ic) { ufle(.05, 3200, 5200, .1, ic ? .035 : .06); if (k === 'yukari' && tb > .45) ufle(.28, 5200, 1500, .05, tb * (ic ? .05 : .1)); beep(k === 'yukari' ? 74 : 62, .07, 'triangle', ic ? .1 : .05); }
+function ufle(d, f0, f1, at, v, pan = 0) { const n = ac.currentTime, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = ufle.b ??= noise(1.4); f.type = 'bandpass'; f.Q.value = .8; f.frequency.setValueAtTime(f0, n); f.frequency.exponentialRampToValueAtTime(f1, n + at + d); g.gain.setValueAtTime(.0001, n); g.gain.exponentialRampToValueAtTime(Math.max(.0002, v), n + at); g.gain.exponentialRampToValueAtTime(.0001, n + at + d); let c = g; if (pan && ac.createStereoPanner) { c = ac.createStereoPanner(); c.pan.setValueAtTime(pan * .25, n); c.pan.linearRampToValueAtTime(pan, n + at + d * .6); g.connect(c); } s.connect(f).connect(g); c.connect(master); s.start(n, Math.random() * .5); s.stop(n + at + d + .05); }
+/* Yanından geçilen aracın uğultusu: hız farkı ve boyu kadar güçlü */
+function gecis(pan, dv, boy, ic) { const g = Math.min(1, Math.abs(dv) / 170); if (g < .12) return; const b = boy > 9 ? 1.7 : boy > 5.3 ? 1.25 : 1; ufle((.32 + .25 * b) * (1.25 - g * .5), 700 + g * 1100, 230 + g * 160, .2 / (.6 + g), (ic ? .2 : .36) * g * b, pan); }
+/* Havalı frenin boşalması */
+export function fren() { if (!ac || A.mute) return; ufle(.42, 4200, 2300, .02, .1); }
+export const tik = q => beep(q ? 1900 : 1500, .012, 'square', .018), geri = () => beep(1050, .32, 'square', .022);
 /* Radyo: her istasyon kendi makamında doğaçlar. Hazır bir ezgi çalmaz. */
 export const FM = ['Kapalı', 'Yol FM', 'Gece hattı', 'Halay 94', 'Sahil radyosu'];
 const ST = [null, { bpm: 84, root: 146.8, sc: [0, 1, 4, 5, 7, 8, 11, 12], dr: 'd..td.t.', ld: 'saz', pad: 1 }, { bpm: 92, root: 110, sc: [0, 3, 5, 7, 10, 12, 15], dr: 'd.h.s.hh', ld: 'syn', pad: 1, bass: 1 }, { bpm: 138, root: 164.8, sc: [0, 2, 3, 5, 7, 9, 10, 12], dr: 'd.tdt.d.', ld: 'zurna', bass: 1 }, { bpm: 104, root: 196, sc: [0, 2, 4, 7, 9, 12, 14], dr: 'd.hhs.h.', ld: 'gitar', pad: 1, bass: 1 }];

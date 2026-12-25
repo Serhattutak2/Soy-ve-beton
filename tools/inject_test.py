@@ -3,6 +3,7 @@ import sys
 p = sys.argv[1]
 h = open(p, encoding='utf8').read()
 head = r"""<script>
+try{localStorage.setItem('uzunyol-ayar',JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('uzunyol-ayar')||'{}'),{bilS:1})));}catch(e){}
 var __t0=Date.now();function __lg(x){console.log('SIMLOG '+((Date.now()-__t0)/1000).toFixed(1)+'s '+x);}
 window.onerror=function(m,s,l,c,e){console.log('SIMERR '+m+' @'+s+':'+l+':'+c+(e&&e.stack?' '+String(e.stack).slice(0,300):''));};
 window.addEventListener('unhandledrejection',function(e){console.log('SIMERR REJ '+(e.reason&&e.reason.stack||e.reason));});

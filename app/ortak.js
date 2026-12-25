@@ -103,6 +103,8 @@ export function durum(t) {
 }
 export const kalanSure = t => { const h = t.job.dl - G.S.t; return h < 0 ? `<span class="eks">${sure(-h)} gecikti</span>` : `${gunSaat(t.job.dl)} teslim`; };
 /* 3B aracın görünüşü */
-export const gorunus = t => { const m = MODEL[t.m]; return { cab: m.cab, ax: m.ax, hp: m.hp * (t.tun?.motor ? 1.12 : 1), heavy: t.job?.ton > 24, tr: t.tr, color: t.color, boya: t.boya || '', say: t.say, plate: t.plate, name: t.ad || G.S?.name || t.name, bar: !!(t.bar || m.bar), led: !!(t.led || m.led), e: !!m.e, rim: t.rim || '', liv: t.liv || 'dalga', dirt: Math.round((t.dirt || 0) * 10) / 10 * .85, load: t.demo ? '' : t.job && t.ph !== 'boş git' && t.ph !== 'yükle' ? t.job.p : null }; };
+/* Aynı kabini paylaşan araçların kendi marka ve model yazısı */
+const ROZ = { doc: ['Dodçe', 'AS 950'], petermilt: ['Petermilt', '389'], aktrose: ['Mersedo', 'e-Aktros 600'], fmaksl: ['Fort', 'F-Maks L'] };
+export const gorunus = t => { const m = MODEL[t.m], z = ROZ[t.m]; return { ...(z ? { mk: z[0], sr: z[1] } : {}), cab: m.cab, ax: m.ax, hp: m.hp * (t.tun?.motor ? 1.12 : 1), heavy: t.job?.ton > 24, tr: t.tr, color: t.color, boya: t.boya || '', say: t.say, plate: t.plate, name: t.ad || G.S?.name || t.name, bar: !!(t.bar || m.bar), led: !!(t.led || m.led), e: !!m.e, rim: t.rim || '', liv: t.liv || 'dalga', dirt: Math.round((t.dirt || 0) * 10) / 10 * .85, load: t.demo ? '' : t.job && t.ph !== 'boş git' && t.ph !== 'yükle' ? t.job.p : null }; };
 export const huyu = d => d.me ? 'patron ve ilk şoför' : `${d.age} yaşında, ${TRAIT[d.k].n.toLocaleLowerCase('tr')}`;
 export { AU, G, TRAILER };

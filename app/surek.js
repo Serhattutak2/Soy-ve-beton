@@ -83,6 +83,8 @@ export const KLASIK = [
   { id: 'kenvort', n: 'Kenvort “Konvoy”', y: 1976, cab: 'amerika', yer: 119, yt: 'Rotterdam’da unutulmuş bir konteynerde', x: 'Bir film için getirilmiş, film yarım kalmış. Kapısında hâlâ sahte plaka duruyor.', p: 740e3, ab: 1, renk: '#1b3f7a' },
 ];
 const PARCA = { Motor: ['Silindir kapağı', 'Mazot pompası', 'Radyatör'], Şasi: ['Arka aks', 'Makas takımı', 'Şaft'], Kaporta: ['Ön tampon', 'Kaput', 'Sol kapı', 'Ön ızgara', 'Far takımı'] };
+/* Kabindeki marka ve model yazısı */
+export const rozetOf = k => { const [mk, ...r] = k.n.split(',')[0].replace(/[“”]/g, '').split(' '); return { mk, sr: r.join(' ') }; };
 export const klasikOf = e => KLASIK.find(k => k.id === e.id), kalan = e => e.P.filter(p => !p.ok), ipucu = e => kalan(e).slice(0, 2);
 export function soylenti() { const A = KLASIK.filter(k => !S.esk.some(e => e.id === k.id) && (!k.ab || S.ab)); if (!A.length) return null; const k = A[0], ok = new Set([k.yer]), P = []; for (const g in PARCA) for (const n of PARCA[g]) { const L = Object.values(CITY).filter(c => !ok.has(c.id) && c.pop >= 2 && (c.id < 100 || (S.ab && c.reg === 'AV' && R() < .3))); const c = pick(L).id; ok.add(c); P.push({ g, n, c, ok: 0 }); } const e = { id: k.id, d: 0, P, r: k.renk }; S.esk.push(e); note(`Söylenti: ${k.yt} bir ${k.n} varmış`); bus.klasik?.({ e, k }); return e; }
 export function klasikAl(e) { const k = klasikOf(e); if (e.d || S.cash < k.p) return false; pay(-k.p, 'diger'); e.d = 1; note(`${k.n} hurdası merkeze çekildi`); bus.change(); return true; }

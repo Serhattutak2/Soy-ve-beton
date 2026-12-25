@@ -9,7 +9,7 @@ export function sehirM() {
   if (M) return M; M = new T.MeshStandardMaterial({ vertexColors: true, roughness: .8, emissive: '#ffffff', emissiveIntensity: 0, map: Object.assign(bos(190), { colorSpace: T.SRGBColorSpace }), emissiveMap: Object.assign(bos(0), { colorSpace: T.SRGBColorSpace }) }); M.userData = { keep: 1, kr: 1 };
   bek = Promise.all([resim('./y_sehir.webp', { mip: 1, an: 4 }), resim('./y_sehirg.webp', { mip: 1 })]).then(([a, b]) => { M.map = a; M.emissiveMap = b; }).catch(e => { console.warn('şehir dokusu', e); }); return M;
 }
-export const sehirHazir = () => bek;
+let yyBek = null; export const sehirHazir = () => Promise.all([bek, yyBek]);
 const RTR = ['#fbf3e2', '#f3e2c4', '#ead0b8', '#dfe8e6', '#f4ecda', '#f2e2ae', '#d8e0ea', '#e6c4a8', '#d3dcc4', '#ffffff', '#efe6dc'], REU = ['#f6e5bb', '#ecca98', '#e4b498', '#dde4e8', '#f5eedb', '#d5dfc4', '#ecd2ca', '#ffffff'], TNT = ['#b8242a', '#0f5a9c', '#d8901a', '#1f7a48', '#7a2f5a', '#3a4a58'];
 
 export function yapici(rnd) {
@@ -68,4 +68,11 @@ export function yapici(rnd) {
   const serit = (x0, x1, z0, z1, y, k) => { const n = Math.round((z1 - z0) / 12); for (let i = 0; i < n; i++) { const a = z0 + (z1 - z0) * i / n, b = z0 + (z1 - z0) * (i + 1) / n; const f = .9 + rnd() * .2; dort([x0, y, b], [x1, y, b], [x1, y, a], [x0, y, a], [0, 1, 0], NK, nk(k.map(v => v * f)), nk(k.map(v => v * (1.9 - f)))); } };
   const bitir = () => { const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(P, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); G.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); G.setAttribute('color', new T.Float32BufferAttribute(K, 3)); G.setIndex(I); const m = new T.Mesh(G, sehirM()); m.receiveShadow = false; m.castShadow = false; return m; };
   return { bina, ev, kutu, kaldirim, serit, bitir, sec, RTR, REU, C, taban: v => { OY = v; }, say: () => I.length / 3 };
+}
+/* Şehirdeki yan yol: yamalı asfalt, park cepleri, rögar kapağı ve ızgara (hazır doku). u kaldırıma doğru büyür, doku 22 metrede bir yinelenir */
+const YY = {};
+export function yanYol(s, x0, x1, uz, y, kar) {
+  const k = kar ? 1 : 0, m = YY[k] ??= Object.assign(new T.MeshStandardMaterial({ roughness: .94, map: Object.assign(bos(k ? 170 : 86), { colorSpace: T.SRGBColorSpace }) }), { userData: { keep: 1 } });
+  if (!m.userData.ist) { m.userData.ist = 1; yyBek = resim(k ? './y_yank.webp' : './y_yan.webp', { mip: 1, an: 8 }).then(t => { t.wrapS = t.wrapT = T.RepeatWrapping; t.needsUpdate = true; m.map = t; }).catch(e => console.warn('yan yol dokusu', e)); }
+  const g = new T.PlaneGeometry(Math.abs(x1 - x0), uz, 1, Math.round(uz / 12)).rotateX(-Math.PI / 2), u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, s > 0 ? u.getX(i) : 1 - u.getX(i), u.getY(i) * uz / 22); const o = new T.Mesh(g, m); o.position.set((x0 + x1) / 2, y, 0); return o;
 }
