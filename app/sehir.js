@@ -15,7 +15,7 @@ const RTR = ['#fbf3e2', '#f3e2c4', '#ead0b8', '#dfe8e6', '#f4ecda', '#f2e2ae', '
 export function yapici(rnd) {
   const P = [], N = [], U = [], K = [], I = [], sec = L => L[rnd() * L.length | 0];
   /* Dört köşe: sol alt, sağ alt, sağ üst, sol üst (dışarıdan bakınca). ka: alt renk, ku: üst renk */
-  const dort = (a, b, c, d, n, u, ka, ku = ka) => { const i = P.length / 3; P.push(...a, ...b, ...c, ...d); N.push(...n, ...n, ...n, ...n); K.push(...ka, ...ka, ...ku, ...ku); U.push(u[0] / AW, u[3] / AH, u[2] / AW, u[3] / AH, u[2] / AW, u[1] / AH, u[0] / AW, u[1] / AH); I.push(i, i + 1, i + 2, i, i + 2, i + 3); };
+  let OY = 0; const dort = (a, b, c, d, n, u, ka, ku = ka) => { const i = P.length / 3; P.push(a[0], a[1] + OY, a[2], b[0], b[1] + OY, b[2], c[0], c[1] + OY, c[2], d[0], d[1] + OY, d[2]); N.push(...n, ...n, ...n, ...n); K.push(...ka, ...ka, ...ku, ...ku); U.push(u[0] / AW, u[3] / AH, u[2] / AW, u[3] / AH, u[2] / AW, u[1] / AH, u[0] / AW, u[1] / AH); I.push(i, i + 1, i + 2, i, i + 2, i + 3); };
   const nk = k => [k[0] / DO[0], k[1] / DO[1], k[2] / DO[2]];
   /* Duvar takımı: p sol köşe, t sağa doğru yön; içerden dışarı n */
   const duv = (px, pz, tx, tz) => { const nx = -tz, nz = tx, n = [nx, 0, nz], q = (u, y, o = 0) => [px + tx * u + nx * o, y, pz + tz * u + nz * o], t = [tx, 0, tz], tn = [-tx, 0, -tz];
@@ -67,5 +67,5 @@ export function yapici(rnd) {
   /* Düz yatay şerit (yan yol asfaltı) */
   const serit = (x0, x1, z0, z1, y, k) => { const n = Math.round((z1 - z0) / 12); for (let i = 0; i < n; i++) { const a = z0 + (z1 - z0) * i / n, b = z0 + (z1 - z0) * (i + 1) / n; const f = .9 + rnd() * .2; dort([x0, y, b], [x1, y, b], [x1, y, a], [x0, y, a], [0, 1, 0], NK, nk(k.map(v => v * f)), nk(k.map(v => v * (1.9 - f)))); } };
   const bitir = () => { const G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(P, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); G.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); G.setAttribute('color', new T.Float32BufferAttribute(K, 3)); G.setIndex(I); const m = new T.Mesh(G, sehirM()); m.receiveShadow = false; m.castShadow = false; return m; };
-  return { bina, ev, kutu, kaldirim, serit, bitir, sec, RTR, REU, C, say: () => I.length / 3 };
+  return { bina, ev, kutu, kaldirim, serit, bitir, sec, RTR, REU, C, taban: v => { OY = v; }, say: () => I.length / 3 };
 }
