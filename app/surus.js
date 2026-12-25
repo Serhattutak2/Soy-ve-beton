@@ -11,7 +11,7 @@ const A = (...a) => U.fn[a[0]](...a.slice(1));
 const kare = () => new Promise(r => requestAnimationFrame(r));
 export async function perdeyle(f, yazi, is, ilk) {
   const p = $('perde'); if (U.perde) return; U.perde = 1; p.className = ''; p.hidden = false; p.style.backgroundImage = `url(${f}.webp)`; p.innerHTML = `<span>${yazi}</span><div class="don"></div>`; await kare(); await kare(); await new Promise(r => setTimeout(r, 40));
-  try { is(); await V.hazirBekle(); V.frame(.016, ilk()); await V.bitti(); await kare(); } catch (e) { console.error(e); } p.classList.add('git'); U.perde = 0; setTimeout(() => { if (!U.perde) p.hidden = true; }, 300);
+  try { is(); await V.hazirBekle(ilk().h); V.frame(.016, ilk()); await V.bitti(); await kare(); } catch (e) { console.error(e); } p.classList.add('git'); U.perde = 0; setTimeout(() => { if (!U.perde) p.hidden = true; }, 300);
 }
 const placeOf = (l, pos) => { const e = EDGES[l.e], q = pos - l.at, k = q / l.km, p = PLACE[e.a + '-' + e.b], c = Math.min(20, l.km * .16), near = q < c ? l.from : l.km - q < c ? l.to : 0; if (near && CITY[near].pop >= 2) return [`${sehirKod(near)}:${near < 1000 ? near : 0}`, cn(near) + (near < 1000 ? ' şehir geçişi' : ' ilçe merkezi')]; return p && k > .12 && k < .88 ? p : null; };
 export const legInfo = t => { const l = G.legAt(t.rt, t.pos), c = CITY[l.to], p = G.xyAt(t.rt, t.pos), y = placeOf(l, t.pos); return { road: EDGES[l.e].k, no: EDGES[l.e].no, reg: manz(l.at + l.km / 2 > t.pos ? CITY[l.from] : c), wx: G.S.wx[c.reg], place: y?.[0], pn: y?.[1], sign: [c.n, kf(l.at + l.km - t.pos), l.mot], l, c, gun: (96 + G.S.day) % 365, lat: 42.3 - p.y / 66.7, yon: Math.atan2(Math.cos(p.an), -Math.sin(p.an)) * 180 / Math.PI }; };
