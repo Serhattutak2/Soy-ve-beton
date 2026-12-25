@@ -41,10 +41,19 @@ jobs:
           APP=$(find mobile/ios/App/build/Build/Products -maxdepth 3 -name 'App.app' | head -1); echo "$APP"
           xcrun simctl install "$UDID" "$APP"
           (xcrun simctl spawn "$UDID" log stream --style compact --predicate 'process == "App" OR process CONTAINS "WebContent" OR process CONTAINS "GPU"' > shots/log.txt 2>&1 &)
-          (xcrun simctl launch --console-pty "$UDID" com.serhattutak.uzunyol > shots/console.txt 2>&1 &)
-          S=$(date +%s); for t in 10 20 34 39 44 52 62 74 90 100 114 124 140 164 188 214 240 252 264 280; do N=$(( $(date +%s) - S )); [ "$t" -gt "$N" ] && sleep $((t-N)); xcrun simctl io "$UDID" screenshot "shots/uy-sim-$t.png"; echo "ekran $t gercek $(( $(date +%s) - S ))"; done
+          sleep 15
+          # Yavaş makinede ilk açılış takılabiliyor: oyun ses verene kadar yeniden dene
+          for d in 1 2 3 4 5; do
+            : > shots/console.txt; xcrun simctl launch --console-pty "$UDID" com.serhattutak.uzunyol > shots/console.txt 2>&1 & LP=$!
+            ok=0; for w in $(seq 1 50); do sleep 1; if grep -q -a "SIMFPS" shots/console.txt; then ok=1; break; fi; done
+            [ $ok = 1 ] && { echo "acildi, deneme $d, $w s"; break; }
+            echo "deneme $d olmadi"; head -c 800 shots/console.txt; kill $LP || true; xcrun simctl terminate "$UDID" com.serhattutak.uzunyol || true; sleep 8
+          done
+          S=$(( $(date +%s) - 3 )); for t in 10 20 34 39 44 52 62 74 90 100 114 124 140 164 188 214 240 262 271 288 304 316 326; do N=$(( $(date +%s) - S )); [ "$t" -gt "$N" ] && sleep $((t-N)); xcrun simctl io "$UDID" screenshot "shots/uy-sim-$t.png"; echo "ekran $t gercek $(( $(date +%s) - S ))"; done
           { grep -a -E "SIMERR|SIMLOG|PREC|context" shots/console.txt | grep -v nabız | head -120; echo ====; grep -a SIMFPS shots/console.txt | tail -170; echo ----; tail -c 600000 shots/log.txt | grep -a -i -E "error|crash|terminat|jetsam|exception|memory" | tail -80; } > shots/uy-sim-log.txt || true
           wc -l shots/log.txt
+          ls -t ~/Library/Logs/DiagnosticReports 2>/dev/null | head -5 || true
+          for f in $(ls -t ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i '^App' | head -2); do head -c 9000 ~/Library/Logs/DiagnosticReports/$f > shots/uy-sim-cokme-$f.txt; done || true
       - name: Sonuçları sim-sonuc dalına koy
         if: always()
         run: |

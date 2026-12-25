@@ -29,13 +29,14 @@ S.drivers[2].sec=['yakit','hiz','titiz'];SK.soylenti();SK.soylenti();const e=S.e
 [104,'kabin',function(){surus('zaman',1,2,'ic');}],
 [128,'kapadokya',function(){surus('kirik',1,3);}],
 [142,'bilgi',bilgi],
-[152,'sis gece',function(){surus('gece',1,1);}],
+[152,'bogaz gece',function(){surus('gece',1,1);setTimeout(function(){UY.V.setWorld({reg:'MA',place:'KOPRU',wx:'açık',road:'oto'});},3000);}],
 [176,'kar',function(){surus('buz',0,2);}],
 [200,'rampa',function(){sur=0;UY.D.kapat();UY.U.fn.play('yanas',0,{t:UY.G.S.trucks[1]});}],
 [226,'paris',function(){surus('sonsuz',0,1);setTimeout(function(){UY.V.setWorld({reg:'AV',place:'SEHIRAV',wx:'açık',road:'bol'});},4000);}],
-[256,'muze',function(){sur=0;UY.D.kapat();UY.git('merkez');UY.ac('muze');}],
-[268,'klasik',function(){UY.ac('klasik',{id:UY.G.S.esk[0].id});}],
-[284,'bitti',function(){UY.geri();UY.geri();}]];
+[246,'sefer filmi',function(){sur=0;UY.D.kapat();var G=UY.G,S=G.S,t=S.trucks.find(function(t){return !t.job&&G.driverOf(t);})||S.trucks[0],o=G.makeOffer(t.city,t.tr);o.from=t.city;G.dispatch(t,o,'hizli','normal');G.advance(3);t.pos=t.rt.len*.4;UY.sel(t.id);UY.U.fn.cam();}],
+[294,'muze',function(){sur=0;UY.D.kapat();UY.git('merkez');UY.ac('muze');}],
+[308,'klasik',function(){UY.ac('klasik',{id:UY.G.S.esk[0].id});}],
+[322,'bitti',function(){UY.geri();UY.geri();}]];
 setInterval(function(){var s=(Date.now()-__t0)/1000;try{if(sur&&UY.U.view==='stage'){var D=UY.V.drv;D.hit=0;D.load=100;D.t=Math.min(D.t,20);D.dist=Math.min(D.dist,900);D.gas=true;}if(i<P.length&&s>=P[i][0]&&window.UY){var p=P[i++];bol=p[1].replace(/ /g,'_');__lg(p[1]);p[2]();}}catch(e){console.log('SIMERR test '+(e.stack||e));}},400);})();
 </script>"""
 h = h.replace('<head>', '<head>' + head, 1)
