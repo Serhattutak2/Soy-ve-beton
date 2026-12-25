@@ -7,13 +7,13 @@ export const BIT = { kok1: [0.02881, 0.00304, 0.15869, 0.33333, 6.58495, 18.856]
 const bos = () => Object.assign(new T.DataTexture(new Uint8Array([0, 0, 0, 0]), 1, 1), { needsUpdate: true });
 export const BU = { uAt: { value: bos() }, uBend: BEND, uTime: TIME, ...HAVA, uSd: { value: new T.Vector3(0, 1, 0) }, uSc: { value: new T.Vector3(1, 1, 1) }, uSk: { value: new T.Vector3(.4, .5, .6) }, uGr: { value: new T.Vector3(.1, .1, .08) }, uKar: YER.uKar, uGk: { value: .5 }, uSoluk: { value: 1 }, uLam: LAM, uLax: LAX };
 const TEMEL = 'attribute vec3 iP;attribute vec4 iB;attribute vec4 iU;attribute vec4 iR;' + EGIM + 'uniform float uTime;varying vec2 vU;varying vec3 vBw;';
-const VS = TEMEL + `varying vec2 vN;varying vec4 vR;varying vec3 vF,vWq;
-void main(){vec4 w=modelMatrix*vec4(iP,1.);vec3 f=cameraPosition-w.xyz;f.y=0.;f=normalize(f+vec3(0.,0.,1e-3));vec3 r=vec3(f.z,0.,-f.x);float y=position.y,fz=iP.x*.7+iP.z*.31;
+const VS = TEMEL + `varying vec2 vN;varying vec4 vR;varying vec3 vF,vWq;varying float vH;
+void main(){vH=iB.y;vec4 w=modelMatrix*vec4(iP,1.);vec3 f=cameraPosition-w.xyz;f.y=0.;f=normalize(f+vec3(0.,0.,1e-3));vec3 r=vec3(f.z,0.,-f.x);float y=position.y,fz=iP.x*.7+iP.z*.31;
 float sw=(sin(uTime*1.25+fz)+.5*sin(uTime*2.7+fz*2.3+y*3.))*iB.z*y*y;vec3 p=w.xyz+r*(position.x*iB.x+sw);p.y+=y*iB.y;vWq=p;float bz=max(0.,abs(w.z)-18.);p.xy+=egim(bz);
 vU=mix(iU.xy,iU.zw,vec2(iB.w>0.?position.x+.5:.5-position.x,1.-y));vN=vec2(position.x*2.,y);vR=iR;vF=f;vBw=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`;
-const FS = UFUK + `uniform sampler2D uAt;uniform vec3 uSd,uSc,uSk,uGr;uniform float uKar;varying vec2 vU,vN;varying vec4 vR;varying vec3 vBw,vF,vWq;${LAMF}
+const FS = UFUK + `uniform sampler2D uAt;uniform vec3 uSd,uSc,uSk,uGr;uniform float uKar;varying vec2 vU,vN;varying vec4 vR;varying vec3 vBw,vF,vWq;varying float vH;${LAMF}
 void main(){vec4 t=texture2D(uAt,vU);vec2 dx=dFdx(vU)*vec2(2048.,2304.),dy=dFdy(vU)*vec2(2048.,2304.);float ml=max(0.,.5*log2(max(dot(dx,dx),dot(dy,dy))+1e-6));float a=t.a*(1.+ml*.24);
-a=clamp((a-.42)/max(fwidth(a),.0001)+.5,0.,1.);if(a<.08)discard;vec3 r=vec3(vF.z,0.,-vF.x),n=normalize(r*vN.x*.95+vec3(0.,(vN.y-.32)*1.5,0.)+vF*.6);
+a=clamp((a-.42)/max(fwidth(a),.0001)+.5,0.,1.);a*=smoothstep(.5*vH+1.,.9*vH+3.,distance(vBw.xz,cameraPosition.xz));if(a<.08)discard;vec3 r=vec3(vF.z,0.,-vF.x),n=normalize(r*vN.x*.95+vec3(0.,(vN.y-.32)*1.5,0.)+vF*.6);
 float d=dot(n,uSd),w=clamp(d*.62+.38,0.,1.);w=mix(w,w*w,.35);float ic=smoothstep(.02,.16,dot(t.rgb,vec3(.3,.6,.1)));vec3 al=t.rgb*vR.rgb;
 if(uKar>0.&&vR.a>.5){float s=uKar*smoothstep(.25,.75,n.y*.55+ic*.5+.12);al=mix(al,vec3(.66,.71,.78),s*.86);}
 float arka=pow(clamp(dot(-vF,uSd)*.5+.5,0.,1.),4.)*.5*vR.a;vec3 c=al*(uSc*(w*mix(.55,1.1,ic)+arka*ic*vec3(1.,1.1,.45))+mix(uGr,uSk,clamp(n.y*.5+.62,0.,1.)))*mix(.62,1.,smoothstep(0.,.45,vN.y));

@@ -33,7 +33,37 @@ jobs:
           set -o pipefail
           xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -5
+      - name: Eski sürümle karşılaştırma (tools/ab.txt varsa)
+        if: hashFiles('tools/ab.txt') != ''
+        run: |
+          mkdir -p shots; E=$(tr -d '[:space:]' < tools/ab.txt); git fetch -q --depth 1 origin "$E"; mkdir -p /tmp/eski; git archive "$E" app | tar -x -C /tmp/eski
+          rm -rf /tmp/yeni; mkdir -p /tmp/yeni; cp -R app/. /tmp/yeni/
+          python3 tools/inject_test.py /tmp/eski/app/index.html kisa; python3 tools/inject_test.py /tmp/yeni/index.html kisa
+          APP=$(find mobile/ios/App/build/Build/Products -maxdepth 3 -name 'App.app' | head -1)
+          paket() { rm -rf "/tmp/$1.app"; cp -R "$APP" "/tmp/$1.app"; mkdir -p /tmp/c; cp "$APP"/public/cordova* /tmp/c/ 2>/dev/null || true; rm -rf "/tmp/$1.app/public"; cp -R "$2" "/tmp/$1.app/public"; cp /tmp/c/* "/tmp/$1.app/public/" 2>/dev/null || true; }
+          paket Yeni /tmp/yeni; paket Eski /tmp/eski/app
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];c=[x for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')];print(c[-1]['udid'])")
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b > /dev/null; sleep 40
+          kos() {
+            local ad=$1 pk=$2 ek=$3; xcrun simctl uninstall "$UDID" com.serhattutak.uzunyol > /dev/null 2>&1 || true; xcrun simctl install "$UDID" "/tmp/$pk.app"; sleep 4
+            for d in 1 2 3 4; do
+              : > "shots/console-$ad.txt"; xcrun simctl launch --console-pty "$UDID" com.serhattutak.uzunyol > "shots/console-$ad.txt" 2>&1 & LP=$!
+              ok=0; for w in $(seq 1 45); do sleep 1; if grep -q -a SIMFPS "shots/console-$ad.txt"; then ok=1; break; fi; done
+              [ $ok = 1 ] && break; kill $LP || true; xcrun simctl terminate "$UDID" com.serhattutak.uzunyol || true; sleep 6
+            done
+            local S=$(( $(date +%s) - 3 )); bek() { local N=$(( $(date +%s) - S )); [ "$1" -gt "$N" ] && sleep $(( $1 - N )) || true; }
+            { echo "######## $ad (deneme $d, açılış $w s)"; } >> shots/uy-sim-log.txt
+            bek 30; { echo "-- 30 s"; top -l 2 -s 2 -n 7 -o cpu -stats command,cpu,mem | tail -8; } >> shots/uy-sim-log.txt
+            [ -n "$ek" ] && { bek 48; xcrun simctl io "$UDID" screenshot "shots/uy-sim-$ad-48.png" > /dev/null 2>&1; }
+            bek 66; { echo "-- 66 s"; top -l 2 -s 2 -n 7 -o cpu -stats command,cpu,mem | tail -8; } >> shots/uy-sim-log.txt
+            [ -n "$ek" ] && { bek 84; xcrun simctl io "$UDID" screenshot "shots/uy-sim-$ad-84.png" > /dev/null 2>&1; }
+            bek 110; [ -n "$ek" ] && xcrun simctl io "$UDID" screenshot "shots/uy-sim-$ad-110.png" > /dev/null 2>&1
+            grep -a -E "SIMERR|SIMLOG|SIMFPS|context" "shots/console-$ad.txt" >> shots/uy-sim-log.txt || true
+            xcrun simctl terminate "$UDID" com.serhattutak.uzunyol || true; kill $LP 2>/dev/null || true; sleep 5
+          }
+          kos yeni1 Yeni ''; kos eski Eski ''; kos yeni2 Yeni ekran
       - name: Çalıştır, ekran görüntüsü al
+        if: hashFiles('tools/ab.txt') == ''
         run: |
           mkdir -p shots
           UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];c=[x for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')];print(c[-1]['udid']);print(c[-1]['name'],file=sys.stderr)")
@@ -54,13 +84,13 @@ jobs:
           wc -l shots/log.txt
           ls -t ~/Library/Logs/DiagnosticReports 2>/dev/null | head -5 || true
           for f in $(ls -t ~/Library/Logs/DiagnosticReports 2>/dev/null | grep -i '^App' | head -2); do head -c 9000 ~/Library/Logs/DiagnosticReports/$f > shots/uy-sim-cokme-$f.txt; done || true
-      - name: Sonuçları sim-sonuc dalına koy
+      - name: Sonuçları uy-sim-sonuc dalına koy
         if: always()
         run: |
           mkdir -p /tmp/out && cp shots/uy-sim-* /tmp/out/ 2>/dev/null || true
           cp shots/console.txt /tmp/out/console.txt 2>/dev/null || true
           cd /tmp/out && ls -la
           for f in uy-sim-*.png; do [ -f "$f" ] && sips -Z 900 "$f" >/dev/null 2>&1 || true; done
-          git init -q && git checkout -q -b sim-sonuc
+          git init -q && git checkout -q -b uy-sim-sonuc
           git config user.name ci && git config user.email ci@users.noreply.github.com
-          git add -A && git commit -qm "sim $GITHUB_SHA" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" sim-sonuc
+          git add -A && git commit -qm "sim $GITHUB_SHA" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" uy-sim-sonuc

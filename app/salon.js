@@ -4,11 +4,11 @@ import * as G from './sim.js';
 import * as SK from './surek.js';
 import * as V from './scene.js';
 import * as M from './map.js';
-import { $, U, AU, esc, tl, kisa, kis2, cn, cek, kf, ond, on, put, hap, opt, toast, show, next, sor, ik, uyIk, plaka, dash, cub, sat, sec, lev, anaYol, tir, tirCiz, yuz, RIFAT, durum, gorunus, yolda, bosta, sure, yolFoto, reqs } from './ortak.js';
+import { $, U, AU, esc, tl, kisa, kis2, cn, cek, kf, ond, on, put, hap, opt, setOpt, toast, show, next, sor, ik, uyIk, plaka, dash, cub, sat, sec, lev, anaYol, tir, tirCiz, yuz, RIFAT, durum, gorunus, yolda, bosta, sure, yolFoto, reqs } from './ortak.js';
 
 const A = (...a) => U.fn[a[0]](...a.slice(1));
 /* ---- Sahne: hangi tuval görünecek ---- */
-export function glAc() { if (!U.gl) { try { V.quality(opt.gfx); V.init($('gl')); U.gl = true; } catch (e) { console.error(e); toast('Bu cihazda 3B görüntü açılamadı', 'bad'); return false; } } return true; }
+export function glAc() { if (!U.gl) { try { V.akici.k = (opt.ak || 0) - 1; V.akici.degisti = k => setOpt('ak', k); V.quality(opt.gfx); V.init($('gl')); U.gl = true; } catch (e) { console.error(e); toast('Bu cihazda 3B görüntü açılamadı', 'bad'); return false; } } return true; }
 export function sahne(k) { // salon | harita | yol | bos
   $('m1').hidden = $('m2').hidden = k !== 'harita'; $('harita').hidden = k !== 'harita'; $('merkez').hidden = k !== 'merkez'; $('gar').hidden = k !== 'gar'; $('road').hidden = k !== 'yol'; const f = k === 'merkez' || k === 'gar' || k === 'form'; $('salon').hidden = !f; if (!f) $('gl').hidden = k !== 'yol'; $('sayfa').hidden = k !== 'sayfa';
 }
@@ -40,7 +40,12 @@ export function merkez() {
     m.innerHTML = `<div id="mkay"><div id="mbos"><div class="ustk"></div><div class="bas"><div><b id="mk-ad"></b><small class="lv" id="mk-lv"></small></div><div><b id="mk-kasa"></b><small id="mk-gn"></small></div></div><div class="arac"><div id="mk-ar"></div><div class="ok" id="mk-ok"></div></div></div><div class="tabla">${['yok', 'is', 'uya', 'gun', 'hed', 'tes', 'sir', 'son'].map(k => `<div class="bol" id="mk-${k}"></div>`).join('')}</div></div>`;
     surukle($('mbos')); m.onclick = e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) islem(b.dataset.a, b.dataset); };
   }
-  const { alt } = arka(SK.BINA[G.S.bina || 0].yer, 'merkez'), H = $('app').clientHeight; $('mbos').style.height = Math.round(Math.max(H * .44, Math.min(H * .62, alt + 84))) + 'px'; merkezYaz(1); const t = secili(); goster(gorunus(t), SK.BINA[G.S.bina || 0].yer, 'merkez');
+  const { alt } = arka(SK.BINA[G.S.bina || 0].yer, 'merkez'), H = $('app').clientHeight; $('mbos').style.height = Math.round(Math.max(H * .44, Math.min(H * .62, alt + 84))) + 'px'; merkezYaz(1); const t = secili(); goster(gorunus(t), SK.BINA[G.S.bina || 0].yer, 'merkez'); komsu();
+}
+/* Ekran boşken yandaki araçlar önceden kurulur; ok tuşuna basınca beklenmez. Parmak ekrandayken ya da sayfa kayarken beklenir */
+let kmT = 0, dokT = 0; for (const e of ['pointerdown', 'pointermove', 'touchmove', 'wheel', 'scroll']) addEventListener(e, () => { dokT = performance.now(); }, { passive: true, capture: true });
+function komsu() {
+  clearTimeout(kmT); const sira = [1, -1], is = () => { if (U.salon !== 'merkez' || U.modal || document.hidden || !G.S) return; if (performance.now() - dokT < 900) { kmT = setTimeout(is, 400); return; } const T = G.S.trucks, n = T.length; if (n < 2 || !sira.length) return; const i = T.indexOf(secili()); V.onTir(gorunus(T[(i + sira.shift() + n) % n])); kmT = setTimeout(is, 500); }; kmT = setTimeout(is, 1700);
 }
 let sonAr = '';
 export function merkezYaz(tam) {
@@ -61,7 +66,7 @@ export function merkezYaz(tam) {
 /* Merkez ve harita düğmeleri */
 export function islem(a, d) {
   const S = G.S, t = secili();
-  if (a === 'ok') { const n = S.trucks.length, i = (S.trucks.indexOf(t) + +d.d + n) % n; U.sel = S.trucks[i].id; hap(); merkezYaz(1); goster(gorunus(S.trucks[i]), SK.BINA[S.bina || 0].yer, 'merkez'); return; }
+  if (a === 'ok') { const n = S.trucks.length, i = (S.trucks.indexOf(t) + +d.d + n) % n; U.sel = S.trucks[i].id; hap(); merkezYaz(1); goster(gorunus(S.trucks[i]), SK.BINA[S.bina || 0].yer, 'merkez'); komsu(); return; }
   if (a === 'yok') { const m = SK.yokAl(); if (m) { AU.cash(); toast(`Kasaya girdi: ${tl(m)}`, 'good'); } merkezYaz(1); return; }
   if (a === 'gunal') { const r = SK.gunAl(); if (!r) return; AU.cash(); hap('MEDIUM'); show(`<h2>Bugünün işi tamam</h2><p>${tl(r.m)} kasada.${r.k ? ` Yedi günlük seriyi bitirdin: <b class="am">${SK.kozAd(r.k)}</b> artık senin. Garajda takabilirsin.` : ''}</p>${dash(7, S.seri.n)}<button class="cta" data-x>Güzel</button>`); merkezYaz(1); return; }
   if (a === 'uya') { const x = S.trucks.find(q => q.id === +d.t); if (d.k === 'kasa') return A('ac', 'ofis'); if (x) A('ac', 'arac', { t: x.id, z: 'bakim' }); return; }

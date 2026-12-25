@@ -11,7 +11,7 @@ export function sanziman(dt, v, gaz, fren) {
   const M = motor; M.v = v; M.fr = fren ? 1 : 0; M.k = Math.max(0, M.k - dt); M.b = Math.max(0, M.b - dt);
   if (M.el) { M.n = v * 95; M.y += ((fren ? -.6 : gaz) - M.y) * Math.min(1, dt * 6); return 1; }
   const ust = 1330 + 390 * gaz, alt = fren ? 1080 : 860 + 240 * gaz;
-  const n = devir(v, M.g); if (!M.k && (!M.b || n > ust + 160)) { let g = M.g; if (n > ust && g < 11) g += g < 10 && devir(v, g + 2) > 1020 ? 2 : 1; else if (n < alt) while (g > 0 && devir(v, g) < alt) g--; if (g !== M.g) { M.ol.push([g > M.g ? 'yukari' : 'asagi']); M.g = g; M.k = .3; M.b = 1.1; } }
+  const n = devir(v, M.g); if (!M.k && (!M.b || n > ust + 160)) { let g = M.g; if (n > ust && g < 11) g += g < 10 && devir(v, g + 2) > 1020 ? 2 : 1; else if (n < alt) while (g > 0 && devir(v, g) < alt) g--; if (g !== M.g) { M.ol.push([g > M.g ? 'yukari' : 'asagi']); M.g = g; M.k = .3; M.b = fren ? .5 : 1.1; } }
   const h = v < 4 ? 560 + gaz * 700 : sik(devir(v, M.g), 560, 2150); M.n += (h - M.n) * Math.min(1, dt * (M.k ? 7 : 12));
   M.y += ((M.k > .1 || fren ? 0 : gaz) - M.y) * Math.min(1, dt * 9); M.tb += (M.y * Math.min(1, M.n / 1350) - M.tb) * Math.min(1, dt * (M.y > M.tb ? 1.7 : 2.6)); if (M.ol.length > 6) M.ol.shift(); return M.k > .1 ? 0 : 1;
 }
