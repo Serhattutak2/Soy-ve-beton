@@ -42,8 +42,8 @@ jobs:
           xcrun simctl install "$UDID" "$APP"
           (xcrun simctl spawn "$UDID" log stream --style compact --predicate 'process == "App" OR process CONTAINS "WebContent" OR process CONTAINS "GPU"' > shots/log.txt 2>&1 &)
           (xcrun simctl launch --console-pty "$UDID" com.serhattutak.uzunyol > shots/console.txt 2>&1 &)
-          S=$(date +%s); for t in 12 34 46 70 92 112 124 146 170 200 216 240 266 300; do N=$(( $(date +%s) - S )); [ "$t" -gt "$N" ] && sleep $((t-N)); xcrun simctl io "$UDID" screenshot "shots/uy-sim-$t.png"; echo "ekran $t gercek $(( $(date +%s) - S ))"; done
-          { grep -a -E "SIMERR|SIMLOG|PREC|context" shots/console.txt | grep -v nabız | head -120; echo ====; grep -a SIMFPS shots/console.txt | awk "NR%5==1" | tail -60; echo ----; tail -c 600000 shots/log.txt | grep -a -i -E "error|crash|terminat|jetsam|exception|memory" | tail -80; } > shots/uy-sim-log.txt || true
+          S=$(date +%s); for t in 10 20 34 39 44 52 62 74 90 100 114 124 140 164 188 214 240 252 264 280; do N=$(( $(date +%s) - S )); [ "$t" -gt "$N" ] && sleep $((t-N)); xcrun simctl io "$UDID" screenshot "shots/uy-sim-$t.png"; echo "ekran $t gercek $(( $(date +%s) - S ))"; done
+          { grep -a -E "SIMERR|SIMLOG|PREC|context" shots/console.txt | grep -v nabız | head -120; echo ====; grep -a SIMFPS shots/console.txt | tail -170; echo ----; tail -c 600000 shots/log.txt | grep -a -i -E "error|crash|terminat|jetsam|exception|memory" | tail -80; } > shots/uy-sim-log.txt || true
           wc -l shots/log.txt
       - name: Sonuçları sim-sonuc dalına koy
         if: always()
