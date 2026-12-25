@@ -1,0 +1,218 @@
+2026-12-25 17:35:17.653 App[5975:23814] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/9BCEBB3C-0C28-41F3-AB47-A863C2F4A483/data/Containers/Data/Application/E6C88AD5-03E6-4B36-8C79-CBA36F716C5A/Library/Cookies/com.serhattutak.uzunyol.binarycookies
+⚡️  Loading app at capacitor://localhost...
+SplashScreen.hideSplash: SplashScreen was automatically hidden after default timeout. You should call `SplashScreen.hide()` as soon as your web app is loaded (or increase the timeout). Read more at https://capacitorjs.com/docs/apis/splash-screen#hiding-the-splash-screen
+⚡️  WebView loaded
+⚡️  To Native ->  Preferences get 77180870
+⚡️  TO JS {"value":null}
+⚡️  [log] - SIMFPS 2s acilis fps=9 worst=1180ms
+⚡️  [log] - SIMFPS 6s acilis fps=0 worst=3821ms
+⚡️  [log] - SIMFPS 8s acilis fps=57 worst=99ms
+⚡️  [log] - SIMFPS 10s acilis fps=60 worst=20ms
+⚡️  [log] - SIMFPS 12s acilis fps=60 worst=33ms
+⚡️  [log] - SIMFPS 14s acilis fps=60 worst=22ms
+⚡️  [log] - SIMLOG 14.3s form
+⚡️  [log] - SIMFPS 18s form fps=2 worst=3694ms
+⚡️  [log] - SIMFPS 20s form fps=45 worst=521ms
+⚡️  [log] - SIMFPS 22s form fps=51 worst=290ms
+⚡️  [log] - SIMLOG 24.1s merkez
+⚡️  [log] - SIMFPS 25s merkez fps=49 worst=285ms
+⚡️  [log] - SIMFPS 27s merkez fps=25 worst=901ms
+⚡️  [log] - SIMFPS 29s merkez fps=60 worst=25ms
+⚡️  [log] - SIMFPS 31s merkez fps=60 worst=24ms
+⚡️  To Native ->  Preferences set 77180871
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 33s merkez fps=60 worst=23ms
+⚡️  [log] - SIMFPS 35s merkez fps=60 worst=23ms
+⚡️  [log] - SIMLOG 36.3s tir degis
+⚡️  To Native ->  Haptics impact 77180872
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 38s tir_degis fps=31 worst=1638ms
+⚡️  To Native ->  Preferences set 77180873
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 40s tir_degis fps=40 worst=582ms
+⚡️  [log] - SIMLOG 40.1s tir degis 2
+⚡️  To Native ->  Haptics impact 77180874
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 42s tir_degis_2 fps=39 worst=392ms
+⚡️  [log] - SIMFPS 44s tir_degis_2 fps=60 worst=21ms
+⚡️  To Native ->  Preferences set 77180875
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 46s tir_degis_2 fps=60 worst=20ms
+⚡️  [log] - SIMLOG 46.3s yukler
+⚡️  [log] - SIMFPS 48s yukler fps=53 worst=138ms
+⚡️  [log] - SIMFPS 50s yukler fps=60 worst=18ms
+⚡️  [log] - SIMFPS 52s yukler fps=60 worst=25ms
+⚡️  [log] - SIMFPS 54s yukler fps=60 worst=21ms
+⚡️  [log] - SIMLOG 54.3s harita
+⚡️  [log] - SIMFPS 56s harita fps=32 worst=186ms
+⚡️  [log] - SIMFPS 58s harita fps=59 worst=84ms
+⚡️  To Native ->  Preferences set 77180876
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 60s harita fps=60 worst=20ms
+⚡️  [log] - SIMFPS 62s harita fps=60 worst=21ms
+⚡️  [log] - SIMFPS 64s harita fps=60 worst=23ms
+⚡️  [log] - SIMLOG 64.3s galeri
+⚡️  [log] - SIMFPS 66s galeri fps=14 worst=725ms
+⚡️  [log] - SIMFPS 68s galeri fps=60 worst=27ms
+⚡️  [log] - SIMFPS 70s galeri fps=58 worst=46ms
+⚡️  [log] - SIMFPS 72s galeri fps=58 worst=65ms
+⚡️  [log] - SIMFPS 74s galeri fps=60 worst=34ms
+⚡️  [log] - SIMFPS 76s galeri fps=60 worst=30ms
+⚡️  [log] - SIMLOG 76.3s sehir surusu
+⚡️  [log] - SIMFPS 79s sehir_surusu fps=7 worst=2257ms
+⚡️  [log] - SIMFPS 81s sehir_surusu fps=41 worst=290ms
+⚡️  [log] - SIMFPS 83s sehir_surusu fps=60 worst=25ms
+⚡️  [log] - SIMFPS 85s sehir_surusu fps=60 worst=31ms
+⚡️  [log] - SIMFPS 91s sehir_surusu fps=5 worst=5714ms
+⚡️  [log] - SIMLOG 94.6s bilgi
+⚡️  [log] - SIMLOG bilgi {"frame":287,"calls":218,"triangles":595134,"points":0,"lines":0,"geometries":238,"textures":84}
+⚡️  [log] - SIMFPS 110s bilgi fps=0 worst=18071ms
+⚡️  [log] - SIMLOG 109.9s kabin
+⚡️  [log] - SIMFPS 113s kabin fps=0 worst=3102ms
+⚡️  [log] - SIMFPS 123s kabin fps=0 worst=8929ms
+⚡️  [log] - SIMFPS 125s kabin fps=7 worst=771ms
+⚡️  [log] - SIMFPS 127s kabin fps=16 worst=125ms
+⚡️  [log] - SIMLOG 128.2s kapadokya
+⚡️  [log] - SIMFPS 129s kapadokya fps=12 worst=344ms
+⚡️  [log] - SIMFPS 131s kapadokya fps=20 worst=802ms
+⚡️  [log] - SIMFPS 133s kapadokya fps=16 worst=403ms
+⚡️  [log] - SIMFPS 135s kapadokya fps=28 worst=59ms
+⚡️  [log] - SIMFPS 137s kapadokya fps=28 worst=99ms
+⚡️  To Native ->  Haptics impact 77180877
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 139s kapadokya fps=22 worst=142ms
+⚡️  [log] - SIMFPS 141s kapadokya fps=29 worst=146ms
+⚡️  [log] - SIMLOG 142.3s bilgi
+⚡️  [log] - SIMLOG bilgi {"frame":2991,"calls":223,"triangles":423938,"points":0,"lines":0,"geometries":335,"textures":105}
+⚡️  [log] - SIMFPS 143s bilgi fps=29 worst=284ms
+⚡️  [log] - SIMFPS 145s bilgi fps=27 worst=85ms
+⚡️  To Native ->  Haptics impact 77180878
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 147s bilgi fps=34 worst=88ms
+⚡️  [log] - SIMFPS 149s bilgi fps=36 worst=154ms
+⚡️  [log] - SIMFPS 151s bilgi fps=32 worst=57ms
+⚡️  To Native ->  Haptics impact 77180879
+⚡️  TO JS undefined
+⚡️  [log] - SIMLOG 152.4s bogaz gece
+⚡️  [log] - SIMFPS 153s bogaz_gece fps=29 worst=331ms
+⚡️  [log] - SIMFPS 155s bogaz_gece fps=36 worst=102ms
+⚡️  [log] - SIMFPS 157s bogaz_gece fps=29 worst=257ms
+⚡️  [log] - SIMFPS 159s bogaz_gece fps=25 worst=91ms
+⚡️  [log] - SIMFPS 161s bogaz_gece fps=39 worst=67ms
+⚡️  To Native ->  Haptics impact 77180880
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 163s bogaz_gece fps=39 worst=88ms
+⚡️  [log] - SIMFPS 165s bogaz_gece fps=36 worst=58ms
+⚡️  To Native ->  Haptics impact 77180881
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 167s bogaz_gece fps=24 worst=91ms
+⚡️  To Native ->  Haptics impact 77180882
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 169s bogaz_gece fps=21 worst=280ms
+⚡️  [log] - SIMFPS 171s bogaz_gece fps=36 worst=81ms
+⚡️  [log] - SIMFPS 173s bogaz_gece fps=33 worst=89ms
+⚡️  [log] - SIMFPS 175s bogaz_gece fps=30 worst=61ms
+⚡️  To Native ->  Haptics impact 77180883
+⚡️  TO JS undefined
+⚡️  [log] - SIMLOG 176.0s kar
+⚡️  [log] - SIMFPS 177s kar fps=18 worst=495ms
+⚡️  [log] - SIMFPS 180s kar fps=14 worst=522ms
+⚡️  [log] - SIMFPS 182s kar fps=39 worst=83ms
+⚡️  [log] - SIMFPS 184s kar fps=42 worst=54ms
+⚡️  [log] - SIMFPS 186s kar fps=37 worst=55ms
+⚡️  [log] - SIMFPS 188s kar fps=38 worst=56ms
+⚡️  [log] - SIMFPS 190s kar fps=41 worst=52ms
+⚡️  [log] - SIMFPS 192s kar fps=35 worst=74ms
+⚡️  [log] - SIMFPS 194s kar fps=28 worst=76ms
+⚡️  [log] - SIMFPS 196s kar fps=29 worst=76ms
+⚡️  To Native ->  Haptics impact 77180884
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 198s kar fps=30 worst=82ms
+⚡️  To Native ->  Haptics impact 77180885
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 200s kar fps=23 worst=107ms
+⚡️  [log] - SIMLOG 200.3s rampa
+⚡️  [log] - SIMFPS 202s rampa fps=6 worst=1296ms
+⚡️  [log] - SIMFPS 204s rampa fps=32 worst=280ms
+⚡️  [log] - SIMFPS 206s rampa fps=44 worst=55ms
+⚡️  [log] - SIMFPS 208s rampa fps=39 worst=72ms
+⚡️  [log] - SIMFPS 210s rampa fps=51 worst=50ms
+⚡️  [log] - SIMFPS 212s rampa fps=55 worst=39ms
+⚡️  [log] - SIMFPS 214s rampa fps=59 worst=38ms
+⚡️  [log] - SIMFPS 216s rampa fps=55 worst=30ms
+⚡️  [log] - SIMFPS 218s rampa fps=32 worst=83ms
+⚡️  [log] - SIMFPS 220s rampa fps=51 worst=117ms
+⚡️  [log] - SIMFPS 222s rampa fps=47 worst=85ms
+⚡️  [log] - SIMFPS 224s rampa fps=49 worst=60ms
+⚡️  [log] - SIMFPS 226s rampa fps=53 worst=49ms
+⚡️  [log] - SIMLOG 226.4s paris
+⚡️  [log] - SIMFPS 228s paris fps=21 worst=261ms
+⚡️  [log] - SIMFPS 230s paris fps=51 worst=42ms
+⚡️  [log] - SIMFPS 232s paris fps=37 worst=99ms
+⚡️  [log] - SIMFPS 234s paris fps=28 worst=84ms
+⚡️  To Native ->  Haptics impact 77180886
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 236s paris fps=31 worst=81ms
+⚡️  [log] - SIMFPS 238s paris fps=33 worst=89ms
+⚡️  [log] - SIMFPS 240s paris fps=28 worst=81ms
+⚡️  To Native ->  Haptics impact 77180887
+⚡️  TO JS undefined
+⚡️  To Native ->  Haptics impact 77180888
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 242s paris fps=32 worst=75ms
+⚡️  [log] - SIMFPS 244s paris fps=31 worst=94ms
+⚡️  [log] - SIMLOG 246.1s sefer filmi
+⚡️  [log] - SIMFPS 246s sefer_filmi fps=26 worst=363ms
+⚡️  [log] - SIMFPS 249s sefer_filmi fps=3 worst=1699ms
+⚡️  To Native ->  Preferences set 77180889
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 251s sefer_filmi fps=32 worst=57ms
+⚡️  [log] - SIMFPS 253s sefer_filmi fps=32 worst=104ms
+⚡️  [log] - SIMFPS 255s sefer_filmi fps=39 worst=47ms
+⚡️  To Native ->  Preferences set 77180890
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 257s sefer_filmi fps=29 worst=194ms
+⚡️  [log] - SIMFPS 259s sefer_filmi fps=41 worst=103ms
+⚡️  [log] - SIMFPS 261s sefer_filmi fps=30 worst=81ms
+⚡️  To Native ->  Preferences set 77180891
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 263s sefer_filmi fps=30 worst=123ms
+⚡️  [log] - SIMFPS 265s sefer_filmi fps=33 worst=102ms
+⚡️  [log] - SIMFPS 267s sefer_filmi fps=39 worst=76ms
+⚡️  To Native ->  Preferences set 77180892
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 269s sefer_filmi fps=40 worst=71ms
+⚡️  [log] - SIMFPS 271s sefer_filmi fps=38 worst=71ms
+⚡️  [log] - SIMFPS 273s sefer_filmi fps=33 worst=168ms
+⚡️  To Native ->  Preferences set 77180893
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 275s sefer_filmi fps=43 worst=115ms
+⚡️  [log] - SIMFPS 277s sefer_filmi fps=37 worst=94ms
+⚡️  [log] - SIMFPS 279s sefer_filmi fps=39 worst=59ms
+⚡️  To Native ->  Preferences set 77180894
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 281s sefer_filmi fps=37 worst=103ms
+⚡️  [log] - SIMFPS 283s sefer_filmi fps=31 worst=81ms
+⚡️  [log] - SIMFPS 285s sefer_filmi fps=42 worst=86ms
+⚡️  To Native ->  Preferences set 77180895
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 287s sefer_filmi fps=37 worst=60ms
+⚡️  [log] - SIMFPS 289s sefer_filmi fps=33 worst=180ms
+⚡️  [log] - SIMFPS 291s sefer_filmi fps=30 worst=86ms
+⚡️  To Native ->  Preferences set 77180896
+⚡️  TO JS undefined
+⚡️  [log] - SIMFPS 293s sefer_filmi fps=29 worst=151ms
+⚡️  [log] - SIMLOG 294.1s muze
+⚡️  [log] - SIMFPS 295s muze fps=30 worst=353ms
+⚡️  [log] - SIMFPS 297s muze fps=60 worst=33ms
+⚡️  [log] - SIMFPS 299s muze fps=60 worst=20ms
+⚡️  [log] - SIMFPS 301s muze fps=60 worst=42ms
+⚡️  [log] - SIMFPS 303s muze fps=60 worst=21ms
+⚡️  [log] - SIMFPS 305s muze fps=60 worst=19ms
+⚡️  [log] - SIMFPS 307s muze fps=60 worst=18ms
+⚡️  [log] - SIMLOG 308.1s klasik
+⚡️  [log] - SIMFPS 309s klasik fps=49 worst=203ms
+⚡️  [log] - SIMFPS 311s klasik fps=51 worst=318ms
+⚡️  [log] - SIMFPS 313s klasik fps=60 worst=40ms
+⚡️  [log] - SIMFPS 315s klasik fps=60 worst=19ms
+⚡️  [log] - SIMFPS 317s klasik fps=60 worst=30ms
