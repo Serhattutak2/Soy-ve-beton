@@ -39,10 +39,10 @@ export const isYazi = g => GUN[g.k].x(g), isOran = g => clamp(GUN[g.k].v(g) - g.
 export function gunKontrol() {
   const d = bugun(); if (S.gun?.d !== d) {
     const bos = S.gun && !S.gun.ok && S.gun.d; if (S.seri.son && S.seri.son !== dun() && S.seri.son !== d) { if (S.seri.kor && S.seri.son === bugun(new Date(Date.now() - 2 * 864e5))) { S.seri.kor = 0; S.seri.son = dun(); S.seri.kurtar = 1; } else S.seri = { n: 0, son: 0, kor: S.seri.kor }; }
-    const n = S.trucks.length, t = pick(S.trucks), yer = il(t.job ? t.job.to : t.city), K = ['del', 'pass', 'km', 'vakit', ...(S.st.del > 2 ? ['hag', 'yildiz', 'gotur', 'getir', 'gotur'] : [])], k = K.filter(q => q !== S.gun?.k)[ri(0, K.length - 2)] || 'del', g = { d, k, n: 1 };
+    const n = S.trucks.length, t = pick(S.trucks), yer = il(t.job ? t.job.to : t.city), K = ['del', 'pass', 'km', 'vakit', ...(S.st.del > 2 ? ['hag', 'yildiz', 'gotur', 'getir', 'gotur'] : [])], k = K.filter(q => q !== S.gun?.k && !(S.is && q === 'hag'))[ri(0, K.length - (S.is ? 3 : 2))] || 'del', g = { d, k, n: 1 };
     if (k === 'del' || k === 'vakit') g.n = clamp(Math.round(1 + n * .7), 1, 9); if (k === 'km') g.n = clamp(n, 1, 12) * 900; if (k === 'pass') g.n = pick([15, 25, 35]); if (k === 'hag') g.n = n > 3 ? 2 : 1;
     if (k === 'getir' || k === 'gotur') { const L = TRC.filter(c => { const l = route(yer, c.id).len; return l > 120 && l < 750; }); g.c = pick(L).id; const o = k === 'gotur' ? makeOffer(yer, t.tr, null, g.c) : makeOffer(g.c, t.tr); o.exp = S.t + 200; S.offers.push(o); }
-    g.b = GUN[k].v(g); g.r = Math.round(11000 * kat() / 1000) * 1000; S.gun = g; void bos; bus.change();
+    g.b = GUN[k].v(g); g.r = Math.round((S.is ? 5000 : 11000) * kat() / 1000) * 1000; S.gun = g; void bos; bus.change();
   }
   const g = S.gun; if (!g.ok && isOran(g) >= g.n) { g.ok = 1; S.seri.n = (S.seri.n % 7) + 1; S.seri.son = d; S.seri.top = (S.seri.top || 0) + 1; if (S.seri.n === 1 && S.seri.top % 7 === 1) S.seri.kor = 1; bus.gun?.(g); bus.change(); } return g;
 }
@@ -56,7 +56,7 @@ export const AYLIK = [
 ];
 export const KADEME = 20, KP = 100; const ayNo = (d = new Date()) => d.getFullYear() * 100 + d.getMonth() + 1;
 export const sezonAy = () => AYLIK[S.sz.ay % 100 - 1]; export const sezonGun = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate() - d.getDate() + 1; };
-export const kademeOdul = i => { const A = sezonAy(), z = { 5: A[2], 10: A[3], 15: A[4], 20: A[5] }[i]; if (z && (!S.koz[z] || S.sz.v?.[i])) return { k: z }; return { m: Math.round((6000 + i * 1800) * kat() * (z ? 4 : 1) / 1000) * 1000 }; };
+export const kademeOdul = i => { const A = sezonAy(), z = { 5: A[2], 10: A[3], 15: A[4], 20: A[5] }[i]; if (z && (!S.koz[z] || S.sz.v?.[i])) return { k: z }; return { m: Math.round((6000 + i * 1800) * kat() * (S.is ? .3 : 1) * (z ? 4 : 1) / 1000) * 1000 }; };
 export const kademe = () => Math.min(KADEME, Math.floor(S.sz.p / KP));
 export function sezonKontrol() { const a = ayNo(); if (S.sz.ay !== a) { const e = S.sz.p > 0 ? { ...S.sz } : null; S.sz = { ay: a, p: 0, al: 0, v: {} }; if (e) bus.sezon30?.(e); } }
 export function sezonPuan(n) { sezonKontrol(); const k = kademe(); S.sz.p += n; if (kademe() > k) bus.kademe?.(kademe()); }
@@ -69,7 +69,7 @@ export function ligKur(k = 0) { const A = [...RAK].sort(() => R() - .5).slice(0,
 export function ligPuan(n) { if (!S.lig) ligKur(); S.lig.p += n; }
 export function ligGun() { if (!S.lig) ligKur(); const f = [.72, .86, .98, 1.08, 1.18][S.lig.k]; for (const r of S.lig.R) r.p += Math.max(0, S.lig.baz * f * r.g * (.3 + R() * 1.4)); }
 export const ligSira = () => [...S.lig.R, { n: S.name, p: S.lig.p, me: 1 }].sort((a, b) => b.p - a.p);
-export function ligHafta() { const L = S.lig, s = ligSira(), i = s.findIndex(r => r.me), k0 = L.k; L.baz = clamp(L.baz * .6 + L.p / 7 * .4, 4, 400); const m = L.p > 0 && i < 3 ? Math.round([30, 18, 10][i] * (k0 + 1) ** .6 * kat()) * 1000 : 0; if (m) pay(m, 'diger'); if (i < 3 && L.p > 0) sezonPuan(40 - i * 10); const k = clamp(k0 + (i < 2 && L.p > 0 ? 1 : i > 5 ? -1 : 0), 0, 4); if (k0 === 4 && i === 0) S.st.sampiyon = (S.st.sampiyon || 0) + 1; const r = { i: i + 1, m, k0, k, s: s.slice(0, 3).map(q => q.n) }; ligKur(k); S.ligSon = r; return r; }
+export function ligHafta() { const L = S.lig, s = ligSira(), i = s.findIndex(r => r.me), k0 = L.k; L.baz = clamp(L.baz * .6 + L.p / 7 * .4, 4, 400); const m = L.p > 0 && i < 3 ? Math.round([30, 18, 10][i] * (k0 + 1) ** .6 * kat() * (S.is ? .12 : .6)) * 1000 : 0; if (m) pay(m, 'diger'); if (i < 3 && L.p > 0) sezonPuan(40 - i * 10); const k = clamp(k0 + (i < 2 && L.p > 0 ? 1 : i > 5 ? -1 : 0), 0, 4); if (k0 === 4 && i === 0) S.st.sampiyon = (S.st.sampiyon || 0) + 1; const r = { i: i + 1, m, k0, k, s: s.slice(0, 3).map(q => q.n) }; ligKur(k); S.ligSon = r; return r; }
 
 /* ---- Eski kamyon avı ---- */
 export const KLASIK = [
@@ -121,13 +121,13 @@ export const DEVIR = { lv: 7, del: 250 };
 export const devirSart = () => [['Nakliyat holdingi unvanı', level() >= DEVIR.lv], [`${DEVIR.del} teslimat`, S.st.del >= DEVIR.del], ['Rıfat Usta’ya borç yok', !S.senet.left], ['Avrupa taşıma yetkisi', S.ab]];
 export const MIRAS = { isim: ['Babanın adı', 'İtibar 70 ile başlar, müşteriler ilk günden iyi öder'], kasa: ['Aile kasası', 'İlk kasaya 1.500.000 ₺ eklenir'], ekip: ['Eski tayfa', 'En iyi iki şoförün seninle gelir'] };
 export function devret(ad, hq, renk, miras) {
-  const e = S, n = (e.nesil || 1) + 1, en = [...e.drivers].filter(d => !d.me && !d.quit).sort((a, b) => b.sk + b.eco + b.care - a.sk - a.eco - a.care).slice(0, 2), s = newGame(e.name, hq, renk, 'normal');
+  const e = S; if (e.is) return; const n = (e.nesil || 1) + 1, en = [...e.drivers].filter(d => !d.me && !d.quit).sort((a, b) => b.sk + b.eco + b.care - a.sk - a.eco - a.care).slice(0, 2), s = newGame(e.name, hq, renk, 'normal');
   Object.assign(s, { nesil: n, cocuk: ad, soy: [...(e.soy || []), { ad: e.cocuk || 'Kurucu', gun: Math.round(e.t / 24), del: e.st.del, km: Math.round(e.st.km), kasa: Math.round(e.cash), filo: e.trucks.length }], koz: e.koz, esk: e.esk.map(x => x.d === 2 ? x : { ...x, d: 0 }), roz: e.roz, pas: e.pas, sz: e.sz, seri: e.seri, gun: e.gun, ist: e.ist, alb: e.alb, prjB: e.prjB, prjY: e.prjY, lok: e.lok, lig: null, bina: 1, ab: true, izin: true, chap: e.chap, senet: { left: 0, amt: 0 } });
   s.drv.best = e.drv.best; s.cash = 900e3 + Math.min(3e6, e.cash * .06) + (miras === 'kasa' ? 1.5e6 : 0); s.rep = miras === 'isim' ? 70 : 58; s.xp = 520; s.st.del = 0; if (miras === 'ekip') for (const d of en) { s.drivers.push({ ...d, id: ++s.uid }); } ligKur(1);
   s.trucks = []; for (const m of ['mann', 'kargo']) { const t = newTruck(m, 'tente', renk, hq); t.say = pick(SAY); t.plate = plate(hq); const d = s.drivers.find(d => !s.trucks.some(q => q.drv === d.id)); t.drv = d?.id || null; s.trucks.push(t); } S.cands = S.cands || []; s.log = []; note(`${ad} direksiyona geçti. ${n}. nesil ${CITY[hq].n} şehrinde başladı.`); fillOffers(); setState(s); bus.change(); return s;
 }
 
 /* Teslimatta, her gün ve her hafta çalışan kancalar */
-export function teslim(j, gec) { S.vic ??= {}; S.vic[il(j.from)] = (S.vic[il(j.from)] || 0) + 1; const p = 10 + j.km / 80 + (gec ? 0 : 5); ligPuan(p); sezonPuan(Math.round(6 + j.km / 160)); parcaBul(j.to); parcaBul(j.from); if (S.st.del === 5 || (S.st.del > 5 && S.st.del - (S.eskSon || 5) >= 9 && S.esk.filter(e => e.d < 2).length < 3 && R() < .3)) { S.eskSon = S.st.del; soylenti(); } }
+export function teslim(j, gec) { S.vic ??= {}; S.vic[il(j.from)] = (S.vic[il(j.from)] || 0) + 1; const p = 10 + j.km / 80 + (gec ? 0 : 5); ligPuan(p); sezonPuan(Math.round(6 + j.km / 160)); parcaBul(j.to); parcaBul(j.from); if (S.st.del === 5 || (S.st.del > 5 && S.st.del - (S.eskSon || 5) >= 9 && S.esk.filter(e => e.d < 2).length < 3 && R() < .3)) { S.eskSon = S.st.del; if (!S.is) soylenti(); } }
 export function kurBos(s) { s.koz ??= {}; s.seri ??= { n: 0, son: 0, kor: 1 }; s.sz ??= { ay: ayNo(), p: 0, al: 0, v: {} }; s.esk ??= []; s.bina ??= s.trucks.length > 7 ? 2 : s.trucks.length > 2 ? 1 : 0; s.nesil ??= 1; s.up.lojman ??= 0; s.tak ??= []; s.gn ??= 0; return s; }
 export { yd };

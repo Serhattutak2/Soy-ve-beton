@@ -54,7 +54,7 @@ export const savasBedel = r => bin(30000 + r.p * 800); export function savas(r) 
 export const ortakSart = r => [['İlişkiniz “Dost” olmalı', r.g >= 50], ['Nakliyat firması unvanı', level() >= 4], ['İtibar 60', S.rep >= 60]], ortakPay = r => bin(r.p * 620); export function ortakOl(r) { if (r.ort || ortakSart(r).some(q => !q[1])) return false; r.ort = 1; S.rep = clamp(S.rep + 3, 0, 100); note(`${r.n} ile ortak oldunuz`); bus.change(); return true; }
 /* Rakibin hamlesi: şoför ayartma, iddia, dost eli */
 function hamle() {
-  if (S.gec) return; const L = bosslar().filter(r => !r.own); if (!L.length || S.st.del < 4) return; const r = pick(L), P = patronOf(r); if (S.bah || R() > .62 * (r.ort ? .4 : 1)) return;
+  if (S.gec || S.is) return; const L = bosslar().filter(r => !r.own); if (!L.length || S.st.del < 4) return; const r = pick(L), P = patronOf(r); if (S.bah || R() > .62 * (r.ort ? .4 : 1)) return;
   if (r.g >= 30) { const t = pick(S.trucks), o = makeOffer(t.job ? t.job.to : t.city, t.tr); o.pay = yuz(o.pay * 1.28); o.exp = S.t + 96; o.who = r.n; o.tel = 1; S.offers.push(o); bus.rakip({ k: 'dost', r, o }); return; }
   const d = S.drivers.filter(d => !d.me && !d.quit && !d.iz && d.lo < 62).sort((a, b) => a.lo - b.lo)[0]; if (d && R() < .6) { d.tek = yuz(d.w * rf(1.2, 1.4)); bus.rakip({ k: 'ayart', r, d }); return; }
   bus.rakip({ k: 'iddia', r, n: Math.max(2, Math.round(S.trucks.length * 1.6 * P.sal)), m: bin(20000 + level() * 14000) });

@@ -63,44 +63,44 @@ export const PLACE = { '144-146': ['ALP', 'Alp Dağları'], '146-117': ['ALP', '
 
 // Dorse tipleri
 export const TRAILER = {
-  tente: { n: 'Tenteli', p: 290e3, lv: 1, d: 'Koli, kumaş, mobilya. Her yerde yükü var.' },
-  damper: { n: 'Damperli', p: 420e3, lv: 2, d: 'Kömür, çimento, tahıl. Kantara dikkat.' },
-  frigo: { n: 'Frigorifik', p: 690e3, lv: 2, d: 'Meyve, süt, balık. İyi öder, gecikmeyi affetmez.' },
-  konteyner: { n: 'Konteyner şasi', p: 380e3, lv: 3, d: 'Liman işi. Uzun ve düzenli seferler.' },
-  tanker: { n: 'Tanker', p: 1100e3, lv: 4, d: 'Akaryakıt, süt, kimyasal. Dikkatli şoför ister.' },
-  lowbed: { n: 'Lowbed', p: 1650e3, lv: 5, d: 'Trafo, iş makinesi, türbin. En ağır iş, en iyi para.' },
+  tente: { n: 'Tenteli', p: 1650e3, lv: 1, d: 'Koli, kumaş, mobilya. Her yerde yükü var.' },
+  damper: { n: 'Damperli', p: 1400e3, lv: 2, d: 'Kömür, çimento, tahıl. Kantara dikkat.' },
+  frigo: { n: 'Frigorifik', p: 4200e3, lv: 2, d: 'Meyve, süt, balık. İyi öder, gecikmeyi affetmez.' },
+  konteyner: { n: 'Konteyner şasi', p: 950e3, lv: 3, d: 'Liman işi. Uzun ve düzenli seferler.' },
+  tanker: { n: 'Tanker', p: 2900e3, lv: 4, d: 'Akaryakıt, süt, kimyasal. Dikkatli şoför ister.' },
+  lowbed: { n: 'Lowbed', p: 3050e3, lv: 5, d: 'Trafo, iş makinesi, türbin. En ağır iş, en iyi para.' },
 };
 
 // Çekiciler: ad, yıl, sınıf, fiyat, beygir, 100 km'de litre, hız, dayanıklılık, konfor, unvan, 3B kabin, ek
 export const SINIF = { klasik: 'Klasikler', ikinci: 'İkinci el', orta: 'Orta sınıf', ust: 'Üst sınıf', dev: 'Ağır ve özel' };
 export const MODEL = {};
-for (const l of `m1924|Mersedo 1924 Burunlu|1994|klasik|440|240|38|.86|.6|2|1|burun|
-fatih|Bemce Fatıh 162|1992|klasik|360|162|35|.82|.55|2|1|fatih|
-doc|Dodçe AS 950 Burunlu|1985|klasik|390|210|39|.83|.5|1|1|burun|
-kargo|Fort Kargo 1842|2011|ikinci|860|420|33|.95|.8|4|1|kargo|
-volvaeski|Volva FH 12|2004|ikinci|980|420|33|.96|.95|5|1|volvaEski|
-magnom|Renolt Magnom 440|2006|ikinci|920|440|34|.96|.78|7|1|magnom|
-akzor|Mersedo Akzor 1840|2012|ikinci|1240|400|31|.96|1|5|2|akzor|
-skanya4|Skanya R 420|2010|ikinci|1380|420|31|.98|1.05|6|2|skanyaR|
-bemcepro|Bemce Tuğra 1846|2021|orta|1950|460|30|.98|.95|6|2|bemce|
-renolt|Renolt T 480|2019|orta|2250|480|29|1|1|7|3|renolt|
-iveka|İveka S-Vey 490|2020|orta|2380|490|29|1.01|1|7|3|iveka|
-fmaks|Fort F-Maks 500|2022|orta|2850|500|28.5|1.02|1.1|8|3|fmaks|
-mann|Mann TGX 510|2021|orta|3150|510|28|1.02|1.2|8|3|mann|
-dafe|Dafe XF 480|2021|orta|3050|480|27|1.01|1.15|8|3|dafe|
-aktros|Mersedo Aktros 1848|2023|ust|4200|480|26.5|1.03|1.4|9|4|aktros|
-volva|Volva FH 500|2024|ust|4450|500|26|1.04|1.45|9|4|volva|
-skanyas|Skanya S 500 Haylayn|2024|ust|4700|500|26|1.05|1.5|10|4|skanyaS|
-dafexg|Dafe XG+ 530|2025|ust|4900|530|25.5|1.05|1.4|10|5|dafeXG|
-aktrosl|Mersedo Aktros L 1853|2025|ust|5300|530|25.5|1.06|1.55|10|5|aktrosL|
-fmaksl|Fort F-Maks L Blekbörd|2025|ust|4100|510|27|1.03|1.25|9|4|fmaks|bar
-kenvort|Kenvort W 900|2016|dev|5100|605|35|1.04|1.5|9|5|amerika|3
-petermilt|Petermilt 389|2018|dev|5600|625|35|1.05|1.55|9|5|amerika|3bar
-skanya770|Skanya 770 S V8|2025|dev|7400|770|31|1.1|1.75|10|6|skanyaS|3bar
-volva780|Volva FH16 780|2025|dev|7600|780|31|1.1|1.8|10|6|volva16|3
-mann640|Mann TGX 640 Aslan|2024|dev|6700|640|30|1.08|1.6|10|6|mann|3led
-tesra|Tesra Semi E|2026|dev|8200|680|9|1.08|1.7|9|6|tesra|e
-aktrose|Mersedo e-Aktros 600|2026|dev|7900|600|10|1.05|1.75|10|6|aktrosL|e`.split('\n')) { const [k, n, y, s, p, hp, c, sp, dur, com, lv, cab, x] = l.split('|'); MODEL[k] = { n, y: +y, s, p: p * 1e3, hp: +hp, c: +c, sp: +sp, dur: +dur, com: +com, lv: +lv, cab, ax: x.includes('3') ? 3 : 2, bar: x.includes('bar'), led: x.includes('led'), e: x === 'e' }; }
+for (const l of `m1924|Mersedo 1924 Burunlu|1994|klasik|620|240|38|.86|.6|2|1|burun|
+fatih|Bemce Fatıh 162|1992|klasik|520|162|35|.82|.55|2|1|fatih|
+doc|Dodçe AS 950 Burunlu|1985|klasik|560|210|39|.83|.5|1|1|burun|
+kargo|Fort Kargo 1842|2011|ikinci|1150|420|33|.95|.8|4|1|kargo|
+volvaeski|Volva FH 12|2004|ikinci|960|420|33|.96|.95|5|1|volvaEski|
+magnom|Renolt Magnom 440|2006|ikinci|900|440|34|.96|.78|7|1|magnom|
+akzor|Mersedo Akzor 1840|2012|ikinci|1300|400|31|.96|1|5|2|akzor|
+skanya4|Skanya R 420|2010|ikinci|1500|420|31|.98|1.05|6|2|skanyaR|
+bemcepro|Bemce Tuğra 1846|2021|orta|2300|460|30|.98|.95|6|2|bemce|
+renolt|Renolt T 480|2019|orta|2450|480|29|1|1|7|3|renolt|
+iveka|İveka S-Vey 490|2020|orta|2600|490|29|1.01|1|7|3|iveka|
+fmaks|Fort F-Maks 500|2022|orta|2300|500|28.5|1.02|1.1|8|3|fmaks|
+mann|Mann TGX 510|2021|orta|3200|510|28|1.02|1.2|8|3|mann|
+dafe|Dafe XF 480|2021|orta|3100|480|27|1.01|1.15|8|3|dafe|
+aktros|Mersedo Aktros 1848|2023|ust|4600|480|26.5|1.03|1.4|9|4|aktros|
+volva|Volva FH 500|2024|ust|5200|500|26|1.04|1.45|9|4|volva|
+skanyas|Skanya S 500 Haylayn|2024|ust|5600|500|26|1.05|1.5|10|4|skanyaS|
+dafexg|Dafe XG+ 530|2025|ust|10200|530|25.5|1.05|1.4|10|5|dafeXG|
+aktrosl|Mersedo Aktros L 1853|2025|ust|12000|530|25.5|1.06|1.55|10|5|aktrosL|
+fmaksl|Fort F-Maks L Blekbörd|2025|ust|7400|510|27|1.03|1.25|9|4|fmaks|bar
+kenvort|Kenvort W 900|2016|dev|6900|605|35|1.04|1.5|9|5|amerika|3
+petermilt|Petermilt 389|2018|dev|7700|625|35|1.05|1.55|9|5|amerika|3bar
+skanya770|Skanya 770 S V8|2025|dev|16500|770|31|1.1|1.75|10|6|skanyaS|3bar
+volva780|Volva FH16 780|2025|dev|17500|780|31|1.1|1.8|10|6|volva16|3
+mann640|Mann TGX 640 Aslan|2024|dev|12800|640|30|1.08|1.6|10|6|mann|3led
+tesra|Tesra Semi E|2026|dev|14500|680|13|1.08|1.7|9|6|tesra|e
+aktrose|Mersedo e-Aktros 600|2026|dev|16500|600|14|1.05|1.75|10|6|aktrosL|e`.split('\n')) { const [k, n, y, s, p, hp, c, sp, dur, com, lv, cab, x] = l.split('|'); MODEL[k] = { n, y: +y, s, p: p * 1e3, hp: +hp, c: +c, sp: +sp, dur: +dur, com: +com, lv: +lv, cab, ax: x.includes('3') ? 3 : 2, bar: x.includes('bar'), led: x.includes('led'), e: x === 'e' }; }
 export const ESKI = { kagni: 'm1924', bozkir: 'kargo', toros: 'mann', kackar: 'aktros', erciyes: 'skanya770', yildirim: 'tesra' };
 
 // Araca takılan donanım: etkisi kalıcı
@@ -319,10 +319,10 @@ EVENT.push(...EK);
 /* Eski kayıtlarda sayfa sırası */
 export const CHAP3 = ['İlk sefer', 'Boş dönme', 'Kahvede adın geçiyor', 'Senetler', 'İkinci direksiyon', 'Sigortalı çalışan', 'Direksiyon sınavı', 'Zarf usulü', 'Yedi bölge', 'Depo kapısı', 'Beş araçlık konvoy', 'Son senet', 'Ağır iş', 'Elli bin kilometre', 'Sınırın ötesi', 'Usta şoför', 'Rakip satılık', 'Yolların patronu'];
 export const CHAP = [
-  { t: 'İlk sefer', x: 'Sekiz yıl başkasının direksiyonunu salladın. Rıfat Usta kamyonunu senetle sana bıraktı. Şimdi bir yük bul ve teslim et.', q: s => s.st.del, n: 1, r: 15000 },
-  { t: 'Boş dönme', x: 'Rıfat Usta: “Para gidişte değil, dönüşte kazanılır. Boş kilometre cebinden gider.” Üç teslimat daha yap.', q: s => s.st.del, n: 4, r: 20000 },
+  { t: 'İlk sefer', x: 'Sekiz yıl başkasının direksiyonunu salladın. Rıfat Usta kamyonunu senetle sana bıraktı. Şimdi bir yük bul ve teslim et.', q: s => s.st.del - (s.d0 || 0), n: 1, r: 15000 },
+  { t: 'Boş dönme', x: 'Rıfat Usta: “Para gidişte değil, dönüşte kazanılır. Boş kilometre cebinden gider.” Üç teslimat daha yap.', q: s => s.st.del - (s.d0 || 0), n: 4, r: 20000 },
   { t: 'Kahvede adın geçiyor', x: 'Yük simsarları seni sormaya başlamış. Pazarlık yapıp bir yükün fiyatını yükselt.', q: s => s.st.hag, n: 1, r: 15000 },
-  { t: 'Senetler', x: 'Rıfat Usta her pazartesi kapıda. Üç senedi gününde öde, güveni kazan.', q: s => s.st.senet, n: 3, r: 30000 },
+  { t: 'Senetler', x: 'Rıfat Usta her pazartesi kapıda. Üç senedi gününde öde, güveni kazan.', q: s => s.senetY ? 3 : s.st.senet, n: 3, r: 30000 },
   { t: 'İkinci direksiyon', x: 'Tek araçla yol biter, borç bitmez. İkinci bir çekici al.', q: s => s.trucks.length, n: 2, r: 40000 },
   { t: 'Sigortalı çalışan', x: 'Artık bir patronsun. Özgeçmişlere bak, ilk şoförünü işe al.', q: s => s.drivers.length - 1, n: 1, r: 25000 },
   { t: 'Direksiyon sınavı', x: 'Kahvede “masa başı patronu” demişler. Sürüş ekranından üç yıldız topla.', q: s => Object.values(s.drv.best).reduce((a, b) => a + b.st, 0), n: 3, r: 40000 },

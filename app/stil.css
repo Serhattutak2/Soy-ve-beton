@@ -149,3 +149,5 @@ input[type=text]{width:100%;height:52px;border-radius:14px;border:1.5px solid #4
 .pola .yok{background:#d8d3c6;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:22px;color:#a59f90}.pola.bosk{background:var(--as2);color:var(--gri)}.pola.bosk .yok{background:var(--as3);color:#6d7985}
 .alb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.izgs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.izgs button{background:var(--as2);border-radius:12px;min-height:50px;padding:7px 3px 4px;text-align:center;font-weight:700;font-size:14px;line-height:1.15;color:var(--gri)}.izgs small{display:block;font-size:12.5px}.izgs .on{background:var(--as3);color:var(--ak);box-shadow:inset 0 0 0 1.5px var(--far)}
 .rkp{width:100%;text-align:left}.rkp:active{background:var(--as3)}.mod .yz2{padding:0 15px 15px;display:grid;gap:11px;position:relative;margin-top:-20px}.mod .yz2 p{color:var(--gri)}.mod:has(.yz2) .res{height:170px}.opt:disabled{opacity:.5}
+
+.sec.bes{gap:2px}.sec.bes button{font-size:13.8px;padding:4px 1px 0}.gr button.sat{width:100%;text-align:left}.gr button.sat:active{opacity:.7}#modal .fis{--as2:#2a323a}
