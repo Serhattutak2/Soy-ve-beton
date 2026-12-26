@@ -1,0 +1,20 @@
+// Şoförün kabine kendi aldığı eşyalar
+import * as T from './three.module.min.js';
+import { S, V3, mat, mesh, box, cyl, rbox, canvas } from './truck.js';
+const X = .62, isikli = (c, o = {}) => Object.assign(mat(c, { roughness: .75, emissive: c, emissiveIntensity: .1, ...o }), {});
+export function esyaKur(g, K, st) {
+  const e = new T.Group(), v = k => K.includes(k), ek = (...m) => e.add(...m), us = -.318;
+  if (v('foto')) { // göğüste çerçeveli aile fotoğrafı
+    const f = new T.Group(), r = canvas(256, 200, (c, w, h) => { const G = c.createLinearGradient(0, 0, 0, h); G.addColorStop(0, '#9fd0ea'); G.addColorStop(.6, '#dff0e2'); G.addColorStop(.61, '#7fae5c'); G.addColorStop(1, '#5f9046'); c.fillStyle = G; c.fillRect(0, 0, w, h); for (const [x, y, b, k, s] of [[74, 92, 1, '#c8433a', '#3a2417'], [128, 84, 1.12, '#2d5b88', '#2a1d15'], [180, 116, .74, '#f2b705', '#4a2f1c']]) { c.fillStyle = k; c.beginPath(); c.roundRect(x - 26 * b, y + 14 * b, 52 * b, 120, 18 * b); c.fill(); c.fillStyle = '#e6b18b'; c.beginPath(); c.arc(x, y, 19 * b, 0, 7); c.fill(); c.fillStyle = s; c.beginPath(); c.arc(x, y - 5 * b, 20 * b, Math.PI, 0); c.fill(); } });
+    f.add(rbox(.15, .12, .012, .006, isikli('#8a5a2c'), 0, 0, 0), mesh(new T.PlaneGeometry(.128, .098), new T.MeshStandardMaterial({ map: r, roughness: .35, emissive: '#fff', emissiveMap: r, emissiveIntensity: .22 }), 0, 0, .0075, false)); f.scale.setScalar(.8); f.position.set(-.165, -.215, -.93); f.rotation.set(-.1, .12, 0); f.add(box(.03, .09, .01, S.black, 0, -.09, -.01, false)); ek(f); }
+  if (v('ocak')) { // çakmaklıktan çalışan küçük semaver ve bardaklar
+    const o = new T.Group(), c = S.chrome, d = isikli('#b8322a'); o.add(cyl(.055, .018, S.black, 0, .009, 0, '', 24), cyl(.044, .09, c, 0, .064, 0, '', 24, .05), cyl(.05, .008, c, 0, .112, 0, '', 24), cyl(.028, .046, d, 0, .14, 0, '', 20, .034), cyl(.03, .006, d, 0, .165, 0, '', 20), cyl(.007, .014, S.black, 0, .175, 0, '', 10)); const m = cyl(.006, .05, c, .05, .062, 0, 'x', 8); o.add(m, box(.004, .02, .012, S.black, .072, .07, 0, false)); const k = mesh(new T.TorusGeometry(.022, .0045, 6, 16, Math.PI), d, -.036, .143, 0); k.rotation.z = Math.PI / 2; o.add(k);
+    const cay = new T.MeshStandardMaterial({ color: '#b3450f', roughness: .1, transparent: true, opacity: .85, emissive: '#7a2c05', emissiveIntensity: .25 }); for (const [x, z] of [[.115, .015], [.165, -.02]]) o.add(cyl(.026, .004, isikli('#e9edf0'), x, .003, z, '', 18), cyl(.014, .046, cay, x, .028, z, '', 14, .018)); o.scale.setScalar(.95); o.position.set(.14, -.262, -.94); ek(o); }
+  if (v('perde')) { // ön camın iki yanında kadife perde ve saçak
+    const k = isikli('#7c1f2b', { roughness: .95 }), s = isikli('#e0b04a'); for (const y of [-1, 1]) for (let i = 0; i < 7; i++) { const u = i / 6, a = V3(X + y * (1.17 - u * .16), .60, -.84 + (i % 2) * .018), q = cyl(.024, .86 - u * .06, k, a.x + y * .035, .2, a.z - .04, '', 8, .017); q.rotation.z = y * .05; q.scale.z = .7; ek(q); } for (const y of [-1, 1]) ek(rbox(.2, .03, .06, .012, s, X + y * 1.13, .02, -.86)); }
+  if (v('telsiz')) { const t = new T.Group(); t.add(rbox(.19, .055, .13, .01, S.black, 0, 0, 0), box(.06, .022, .002, S.led, -.04, .006, .066, false), cyl(.012, .016, S.chrome, .05, .002, .068, 'z', 14)); const a = cyl(.0022, .6, S.black, .08, .3, -.05, '', 5); a.rotation.z = -.05; t.add(a); t.position.set(1.24, us + .03, -.84); t.rotation.y = -.15; ek(t); }
+  if (v('minder')) for (let y = 0; y < 9; y++) for (let x = 0; x < 6; x++) ek(mesh(new T.SphereGeometry(.021, 6, 5), isikliB(), 1.3 - .13 + x * .052, -.72 + y * .062, .045 - y * .002, false));
+  if (v('dolap')) ek(rbox(.34, .3, .32, .025, isikli('#d9dee2'), .62, -.7, -.36), rbox(.32, .018, .3, .01, isikli('#b9c0c6'), .62, -.541, -.36), box(.07, .012, .012, S.chrome, .62, -.6, -.195, false));
+  e.traverse(o => { o.castShadow = o.receiveShadow = false; }); g.add(e); void st;
+}
+let B; const isikliB = () => B ??= Object.assign(isikli('#a86c33', { roughness: .4 }), { userData: { keep: 1 } });

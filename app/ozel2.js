@@ -25,12 +25,15 @@ const kur = (sahne, st) => { const kok = new T.Group(); sahne.add(kok); const O 
 function karsiDur(W, z, dur) { const A = W.cars().filter(c => c.on).sort((a, b) => b.g.position.z - a.g.position.z); let j = 0; for (const c of A) { const q = c.g.position.z; if (dur && q < z && q > z - 110) { const h = z - 5 - j * 11, u = h - q; j++; c.sv ??= c.v; c.v = u < 0 ? 0 : Math.min(c.sv, u * 2.2); } else if (c.sv !== undefined) { c.v = c.sv; delete c.sv; } } }
 
 /* ---- Yolda sürprizler ---- */
-export const SURPRIZ = { cevir: 1, kaza: 1, koyun: 1, heyelan: 1 };
+export const SURPRIZ = { cevir: 1, kaza: 1, koyun: 1, heyelan: 1, otostop: 1 };
 export function surprizKur(tip, st, sahne, W) {
   const O = kur(sahne, st), two = W.two, X = two ? 1.95 : 5.6, g = new T.Group(); O.ser = 1; O.vmin = 18; O.tip = tip; const e = O.ek({ g, k: tip }, st.sur * 1.25);
   if (tip === 'koyun') {
     O.S = []; for (let i = 0; i < 24; i++) { const o = koyun(i % 11 === 5 ? 2 : i % 3 ? 0 : 1); o.userData = { x: 8 + (i % 8) * 1.15 + Math.random() * .7, z: (i / 8 | 0) * 1.35 - 1.6 + Math.random() * .8, f: Math.random() * 6 }; o.rotation.y = PI2; g.add(o); O.S.push(o); }
     O.cob = new T.Group(); insan(O.cob, 0, 0, 0, 0, 8); O.cob.add(cyl(.02, 1.6, S.wood, .3, .85, -.2, '', 6)); O.cob.userData = { x: 18.5, z: 1.2, f: 0 }; O.cob.rotation.y = PI2; O.kop = kopek(1); O.kop.userData = { x: 17.6, z: -2.6, f: 2 }; O.kop.rotation.y = PI2; g.add(O.cob, O.kop); O.iler = 0; O.hz = 1;
+  } else if (tip === 'otostop') {
+    /* Yol kenarında baş parmağını kaldıran biri, elinde karton */
+    const q = new T.Group(); insan(q, 0, 0, 0, 0, [3, 14, 6, 9][Math.random() * 4 | 0]); q.position.set(X + 2.75, .02, 0); q.rotation.y = Math.PI * .92; q.add(rbox(.34, .46, .2, .06, ma('cnt', '#c8641b', .8), 0, 1.22, .2), pano(yazili('ots', 'BENİ DE|GÖTÜR', '#caa877', '#2a1c0e'), .62, .28, .18, 1.12, -.24)); q.children.at(-1).rotation.y = Math.PI; const w = cyl(.035, .5, ma('tn', '#d9a57c', .7), -.42, 1.42, -.06, '', 7); w.rotation.z = 1.15; q.add(w, rbox(.55, .3, .3, .06, ma('bvl', '#2f5d3a', .8), .55, .16, .15)); g.add(q); O.mem = q; O.yaya = 1;
   } else {
     const eng = new T.Group(); // şeridi kapatan parça; trafik onu yol çalışması gibi tanır
     if (tip === 'cevir') {
@@ -55,7 +58,7 @@ export function surprizKur(tip, st, sahne, W) {
     }
     if (O.mem) O.mem.rotation.z = Math.sin(O.t * 3) * .05; if (O.adam) O.adam.forEach((q, i) => { q.rotation.z = Math.sin(O.t * (3 + i)) * .06; }); if (O.ex) O.ex.rotation.y = Math.PI * .92 + Math.sin(O.t * .5) * .12;
     const ic = m > 4 && m < 62 && D.x > (two ? .3 : 3.6); if (!e.gc && ic && D.v < 3) { e.gc = 1; D.cb?.('oz', { k: 'sor', tip }); } if (!e.gc && ic && D.v < 4) O.tut = 1; if (!e.gc && m < -4) { e.gc = 1; if (tip === 'cevir') D.cb?.('oz', { k: 'kac' }); }
-    if (e.gc && tip === 'cevir' && O.mem) O.mem.position.x += (X + 2.2 - O.mem.position.x) * dt;
+    if (e.bin && O.mem) O.mem.visible = false; if (e.gc && tip === 'cevir' && O.mem) O.mem.position.x += (X + 2.2 - O.mem.position.x) * dt;
   };
   return O;
 }

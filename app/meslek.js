@@ -1,6 +1,7 @@
 // Başkasının yanında şoförlük, sabit giderler, KDV ve araç karnesi
 import { MODEL, TRAILER } from './data.js';
 import { S, bus, pay, note, tl, route, newTruck, fillOffers, makeOffer, ZORK } from './sim.js';
+import { ucretK, ISTER } from './kaptan.js';
 
 const R = Math.random, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), yuz = n => Math.round(n / 100) * 100; 
 
@@ -13,16 +14,17 @@ export const IS = [
   { r: 4, m: 'skanya770', tr: 'lowbed', y: 2900, km: 6, n: 22, s: 86, d: 'Trafo, türbin, iş makinesi. En ağır yük, en yüksek yevmiye.', p: { n: 'Halit Hisar', yuz: { face: 2210, age: 58 } } },
 ];
 export const EV = 4500, RIFAT = 100e3, isveren = () => S.is && IS[S.is.f], isFirma = i => S.rivals[IS[i].r], emanet = () => S.trucks.find(t => t.em);
-export const isAcik = i => { const q = IS[i], w = S.is; return (w.n >= q.n && w.s >= q.s) || i === 0; };
+export const isBelge = i => { const k = ISTER[IS[i].tr]; return k && !S.blg[k] ? k : ''; };
+export const isAcik = i => { const q = IS[i], w = S.is; return (w.n >= q.n && w.s >= q.s && !isBelge(i)) || i === 0; };
 function anahtar(f, city) { const q = IS[f], t = newTruck(q.m, q.tr, isFirma(f).c, city); Object.assign(t, { em: 1, ad: isFirma(f).n, cond: 88, las: 85, drv: S.drivers.find(d => d.me).id, bar: f === 4, dirt: .1 }); return t; }
 export function basla() { S.is = { f: 0, n: 0, s: 50, ok: 0, gec: 0, top: 0, t0: S.t, gid: 0, F: { 0: 0 } }; S.trucks = [anahtar(0, S.hq)]; S.drivers.find(d => d.me).sk = 48; }
 export function gecis(i) { const t = emanet(); if (!S.is || i === S.is.f || !isAcik(i) || t?.job) return false; const c = t.city; S.trucks = S.trucks.filter(x => !x.em); S.is.f = i; S.is.F[i] ??= 0; S.trucks.push(anahtar(i, c)); S.offers = []; fillOffers(); note(`${isFirma(i).n} firmasında işe başladın`); bus.change(); return true; }
 /* Ücret: gün başına yevmiye, km başına prim */
-export function ucret(o, t, h) { const q = isveren(), r = route(o.from, o.to).len + (t ? route(t.city, o.from).len * .5 : 0); return yuz(Math.max(.5, h / 24) * q.y + r * q.km); }
+export function ucret(o, t, h) { const q = isveren(), r = route(o.from, o.to).len + (t ? route(t.city, o.from).len * .5 : 0); return yuz((Math.max(.5, h / 24) * q.y + r * q.km) * ucretK()); }
 export function emirler(t) { const L = () => S.offers.filter(o => o.t === t.tr && !o.x && !o.fz && route(t.city, o.from).len <= 260); for (let i = L().length; i < 4; i++) { const o = makeOffer(t.city, t.tr); if (o.x) { i--; if (R() < .02) break; continue; } delete o.fz; S.offers.push(o); } return L().sort((a, b) => (a.id * 7919) % 1009 - (b.id * 7919) % 1009).slice(0, 5); }
 /* Teslimat: ücret, sicil, işverenin tuttuğu tır */
 export function teslimIs(t, j, gec) {
-  const w = S.is, q = isveren(), h = S.t - (j.t1 ?? S.t), bas = yuz(Math.max(.5, h / 24) * q.y + (j.km + (j.bk || 0) * .5) * q.km), pr = gec > 0 || j.dmg > 5 ? 0 : yuz(bas * .12), ks = yuz(bas * clamp(gec * .012 + j.dmg / 120, 0, .5)), top = bas + pr - ks, s0 = w.s;
+  const w = S.is, q = isveren(), h = S.t - (j.t1 ?? S.t), bas = yuz((Math.max(.5, h / 24) * q.y + (j.km + (j.bk || 0) * .5) * q.km) * ucretK()), pr = gec > 0 || j.dmg > 5 ? 0 : yuz(bas * .12), ks = yuz(bas * clamp(gec * .012 + j.dmg / 120, 0, .5)), top = bas + pr - ks, s0 = w.s;
   pay(top, 'nav'); w.n++; w.top += top; w.F[w.f] = (w.F[w.f] || 0) + 1; if (gec > 0) w.gec++; else w.ok++;
   w.s = clamp(w.s + (gec > 0 ? -3 - gec * .25 : 3.2 - w.s / 45) - j.dmg * .25 + (j.elle ? 1.5 : 0), 0, 100); if (t.cond < 55) t.cond = 88; if (t.las < 25) t.las = 88; t.mua = Math.max(t.mua, S.t + 24 * 60);
   const yeni = IS.findIndex((x, i) => i && !w.g?.[i] && isAcik(i)); if (yeni > 0) { (w.g ??= {})[yeni] = 1; bus.isTeklif({ i: yeni }); }

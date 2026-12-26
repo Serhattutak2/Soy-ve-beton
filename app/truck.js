@@ -332,7 +332,7 @@ export const parkTrailer = col => (PC[col] ??= (() => { const g = bake(buildTrai
 /* Kabin ve dorse ayrı gruplar: yanaşmada kırılabilsin. Pim noktası z=2.1 */
 export function buildTruck(o) {
   const g = new T.Group(), c = buildCab(o), t = buildTrailer(o), tg = new T.Group(); t.position.z = -2.1; tg.position.z = 2.1; tg.add(t); g.add(c, tg); g.userData = { cab: c, trailer: tg, eye: c.userData.eye, F: c.userData.F, wheels: [], govde: c.userData.govde }; g.traverse(x => x.userData.wheel && g.userData.wheels.push(x));
-  const sh = canvas(64, 256, (q, w, h) => { q.fillStyle = 'rgba(0,0,0,.62)'; q.filter = 'blur(9px)'; q.fillRect(13, 14, w - 26, h - 28); }), ao = new T.Mesh(new T.PlaneGeometry(4, 19).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: sh, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); ao.position.set(0, .035, 5.5); g.add(ao); return g;
+  const sh = canvas(64, 256, (q, w, h) => { q.fillStyle = 'rgba(0,0,0,.62)'; q.filter = 'blur(9px)'; q.fillRect(13, 14, w - 26, h - 28); }), ao = new T.Mesh(new T.PlaneGeometry(4, 19).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: sh, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); ao.position.set(0, .035, 5.5); g.add(ao); g.userData.ao = ao; return g;
 }
 /* İç mekân dokuları: deri dokusu, ahşap, fırçalı alüminyum, dikiş */
 const rep4 = (t, x, y = x) => { t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(x, y); return t; };
