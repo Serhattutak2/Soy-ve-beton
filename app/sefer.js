@@ -51,7 +51,7 @@ export function kontrol(t) {
 }
 /* Yalnız çekiciyle geri yanaş, dorseyi al */
 function tak(t) {
-  const i = Math.min(2, Math.floor(Math.random() * Math.min(3, 1 + G.S.st.tam / 3))), h = G.hour(); D.play('tak', i, { t, st: { h, wx: G.wxAt(t.job.from) === 'sis' ? 'açık' : G.wxAt(t.job.from), reg: D.manzara(CITY[t.job.from]) }, done: (ok, n) => {
+  const i = Math.min(2, Math.floor(Math.random() * Math.min(3, 1 + G.S.st.tam / 3))), h = Math.max(7, Math.min(18, G.hour())); D.play('tak', i, { t, st: { h, wx: G.wxAt(t.job.from) === 'sis' ? 'açık' : G.wxAt(t.job.from), reg: D.manzara(CITY[t.job.from]) }, done: (ok, n) => {
     if (ok) { AU.hiss(); hap('HEAVY'); t.till = Math.max(G.S.t + .2, (t.till || 0) - .4 * n); toast(['', 'Dorse kilitlendi', 'Tek seferde kilitlendi', 'Milimi milimine oturdu'][n], 'good'); } else { t.till = Math.max(t.till || 0, G.S.t) + .7; toast('Dorseyi garajın ustası taktı, kırk dakika gitti', 'warn'); } } });
 }
 void [esc, yolFoto];
