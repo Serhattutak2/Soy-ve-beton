@@ -81,7 +81,7 @@ jobs:
           printf '%s\n' "$P8" > $KP
           AUTH="-allowProvisioningUpdates -authenticationKeyPath $KP -authenticationKeyID $KID -authenticationKeyIssuerID $ISS"
           xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
-            -derivedDataPath build -archivePath build/AS.xcarchive archive $AUTH DEVELOPMENT_TEAM=$TEAM CODE_SIGN_STYLE=Automatic \
+            -derivedDataPath build -archivePath build/AS.xcarchive archive DEVELOPMENT_TEAM=$TEAM CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             CURRENT_PROJECT_VERSION=${{ github.run_number }} > $RUNNER_TEMP/arch.log 2>&1 || { grep -E 'error|Error' $RUNNER_TEMP/arch.log | tail -40; tail -60 $RUNNER_TEMP/arch.log; exit 1; }
           tail -15 $RUNNER_TEMP/arch.log
           cat > as.plist <<PL
@@ -89,6 +89,7 @@ jobs:
           <plist version="1.0"><dict><key>method</key><string>app-store-connect</string><key>teamID</key><string>$TEAM</string>
           <key>signingStyle</key><string>automatic</string><key>uploadSymbols</key><true/></dict></plist>
           PL
+          # Arşiv imzasız alınır; dağıtım imzası dışa aktarırken atılır, böylece makineye özel geliştirme sertifikası gerekmez
           xcodebuild -exportArchive -archivePath build/AS.xcarchive -exportOptionsPlist as.plist -exportPath asout $AUTH | tail -30
           ls -la asout
           xcrun altool --upload-app -f asout/*.ipa -t ios --apiKey "$KID" --apiIssuer "$ISS"
