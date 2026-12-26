@@ -1,0 +1,2179 @@
+2026-12-26 05:58:58.746 App[5267:21155] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/9BCEBB3C-0C28-41F3-AB47-A863C2F4A483/data/Containers/Data/Application/99D00265-4868-4AFF-9BDE-523611B0B4F1/Library/Cookies/com.serhattutak.parketusta.binarycookies
+⚡️  Loading app at capacitor://localhost...
+SplashScreen.hideSplash: SplashScreen was automatically hidden after default timeout. You should call `SplashScreen.hide()` as soon as your web app is loaded (or increase the timeout). Read more at https://capacitorjs.com/docs/apis/splash-screen#hiding-the-splash-screen
+⚡️  WebView loaded
+⚡️  [warn] - THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+⚡️  [log] - SIMLOG 0.6s yükleme: Fizik motoru yükleniyor…
+⚡️  [warn] - RGBELoader has been deprecated. Please use HDRLoader instead.
+⚡️  [log] - SIMLOG 0.9s yükleme: Işıklandırma (HDRI) yükleniyor…
+⚡️  [log] - SIMFPS 4s fps=1 worst=2873ms
+⚡️  [log] - SIMLOG 4.0s yükleme: Araba modeli yükleniyor…
+⚡️  [log] - SIMLOG 4.9s yükleme: Şehir kuruluyor…
+⚡️  [log] - SIMLOG 5.9s nabız
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [log] - SIMLOG 10.9s yükleme: Sokak eşyaları yükleniyor…
+⚡️  [log] - SIMFPS 11s fps=3 worst=5756ms
+⚡️  [log] - SIMLOG 10.9s nabız
+⚡️  [log] - SIMLOG 12.2s yükleme: Grafikler hazırlanıyor…
+⚡️  [log] - SIMLOG 12.4s yükleme: Grafikler hazırlanıyor… %7
+⚡️  [log] - SIMLOG 12.4s yükleme: Grafikler hazırlanıyor… %12
+⚡️  [log] - SIMLOG 12.5s yükleme: Grafikler hazırlanıyor… %18
+⚡️  [log] - SIMLOG 12.5s yükleme: Grafikler hazırlanıyor… %30
+⚡️  [log] - SIMLOG 12.5s yükleme: Grafikler hazırlanıyor… %46
+⚡️  [log] - SIMLOG 12.6s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.6s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.6s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.8s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.8s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.8s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.8s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.8s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.9s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.9s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMFPS 13s fps=25 worst=492ms
+⚡️  [log] - SIMLOG 12.9s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.9s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.9s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.9s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.0s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.0s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.0s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.0s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.0s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.1s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.1s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.1s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.1s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.1s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.2s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.2s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.2s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.2s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.2s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMFPS 15s fps=59 worst=30ms
+⚡️  [log] - SIMLOG 14.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 15.9s nabız
+⚡️  [log] - SIMLOG 16.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 16.7s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 16.7s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 16.7s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 16.7s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 16.7s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 16.8s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 16.8s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 16.8s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 16.8s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 16.8s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 16.9s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 16.9s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 16.9s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMFPS 17s fps=51 worst=82ms
+⚡️  [log] - SIMLOG 16.9s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 16.9s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 16.9s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 17.0s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 17.0s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 17.0s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 17.0s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 17.0s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 17.1s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.1s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.1s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.1s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.1s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.1s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.2s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.2s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.2s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.2s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.2s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.3s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.3s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.3s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.3s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.3s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.3s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.4s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.4s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.4s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.4s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.4s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.5s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.5s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.5s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.5s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.5s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.5s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.6s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.6s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.6s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.6s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.6s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.7s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.7s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.7s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.7s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.7s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.8s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.8s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.8s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.8s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.8s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.8s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.9s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.9s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.9s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.9s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 17.9s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.0s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.0s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.0s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.0s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.0s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.0s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.1s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.1s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.1s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.1s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.1s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.2s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.2s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.2s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.2s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.2s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.2s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.3s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.3s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.3s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.3s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.3s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.4s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.4s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.4s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.4s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.4s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.4s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.5s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.5s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.5s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.5s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.5s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.6s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.6s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 18.6s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 18.6s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 18.6s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 18.6s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 18.7s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 18.7s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 18.7s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 18.7s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 18.7s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 18.8s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 18.8s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 18.8s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 18.8s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 18.8s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 18.9s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 18.9s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 18.9s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 18.9s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMFPS 19s fps=56 worst=89ms
+⚡️  [log] - SIMLOG 18.9s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 18.9s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.0s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.0s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.0s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.0s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.0s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.1s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.1s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.1s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.1s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.1s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.1s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.2s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.2s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.2s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.2s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.2s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.3s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.3s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.3s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.3s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.3s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.3s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.4s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.4s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.4s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.4s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.4s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.5s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.5s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.5s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.5s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.5s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.5s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.6s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.6s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.6s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.6s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.6s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.7s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 19.7s yükleme: Grafikler hazırlanıyor… %55
+⚡️  [log] - SIMLOG 19.7s yükleme: Grafikler hazırlanıyor… %55
+⚡️  [log] - SIMLOG 19.7s yükleme: Grafikler hazırlanıyor… %55
+⚡️  [log] - SIMLOG 19.7s yükleme: Grafikler hazırlanıyor… %55
+⚡️  [log] - SIMLOG 19.7s yükleme: Grafikler hazırlanıyor… %55
+⚡️  [log] - SIMLOG 19.8s yükleme: Grafikler hazırlanıyor… %55
+⚡️  [log] - SIMLOG 19.8s yükleme: Grafikler hazırlanıyor… %55
+⚡️  [log] - SIMLOG 19.8s yükleme: Grafikler hazırlanıyor… %55
+⚡️  [log] - SIMLOG 19.8s yükleme: Grafikler hazırlanıyor… %55
+⚡️  [log] - SIMLOG 19.8s yükleme: Grafikler hazırlanıyor… %55
+⚡️  [log] - SIMLOG 19.9s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 19.9s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 19.9s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 19.9s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 19.9s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 19.9s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.0s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.0s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.0s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.0s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.0s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.1s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.1s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.1s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.1s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.1s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.1s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.2s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.2s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.2s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.2s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.2s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.3s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.3s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.3s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.3s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.3s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.3s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.4s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.4s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.4s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.4s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.4s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.5s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.5s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.5s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.5s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.5s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.5s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.6s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.6s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.6s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.6s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.6s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.7s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.7s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.7s yükleme: Grafikler hazırlanıyor… %56
+⚡️  [log] - SIMLOG 20.7s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 20.7s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 20.7s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 20.8s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 20.8s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 20.8s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 20.8s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 20.8s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 20.9s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 20.9s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 20.9s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 20.9s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMFPS 21s fps=59 worst=31ms
+⚡️  [log] - SIMLOG 20.9s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 20.9s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 20.9s nabız
+⚡️  [log] - SIMLOG 21.0s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.0s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.0s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.0s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.0s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.1s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.1s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.1s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.1s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.1s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.2s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.2s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.2s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.2s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.2s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.2s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.3s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.3s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.3s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.3s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.3s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.4s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.4s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.4s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.4s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.4s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.4s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.5s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.5s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.5s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.5s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.5s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.6s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.6s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.6s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.6s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.6s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.7s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.7s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.7s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.7s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.7s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.8s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.8s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.8s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.8s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.8s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.9s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.9s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.9s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.9s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 21.9s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 22.0s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 22.0s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 22.0s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 22.0s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 22.0s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 22.0s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 22.1s yükleme: Grafikler hazırlanıyor… %57
+⚡️  [log] - SIMLOG 22.1s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.1s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.1s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.1s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.2s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.2s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.2s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.2s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.2s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.3s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.3s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.3s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.3s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.3s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.4s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.4s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.4s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.4s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.4s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.4s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.5s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.5s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.5s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.5s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.5s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.6s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.6s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.6s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.6s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.6s yükleme: Grafikler hazırlanıyor… %58
+⚡️  [log] - SIMLOG 22.7s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 22.7s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 22.7s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 22.7s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 22.7s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 22.8s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 22.8s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 22.8s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 22.8s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 22.8s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 22.8s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 22.9s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 22.9s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 22.9s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 22.9s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMFPS 23s fps=60 worst=40ms
+⚡️  [log] - SIMLOG 22.9s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.0s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.0s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.0s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.0s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.0s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.1s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.1s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.1s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.1s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.1s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.1s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.2s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.2s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.2s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.2s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.2s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.3s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.3s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.3s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.3s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.3s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.3s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.4s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.4s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.4s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.4s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.4s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.5s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.5s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.5s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.5s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.5s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.6s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.6s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.6s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 23.6s yükleme: Grafikler hazırlanıyor… %60
+⚡️  [log] - SIMLOG 23.6s yükleme: Grafikler hazırlanıyor… %60
+⚡️  [log] - SIMLOG 23.6s yükleme: Grafikler hazırlanıyor… %60
+⚡️  [log] - SIMLOG 23.7s yükleme: Grafikler hazırlanıyor… %60
+⚡️  [log] - SIMLOG 23.7s yükleme: Grafikler hazırlanıyor… %60
+⚡️  [log] - SIMLOG 23.7s yükleme: Grafikler hazırlanıyor… %60
+⚡️  [log] - SIMLOG 23.7s yükleme: Grafikler hazırlanıyor… %60
+⚡️  [log] - SIMLOG 23.7s yükleme: Grafikler hazırlanıyor… %60
+⚡️  [log] - SIMLOG 23.8s yükleme: Grafikler hazırlanıyor… %60
+⚡️  [log] - SIMLOG 23.8s yükleme: Grafikler hazırlanıyor… %60
+⚡️  [log] - SIMLOG 23.8s yükleme: Grafikler hazırlanıyor… %60
+⚡️  [log] - SIMLOG 23.8s yükleme: Grafikler hazırlanıyor… %60
+⚡️  [log] - SIMLOG 23.8s yükleme: Grafikler hazırlanıyor… %60
+⚡️  [log] - SIMLOG 23.9s yükleme: Grafikler hazırlanıyor… %60
+⚡️  [log] - SIMLOG 23.9s yükleme: Grafikler hazırlanıyor… %61
+⚡️  [log] - SIMLOG 23.9s yükleme: Grafikler hazırlanıyor… %62
+⚡️  [log] - SIMLOG 23.9s yükleme: Grafikler hazırlanıyor… %62
+⚡️  [log] - SIMLOG 23.9s yükleme: Grafikler hazırlanıyor… %62
+⚡️  [log] - SIMLOG 23.9s yükleme: Grafikler hazırlanıyor… %62
+⚡️  [log] - SIMLOG 24.0s yükleme: Grafikler hazırlanıyor… %62
+⚡️  [log] - SIMLOG 24.0s yükleme: Grafikler hazırlanıyor… %62
+⚡️  [log] - SIMLOG 24.0s yükleme: Grafikler hazırlanıyor… %62
+⚡️  [log] - SIMLOG 24.0s yükleme: Grafikler hazırlanıyor… %62
+⚡️  [log] - SIMLOG 24.0s yükleme: Grafikler hazırlanıyor… %62
+⚡️  [log] - SIMLOG 24.1s yükleme: Grafikler hazırlanıyor… %62
+⚡️  [log] - SIMLOG 24.1s yükleme: Grafikler hazırlanıyor… %62
+⚡️  [log] - SIMLOG 24.1s yükleme: Grafikler hazırlanıyor… %62
+⚡️  [log] - SIMLOG 24.1s yükleme: Grafikler hazırlanıyor… %63
+⚡️  [log] - SIMLOG 24.1s yükleme: Grafikler hazırlanıyor… %63
+⚡️  [log] - SIMLOG 24.1s yükleme: Grafikler hazırlanıyor… %63
+⚡️  [log] - SIMLOG 24.2s yükleme: Grafikler hazırlanıyor… %63
+⚡️  [log] - SIMLOG 24.2s yükleme: Grafikler hazırlanıyor… %63
+⚡️  [log] - SIMLOG 24.2s yükleme: Grafikler hazırlanıyor… %63
+⚡️  [log] - SIMLOG 24.2s yükleme: Grafikler hazırlanıyor… %63
+⚡️  [log] - SIMLOG 24.2s yükleme: Grafikler hazırlanıyor… %63
+⚡️  [log] - SIMLOG 24.3s yükleme: Grafikler hazırlanıyor… %63
+⚡️  [log] - SIMLOG 24.3s yükleme: Grafikler hazırlanıyor… %63
+⚡️  [log] - SIMLOG 24.3s yükleme: Grafikler hazırlanıyor… %63
+⚡️  [log] - SIMLOG 24.3s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.3s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.3s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.4s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.4s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.4s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.4s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.4s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.4s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.5s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.5s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.5s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.5s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.5s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.6s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.6s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.6s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.6s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.6s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.6s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.7s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.7s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.7s yükleme: Grafikler hazırlanıyor… %64
+⚡️  [log] - SIMLOG 24.7s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 24.7s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 24.8s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 24.8s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 24.8s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 24.8s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 24.8s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 24.8s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 24.9s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 24.9s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 24.9s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 24.9s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMFPS 25s fps=60 worst=26ms
+⚡️  [log] - SIMLOG 24.9s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.0s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.0s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.0s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.0s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.0s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.1s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.1s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.1s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.1s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.1s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.1s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.2s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.2s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.2s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.2s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.2s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.3s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.3s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.3s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.3s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.3s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.4s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.4s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.4s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.4s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.4s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.4s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.5s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.5s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.5s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.5s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.5s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.6s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.6s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.6s yükleme: Grafikler hazırlanıyor… %65
+⚡️  [log] - SIMLOG 25.6s yükleme: Grafikler hazırlanıyor… %66
+⚡️  [log] - SIMLOG 25.6s yükleme: Grafikler hazırlanıyor… %66
+⚡️  [log] - SIMLOG 25.6s yükleme: Grafikler hazırlanıyor… %66
+⚡️  [log] - SIMLOG 25.7s yükleme: Grafikler hazırlanıyor… %66
+⚡️  [log] - SIMLOG 25.7s yükleme: Grafikler hazırlanıyor… %66
+⚡️  [log] - SIMLOG 25.7s yükleme: Grafikler hazırlanıyor… %66
+⚡️  [log] - SIMLOG 25.7s yükleme: Grafikler hazırlanıyor… %66
+⚡️  [log] - SIMLOG 25.7s yükleme: Grafikler hazırlanıyor… %66
+⚡️  [log] - SIMLOG 25.8s yükleme: Grafikler hazırlanıyor… %66
+⚡️  [log] - SIMLOG 25.8s yükleme: Grafikler hazırlanıyor… %66
+⚡️  [log] - SIMLOG 25.8s yükleme: Grafikler hazırlanıyor… %66
+⚡️  [log] - SIMLOG 25.8s yükleme: Grafikler hazırlanıyor… %66
+⚡️  [log] - SIMLOG 25.8s yükleme: Grafikler hazırlanıyor… %66
+⚡️  [log] - SIMLOG 25.8s yükleme: Grafikler hazırlanıyor… %66
+⚡️  [log] - SIMLOG 25.9s yükleme: Grafikler hazırlanıyor… %66
+⚡️  [log] - SIMLOG 25.9s yükleme: Grafikler hazırlanıyor… %66
+⚡️  [log] - SIMLOG 25.9s yükleme: Grafikler hazırlanıyor… %66
+⚡️  [log] - SIMLOG 25.9s yükleme: Grafikler hazırlanıyor… %66
+⚡️  [log] - SIMLOG 25.9s yükleme: Grafikler hazırlanıyor… %66
+⚡️  [log] - SIMLOG 25.9s nabız
+⚡️  [log] - SIMLOG 26.0s yükleme: Grafikler hazırlanıyor… %66
+⚡️  [log] - SIMLOG 26.0s yükleme: Grafikler hazırlanıyor… %66
+⚡️  [log] - SIMLOG 26.0s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.0s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.0s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.0s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.1s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.1s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.1s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.1s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.1s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.2s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.2s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.2s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.2s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.2s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.2s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.3s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.3s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.3s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.3s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.3s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.4s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.4s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.4s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.4s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.4s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.4s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.5s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.5s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.5s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.5s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.5s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.6s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.6s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.6s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.6s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.6s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.6s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.7s yükleme: Grafikler hazırlanıyor… %67
+⚡️  [log] - SIMLOG 26.7s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMLOG 26.7s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMLOG 26.7s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMLOG 26.7s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMLOG 26.8s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMLOG 26.8s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMLOG 26.8s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMLOG 26.8s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMLOG 26.8s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMLOG 26.8s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMLOG 26.9s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMLOG 26.9s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMLOG 26.9s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMLOG 26.9s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMFPS 27s fps=60 worst=27ms
+⚡️  [log] - SIMLOG 26.9s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMLOG 27.0s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMLOG 27.0s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMLOG 27.0s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMLOG 27.0s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMLOG 27.0s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMLOG 27.0s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMLOG 27.1s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMLOG 27.1s yükleme: Grafikler hazırlanıyor… %68
+⚡️  [log] - SIMLOG 27.1s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.1s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.1s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.2s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.2s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.2s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.2s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.2s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.3s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.3s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.3s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.3s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.3s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.4s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.4s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.4s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.4s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.4s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.5s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.5s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.5s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.5s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.5s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.5s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.6s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.6s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.6s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.6s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.6s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.7s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.7s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.7s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.7s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.7s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.7s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.8s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.8s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.8s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.8s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.8s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.8s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.9s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.9s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.9s yükleme: Grafikler hazırlanıyor… %69
+⚡️  [log] - SIMLOG 27.9s yükleme: Grafikler hazırlanıyor… %70
+⚡️  [log] - SIMLOG 27.9s yükleme: Grafikler hazırlanıyor… %70
+⚡️  [log] - SIMLOG 28.0s yükleme: Grafikler hazırlanıyor… %70
+⚡️  [log] - SIMLOG 28.0s yükleme: Grafikler hazırlanıyor… %70
+⚡️  [log] - SIMLOG 28.0s yükleme: Grafikler hazırlanıyor… %70
+⚡️  [log] - SIMLOG 28.0s yükleme: Grafikler hazırlanıyor… %70
+⚡️  [log] - SIMLOG 28.0s yükleme: Grafikler hazırlanıyor… %70
+⚡️  [log] - SIMLOG 28.0s yükleme: Grafikler hazırlanıyor… %70
+⚡️  [log] - SIMLOG 28.1s yükleme: Grafikler hazırlanıyor… %70
+⚡️  [log] - SIMLOG 28.1s yükleme: Grafikler hazırlanıyor… %70
+⚡️  [log] - SIMLOG 28.1s yükleme: Grafikler hazırlanıyor… %70
+⚡️  [log] - SIMLOG 28.1s yükleme: Grafikler hazırlanıyor… %70
+⚡️  [log] - SIMLOG 28.1s yükleme: Grafikler hazırlanıyor… %70
+⚡️  [log] - SIMLOG 28.2s yükleme: Grafikler hazırlanıyor… %70
+⚡️  [log] - SIMLOG 28.2s yükleme: Grafikler hazırlanıyor… %70
+⚡️  [log] - SIMLOG 28.2s yükleme: Grafikler hazırlanıyor… %70
+⚡️  [log] - SIMLOG 28.2s yükleme: Grafikler hazırlanıyor… %70
+⚡️  [log] - SIMLOG 28.2s yükleme: Grafikler hazırlanıyor… %70
+⚡️  [log] - SIMLOG 28.2s yükleme: Grafikler hazırlanıyor… %70
+⚡️  [log] - SIMLOG 28.3s yükleme: Grafikler hazırlanıyor… %70
+⚡️  [log] - SIMLOG 28.3s yükleme: Grafikler hazırlanıyor… %70
+⚡️  [log] - SIMLOG 28.3s yükleme: Grafikler hazırlanıyor… %70
+⚡️  [log] - SIMLOG 28.3s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.3s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.4s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.4s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.4s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.4s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.4s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.4s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.5s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.5s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.5s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.5s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.5s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.6s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.6s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.6s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.6s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.6s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.7s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.7s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.7s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.7s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.7s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.7s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.8s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.8s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.8s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.8s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.8s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.8s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.9s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.9s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.9s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.9s yükleme: Grafikler hazırlanıyor… %71
+⚡️  [log] - SIMLOG 28.9s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMFPS 29s fps=58 worst=40ms
+⚡️  [log] - SIMLOG 29.0s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.0s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.0s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.0s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.0s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.0s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.1s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.1s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.1s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.1s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.1s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.2s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.2s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.2s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.2s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.2s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.2s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.3s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.3s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.3s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.3s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.3s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.4s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.4s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.4s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.4s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.4s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.4s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.5s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.5s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.5s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.5s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.5s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.6s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.6s yükleme: Grafikler hazırlanıyor… %72
+⚡️  [log] - SIMLOG 29.6s yükleme: Grafikler hazırlanıyor… %73
+⚡️  [log] - SIMLOG 29.6s yükleme: Grafikler hazırlanıyor… %73
+⚡️  [log] - SIMLOG 29.6s yükleme: Grafikler hazırlanıyor… %73
+⚡️  [log] - SIMLOG 29.6s yükleme: Grafikler hazırlanıyor… %73
+⚡️  [log] - SIMLOG 29.7s yükleme: Grafikler hazırlanıyor… %73
+⚡️  [log] - SIMLOG 29.7s yükleme: Grafikler hazırlanıyor… %73
+⚡️  [log] - SIMLOG 29.7s yükleme: Grafikler hazırlanıyor… %73
+⚡️  [log] - SIMLOG 29.7s yükleme: Grafikler hazırlanıyor… %73
+⚡️  [log] - SIMLOG 29.7s yükleme: Grafikler hazırlanıyor… %73
+⚡️  [log] - SIMLOG 29.7s yükleme: Grafikler hazırlanıyor… %73
+⚡️  [log] - SIMLOG 29.8s yükleme: Grafikler hazırlanıyor… %73
+⚡️  [log] - SIMLOG 29.8s yükleme: Grafikler hazırlanıyor… %73
+⚡️  [log] - SIMLOG 29.8s yükleme: Grafikler hazırlanıyor… %73
+⚡️  [log] - SIMLOG 29.8s yükleme: Grafikler hazırlanıyor… %73
+⚡️  [log] - SIMLOG 29.8s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 29.9s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 29.9s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 29.9s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 29.9s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 29.9s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 30.0s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 30.0s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 30.0s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 30.0s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 30.0s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 30.0s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 30.1s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 30.1s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 30.1s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 30.1s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 30.1s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 30.1s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 30.2s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 30.2s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 30.2s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 30.2s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 30.2s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 30.3s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 30.3s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 30.3s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 30.3s yükleme: Grafikler hazırlanıyor… %74
+⚡️  [log] - SIMLOG 30.3s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.3s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.4s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.4s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.4s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.4s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.4s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.5s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.5s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.5s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.5s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.5s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.5s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.6s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.6s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.6s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.6s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.6s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.7s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.7s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.7s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.7s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.7s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.7s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.8s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.8s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.8s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.8s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.8s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.8s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.9s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.9s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.9s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.9s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 30.9s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 31.0s nabız
+⚡️  [log] - SIMLOG 31.0s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMFPS 31s fps=60 worst=30ms
+⚡️  [log] - SIMLOG 31.0s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 31.0s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 31.0s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 31.0s yükleme: Grafikler hazırlanıyor… %75
+⚡️  [log] - SIMLOG 31.0s yükleme: Grafikler hazırlanıyor… %76
+⚡️  [log] - SIMLOG 31.1s yükleme: Grafikler hazırlanıyor… %76
+⚡️  [log] - SIMLOG 31.1s yükleme: Grafikler hazırlanıyor… %76
+⚡️  [log] - SIMLOG 31.1s yükleme: Grafikler hazırlanıyor… %76
+⚡️  [log] - SIMLOG 31.1s yükleme: Grafikler hazırlanıyor… %76
+⚡️  [log] - SIMLOG 31.1s yükleme: Grafikler hazırlanıyor… %76
+⚡️  [log] - SIMLOG 31.1s yükleme: Grafikler hazırlanıyor… %76
+⚡️  [log] - SIMLOG 31.2s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.2s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.2s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.2s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.2s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.3s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.3s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.3s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.3s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.3s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.3s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.4s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.4s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.4s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.4s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.4s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.5s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.5s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.5s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.5s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.5s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.5s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.6s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.6s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.6s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.6s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.6s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.7s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.7s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.7s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.7s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.7s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.7s yükleme: Grafikler hazırlanıyor… %77
+⚡️  [log] - SIMLOG 31.8s yükleme: Grafikler hazırlanıyor… %78
+⚡️  [log] - SIMLOG 31.8s yükleme: Grafikler hazırlanıyor… %78
+⚡️  [log] - SIMLOG 31.8s yükleme: Grafikler hazırlanıyor… %78
+⚡️  [log] - SIMLOG 31.8s yükleme: Grafikler hazırlanıyor… %78
+⚡️  [log] - SIMLOG 31.8s yükleme: Grafikler hazırlanıyor… %78
+⚡️  [log] - SIMLOG 31.8s yükleme: Grafikler hazırlanıyor… %78
+⚡️  [log] - SIMLOG 31.9s yükleme: Grafikler hazırlanıyor… %78
+⚡️  [log] - SIMLOG 31.9s yükleme: Grafikler hazırlanıyor… %78
+⚡️  [log] - SIMLOG 31.9s yükleme: Grafikler hazırlanıyor… %78
+⚡️  [log] - SIMLOG 31.9s yükleme: Grafikler hazırlanıyor… %78
+⚡️  [log] - SIMLOG 31.9s yükleme: Grafikler hazırlanıyor… %78
+⚡️  [log] - SIMLOG 32.0s yükleme: Grafikler hazırlanıyor… %78
+⚡️  [log] - SIMLOG 32.0s yükleme: Grafikler hazırlanıyor… %78
+⚡️  [log] - SIMLOG 32.0s yükleme: Grafikler hazırlanıyor… %78
+⚡️  [log] - SIMLOG 32.0s yükleme: Grafikler hazırlanıyor… %78
+⚡️  [log] - SIMLOG 32.0s yükleme: Grafikler hazırlanıyor… %78
+⚡️  [log] - SIMLOG 32.0s yükleme: Grafikler hazırlanıyor… %78
+⚡️  [log] - SIMLOG 32.1s yükleme: Grafikler hazırlanıyor… %78
+⚡️  [log] - SIMLOG 32.1s yükleme: Grafikler hazırlanıyor… %78
+⚡️  [log] - SIMLOG 32.1s yükleme: Grafikler hazırlanıyor… %78
+⚡️  [log] - SIMLOG 32.1s yükleme: Grafikler hazırlanıyor… %79
+⚡️  [log] - SIMLOG 32.1s yükleme: Grafikler hazırlanıyor… %79
+⚡️  [log] - SIMLOG 32.1s yükleme: Grafikler hazırlanıyor… %79
+⚡️  [log] - SIMLOG 32.2s yükleme: Grafikler hazırlanıyor… %79
+⚡️  [log] - SIMLOG 32.2s yükleme: Grafikler hazırlanıyor… %79
+⚡️  [log] - SIMLOG 32.2s yükleme: Grafikler hazırlanıyor… %79
+⚡️  [log] - SIMLOG 32.2s yükleme: Grafikler hazırlanıyor… %79
+⚡️  [log] - SIMLOG 32.2s yükleme: Grafikler hazırlanıyor… %80
+⚡️  [log] - SIMLOG 32.2s yükleme: Grafikler hazırlanıyor… %80
+⚡️  [log] - SIMLOG 32.3s yükleme: Grafikler hazırlanıyor… %80
+⚡️  [log] - SIMLOG 32.3s yükleme: Grafikler hazırlanıyor… %80
+⚡️  [log] - SIMLOG 32.3s yükleme: Grafikler hazırlanıyor… %82
+⚡️  [log] - SIMLOG 32.3s yükleme: Grafikler hazırlanıyor… %82
+⚡️  [log] - SIMLOG 32.3s yükleme: Grafikler hazırlanıyor… %82
+⚡️  [log] - SIMLOG 32.3s yükleme: Grafikler hazırlanıyor… %83
+⚡️  [log] - SIMLOG 32.4s yükleme: Grafikler hazırlanıyor… %83
+⚡️  [log] - SIMLOG 32.4s yükleme: Grafikler hazırlanıyor… %83
+⚡️  [log] - SIMLOG 32.4s yükleme: Grafikler hazırlanıyor… %83
+⚡️  [log] - SIMLOG 32.4s yükleme: Grafikler hazırlanıyor… %83
+⚡️  [log] - SIMLOG 32.4s yükleme: Grafikler hazırlanıyor… %83
+⚡️  [log] - SIMLOG 32.4s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.5s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.5s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.5s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.5s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.5s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.5s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.6s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.6s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.6s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.6s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.6s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.7s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.7s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.7s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.7s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.7s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.7s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.8s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.8s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.8s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.8s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.8s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.8s yükleme: Grafikler hazırlanıyor… %84
+⚡️  [log] - SIMLOG 32.9s yükleme: Grafikler hazırlanıyor… %85
+⚡️  [log] - SIMLOG 32.9s yükleme: Grafikler hazırlanıyor… %85
+⚡️  [log] - SIMLOG 32.9s yükleme: Grafikler hazırlanıyor… %85
+⚡️  [log] - SIMLOG 32.9s yükleme: Grafikler hazırlanıyor… %85
+⚡️  [log] - SIMLOG 32.9s yükleme: Grafikler hazırlanıyor… %85
+⚡️  [log] - SIMLOG 32.9s yükleme: Grafikler hazırlanıyor… %85
+⚡️  [log] - SIMLOG 33.0s yükleme: Grafikler hazırlanıyor… %85
+⚡️  [log] - SIMFPS 33s fps=60 worst=21ms
+⚡️  [log] - SIMLOG 33.0s yükleme: Grafikler hazırlanıyor… %85
+⚡️  [log] - SIMLOG 33.0s yükleme: Grafikler hazırlanıyor… %85
+⚡️  [log] - SIMLOG 33.0s yükleme: Grafikler hazırlanıyor… %85
+⚡️  [log] - SIMLOG 33.0s yükleme: Grafikler hazırlanıyor… %85
+⚡️  [log] - SIMLOG 33.1s yükleme: Grafikler hazırlanıyor… %85
+⚡️  [log] - SIMLOG 33.1s yükleme: Grafikler hazırlanıyor… %85
+⚡️  [log] - SIMLOG 33.1s yükleme: Grafikler hazırlanıyor… %85
+⚡️  [log] - SIMLOG 33.1s yükleme: Grafikler hazırlanıyor… %85
+⚡️  [log] - SIMLOG 33.1s yükleme: Grafikler hazırlanıyor… %85
+⚡️  [log] - SIMLOG 33.1s yükleme: Grafikler hazırlanıyor… %85
+⚡️  [log] - SIMLOG 33.2s yükleme: Grafikler hazırlanıyor… %85
+⚡️  [log] - SIMLOG 33.2s yükleme: Grafikler hazırlanıyor… %87
+⚡️  [log] - SIMLOG 33.2s yükleme: Grafikler hazırlanıyor… %87
+⚡️  [log] - SIMLOG 33.2s yükleme: Grafikler hazırlanıyor… %87
+⚡️  [log] - SIMLOG 33.2s yükleme: Grafikler hazırlanıyor… %87
+⚡️  [log] - SIMLOG 33.2s yükleme: Grafikler hazırlanıyor… %87
+⚡️  [log] - SIMLOG 33.3s yükleme: Grafikler hazırlanıyor… %87
+⚡️  [log] - SIMLOG 33.3s yükleme: Grafikler hazırlanıyor… %87
+⚡️  [log] - SIMLOG 33.3s yükleme: Grafikler hazırlanıyor… %87
+⚡️  [log] - SIMLOG 33.3s yükleme: Grafikler hazırlanıyor… %87
+⚡️  [log] - SIMLOG 33.3s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.4s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.4s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.4s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.4s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.4s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.4s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.5s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.5s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.5s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.5s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.5s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.5s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.6s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.6s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.6s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.6s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.6s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.6s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.7s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.7s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.7s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.7s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.7s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.7s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.8s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.8s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.8s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.8s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.8s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.8s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.9s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.9s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.9s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.9s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 33.9s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 34.0s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 34.0s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 34.0s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 34.0s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 34.0s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 34.0s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 34.1s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 34.1s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 34.1s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 34.1s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 34.1s yükleme: Grafikler hazırlanıyor… %88
+⚡️  [log] - SIMLOG 34.1s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.2s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.2s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.2s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.2s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.2s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.2s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.3s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.3s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.3s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.3s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.3s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.4s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.4s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.4s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.4s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.4s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.4s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.5s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.5s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.5s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.5s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.5s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.5s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.6s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.6s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.6s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.6s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.6s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.6s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.7s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.7s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.7s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.7s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.7s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.7s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.8s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.8s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.8s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.8s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.8s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.8s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.9s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.9s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.9s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.9s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 34.9s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 35.0s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 35.0s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMFPS 35s fps=60 worst=30ms
+⚡️  [log] - SIMLOG 35.0s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 35.0s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 35.0s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 35.0s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 35.1s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 35.1s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 35.1s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 35.1s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 35.1s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 35.1s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 35.2s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 35.2s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 35.2s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 35.2s yükleme: Grafikler hazırlanıyor… %90
+⚡️  [log] - SIMLOG 35.2s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.2s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.3s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.3s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.3s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.3s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.3s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.4s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.4s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.4s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.4s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.4s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.5s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.5s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.5s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.5s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.5s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.5s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.6s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.6s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.6s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.6s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.6s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.6s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.7s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.7s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.7s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.7s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.7s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.7s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.8s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.8s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.8s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.8s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.8s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.8s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.9s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.9s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.9s yükleme: Grafikler hazırlanıyor… %91
+⚡️  [log] - SIMLOG 35.9s yükleme: Grafikler hazırlanıyor… %93
+⚡️  [log] - SIMLOG 35.9s yükleme: Grafikler hazırlanıyor… %93
+⚡️  [log] - SIMLOG 35.9s yükleme: Grafikler hazırlanıyor… %93
+⚡️  [log] - SIMLOG 36.0s nabız
+⚡️  [log] - SIMLOG 36.0s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.0s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.0s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.0s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.0s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.0s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.1s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.1s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.1s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.1s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.1s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.1s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.2s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.2s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.2s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.2s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.2s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.2s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.3s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.3s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.3s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.3s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.3s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.3s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.4s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.4s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.4s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.4s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.4s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.4s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.5s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.5s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.5s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.5s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.5s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.5s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.6s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.6s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.6s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.6s yükleme: Grafikler hazırlanıyor… %94
+⚡️  [log] - SIMLOG 36.6s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 36.6s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 36.7s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 36.7s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 36.7s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 36.7s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 36.7s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 36.7s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 36.8s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 36.8s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 36.8s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 36.8s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 36.8s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 36.8s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 36.9s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 36.9s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 36.9s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 36.9s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 36.9s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 36.9s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 37.0s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 37.0s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 37.0s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMFPS 37s fps=60 worst=36ms
+⚡️  [log] - SIMLOG 37.0s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 37.0s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 37.0s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 37.1s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 37.1s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 37.1s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 37.1s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 37.1s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 37.1s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 37.2s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 37.2s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 37.2s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 37.2s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 37.2s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 37.2s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 37.3s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 37.3s yükleme: Grafikler hazırlanıyor… %95
+⚡️  [log] - SIMLOG 37.3s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.3s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.3s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.3s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.4s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.4s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.4s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.4s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.4s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.4s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.5s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.5s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.5s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.5s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.5s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.5s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.6s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.6s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.6s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.6s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.6s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.6s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.7s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.7s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.7s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.7s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.7s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.7s yükleme: Grafikler hazırlanıyor… %96
+⚡️  [log] - SIMLOG 37.8s yükleme: Grafikler hazırlanıyor… %97
+⚡️  [log] - SIMLOG 37.8s yükleme: Grafikler hazırlanıyor… %97
+⚡️  [log] - SIMLOG 37.8s yükleme: Grafikler hazırlanıyor… %97
+⚡️  [log] - SIMLOG 37.8s yükleme: Grafikler hazırlanıyor… %97
+⚡️  [log] - SIMLOG 37.8s yükleme: Grafikler hazırlanıyor… %97
+⚡️  [log] - SIMLOG 37.8s yükleme: Grafikler hazırlanıyor… %97
+⚡️  [log] - SIMLOG 37.9s yükleme: Grafikler hazırlanıyor… %97
+⚡️  [log] - SIMLOG 37.9s yükleme: Grafikler hazırlanıyor… %97
+⚡️  [log] - SIMLOG 37.9s yükleme: Grafikler hazırlanıyor… %97
+⚡️  [log] - SIMLOG 37.9s yükleme: Grafikler hazırlanıyor… %97
+⚡️  [log] - SIMLOG 37.9s yükleme: Grafikler hazırlanıyor… %97
+⚡️  [log] - SIMLOG 37.9s yükleme: Grafikler hazırlanıyor… %97
+⚡️  [log] - SIMLOG 38.0s yükleme: Grafikler hazırlanıyor… %97
+⚡️  [log] - SIMLOG 38.0s yükleme: Grafikler hazırlanıyor… %97
+⚡️  [log] - SIMLOG 38.0s yükleme: Grafikler hazırlanıyor… %97
+⚡️  [log] - SIMLOG 38.0s yükleme: Grafikler hazırlanıyor… %97
+⚡️  [log] - SIMLOG 38.0s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.0s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.1s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.1s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.1s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.1s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.1s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.1s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.2s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.2s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.2s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.2s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.2s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.2s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.3s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.3s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.3s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.3s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.3s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.3s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.4s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.4s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.4s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.4s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.4s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.4s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.5s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.5s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.5s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.5s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.5s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.5s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.6s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.6s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.6s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.6s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.6s yükleme: Grafikler hazırlanıyor… %98
+⚡️  [log] - SIMLOG 38.6s yükleme: Grafikler hazırlanıyor… %99
+⚡️  [log] - SIMLOG 38.7s yükleme: Grafikler hazırlanıyor… %99
+⚡️  [log] - SIMLOG 38.7s yükleme: Grafikler hazırlanıyor… %99
+⚡️  [log] - SIMLOG 38.7s yükleme: Grafikler hazırlanıyor… %99
+⚡️  [log] - PREC programs 81 ms 26399 parallel true
+⚡️  [log] - SIMLOG 84.8s yükleme bitti
+⚡️  [log] - SIMLOG 84.8s nabız
+⚡️  [log] - SIMFPS 85s fps=2 worst=46151ms
+⚡️  [log] - SIMERR HATA: TypeError: Argument 1 ('shader') to WebGL2RenderingContext.shaderSource must be an instance of WebGLShader @4123:10272 shaderSource@[native code]
+yM@capacitor://localhost/game_prev.js:4123:10272
+dY@capacitor://localhost/game_prev.js:4167:30
+k@capacitor://localhost/game_prev.js:4174:12602
+NI@capacitor://localhost/game_prev.js:4225:39534
+cg@capacitor://localhost/game_prev.js:4225:43947
+@capacitor://localhost/game_prev
+⚡️  [log] - THREE.WebGLRenderer: Context Lost.
+⚡️  [warn] - SIMERR webgl context lost 1
+⚡️  [log] - SIMLOG 100.4s yükleme: Grafik belleği doldu, kalite düşürülerek yeniden açılıyor…
+⚡️  [log] - SIMLOG 100.5s bench basla ONCEKI1 kalite=0
+⚡️  [log] - SIMERR HATA: TypeError: WeakMap keys must be objects or non-registered symbols @4201:10433 set@[native code]
+xA@capacitor://localhost/game_prev.js:4201:10433
+@capacitor://localhost/game_prev.js:4225:49759
+HU@capacitor://localhost/game_prev.js:4836:9964
+uD@capacitor://localhost/game_prev.js:4837:25725
+XE@capacitor://localhost/game_prev.js:4837:21654
+click@[native code]
+@capacitor://localho
+⚡️  [log] - SIMLOG 101.3s serbest sürüş
+⚡️  [log] - SIMLOG 101.3s nabız
+⚡️  [log] - SIMFPS 101s fps=0 worst=16437ms
+⚡️  [log] - THREE.WebGLRenderer: Context Restored.
+⚡️  [log] - SIMFPS 115s fps=0 worst=13427ms
+⚡️  [log] - SIMLOG 134.6s nabız
+⚡️  [log] - SIMLOG 134.8s ipucu kapatıldı
+⚡️  [log] - SIMLOG 135.4s ipucu kapatıldı
+⚡️  WebView loaded
+⚡️  [warn] - THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+⚡️  [log] - SIMLOG 0.3s yükleme: Fizik motoru yükleniyor…
+⚡️  [warn] - RGBELoader has been deprecated. Please use HDRLoader instead.
+⚡️  [log] - SIMLOG 0.4s yükleme: Işıklandırma (HDRI) yükleniyor…
+⚡️  [log] - SIMLOG 1.0s yükleme: Araba modeli yükleniyor…
+⚡️  [log] - SIMLOG 1.8s yükleme: Şehir kuruluyor…
+⚡️  [log] - SIMFPS 2s fps=16 worst=583ms
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [log] - SIMLOG 7.1s yükleme: Sokak eşyaları yükleniyor…
+⚡️  [log] - SIMFPS 7s fps=1 worst=4944ms
+⚡️  [log] - SIMLOG 7.1s nabız
+⚡️  [log] - SIMLOG 8.1s yükleme: Grafikler hazırlanıyor…
+⚡️  [log] - SIMLOG 8.2s yükleme: Grafikler hazırlanıyor… %2
+⚡️  [log] - SIMLOG 8.2s yükleme: Grafikler hazırlanıyor… %12
+⚡️  [log] - SIMLOG 8.3s yükleme: Grafikler hazırlanıyor… %20
+⚡️  [log] - SIMLOG 8.3s yükleme: Grafikler hazırlanıyor… %35
+⚡️  [log] - SIMLOG 8.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.6s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.6s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.6s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.6s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.6s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 8.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 8.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 8.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 8.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 8.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 8.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 8.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 8.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 8.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 8.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 8.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 8.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMFPS 9s fps=37 worst=315ms
+⚡️  [log] - SIMLOG 9.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 9.5s yükleme: Grafikler hazırlanıyor… %59
+⚡️  [log] - SIMLOG 9.5s yükleme: Grafikler hazırlanıyor… %80
+⚡️  [log] - SIMLOG 9.5s yükleme: Grafikler hazırlanıyor… %93
+⚡️  [log] - PREC programs 81 ms 1358 parallel true
+⚡️  [log] - SIMLOG 16.4s yükleme bitti
+⚡️  [log] - SIMLOG 16.4s nabız
+⚡️  [log] - SIMFPS 16s fps=4 worst=6938ms
+⚡️  [log] - SIMLOG 26.0s bench basla ONCEKI1 kalite=1
+⚡️  [log] - SIMLOG 26.2s serbest sürüş
+⚡️  [log] - SIMLOG 26.2s nabız
+⚡️  [log] - SIMFPS 27s fps=0 worst=10107ms
+⚡️  [log] - SIMLOG 27.0s ipucu kapatıldı
+⚡️  [log] - SIMLOG 27.4s ipucu kapatıldı
+⚡️  [log] - SIMLOG 27.7s ipucu kapatıldı
+⚡️  [log] - SIMLOG 28.0s ipucu kapatıldı
+⚡️  [log] - SIMFPS 29s fps=5 worst=721ms
+⚡️  [log] - SIMFPS 31s fps=19 worst=122ms
+⚡️  [log] - SIMLOG 31.2s nabız
+⚡️  [log] - SIMFPS 33s fps=23 worst=75ms
+⚡️  [log] - SIMBENCH ONCEKI1 yol fps=17.6 worst=380ms takilma50=42 takilma100=7
+⚡️  [log] - SIMFPS 35s fps=16 worst=228ms
+⚡️  [log] - SIMLOG 36.2s nabız
+⚡️  [log] - SIMFPS 37s fps=27 worst=67ms
+⚡️  [log] - SIMFPS 39s fps=22 worst=96ms
+⚡️  [log] - SIMBENCH ONCEKI1 park fps=24.1 worst=104ms takilma50=25 takilma100=1
+⚡️  [log] - SIMFPS 41s fps=26 worst=138ms
+⚡️  [log] - SIMLOG 41.2s nabız
+⚡️  [log] - SIMFPS 43s fps=26 worst=87ms
+⚡️  [log] - SIMFPS 45s fps=25 worst=89ms
+⚡️  [log] - SIMBENCH ONCEKI1 deniz fps=26.2 worst=90ms takilma50=16 takilma100=0
+⚡️  [log] - SIMLOG 46.5s nabız
+⚡️  [log] - SIMFPS 47s fps=14 worst=742ms
+⚡️  [log] - SIMFPS 49s fps=19 worst=187ms
+⚡️  [log] - SIMFPS 51s fps=22 worst=138ms
+⚡️  [log] - SIMLOG 51.5s nabız
+⚡️  [log] - SIMBENCH ONCEKI1 drift fps=21.6 worst=252ms takilma50=36 takilma100=4
+⚡️  [log] - SIMFPS 56s fps=10 worst=2727ms
+⚡️  [log] - SIMLOG 56.6s nabız
+⚡️  [log] - SIMFPS 58s fps=16 worst=413ms
+⚡️  [log] - SIMBENCH ONCEKI1 gece fps=7.4 worst=687ms takilma50=12 takilma100=3
+⚡️  [log] - SIMFPS 60s fps=3 worst=1728ms
+⚡️  [log] - SIMLOG 61.6s nabız
+⚡️  [log] - SIMFPS 62s fps=20 worst=115ms
+⚡️  [log] - SIMBENCH ONCEKI1 kar fps=12.8 worst=653ms takilma50=24 takilma100=2
+⚡️  [log] - SIMFPS 64s fps=17 worst=152ms
+⚡️  [log] - SIMFPS 66s fps=22 worst=230ms
+⚡️  [log] - SIMLOG 66.6s nabız
+⚡️  [log] - SIMBENCH ONCEKI1 kokpit fps=19.9 worst=190ms takilma50=30 takilma100=4
+⚡️  [log] - SIMLOG 68.3s bench bitti ONCEKI1
+⚡️  [log] - SIMFPS 68s fps=19 worst=303ms
+⚡️  WebView loaded
+⚡️  [warn] - THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+⚡️  [log] - SIMLOG 0.3s yükleme: Fizik motoru yükleniyor…
+⚡️  [warn] - RGBELoader has been deprecated. Please use HDRLoader instead.
+⚡️  [log] - SIMLOG 0.8s yükleme: Işıklandırma (HDRI) yükleniyor…
+⚡️  [log] - SIMLOG 1.3s yükleme: Araba modeli yükleniyor…
+⚡️  [log] - SIMFPS 2s fps=7 worst=644ms
+⚡️  [log] - SIMLOG 2.5s yükleme: Şehir kuruluyor…
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [log] - SIMLOG 9.6s yükleme: Sokak eşyaları yükleniyor…
+⚡️  [log] - SIMLOG 9.6s nabız
+⚡️  [log] - SIMFPS 10s fps=2 worst=6967ms
+⚡️  [log] - SIMLOG 12.8s yükleme: Grafikler hazırlanıyor…
+⚡️  [log] - SIMFPS 13s fps=16 worst=2049ms
+⚡️  [log] - texDiet 7
+⚡️  [log] - SIMLOG 13.1s yükleme: Grafikler hazırlanıyor… %1
+⚡️  [log] - SIMLOG 13.2s yükleme: Grafikler hazırlanıyor… %2
+⚡️  [log] - SIMLOG 13.2s yükleme: Grafikler hazırlanıyor… %7
+⚡️  [log] - SIMLOG 13.3s yükleme: Grafikler hazırlanıyor… %9
+⚡️  [log] - SIMLOG 13.4s yükleme: Grafikler hazırlanıyor… %10
+⚡️  [log] - SIMLOG 13.4s yükleme: Grafikler hazırlanıyor… %13
+⚡️  [log] - SIMLOG 13.5s yükleme: Grafikler hazırlanıyor… %22
+⚡️  [log] - SIMLOG 13.6s yükleme: Grafikler hazırlanıyor… %22
+⚡️  [log] - SIMLOG 13.6s yükleme: Grafikler hazırlanıyor… %28
+⚡️  [log] - SIMLOG 13.7s yükleme: Grafikler hazırlanıyor… %31
+⚡️  [log] - SIMLOG 24.0s yükleme: Grafikler hazırlanıyor… %31
+⚡️  [log] - SIMLOG 24.0s nabız
+⚡️  [log] - SIMFPS 24s fps=0 worst=10398ms
+⚡️  [log] - SIMLOG 24.2s yükleme: Grafikler hazırlanıyor… %31
+⚡️  [log] - SIMLOG 24.2s yükleme: Grafikler hazırlanıyor… %32
+⚡️  [log] - SIMLOG 24.4s yükleme: Grafikler hazırlanıyor… %32
+⚡️  [log] - SIMLOG 24.6s yükleme: Grafikler hazırlanıyor… %33
+⚡️  [log] - SIMLOG 24.6s yükleme: Grafikler hazırlanıyor… %34
+⚡️  [log] - SIMLOG 24.7s yükleme: Grafikler hazırlanıyor… %35
+⚡️  [log] - SIMLOG 24.8s yükleme: Grafikler hazırlanıyor… %36
+⚡️  [log] - SIMLOG 24.8s yükleme: Grafikler hazırlanıyor… %37
+⚡️  [log] - SIMLOG 31.4s yükleme: Grafikler hazırlanıyor… %38
+⚡️  [log] - SIMLOG 31.4s nabız
+⚡️  [log] - SIMFPS 31s fps=1 worst=6577ms
+⚡️  [log] - SIMLOG 32.7s yükleme: Grafikler hazırlanıyor… %39
+⚡️  [log] - SIMLOG 32.8s yükleme: Grafikler hazırlanıyor… %40
+⚡️  [log] - SIMLOG 32.9s yükleme: Grafikler hazırlanıyor… %47
+⚡️  [log] - SIMLOG 32.9s yükleme: Grafikler hazırlanıyor… %47
+⚡️  [log] - SIMLOG 33.0s yükleme: Grafikler hazırlanıyor… %47
+⚡️  [log] - SIMLOG 33.0s yükleme: Grafikler hazırlanıyor… %48
+⚡️  [log] - SIMLOG 33.1s yükleme: Grafikler hazırlanıyor… %48
+⚡️  [log] - SIMLOG 33.2s yükleme: Grafikler hazırlanıyor… %48
+⚡️  [log] - SIMLOG 33.2s yükleme: Grafikler hazırlanıyor… %48
+⚡️  [log] - PREC textures 215
+⚡️  [log] - PREC programs 95 ms 20221 parallel true
+⚡️  [log] - SIMFPS 42s fps=1 worst=8517ms
+⚡️  [log] - SIMLOG 56.6s yükleme bitti
+⚡️  [log] - SIMLOG 56.6s nabız
+⚡️  [log] - SIMFPS 58s fps=0 worst=15835ms
+⚡️  [log] - SIMLOG 59.2s serbest sürüş
+⚡️  [log] - SIMFPS 60s fps=11 worst=503ms
+⚡️  [log] - SIMLOG 61.6s nabız
+⚡️  [log] - SIMFPS 62s fps=16 worst=325ms
+⚡️  [log] - SIMFPS 64s fps=22 worst=123ms
+⚡️  [log] - SIMFPS 66s fps=21 worst=116ms
+⚡️  [log] - SIMLOG 65.8s bench basla YENI1 kalite=1
+⚡️  [log] - SIMLOG 66.6s nabız
+⚡️  [log] - SIMFPS 68s fps=14 worst=557ms
+⚡️  [log] - SIMFPS 70s fps=19 worst=145ms
+⚡️  [log] - SIMLOG 71.6s nabız
+⚡️  [log] - SIMFPS 72s fps=20 worst=101ms
+⚡️  [log] - SIMBENCH YENI1 yol fps=19.4 worst=138ms takilma50=44 takilma100=4
+⚡️  [log] - SIMFPS 74s fps=20 worst=173ms
+⚡️  [log] - SIMFPS 76s fps=27 worst=268ms
+⚡️  [log] - SIMLOG 76.6s nabız
+⚡️  [log] - SIMFPS 78s fps=28 worst=92ms
+⚡️  [log] - SIMFPS 80s fps=27 worst=98ms
+⚡️  [log] - SIMBENCH YENI1 park fps=28.1 worst=83ms takilma50=14 takilma100=0
+⚡️  [log] - SIMLOG 81.6s nabız
+⚡️  [log] - SIMFPS 82s fps=25 worst=137ms
+⚡️  [log] - SIMFPS 84s fps=25 worst=137ms
+⚡️  [log] - SIMBENCH YENI1 deniz fps=25.8 worst=139ms takilma50=19 takilma100=2
+⚡️  [log] - SIMFPS 86s fps=24 worst=235ms
+⚡️  [log] - SIMLOG 86.6s nabız
+⚡️  [log] - SIMFPS 88s fps=20 worst=120ms
+⚡️  [log] - SIMFPS 90s fps=22 worst=130ms
+⚡️  [log] - SIMLOG 91.6s nabız
+⚡️  [log] - SIMFPS 92s fps=25 worst=62ms
+⚡️  [log] - SIMBENCH YENI1 drift fps=23.6 worst=126ms takilma50=24 takilma100=1
+⚡️  [log] - SIMFPS 94s fps=16 worst=406ms
+⚡️  [log] - SIMFPS 96s fps=20 worst=115ms
+⚡️  [log] - SIMLOG 96.7s nabız
+⚡️  [log] - SIMBENCH YENI1 gece fps=19.0 worst=382ms takilma50=31 takilma100=4
+⚡️  [log] - SIMFPS 98s fps=23 worst=155ms
+⚡️  [log] - SIMFPS 100s fps=17 worst=277ms
+⚡️  [log] - SIMLOG 101.7s nabız
+⚡️  [log] - SIMFPS 102s fps=21 worst=131ms
+⚡️  [log] - SIMBENCH YENI1 kar fps=19.3 worst=220ms takilma50=31 takilma100=3
+⚡️  [log] - SIMFPS 104s fps=19 worst=201ms
+⚡️  [log] - SIMFPS 106s fps=19 worst=107ms
+⚡️  [log] - SIMLOG 106.7s nabız
+⚡️  [log] - SIMBENCH YENI1 kokpit fps=18.7 worst=126ms takilma50=41 takilma100=4
+⚡️  [log] - SIMLOG 108.2s bench bitti YENI1
+⚡️  [log] - SIMFPS 108s fps=18 worst=199ms
+⚡️  WebView loaded
+⚡️  [warn] - THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+⚡️  [log] - SIMLOG 0.5s yükleme: Fizik motoru yükleniyor…
+⚡️  [warn] - RGBELoader has been deprecated. Please use HDRLoader instead.
+⚡️  [log] - SIMLOG 0.7s yükleme: Işıklandırma (HDRI) yükleniyor…
+⚡️  [log] - SIMLOG 1.2s yükleme: Araba modeli yükleniyor…
+⚡️  [log] - SIMLOG 2.2s yükleme: Şehir kuruluyor…
+⚡️  [log] - SIMFPS 2s fps=10 worst=570ms
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [log] - SIMLOG 7.1s yükleme: Sokak eşyaları yükleniyor…
+⚡️  [log] - SIMFPS 7s fps=2 worst=4721ms
+⚡️  [log] - SIMLOG 7.1s nabız
+⚡️  [log] - SIMLOG 7.9s yükleme: Grafikler hazırlanıyor…
+⚡️  [log] - SIMLOG 7.9s yükleme: Grafikler hazırlanıyor… %8
+⚡️  [log] - SIMLOG 8.0s yükleme: Grafikler hazırlanıyor… %11
+⚡️  [log] - SIMLOG 8.1s yükleme: Grafikler hazırlanıyor… %12
+⚡️  [log] - SIMLOG 8.2s yükleme: Grafikler hazırlanıyor… %20
+⚡️  [log] - SIMLOG 8.2s yükleme: Grafikler hazırlanıyor… %20
+⚡️  [log] - SIMLOG 8.3s yükleme: Grafikler hazırlanıyor… %48
+⚡️  [log] - SIMLOG 8.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 8.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 8.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 8.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 8.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 8.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 8.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 8.6s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 8.7s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 8.7s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 8.7s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 8.7s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 8.7s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 8.8s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 8.8s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 8.8s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 8.8s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 8.8s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 8.8s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 8.9s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 8.9s yükleme: Grafikler hazırlanıyor… %52
+⚡️  [log] - SIMLOG 8.9s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 8.9s yükleme: Grafikler hazırlanıyor… %53
+⚡️  [log] - SIMLOG 8.9s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 9.0s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 9.0s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 9.0s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 9.0s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 9.0s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 9.0s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 9.1s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 9.1s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 9.1s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 9.1s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 9.1s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMFPS 9s fps=37 worst=257ms
+⚡️  [log] - SIMLOG 9.2s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - SIMLOG 9.2s yükleme: Grafikler hazırlanıyor… %54
+⚡️  [log] - PREC programs 81 ms 1299 parallel true
+⚡️  [log] - SIMLOG 16.1s yükleme bitti
+⚡️  [log] - SIMLOG 16.1s nabız
+⚡️  [log] - SIMFPS 16s fps=0 worst=6923ms
+⚡️  [log] - SIMLOG 18.7s serbest sürüş
+⚡️  [log] - SIMFPS 21s fps=0 worst=4807ms
+⚡️  [log] - SIMLOG 21.1s nabız
+⚡️  [log] - SIMFPS 23s fps=9 worst=474ms
+⚡️  [log] - SIMFPS 25s fps=27 worst=88ms
+⚡️  [log] - SIMLOG 25.2s bench basla ONCEKI2 kalite=1
+⚡️  [log] - SIMLOG 26.1s nabız
+⚡️  [log] - SIMFPS 27s fps=17 worst=725ms
+⚡️  [log] - SIMFPS 29s fps=26 worst=74ms
+⚡️  [log] - SIMFPS 31s fps=31 worst=59ms
+⚡️  [log] - SIMLOG 31.1s nabız
+⚡️  [log] - SIMBENCH ONCEKI2 yol fps=28.8 worst=83ms takilma50=14 takilma100=0
+⚡️  [log] - SIMFPS 33s fps=29 worst=96ms
+⚡️  [log] - SIMFPS 35s fps=31 worst=103ms
+⚡️  [log] - SIMLOG 36.1s nabız
+⚡️  [log] - SIMFPS 37s fps=37 worst=100ms
+⚡️  [log] - SIMFPS 39s fps=38 worst=90ms
+⚡️  [log] - SIMBENCH ONCEKI2 park fps=37.1 worst=98ms takilma50=3 takilma100=0
+⚡️  [log] - SIMFPS 41s fps=48 worst=34ms
+⚡️  [log] - SIMLOG 41.1s nabız
+⚡️  [log] - SIMFPS 43s fps=45 worst=69ms
+⚡️  [log] - SIMBENCH ONCEKI2 deniz fps=43.8 worst=77ms takilma50=2 takilma100=0
+⚡️  [log] - SIMFPS 45s fps=38 worst=107ms
+⚡️  [log] - SIMLOG 46.1s nabız
+⚡️  [log] - SIMFPS 47s fps=28 worst=86ms
+⚡️  [log] - SIMFPS 49s fps=29 worst=129ms
+⚡️  [log] - SIMFPS 51s fps=27 worst=92ms
+⚡️  [log] - SIMLOG 51.1s nabız
+⚡️  [log] - SIMBENCH ONCEKI2 drift fps=27.8 worst=131ms takilma50=12 takilma100=1
+⚡️  [log] - SIMFPS 54s fps=15 worst=1136ms
+⚡️  [log] - SIMFPS 56s fps=26 worst=179ms
+⚡️  [log] - SIMLOG 56.2s nabız
+⚡️  [log] - SIMBENCH ONCEKI2 gece fps=20.5 worst=651ms takilma50=20 takilma100=3
+⚡️  [log] - SIMFPS 58s fps=26 worst=111ms
+⚡️  [log] - SIMFPS 60s fps=25 worst=138ms
+⚡️  [log] - SIMLOG 61.2s nabız
+⚡️  [log] - SIMFPS 62s fps=31 worst=61ms
+⚡️  [log] - SIMBENCH ONCEKI2 kar fps=27.2 worst=117ms takilma50=20 takilma100=2
+⚡️  [log] - SIMFPS 64s fps=31 worst=86ms
+⚡️  [log] - SIMFPS 66s fps=32 worst=72ms
+⚡️  [log] - SIMLOG 66.2s nabız
+⚡️  [log] - SIMBENCH ONCEKI2 kokpit fps=31.8 worst=75ms takilma50=10 takilma100=0
+⚡️  [log] - SIMLOG 67.6s bench bitti ONCEKI2
+⚡️  [log] - SIMFPS 68s fps=28 worst=294ms
+⚡️  [warn] - THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+⚡️  [log] - SIMLOG 0.2s yükleme: Fizik motoru yükleniyor…
+⚡️  WebView loaded
+⚡️  [warn] - RGBELoader has been deprecated. Please use HDRLoader instead.
+⚡️  [log] - SIMLOG 0.5s yükleme: Işıklandırma (HDRI) yükleniyor…
+⚡️  [log] - SIMLOG 1.0s yükleme: Araba modeli yükleniyor…
+⚡️  [log] - SIMLOG 2.0s yükleme: Şehir kuruluyor…
+⚡️  [log] - SIMFPS 2s fps=12 worst=447ms
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [warn] - THREE.BufferGeometry.toNonIndexed(): BufferGeometry is already non-indexed.
+⚡️  [log] - SIMLOG 7.0s yükleme: Sokak eşyaları yükleniyor…
+⚡️  [log] - SIMLOG 7.0s nabız
+⚡️  [log] - SIMFPS 7s fps=1 worst=4826ms
+⚡️  [log] - SIMLOG 10.3s yükleme: Grafikler hazırlanıyor…
+⚡️  [log] - SIMFPS 10s fps=10 worst=2661ms
+⚡️  [log] - texDiet 7
+⚡️  [log] - SIMLOG 11.0s yükleme: Grafikler hazırlanıyor… %2
+⚡️  [log] - SIMLOG 11.1s yükleme: Grafikler hazırlanıyor… %5
+⚡️  [log] - SIMLOG 11.2s yükleme: Grafikler hazırlanıyor… %7
+⚡️  [log] - SIMLOG 11.4s yükleme: Grafikler hazırlanıyor… %7
+⚡️  [log] - SIMLOG 11.6s yükleme: Grafikler hazırlanıyor… %7
+⚡️  [log] - SIMLOG 11.6s yükleme: Grafikler hazırlanıyor… %11
+⚡️  [log] - SIMLOG 11.7s yükleme: Grafikler hazırlanıyor… %13
+⚡️  [log] - SIMLOG 11.8s yükleme: Grafikler hazırlanıyor… %21
+⚡️  [log] - SIMLOG 11.8s yükleme: Grafikler hazırlanıyor… %30
+⚡️  [log] - SIMLOG 12.6s yükleme: Grafikler hazırlanıyor… %31
+⚡️  [log] - SIMFPS 13s fps=4 worst=776ms
+⚡️  [log] - SIMLOG 12.6s nabız
+⚡️  [log] - SIMLOG 12.7s yükleme: Grafikler hazırlanıyor… %31
+⚡️  [log] - SIMLOG 12.7s yükleme: Grafikler hazırlanıyor… %32
+⚡️  [log] - SIMLOG 12.8s yükleme: Grafikler hazırlanıyor… %32
+⚡️  [log] - SIMLOG 13.1s yükleme: Grafikler hazırlanıyor… %32
+⚡️  [log] - SIMLOG 13.2s yükleme: Grafikler hazırlanıyor… %33
+⚡️  [log] - SIMLOG 13.3s yükleme: Grafikler hazırlanıyor… %33
+⚡️  [log] - SIMLOG 13.3s yükleme: Grafikler hazırlanıyor… %34
+⚡️  [log] - SIMLOG 13.4s yükleme: Grafikler hazırlanıyor… %35
+⚡️  [log] - SIMLOG 13.5s yükleme: Grafikler hazırlanıyor… %36
+⚡️  [log] - SIMLOG 18.4s yükleme: Grafikler hazırlanıyor… %38
+⚡️  [log] - SIMLOG 18.4s nabız
+⚡️  [log] - SIMLOG 18.5s yükleme: Grafikler hazırlanıyor… %40
+⚡️  [log] - SIMFPS 19s fps=1 worst=5038ms
+⚡️  [log] - SIMLOG 20.4s yükleme: Grafikler hazırlanıyor… %40
+⚡️  [log] - SIMLOG 20.5s yükleme: Grafikler hazırlanıyor… %47
+⚡️  [log] - SIMFPS 21s fps=0 worst=2008ms
+⚡️  [log] - SIMLOG 20.6s yükleme: Grafikler hazırlanıyor… %47
+⚡️  [log] - SIMLOG 20.7s yükleme: Grafikler hazırlanıyor… %47
+⚡️  [log] - SIMLOG 20.7s yükleme: Grafikler hazırlanıyor… %48
+⚡️  [log] - SIMLOG 20.8s yükleme: Grafikler hazırlanıyor… %48
+⚡️  [log] - SIMLOG 20.9s yükleme: Grafikler hazırlanıyor… %48
+⚡️  [log] - SIMLOG 20.9s yükleme: Grafikler hazırlanıyor… %48
+⚡️  [log] - SIMLOG 21.0s yükleme: Grafikler hazırlanıyor… %48
+⚡️  [log] - SIMLOG 21.0s yükleme: Grafikler hazırlanıyor… %49
+⚡️  [log] - PREC textures 215
+⚡️  [log] - PREC programs 95 ms 10108 parallel true
+⚡️  [log] - SIMLOG 24.5s yükleme bitti
+⚡️  [log] - SIMLOG 24.5s nabız
+⚡️  [log] - SIMFPS 25s fps=2 worst=3478ms
+⚡️  [log] - SIMLOG 27.1s serbest sürüş
+⚡️  [log] - SIMFPS 28s fps=0 worst=3083ms
+⚡️  [log] - SIMLOG 29.5s nabız
+⚡️  [log] - SIMFPS 30s fps=15 worst=357ms
+⚡️  [log] - SIMFPS 32s fps=31 worst=50ms
+⚡️  [log] - SIMLOG 33.5s bench basla YENI2 kalite=1
+⚡️  [log] - SIMFPS 34s fps=32 worst=82ms
+⚡️  [log] - SIMLOG 34.5s nabız
+⚡️  [log] - SIMFPS 36s fps=20 worst=554ms
+⚡️  [log] - SIMFPS 38s fps=26 worst=91ms
+⚡️  [log] - SIMLOG 39.5s nabız
+⚡️  [log] - SIMFPS 40s fps=26 worst=139ms
+⚡️  [log] - SIMBENCH YENI2 yol fps=27.1 worst=129ms takilma50=22 takilma100=1
+⚡️  [log] - SIMFPS 42s fps=29 worst=136ms
+⚡️  [log] - SIMFPS 44s fps=35 worst=142ms
+⚡️  [log] - SIMLOG 44.5s nabız
+⚡️  [log] - SIMFPS 46s fps=36 worst=82ms
+⚡️  [log] - SIMBENCH YENI2 park fps=36.9 worst=79ms takilma50=3 takilma100=0
+⚡️  [log] - SIMFPS 48s fps=39 worst=50ms
+⚡️  [log] - SIMLOG 49.5s nabız
+⚡️  [log] - SIMFPS 50s fps=44 worst=71ms
+⚡️  [log] - SIMFPS 52s fps=46 worst=69ms
+⚡️  [log] - SIMBENCH YENI2 deniz fps=47.6 worst=68ms takilma50=2 takilma100=0
+⚡️  [log] - SIMFPS 54s fps=41 worst=115ms
+⚡️  [log] - SIMLOG 54.5s nabız
+⚡️  [log] - SIMFPS 56s fps=28 worst=139ms
+⚡️  [log] - SIMFPS 58s fps=30 worst=71ms
+⚡️  [log] - SIMLOG 59.5s nabız
+⚡️  [log] - SIMFPS 60s fps=39 worst=47ms
+⚡️  [log] - SIMBENCH YENI2 drift fps=32.1 worst=88ms takilma50=9 takilma100=0
+⚡️  [log] - SIMFPS 62s fps=18 worst=512ms
+⚡️  [log] - SIMFPS 64s fps=25 worst=172ms
+⚡️  [log] - SIMLOG 64.5s nabız
+⚡️  [log] - SIMBENCH YENI2 gece fps=22.5 worst=488ms takilma50=22 takilma100=3
+⚡️  [log] - SIMFPS 66s fps=26 worst=129ms
+⚡️  [log] - SIMFPS 68s fps=24 worst=113ms
+⚡️  [log] - SIMLOG 69.5s nabız
+⚡️  [log] - SIMFPS 70s fps=22 worst=109ms
+⚡️  [log] - SIMBENCH YENI2 kar fps=22.0 worst=125ms takilma50=30 takilma100=3
+⚡️  [log] - SIMFPS 72s fps=19 worst=249ms
+⚡️  [log] - SIMFPS 74s fps=21 worst=95ms
+⚡️  [log] - SIMLOG 74.6s nabız
+⚡️  [log] - SIMBENCH YENI2 kokpit fps=19.2 worst=214ms takilma50=28 takilma100=4
+⚡️  [log] - SIMLOG 75.8s bench bitti YENI2
+⚡️  [log] - SIMFPS 76s fps=17 worst=238ms
+⚡️  [log] - SIMFPS 78s fps=23 worst=81ms
+⚡️  [log] - SIMLOG 79.6s nabız
+⚡️  [log] - SIMFPS 80s fps=25 worst=158ms
+⚡️  [log] - SIMFPS 82s fps=22 worst=163ms
+⚡️  [log] - SIMFPS 84s fps=26 worst=73ms
+⚡️  [log] - SIMLOG 84.6s nabız
+⚡️  [log] - SIMFPS 86s fps=23 worst=159ms
+⚡️  [log] - SIMFPS 88s fps=26 worst=83ms
+⚡️  [log] - SIMLOG 89.6s nabız
+⚡️  [log] - SIMFPS 90s fps=28 worst=82ms
+⚡️  [log] - SIMFPS 92s fps=27 worst=111ms
+⚡️  [log] - SIMFPS 94s fps=26 worst=99ms
+⚡️  [log] - SIMLOG 94.6s nabız
+⚡️  [log] - SIMFPS 96s fps=27 worst=74ms
+⚡️  [log] - SIMFPS 98s fps=26 worst=103ms
+⚡️  [log] - SIMLOG 99.6s nabız
+⚡️  [log] - SIMFPS 100s fps=24 worst=85ms
+⚡️  [log] - SIMFPS 102s fps=24 worst=203ms
+⚡️  [log] - SIMFPS 104s fps=24 worst=132ms
+⚡️  [log] - SIMLOG 104.7s nabız
+⚡️  [log] - SIMFPS 107s fps=26 worst=106ms
+⚡️  [log] - SIMFPS 109s fps=24 worst=182ms
+⚡️  [log] - SIMLOG 109.7s nabız
+⚡️  [log] - SIMFPS 111s fps=26 worst=82ms
+⚡️  [log] - SIMFPS 113s fps=24 worst=112ms
+⚡️  [log] - SIMFPS 115s fps=24 worst=176ms
+⚡️  [log] - SIMLOG 114.7s nabız
+⚡️  [log] - SIMFPS 117s fps=25 worst=101ms
+⚡️  [log] - SIMFPS 119s fps=28 worst=95ms
+⚡️  [log] - SIMLOG 119.7s nabız
+⚡️  [log] - SIMFPS 121s fps=26 worst=91ms
+⚡️  [log] - SIMFPS 123s fps=25 worst=176ms
+⚡️  [log] - SIMLOG 124.7s nabız
+⚡️  [log] - SIMFPS 125s fps=25 worst=93ms
+⚡️  [log] - SIMFPS 127s fps=24 worst=97ms
+⚡️  [log] - SIMFPS 129s fps=25 worst=160ms
+⚡️  [log] - SIMLOG 129.7s nabız
+⚡️  [log] - SIMFPS 131s fps=27 worst=71ms
+⚡️  [log] - SIMFPS 133s fps=26 worst=109ms
+⚡️  [log] - SIMLOG 134.8s nabız
+⚡️  [log] - SIMFPS 135s fps=24 worst=151ms
+⚡️  [log] - SIMFPS 137s fps=28 worst=70ms
+⚡️  [log] - SIMFPS 139s fps=26 worst=124ms
+⚡️  [log] - SIMLOG 139.8s nabız
+⚡️  [log] - SIMFPS 141s fps=28 worst=77ms
+⚡️  [log] - SIMFPS 143s fps=22 worst=121ms
+⚡️  [log] - SIMLOG 144.8s nabız
+⚡️  [log] - SIMFPS 145s fps=25 worst=99ms
+⚡️  [log] - SIMFPS 147s fps=25 worst=98ms
+⚡️  [log] - SIMFPS 149s fps=25 worst=143ms
+⚡️  [log] - SIMLOG 149.9s nabız
+⚡️  [log] - SIMFPS 151s fps=25 worst=82ms
+⚡️  [log] - SIMFPS 153s fps=23 worst=146ms
+⚡️  [log] - SIMLOG 154.9s nabız
+⚡️  [log] - SIMFPS 155s fps=26 worst=98ms
+⚡️  [log] - SIMFPS 157s fps=27 worst=75ms
+⚡️  [log] - SIMFPS 159s fps=23 worst=165ms
+⚡️  [log] - SIMLOG 159.9s nabız
+⚡️  [log] - SIMFPS 161s fps=26 worst=85ms
+⚡️  [log] - SIMFPS 163s fps=25 worst=106ms
+⚡️  [log] - SIMLOG 164.9s nabız
+⚡️  [log] - SIMFPS 165s fps=24 worst=196ms
+⚡️  [log] - SIMFPS 167s fps=24 worst=107ms
+⚡️  [log] - SIMFPS 169s fps=25 worst=135ms
+⚡️  [log] - SIMLOG 169.9s nabız
+⚡️  [log] - SIMFPS 171s fps=20 worst=183ms
+⚡️  [log] - SIMFPS 173s fps=15 worst=235ms
+⚡️  [log] - SIMLOG 174.9s nabız
+⚡️  [log] - SIMFPS 175s fps=23 worst=120ms
+⚡️  [log] - SIMFPS 178s fps=24 worst=131ms
+⚡️  [log] - SIMFPS 180s fps=27 worst=73ms
+⚡️  [log] - SIMLOG 179.9s nabız
+⚡️  [log] - SIMFPS 182s fps=26 worst=84ms
+⚡️  [log] - SIMFPS 184s fps=28 worst=91ms
+⚡️  [log] - SIMLOG 184.9s nabız
+⚡️  [log] - SIMFPS 186s fps=27 worst=107ms
+⚡️  [log] - SIMFPS 188s fps=25 worst=116ms
+⚡️  [log] - SIMFPS 190s fps=24 worst=98ms
+⚡️  [log] - SIMLOG 189.9s nabız
+⚡️  [log] - SIMFPS 192s fps=26 worst=114ms
+⚡️  [log] - SIMFPS 194s fps=25 worst=93ms
+⚡️  [log] - SIMLOG 194.9s nabız
+⚡️  [log] - SIMFPS 196s fps=25 worst=76ms
+⚡️  [log] - SIMFPS 198s fps=29 worst=114ms
+⚡️  [log] - SIMFPS 200s fps=31 worst=95ms
+⚡️  [log] - SIMLOG 199.9s nabız
+⚡️  [log] - SIMFPS 202s fps=26 worst=143ms
+⚡️  [log] - SIMFPS 204s fps=25 worst=160ms
+⚡️  [log] - SIMLOG 204.9s nabız
+⚡️  [log] - SIMFPS 206s fps=29 worst=78ms
+⚡️  [log] - SIMFPS 208s fps=29 worst=106ms
+⚡️  [log] - SIMFPS 210s fps=30 worst=87ms
+⚡️  [log] - SIMLOG 210.0s nabız
+⚡️  [log] - SIMFPS 212s fps=28 worst=147ms
+⚡️  [log] - SIMFPS 214s fps=25 worst=76ms
+⚡️  [log] - SIMLOG 215.0s nabız
+⚡️  [log] - SIMFPS 216s fps=26 worst=128ms
+⚡️  [log] - SIMFPS 218s fps=29 worst=74ms
+⚡️  [log] - SIMFPS 220s fps=25 worst=83ms
+⚡️  [log] - SIMLOG 220.0s nabız
+⚡️  [log] - SIMFPS 222s fps=27 worst=84ms

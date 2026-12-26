@@ -1,0 +1,243 @@
+⚡️  [log] - SIMLOG 0.6s yükleme: Fizik motoru yükleniyor…
+⚡️  [log] - SIMLOG 0.9s yükleme: Işıklandırma (HDRI) yükleniyor…
+⚡️  [log] - SIMLOG 4.0s yükleme: Araba modeli yükleniyor…
+⚡️  [log] - SIMLOG 4.9s yükleme: Şehir kuruluyor…
+⚡️  [log] - SIMLOG 10.9s yükleme: Sokak eşyaları yükleniyor…
+⚡️  [log] - SIMLOG 12.2s yükleme: Grafikler hazırlanıyor…
+⚡️  [log] - SIMLOG 12.4s yükleme: Grafikler hazırlanıyor… %7
+⚡️  [log] - SIMLOG 12.4s yükleme: Grafikler hazırlanıyor… %12
+⚡️  [log] - SIMLOG 12.5s yükleme: Grafikler hazırlanıyor… %18
+⚡️  [log] - SIMLOG 12.5s yükleme: Grafikler hazırlanıyor… %30
+⚡️  [log] - SIMLOG 12.5s yükleme: Grafikler hazırlanıyor… %46
+⚡️  [log] - SIMLOG 12.6s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.6s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.6s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.8s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.8s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.8s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.8s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.8s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.9s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.9s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.9s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.9s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.9s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 12.9s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.0s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.0s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.0s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.0s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.0s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.1s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.1s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.1s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.1s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.1s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.2s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.2s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.2s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.2s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.2s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 13.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.7s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.8s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 13.9s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.0s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.1s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.2s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.3s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.4s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.5s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.6s yükleme: Grafikler hazırlanıyor… %51
+⚡️  [log] - SIMLOG 14.6s yükleme: Grafikler hazırlanıyor… %51
+====
+⚡️  [log] - SIMFPS 4s fps=1 worst=2873ms
+⚡️  [log] - SIMFPS 19s fps=56 worst=89ms
+⚡️  [log] - SIMFPS 29s fps=58 worst=40ms
+⚡️  [log] - SIMFPS 85s fps=2 worst=46151ms
+⚡️  [log] - SIMFPS 9s fps=37 worst=315ms
+⚡️  [log] - SIMFPS 33s fps=23 worst=75ms
+⚡️  [log] - SIMFPS 43s fps=26 worst=87ms
+⚡️  [log] - SIMFPS 56s fps=10 worst=2727ms
+⚡️  [log] - SIMFPS 66s fps=22 worst=230ms
+⚡️  [log] - SIMFPS 24s fps=0 worst=10398ms
+⚡️  [log] - SIMFPS 62s fps=16 worst=325ms
+⚡️  [log] - SIMFPS 72s fps=20 worst=101ms
+⚡️  [log] - SIMFPS 82s fps=25 worst=137ms
+⚡️  [log] - SIMFPS 92s fps=25 worst=62ms
+⚡️  [log] - SIMFPS 102s fps=21 worst=131ms
+⚡️  [log] - SIMFPS 7s fps=2 worst=4721ms
+⚡️  [log] - SIMFPS 25s fps=27 worst=88ms
+⚡️  [log] - SIMFPS 35s fps=31 worst=103ms
+⚡️  [log] - SIMFPS 45s fps=38 worst=107ms
+⚡️  [log] - SIMFPS 56s fps=26 worst=179ms
+⚡️  [log] - SIMFPS 66s fps=32 worst=72ms
+⚡️  [log] - SIMFPS 13s fps=4 worst=776ms
+⚡️  [log] - SIMFPS 30s fps=15 worst=357ms
+⚡️  [log] - SIMFPS 40s fps=26 worst=139ms
+⚡️  [log] - SIMFPS 50s fps=44 worst=71ms
+⚡️  [log] - SIMFPS 60s fps=39 worst=47ms
+⚡️  [log] - SIMFPS 70s fps=22 worst=109ms
+⚡️  [log] - SIMFPS 80s fps=25 worst=158ms
+⚡️  [log] - SIMFPS 90s fps=28 worst=82ms
+⚡️  [log] - SIMFPS 100s fps=24 worst=85ms
+⚡️  [log] - SIMFPS 111s fps=26 worst=82ms
+⚡️  [log] - SIMFPS 121s fps=26 worst=91ms
+⚡️  [log] - SIMFPS 131s fps=27 worst=71ms
+⚡️  [log] - SIMFPS 141s fps=28 worst=77ms
+⚡️  [log] - SIMFPS 151s fps=25 worst=82ms
+⚡️  [log] - SIMFPS 161s fps=26 worst=85ms
+⚡️  [log] - SIMFPS 171s fps=20 worst=183ms
+⚡️  [log] - SIMFPS 182s fps=26 worst=84ms
+⚡️  [log] - SIMFPS 192s fps=26 worst=114ms
+⚡️  [log] - SIMFPS 202s fps=26 worst=143ms
+⚡️  [log] - SIMFPS 212s fps=28 worst=147ms
+----
+2026-12-26 06:05:40.735 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.735 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.735 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.736 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.736 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.736 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.737 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.737 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.737 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.737 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.738 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.739 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.740 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.740 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.741 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.741 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.741 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.741 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.741 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.742 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.742 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.742 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.742 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.742 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.743 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.743 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.743 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.743 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.743 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.743 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.744 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.744 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.744 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.744 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.744 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.744 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.744 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.745 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.745 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.745 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.745 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.745 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.745 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.745 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.746 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.746 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.746 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.746 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.747 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.747 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.747 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.747 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.747 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.747 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.747 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.748 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:40.748 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:41.160 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:41.312 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:41.312 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:41.361 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:41.366 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:41.366 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:41.473 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:42.039 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:42.040 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:45.229 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:49.179 Df App[5267:5314] [com.apple.WebKit:PerformanceLogging] WebContent[5274]: PerformanceMonitor::measurePostLoadMemoryUsage: Process was using 1521365440 bytes of memory after the page load.
+2026-12-26 06:05:49.464 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:49.502 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:49.741 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:49.854 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:05:49.935 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:06:06.043 E  App[5267:52fa] [com.apple.runningboard:assertion] Error acquiring assertion: <Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}>
+2026-12-26 06:06:06.043 E  App[5267:52fa] [com.apple.WebKit:ProcessSuspension] 0x11312c210 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'WebKit Media Playback' for process with PID=5274, error: Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}
+2026-12-26 06:06:06.045 E  App[5267:52fa] [com.apple.runningboard:assertion] Error acquiring assertion: <Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}>
+2026-12-26 06:06:06.045 E  App[5267:52fa] [com.apple.WebKit:ProcessSuspension] 0x11312c2c0 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'WebKit Media Playback' for process with PID=5279, error: Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}
+2026-12-26 06:06:09.586 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:06:09.621 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2026-12-26 06:06:12.586 E  com.apple.WebKit.GPU[5279:5369] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
