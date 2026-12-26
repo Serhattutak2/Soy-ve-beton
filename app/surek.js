@@ -18,7 +18,7 @@ export function binaYukselt() { const b = BINA[(S.bina || 0) + 1]; if (!b || S.c
 /* ---- Koleksiyon: jant, boya, korna, desen ---- */
 export const KOZ = {
   jant: { krom: ['Krom', '#f2f5f8'], bakir: ['Bakır', '#b4703c'], turkuaz: ['Turkuaz', '#19a7a0'], mor: ['Mor', '#6a3aa8'], yakut: ['Yakut', '#a3122a'], buz: ['Buz', '#9fd3ea'], zumrut: ['Zümrüt', '#0b7a4b'], gece: ['Gece mavisi', '#16305e'], gul: ['Gül kurusu', '#c98a92'], kehribar: ['Kehribar', '#d98a14'], hardal: ['Hardal', '#b8931f'], beyaz: ['Fildişi', '#efe7d6'] },
-  boya: { mat: ['Mat boya', 'mat'], sedef: ['Sedefli boya', 'sedef'], metalik: ['Metalik boya', 'metalik'] },
+  boya: { mat: ['Mat boya', 'mat'], sedef: ['Sedefli boya', 'sedef'], metalik: ['Metalik boya', 'metalik'], album: ['Gün doğumu boyası', 'album'] },
   korna: { cift: ['Çift havalı korna', 'cift'], gemi: ['Gemi düdüğü', 'gemi'], tren: ['Tren düdüğü', 'tren'], ezgi: ['Ezgili korna', 'ezgi'] },
   desen: { kilim: ['Kilim', 'kilim'], dag: ['Dağ', 'dag'], gunes: ['Gün batımı', 'gunes'], kanat: ['Kanat', 'kanat'], yildiz: ['Yıldızlar', 'yildiz'], kar: ['Kar tanesi', 'kar'] },
 };
@@ -122,7 +122,7 @@ export const devirSart = () => [['Nakliyat holdingi unvanı', level() >= DEVIR.l
 export const MIRAS = { isim: ['Babanın adı', 'İtibar 70 ile başlar, müşteriler ilk günden iyi öder'], kasa: ['Aile kasası', 'İlk kasaya 1.500.000 ₺ eklenir'], ekip: ['Eski tayfa', 'En iyi iki şoförün seninle gelir'] };
 export function devret(ad, hq, renk, miras) {
   const e = S, n = (e.nesil || 1) + 1, en = [...e.drivers].filter(d => !d.me && !d.quit).sort((a, b) => b.sk + b.eco + b.care - a.sk - a.eco - a.care).slice(0, 2), s = newGame(e.name, hq, renk, 'normal');
-  Object.assign(s, { nesil: n, cocuk: ad, soy: [...(e.soy || []), { ad: e.cocuk || 'Kurucu', gun: Math.round(e.t / 24), del: e.st.del, km: Math.round(e.st.km), kasa: Math.round(e.cash), filo: e.trucks.length }], koz: e.koz, esk: e.esk.map(x => x.d === 2 ? x : { ...x, d: 0 }), roz: e.roz, pas: e.pas, sz: e.sz, seri: e.seri, gun: e.gun, ist: e.ist, lig: null, bina: 1, ab: true, izin: true, chap: e.chap, senet: { left: 0, amt: 0 } });
+  Object.assign(s, { nesil: n, cocuk: ad, soy: [...(e.soy || []), { ad: e.cocuk || 'Kurucu', gun: Math.round(e.t / 24), del: e.st.del, km: Math.round(e.st.km), kasa: Math.round(e.cash), filo: e.trucks.length }], koz: e.koz, esk: e.esk.map(x => x.d === 2 ? x : { ...x, d: 0 }), roz: e.roz, pas: e.pas, sz: e.sz, seri: e.seri, gun: e.gun, ist: e.ist, alb: e.alb, prjB: e.prjB, prjY: e.prjY, lok: e.lok, lig: null, bina: 1, ab: true, izin: true, chap: e.chap, senet: { left: 0, amt: 0 } });
   s.drv.best = e.drv.best; s.cash = 900e3 + Math.min(3e6, e.cash * .06) + (miras === 'kasa' ? 1.5e6 : 0); s.rep = miras === 'isim' ? 70 : 58; s.xp = 520; s.st.del = 0; if (miras === 'ekip') for (const d of en) { s.drivers.push({ ...d, id: ++s.uid }); } ligKur(1);
   s.trucks = []; for (const m of ['mann', 'kargo']) { const t = newTruck(m, 'tente', renk, hq); t.say = pick(SAY); t.plate = plate(hq); const d = s.drivers.find(d => !s.trucks.some(q => q.drv === d.id)); t.drv = d?.id || null; s.trucks.push(t); } S.cands = S.cands || []; s.log = []; note(`${ad} direksiyona geçti. ${n}. nesil ${CITY[hq].n} şehrinde başladı.`); fillOffers(); setState(s); bus.change(); return s;
 }

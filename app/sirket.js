@@ -55,7 +55,7 @@ export const proYer = () => S.up.tamir || 0, proDeger = q => Math.round(MODEL[q.
 export function hurdaAl(h) { if (S.cash < h.p || S.pro.length >= proYer()) return false; pay(-h.p, 'diger'); S.hur = S.hur.filter(x => x !== h); S.pro.push({ ...h, cond: 12, n0: h.ar.length, isc: 0, cost: h.p }); bus.change(); return true; }
 export function proOnar(q, k, pn) { const c = S.cash, r = onar(q, k, pn, 1); if (r) { q.isc += pn / q.n0; q.cost += c - S.cash; } return r; }
 export function proSat(q) { if (q.ar.length) return 0; const f = proDeger(q); pay(f, 'diger'); S.pro = S.pro.filter(x => x !== q); S.st.topla = (S.st.topla || 0) + 1; note(`Toplanan ${MODEL[q.m].n} ${tl(f)} bedelle satıldı`); bus.change(); return f; }
-export function proFilo(q) { if (q.ar.length || S.trucks.length >= slots()) return null; const t = newTruck(q.m, 'tente', q.c, S.hq); t.km = q.km; t.cond = Math.round(82 + q.isc * 14); t.las = 70; const f = S.drivers.find(d => !d.quit && !S.trucks.some(t => t.drv === d.id)); if (f) t.drv = f.id; S.trucks.push(t); S.pro = S.pro.filter(x => x !== q); S.st.topla = (S.st.topla || 0) + 1; fillOffers(); bus.change(); return t; }
+export function proFilo(q) { if (q.ar.length || S.trucks.length >= slots()) return null; const t = newTruck(q.m, 'tente', q.c, S.hq); t.km = q.km; t.cond = Math.round(82 + q.isc * 14); t.las = 70; const f = S.drivers.find(d => !d.quit && !d.iz && !S.trucks.some(t => t.drv === d.id)); if (f) t.drv = f.id; S.trucks.push(t); S.pro = S.pro.filter(x => x !== q); S.st.topla = (S.st.topla || 0) + 1; fillOffers(); bus.change(); return t; }
 
 /* ---- Yol yardım ---- */
 export const KUR = { lv: 3, p: 1.45e6, p2: 2.3e6 }, kurBedel = () => S.kur ? S.kur < 2 ? KUR.p2 : 0 : KUR.p;

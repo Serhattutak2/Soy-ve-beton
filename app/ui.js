@@ -10,6 +10,7 @@ import { sahne, glAc, goster as salonGoster, arka, salonKare, salonKapat, merkez
 import { SCR, sayfa, cal, kart } from './ekran.js';
 import * as D from './surus.js';
 import { sinir } from './ekran2.js';
+import './ekran3.js';
 
 const { bus } = G; U.kok = {}; AU.A.mute = !opt.ses;
 addEventListener('pointerdown', () => { const f = !AU.A.on; AU.wake(); if (f) AU.A.on = 1; });
@@ -113,11 +114,11 @@ function intro() {
   kap(); if (dv && old) return $('ct').click(); setTimeout(async () => { if (!kapak || !glAc()) return; const y = SK.BINA[old?.bina || 0].yer, t = old?.trucks[0]; V.setTruck(t ? { ...gorunus(t), name: old.name } : { cab: 'burun', ax: 2, hp: 240, tr: 'tente', liv: 'dalga', dirt: .15, color: c, say: SAY[0], plate: '34 RU 1994', name: 'Uzun Yol', load: null, rim: '', boya: '' }); await V.foto(y, { kon: [1.35, 10.6, -29] }).catch(() => {}); if (kapak) await V.hazirBekle(); for (const q of (old?.trucks || []).slice(1, 3)) { await new Promise(r => setTimeout(r, 160)); if (!kapak) return; V.onTir({ ...gorunus(q), name: q.ad || old.name }); } }, 600);
 }
 function ilk() { show(`<div class="kisi">${yuz(RIFAT)}<div><h2>İlk yükünü bul</h2><small>Rıfat Usta anahtarı uzatıyor</small></div></div><p>Kasanda <b class="am">${tl(G.S.cash)}</b> var. Her pazartesi <b>${tl(G.S.senet.amt)}</b> senet ödeyeceksin.</p><p>Teslimattan sonra tır vardığı şehirde kalır. İyi patron, dönüş yükünü de düşünür.</p><button class="cta" id="ok">Yüklere bak</button>`, '', b => b.querySelector('#ok').onclick = () => { next(); git('yuk'); }); }
-function basla() { U.dur = false; if (opt.radyo && opt.ses) AU.radio(opt.radyo); U.sel = null; yoklama(); SK.sezonKontrol(); if (!G.S.lig) SK.ligKur(); SK.gunKontrol(); gor = G.S.cash; U.hiz = 1; U.kok = {}; if ($('harita').firstChild) { const c = M.truckPos(G.S.trucks[0]); Object.assign(M.view, { x: c.x, y: c.y, k: 1.4 }); hizla(1); } git('merkez'); if (G.S.yen !== 10) { if (G.S.yen === undefined && G.S.st.del > 0) yenilik(); G.S.yen = 10; } }
+function basla() { U.dur = false; if (opt.radyo && opt.ses) AU.radio(opt.radyo); U.sel = null; yoklama(); SK.sezonKontrol(); if (!G.S.lig) SK.ligKur(); SK.gunKontrol(); gor = G.S.cash; U.hiz = 1; U.kok = {}; if ($('harita').firstChild) { const c = M.truckPos(G.S.trucks[0]); Object.assign(M.view, { x: c.x, y: c.y, k: 1.4 }); hizla(1); } git('merkez'); if (G.S.yen !== 11) { if (G.S.st.del > 0) yenilik(); G.S.yen = 11; } }
 /* Eski kayıtla dönene bir kez: neler eklendi */
-function yenilik() { show(`${resim('r_mola')}<h2>Yolda yenilikler var</h2><div class="gr">${[['Kendi seferini sür', 'Haritadan tırı izle, direksiyona geç'], ['Tesiste mola', 'Mazot al, çay iç, tır parkında uyu'], ['Konvoy ve kış yolu', 'Sürüş sayfasında iki yeni mod'], ['İstasyonlar', 'İşlek yollarda tabelana para kazandır'], ['Motor atölyesi', 'Arızayı bul, hurdayı topla'], ['Yol yardım', 'Yolda kalan tırları kurtar'], ['Sınır kapısı', 'Evrakı kendin göster']].map(([a, b]) => `<div class="sat o"><span>${a}<small>${b}</small></span></div>`).join('')}</div><button class="cta" data-x>Yola çık</button>`); }
+function yenilik() { show(`${resim('p_kopru3')}<h2>Yolda yenilikler var</h2><div class="gr">${[['Çarşıya gir', 'Dar sokakta dükkânın önüne yanaş'], ['Canlı sınır kapısı', 'Sırada tırı kendin ilerlet'], ['Yolda sürprizler', 'Çevirme, kaza, sürü, heyelan'], ['Araç hissi', 'Elle vites, motor freni, ayrı motor sesleri'], ['Şoförlerin hayatı', 'Hayallerine ortak ol'], ['Rakip patronlar', 'Kahve iç, yarış, ortak ol'], ['Büyük projeler', 'Köprüyü sen taşı, haritada yükselsin'], ['Fotoğraf albümü', '81 ilden kare topla']].map(([a, b]) => `<div class="sat o"><span>${a}<small>${b}</small></span></div>`).join('')}</div><button class="cta" data-x>Yola çık</button>`); }
 
-Object.assign(U.fn, { git, ac, geri, goster, hizla, cam: D.cam, tripDock: D.tripDock, play: D.play, mola: D.mola, kurtar: D.kurtar, drive: D.drive, gunluk: D.gunluk, basla, intro, bildir, devir });
+Object.assign(U.fn, { git, ac, geri, goster, hizla, cam: D.cam, tripDock: D.tripDock, play: D.play, mola: D.mola, kurtar: D.kurtar, sinirGec: D.sinirGec, camKapat: D.kapat, drive: D.drive, gunluk: D.gunluk, basla, intro, bildir, devir });
 
 /* ---- Döngü ---- */
 let last = performance.now(), saveT = 0, sonW = '', sonT = 0;

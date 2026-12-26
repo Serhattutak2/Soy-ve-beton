@@ -3,11 +3,12 @@ import { CITY, ADJ, EDGES, TRAILER, MODEL, PROD, GENEL, SHIPPER, LEVEL, SAY, NAM
 import { ROZET, GOREV } from './metin.js';
 import * as SK from './surek.js';
 import * as SR from './sirket.js';
+import * as S2 from './sirket2.js';
 
 export const START = new Date(2026, 3, 6, 7);
 export let S = null;
 export const setState = s => { S = s; };
-export const bus = { toast() {}, event() {}, change() {}, sound() {}, over() {}, level() {}, chapter() {}, tender() {}, story() {}, move() {}, season() {}, call() {}, gun() {}, kademe() {}, sezon30() {}, klasik() {}, parca() {}, usta() {}, pas() {}, badge() {}, task() {}, sinir() {} };
+export const bus = { toast() {}, event() {}, change() {}, sound() {}, over() {}, level() {}, chapter() {}, tender() {}, story() {}, move() {}, season() {}, call() {}, gun() {}, kademe() {}, sezon30() {}, klasik() {}, parca() {}, usta() {}, pas() {}, badge() {}, task() {}, sinir() {}, hayal() {}, istek() {}, rakip() {}, proje() {} };
 
 const R = Math.random, ri = (a, b) => a + Math.floor(R() * (b - a + 1)), rf = (a, b) => a + R() * (b - a), pick = a => a[Math.floor(R() * a.length)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -127,7 +128,7 @@ export function newDriver() {
 export function newGame(name, hq, color, zor = 'normal') {
   const Z = ZOR[zor];
   S = { v: 4, sek: null, debt: [], vis: {}, fis: [], ab: false, nextTel: 40, up: { tamir: 0, tank: 0, yikama: 0, oda: 0, simsar: 0 }, izin: false, eur: 52, sez: null, kir: null, used: [], drv: { best: {}, day: {} }, uid: 1, name, hq, t: 0, zor, zk: Z.k, pas: {}, ilc: {}, roz: {}, gor: [], yld: 0, cash: Z.c, xp: 0, rep: 50, fuel: 58.4, fuelH: [58.4], trucks: [], drivers: [], cands: [], offers: [], cons: [], tender: null, nextTen: 24 * 9, loan: 0, senet: { left: 20, amt: Z.s }, depots: [], fame: {}, chap: 0, log: [], wk: blank(), weeks: [], day: 0, wx: {}, mgr: false, neg: 0,
-    st: { del: 0, km: 0, empty: 0, hag: 0, senet: 0, win: 0, low: 0, late: 0, pass: 0, exp: 0 }, rivals: RIVAL.map(r => ({ n: r.n, reg: r.reg, c: r.c, p: r.p, own: false })), lastEv: -9, kz: 0, kasko: false, bina: 0 }; SK.kurBos(S); SR.kurSirket(S); SK.ligKur();
+    st: { del: 0, km: 0, empty: 0, hag: 0, senet: 0, win: 0, low: 0, late: 0, pass: 0, exp: 0 }, rivals: RIVAL.map(r => ({ n: r.n, reg: r.reg, c: r.c, p: r.p, own: false })), lastEv: -9, kz: 0, kasko: false, bina: 0 }; SK.kurBos(S); SR.kurSirket(S); SK.ligKur(); S2.kur2(S);
   S.drivers.push({ id: id(), me: true, n: 'Sen', k: 'kaptan', age: 34, sk: 62, eco: 60, care: 64, lo: 100, mo: 80, w: 0, face: 7 });
   const t = newTruck('m1924', 'tente', color, hq); t.drv = S.drivers[0].id; S.trucks.push(t);
   for (let i = 0; i < 5; i++) S.cands.push(newDriver());
@@ -140,7 +141,7 @@ export function note(x) { S.log.unshift({ t: S.t, x }); S.log.length = Math.min(
 
 /* Eski kayıtları yeni sürüme taşı */
 export function migrate(s) {
-  if (!s) return s; const b = { up: { tamir: 0, tank: 0, yikama: 0, oda: 0, simsar: 0 }, izin: false, eur: 52, sez: null, kir: null, used: [], drv: { best: {}, day: {} } }; for (const k in b) s[k] ??= b[k]; s.st.exp ??= 0; s.wx.YD ??= 'açık'; s.wx.AV ??= 'açık'; s.sek ??= null; s.debt ??= []; s.vis ??= {}; s.fis ??= []; s.ab ??= false; s.nextTel ??= s.t + 24; s.pas ??= Object.fromEntries(Object.keys(s.vis).map(k => [k, Math.round(s.t)])); s.roz ??= {}; s.ilc ??= {}; s.gor ??= []; s.yld ??= 0; s.zk ??= 1; s.kz ??= 0; s.kasko ??= false; SK.kurBos(s); SR.kurSirket(s);
+  if (!s) return s; const b = { up: { tamir: 0, tank: 0, yikama: 0, oda: 0, simsar: 0 }, izin: false, eur: 52, sez: null, kir: null, used: [], drv: { best: {}, day: {} } }; for (const k in b) s[k] ??= b[k]; s.st.exp ??= 0; s.wx.YD ??= 'açık'; s.wx.AV ??= 'açık'; s.sek ??= null; s.debt ??= []; s.vis ??= {}; s.fis ??= []; s.ab ??= false; s.nextTel ??= s.t + 24; s.pas ??= Object.fromEntries(Object.keys(s.vis).map(k => [k, Math.round(s.t)])); s.roz ??= {}; s.ilc ??= {}; s.gor ??= []; s.yld ??= 0; s.zk ??= 1; s.kz ??= 0; s.kasko ??= false; SK.kurBos(s); SR.kurSirket(s); S2.kur2(s);
   for (const t of s.trucks) { t.m = ESKI[t.m] || t.m; if (!MODEL[t.m]) t.m = 'mann'; t.tun ??= {}; t.liv ??= 'dalga'; t.rim ??= ''; t.dirt ??= .2; t.las ??= 55 + (t.id * 7) % 40; t.mua ??= s.t + 24 * (60 + (t.id * 37) % 290); t.d45 ??= 0; } for (const d of s.drivers.concat(s.cands)) if (!d.me) { d.arc ??= Object.keys(ARC)[d.id % 5]; d.as ??= 0; d.an ??= 4; } if ((s.v || 1) < 2) { if (s.chap > 6) s.chap++; if (s.chap > 14) s.chap += 2; } if ((s.v || 1) < 3) { s.offers = s.offers.filter(o => o.con); s.v = 3; } if (s.v < 4) { const i = CHAP.findIndex(c => c.t === CHAP3[s.chap]); s.chap = i < 0 ? CHAP.findIndex(c => c.t === 'Yolların patronu') + 1 : i; s.offers = s.offers.filter(o => o.con); s.v = 4; } return s;
 }
 /* Haftanın işleri, rozetler, şehir pasaportu */
@@ -151,7 +152,7 @@ function stamp(c) { c = il(c); if (S.pas[c]) return; S.pas[c] = Math.round(S.t);
 export const packSave = () => ({ ...S, offers: S.offers.filter(o => o.con) });
 /* İkinci el pazarı */
 export function usedLot() { S.used = S.used.filter(() => R() < .35); const K = Object.keys(MODEL).filter(k => MODEL[k].s !== 'dev' && MODEL[k].lv <= level() + 1); while (S.used.length < 6) { const m = pick(K), c = ri(38, 92), tr = pick(Object.keys(TRAILER).filter(k => TRAILER[k].lv <= level())); S.used.push({ id: id(), m, tr, cond: c, km: Math.round(rf(180, 1300)) * 1000, color: pick(['#c8201f', '#0b56a8', '#f1efe8', '#8b9299', '#22262b', '#2f5d3a', '#e2641b']), p: Math.round((MODEL[m].p * (.34 + c / 260) + TRAILER[tr].p * .5) * rf(.8, 1.12) / 1000) * 1000, hid: R() < .3 }); } }
-export function buyUsed(u) { if (S.cash < u.p || S.trucks.length >= slots()) return null; pay(-u.p, 'diger'); S.used = S.used.filter(x => x !== u); const t = newTruck(u.m, u.tr, u.color, S.hq); t.km = u.km; t.las = ri(22, 70); t.mua = S.t + 24 * ri(25, 300); t.cond = u.hid ? Math.max(15, u.cond - 28) : u.cond; S.trucks.push(t); const f = S.drivers.find(d => !d.quit && !S.trucks.some(t => t.drv === d.id)); if (f) t.drv = f.id; fillOffers(); chapters(); bus.change(); return [t, u.hid]; }
+export function buyUsed(u) { if (S.cash < u.p || S.trucks.length >= slots()) return null; pay(-u.p, 'diger'); S.used = S.used.filter(x => x !== u); const t = newTruck(u.m, u.tr, u.color, S.hq); t.km = u.km; t.las = ri(22, 70); t.mua = S.t + 24 * ri(25, 300); t.cond = u.hid ? Math.max(15, u.cond - 28) : u.cond; S.trucks.push(t); const f = S.drivers.find(d => !d.quit && !d.iz && !S.trucks.some(t => t.drv === d.id)); if (f) t.drv = f.id; fillOffers(); chapters(); bus.change(); return [t, u.hid]; }
 
 /* ---- Sefer hesabı ---- */
 export const PACE = { sakin: { n: 'Sakin', v: .9, c: .9, r: .55, lim: 9, din: 11 }, normal: { n: 'Kurallı', v: 1, c: 1, r: 1, lim: 9, din: 11 }, bas: { n: 'Bastır', v: 1.13, c: 1.17, r: 1.8, lim: 12, din: 8 } };
@@ -254,7 +255,7 @@ function deliver(t) {
   const c = S.cons.find(c => c.id === j.con); if (c) { c.done++; if (c.done >= c.n) { pay(c.bonus, 'nav'); S.rep = Math.min(100, S.rep + 4); S.cons = S.cons.filter(x => x !== c); note(`${c.p} sözleşmesi tamam, prim ${tl(c.bonus)}`); bus.toast(`Sözleşme bitti, prim ${tl(c.bonus)}`, 'good'); } }
   t.job = null; t.ph = 'boş'; t.till = 0; t.city = j.to; t.rt = null;
   if (d.quit) { S.drivers = S.drivers.filter(x => x !== d); t.drv = null; note(`${d.n} işten ayrıldı`); bus.toast(`${d.n} anahtarı bırakıp gitti`, 'bad'); }
-  stamp(j.to); SK.teslim(j, late > 0); bus.sound('cash'); bus.toast(`${CITY[j.to].n}: ${j.p} teslim, ${j.vade ? `${tl(got)} ${j.vade} gün vadeli` : `+${tl(got)}`}${late > 0 ? ' (gecikme kesintisi)' : ''}`, late > 0 ? 'warn' : 'good');
+  S2.teslim2(t, j, d, late > 0); stamp(j.to); SK.teslim(j, late > 0); bus.sound('cash'); bus.toast(`${CITY[j.to].n}: ${j.p} teslim, ${j.vade ? `${tl(got)} ${j.vade} gün vadeli` : `+${tl(got)}`}${late > 0 ? ' (gecikme kesintisi)' : ''}`, late > 0 ? 'warn' : 'good');
   const l0 = level(); S.xp += xp; if (level() > l0) { bus.level(level()); note(`Yeni unvan: ${LEVEL[level() - 1].n}`); }
   chapters(); fillOffers(); if (S.mgr && t.auto) autoSend(t); bus.change();
 }
@@ -316,7 +317,7 @@ function newDay() {
   if (S.day % 7 === 0) newWeek();
   // İflas denetimi
   if (S.cash < 0) { S.neg++; if (S.neg === 2) bus.toast('Kasa ekside. Beş gün içinde toparla, yoksa icra gelir.', 'bad'); if (S.neg > 6) seize(); } else S.neg = 0;
-  SR.sirketGun(); chapters(); bus.change();
+  SR.sirketGun(); S2.gun2(); chapters(); bus.change();
 }
 function seize() {
   S.neg = 0; const idle = S.trucks.filter(t => !t.job), t = idle.sort((a, b) => sellPrice(b) - sellPrice(a))[0];
@@ -324,7 +325,7 @@ function seize() {
   else if (S.trucks.length <= 1 && S.cash < -60000) { S.over = true; bus.over(); }
 }
 function newWeek() {
-  SR.sirketHafta();
+  SR.sirketHafta(); S2.hafta2();
   let w = 0; for (const d of S.drivers) { w += d.w; if (!d.me) { d.mo = clamp(d.mo - 3 + (S.cash > 0 ? 2 : -10) + S.up.oda * 2 + (S.trucks.find(t => t.drv === d.id)?.tun.kabin ? 3 : 0), 0, 100); if (d.mo < 18 && R() < .5 * (1 - (S.up.lojman || 0) * .25)) { d.quit = true; const t = S.trucks.find(t => t.drv === d.id); if (!t || !t.job) { S.drivers = S.drivers.filter(x => x !== d); if (t) t.drv = null; bus.toast(`${d.n} mutsuzdu, ayrıldı`, 'bad'); } } } }
   if (S.mgr) w += 28000; if (S.sek) w += SEK[S.sek.k].w; if (w) pay(-w, 'maas');
   pay(-Math.round(S.trucks.reduce((a, t) => a + 1500 + MODEL[t.m].p * .0035, 0)), 'diger'); if (S.depots.length) pay(-S.depots.length * 6500, 'diger'); if (S.kasko) pay(-kaskoPrim(), 'diger'); { const g = SK.muzeGelir(); if (g) { pay(g, 'diger'); S.rep = clamp(S.rep + .3, 0, 100); } }
@@ -343,7 +344,7 @@ function makeTender() {
   const lv = level(), own = [...new Set(S.trucks.map(t => t.tr))], P = PROD.filter(p => own.includes(p.t) && inSeason(p) && p.t !== 'lowbed'); if (!P.length) return;
   const p = pick(P), from = pick(p.from); let to, k = 0; do to = pick(TRC.filter(c => c.pop >= 3 && c.id !== from)).id; while ((route(from, to).len > (lv < 4 ? 800 : 1300) || route(from, to).len < 180) && k++ < 30);
   const n = ri(3, 4 + Math.min(10, S.trucks.length * 2)), km = route(from, to).len, fair = Math.round(priceFor(km, p.f, p.ton, to, from) * 1.12 / 100) * 100, days = Math.ceil(n * (km * 2 / 70 + 22) / 24 / Math.max(1, S.trucks.filter(t => t.tr === p.t).length * .8)) + 5;
-  const A = S.rivals.filter(r => !r.own).sort(() => R() - .5).slice(0, 3).map(r => ({ n: r.n, bid: Math.round(fair * rf(.86, 1.16) * (r.reg === CITY[from].reg ? .96 : 1) / 100) * 100 }));
+  const A = S.rivals.filter(r => !r.own).sort(() => R() - .5).slice(0, 3).map(r => ({ n: r.n, bid: Math.round(fair * rf(.86, 1.16) * (r.reg === CITY[from].reg ? .96 : 1) * (r.ort ? 1.08 : (r.g || 0) < -20 ? .95 : 1) / 100) * 100 }));
   S.tender = { id: id(), p: p.n, t: p.t, ton: p.ton, from, to, km, n, days, fair, riv: A, exp: S.t + 72, max: Math.round(fair * 1.25 / 100) * 100, min: Math.round(fair * .7 / 100) * 100 };
   S.nextTen = S.t + 24 * ri(6, 11); bus.tender();
 }
@@ -363,7 +364,7 @@ export const slots = () => LEVEL[level() - 1].slot + S.depots.length + SK.binaSl
 /* Taksitle alış: %20 peşin, kalanı 72 hafta. Aynı anda en çok unvan kadar araç taksitte olabilir */
 export const TAKSIT = { pes: .2, h: 72, o: .0134 }, taksitHak = () => level() - (S.tak?.length || 0), pesinat = p => Math.round(p * TAKSIT.pes / 1000) * 1000, haftalik = p => Math.round(p * TAKSIT.o / 100) * 100;
 export const taksitOf = t => S.tak?.find(x => x.id === t.id), taksitKalan = t => { const x = taksitOf(t); return x ? Math.round(x.n * x.a * .9 / 1000) * 1000 : 0; };
-export function buyTruck(m, tr, color, tak) { const p = MODEL[m].p + TRAILER[tr].p, od = tak ? pesinat(p) : p; if (S.cash < od || S.trucks.length >= slots() || (tak && taksitHak() < 1)) return null; pay(-od, 'diger'); const t = newTruck(m, tr, color, S.hq); S.trucks.push(t); if (tak) (S.tak ??= []).push({ id: t.id, m, n: TAKSIT.h, a: haftalik(p) }); const free = S.drivers.find(d => !d.quit && !S.trucks.some(t => t.drv === d.id)); if (free) t.drv = free.id; fillOffers(); chapters(); bus.change(); return t; }
+export function buyTruck(m, tr, color, tak) { const p = MODEL[m].p + TRAILER[tr].p, od = tak ? pesinat(p) : p; if (S.cash < od || S.trucks.length >= slots() || (tak && taksitHak() < 1)) return null; pay(-od, 'diger'); const t = newTruck(m, tr, color, S.hq); S.trucks.push(t); if (tak) (S.tak ??= []).push({ id: t.id, m, n: TAKSIT.h, a: haftalik(p) }); const free = S.drivers.find(d => !d.quit && !d.iz && !S.trucks.some(t => t.drv === d.id)); if (free) t.drv = free.id; fillOffers(); chapters(); bus.change(); return t; }
 export function sell(t) { pay(sellPrice(t) - taksitKalan(t), 'diger'); if (S.tak) S.tak = S.tak.filter(x => x.id !== t.id); S.trucks = S.trucks.filter(x => x !== t); bus.change(); }
 /* İkinci elde ekspertiz: gizli kusuru ortaya çıkarır */
 export const EKSPER = 3500; export function eksper(u) { if (u.ex || S.cash < EKSPER) return false; pay(-EKSPER, 'diger'); u.ex = 1; bus.change(); return true; }
@@ -385,7 +386,7 @@ export function europe() { if (S.ab || S.cash < AB || abReq().some(q => !q[1])) 
 export const canGo = (t, o) => !(CITY[o.to].reg === 'AV' || CITY[o.from].reg === 'AV') || MODEL[t.m].y >= 2014;
 export const swapCost = (t, tr) => TRAILER[tr].p - Math.round(TRAILER[t.tr].p * .55);
 export function swap(t, tr) { const c = swapCost(t, tr); if (S.cash < c) return false; pay(-c, 'diger'); t.tr = tr; fillOffers(); bus.change(); return true; }
-export function hire(d) { S.cands = S.cands.filter(x => x !== d); S.drivers.push(d); const t = S.trucks.find(t => !t.drv); if (t) t.drv = d.id; chapters(); bus.change(); }
+export function hire(d) { S2.kisi(d); S.cands = S.cands.filter(x => x !== d); S.drivers.push(d); const t = S.trucks.find(t => !t.drv); if (t) t.drv = d.id; chapters(); bus.change(); }
 export function fire(d) { pay(-d.w * 2, 'maas'); S.drivers = S.drivers.filter(x => x !== d); for (const t of S.trucks) if (t.drv === d.id) t.drv = null; bus.change(); }
 export const loanMax = () => [0, 250e3, 500e3, 1.2e6, 2.5e6, 5e6, 9e6, 15e6, 25e6][level()];
 export function borrow(n) { if (S.loan + n > loanMax()) return false; S.loan += n; pay(n, 'borc'); bus.change(); return true; }
@@ -394,8 +395,8 @@ export const depotCost = c => 180e3 + CITY[c].pop * 65e3 + S.depots.length * 90e
 export const depotReq = () => [['Nakliyat firması unvanı', level() >= 4], ['En az 4 araçlık filo', S.trucks.length >= 4], ['İtibar 60', S.rep >= 60]];
 export const depotCity = c => (S.vis[c] || 0) >= 3;
 export function buyDepot(c) { const p = depotCost(c); if (S.cash < p || depotReq().some(q => !q[1]) || !depotCity(c) || c > 100 || S.depots.includes(c)) return false; pay(-p, 'diger'); S.depots.push(c); fillOffers(); chapters(); bus.change(); return true; }
-export const rivalCost = r => Math.round(r.p * 230e3 / 1e5) * 1e5;
-export function buyRival(r) { const p = rivalCost(r); if (S.cash < p || level() < 5) return false; pay(-p, 'diger'); r.own = true; S.fame[r.reg] = (S.fame[r.reg] || 0) + 200; const m = ['mann', 'fmaks', 'aktros'], c = r.c; for (const k of m) { const t = newTruck(k, pick(['tente', 'frigo', 'konteyner']), c, S.hq); const d = newDriver(); S.drivers.push(d); t.drv = d.id; S.trucks.push(t); } note(`${r.n} satın alındı`); chapters(); fillOffers(); bus.change(); return true; }
+export const rivalCost = r => Math.round(r.p * 230e3 * (r.ort ? .8 : 1) / 1e5) * 1e5;
+export function buyRival(r) { const p = rivalCost(r); if (S.cash < p || level() < 5) return false; pay(-p, 'diger'); r.own = true; r.ort = 0; S.fame[r.reg] = (S.fame[r.reg] || 0) + 200; const m = ['mann', 'fmaks', 'aktros'], c = r.c; for (const k of m) { const t = newTruck(k, pick(['tente', 'frigo', 'konteyner']), c, S.hq); const d = newDriver(); S.drivers.push(d); t.drv = d.id; S.trucks.push(t); } note(`${r.n} satın alındı`); chapters(); fillOffers(); bus.change(); return true; }
 
 /* ---- Yol defteri ---- */
 export function chapters() { checks(); const c = CHAP[S.chap]; if (!c) return; if (c.q(S) >= c.n) { S.chap++; pay(c.r, 'diger'); note(`Yol defteri: ${c.t} tamamlandı`); bus.chapter(c, CHAP[S.chap]); } }

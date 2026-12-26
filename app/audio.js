@@ -46,11 +46,11 @@ export function engine(on, m = null, wx = '') {
   const ic = m.ic ? 1 : 0, uz = m.uz ?? 1, dp = m.dop || 1, v = m.v || 0, y = Math.max(0, m.y), r = m.n, h = v / 90;
   if (m.el) { for (const [, g] of E.M) A2(g.gain, 0); const f = 60 + v * 11.5; A2(E.e1.frequency, f * dp); A2(E.e2.frequency, f * 1.5 * dp); A2(E.e3.frequency, f * 4.02 * dp); A2(E.eg.gain, (v > 1 ? .012 : 0) + Math.abs(m.y) * .03 * Math.min(1, v / 20)); A2(E.tg.gain, 0); A2(E.tn.gain, 0); A2(E.jg.gain, 0); A2(E.s2.frequency, ic ? 1500 : 5200); A2(E.cik.gain, .9 * uz, .1); }
   else {
-    const W = REF.map((q, i) => { const a = i ? REF[i - 1] : 0, b = REF[i + 1] || 9e9; return r <= q ? (i ? Math.max(0, Math.min(1, (r - a) / (q - a))) : 1) : i < 2 ? Math.max(0, 1 - (r - q) / (b - q)) : 1; });
-    E.M.forEach(([s, g], i) => { A2(s.playbackRate, Math.max(.4, r / REF[i]) * dp, .03); A2(g.gain, Math.sqrt(W[i]) * (.55 + y * .6)); }); A2(E.eg.gain, 0);
-    A2(E.s2.frequency, (ic ? 330 : 520) + y * (ic ? 700 : 1900) + r * .32, .08); A2(E.cik.gain, (.085 + y * .07) * (ic ? .8 : 1) * uz, .08);
-    const tb = m.tb || 0; A2(E.t1.frequency, (1900 + tb * 5200) * dp, .12); A2(E.t2.frequency, (2860 + tb * 7600) * dp, .12); A2(E.tg.gain, tb * tb * (ic ? .035 : .11), .1); A2(E.tf.frequency, 1500 + tb * 3600, .12); A2(E.tn.gain, tb * (ic ? .12 : .34), .1);
-    A2(E.jo.frequency, r / 20 * dp); A2(E.jg.gain, m.fr && v > 25 && r > 850 ? (ic ? .9 : 1.7) * Math.min(1, r / 1500) : 0, .07);
+    const ti = m.tini || []; const W = REF.map((q, i) => { const a = i ? REF[i - 1] : 0, b = REF[i + 1] || 9e9; return r <= q ? (i ? Math.max(0, Math.min(1, (r - a) / (q - a))) : 1) : i < 2 ? Math.max(0, 1 - (r - q) / (b - q)) : 1; });
+    E.M.forEach(([s, g], i) => { A2(s.playbackRate, Math.max(.4, r / REF[i]) * dp * (ti[0] || 1), .03); A2(g.gain, Math.sqrt(W[i]) * (.55 + y * .6) * (ti[3] ? 1 + ti[3] * Math.sin(n * r / 60 * 6.283 / 8) : 1)); }); A2(E.eg.gain, 0);
+    A2(E.s2.frequency, ((ic ? 330 : 520) + y * (ic ? 700 : 1900) + r * .32) * (ti[1] || 1), .08); A2(E.cik.gain, (.085 + y * .07) * (ic ? .8 : 1) * uz, .08);
+    const tb = m.tb || 0; A2(E.t1.frequency, (1900 + tb * 5200) * dp, .12); A2(E.t2.frequency, (2860 + tb * 7600) * dp, .12); A2(E.tg.gain, tb * tb * (ic ? .035 : .11) * (ti[2] ?? 1), .1); A2(E.tf.frequency, 1500 + tb * 3600, .12); A2(E.tn.gain, tb * (ic ? .12 : .34), .1);
+    A2(E.jo.frequency, r / 20 * dp); A2(E.jg.gain, (m.fr || m.rt) && v > 25 && r > 850 ? (ic ? .9 : 1.7) * Math.min(1, r / 1500) : 0, .07);
   }
   A2(E.hava.gain, uz * (ic ? .55 : 1), .2); A2(E.lf.frequency, 170 + v * 3.2, .2); A2(E.lg.gain, Math.pow(h, 1.4) * .095, .2); A2(E.rf.frequency, 520 + v * 7, .2); A2(E.rg2.gain, Math.pow(h, 2.4) * .045, .2); A2(E.sg.gain, wx === 'yağmur' ? h * .06 : 0, .3); A2(rain.gain, wx === 'yağmur' ? (ic ? .1 : .06) : 0, .4);
   for (const o of m.ol.splice(0)) { if (o[0] === 'gec') gecis(o[1], o[2], o[3], ic); else if (!m.el) vitesSes(o[0], m.tb, ic); }
