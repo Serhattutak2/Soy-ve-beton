@@ -16,7 +16,7 @@ export const saglam = (m, tr) => bin(MODEL[m].p * (.45 + 86 / 330) + MS.trp(tr, 
 const adil = l => Math.max(90e3, saglam(l.m, l.tr) - tamirTop(l.m, l.hs));
 /* Mezat pazartesi kurulur, hafta boyunca lotlar sırayla açılır */
 export function mezatKur() {
-  const K = Object.keys(MODEL).filter(k => MODEL[k].s !== 'dev' && MODEL[k].lv <= level() + 2), L = []; let g = 0;
+  const K = Object.keys(MODEL).filter(k => !['dev', 'elek'].includes(MODEL[k].s) && MODEL[k].lv <= level() + 2), L = []; let g = 0;
   while (L.length < 4 && g++ < 60) { const m = pick(K); if (L.some(l => l.m === m)) continue; const tr = pick(Object.keys(TRAILER).filter(k => TRAILER[k].lv <= level() + 1)), hs = {}, H = Object.keys(HASAR); for (let i = 0, n = ri(2, 4); i < n; i++) hs[pick(H)] = +rf(.7, 1.35).toFixed(2); const giz = Object.keys(hs).length > 2 && R() < .55 ? pick(Object.keys(hs)) : ''; L.push({ id: S.uid++, m, tr, hs, giz, km: ri(420, 1350) * 1000, color: pick(['#c8201f', '#0b56a8', '#f1efe8', '#8b9299', '#22262b', '#2f5d3a', '#e2641b']), plk: `${pick(['06', '34', '35', '16', '42', '01', '27'])} MZT ${ri(100, 999)}`, st: 0 }); }
   S.mez = { hf: Math.floor((S.t + 7) / 168), L };
 }

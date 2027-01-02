@@ -75,7 +75,7 @@ export const TRAILER = {
 };
 
 // Çekiciler: ad, yıl, sınıf, fiyat, beygir, 100 km'de litre, hız, dayanıklılık, konfor, unvan, 3B kabin, ek
-export const SINIF = { klasik: 'Klasikler', ikinci: 'İkinci el', orta: 'Orta sınıf', ust: 'Üst sınıf', dev: 'Ağır ve özel' };
+export const SINIF = { klasik: 'Klasikler', ikinci: 'İkinci el', orta: 'Orta sınıf', ust: 'Üst sınıf', dev: 'Ağır ve özel', elek: 'Elektrikli' };
 export const MODEL = {};
 for (const l of `m1924|Mersedo 1924 Burunlu|1994|klasik|620|240|38|.86|.6|2|1|burun|
 fatih|Bemce Fatıh 162|1992|klasik|520|162|35|.82|.55|2|1|fatih|
@@ -102,8 +102,11 @@ petermilt|Petermilt 389|2018|dev|7700|625|35|1.05|1.55|9|5|amerika|3bar
 skanya770|Skanya 770 S V8|2025|dev|16500|770|31|1.1|1.75|10|6|skanyaS|3bar
 volva780|Volva FH16 780|2025|dev|17500|780|31|1.1|1.8|10|6|volva16|3
 mann640|Mann TGX 640 Aslan|2024|dev|12800|640|30|1.08|1.6|10|6|mann|3led
-tesra|Tesra Semi E|2026|dev|14500|680|13|1.08|1.7|9|6|tesra|e
-aktrose|Mersedo e-Aktros 600|2026|dev|16500|600|14|1.05|1.75|10|6|aktrosL|e`.split('\n')) { const [k, n, y, s, p, hp, c, sp, dur, com, lv, cab, x] = l.split('|'); MODEL[k] = { n, y: +y, s, p: p * 1e3, hp: +hp, c: +c, sp: +sp, dur: +dur, com: +com, lv: +lv, cab, ax: x.includes('3') ? 3 : 2, bar: x.includes('bar'), led: x.includes('led'), e: x === 'e' }; }
+tesra|Tesra Semi E|2026|elek|14500|680|13|1.08|1.7|9|6|tesra|e
+renolte|Renolt E-Tek T|2024|elek|9800|490|13.4|1|1.3|9|5|renolt|e
+volvae|Volva FH Elektrik|2025|elek|12600|540|13.2|1.02|1.5|10|5|volva|e
+aktrose|Mersedo e-Aktros 600|2026|elek|16500|600|14|1.05|1.75|10|6|aktrosL|e`.split('\n')) { const [k, n, y, s, p, hp, c, sp, dur, com, lv, cab, x] = l.split('|'); MODEL[k] = { n, y: +y, s, p: p * 1e3, hp: +hp, c: +c, sp: +sp, dur: +dur, com: +com, lv: +lv, cab, ax: x.includes('3') ? 3 : 2, bar: x.includes('bar'), led: x.includes('led'), e: x === 'e' }; }
+for (const [k, b] of [['tesra', 850], ['renolte', 480], ['volvae', 540], ['aktrose', 600]]) MODEL[k].bat = b;
 export const ESKI = { kagni: 'm1924', bozkir: 'kargo', toros: 'mann', kackar: 'aktros', erciyes: 'skanya770', yildirim: 'tesra' };
 
 // Araca takılan donanım: etkisi kalıcı
@@ -293,6 +296,8 @@ DRIVE.konvoy = { n: 'Ağır yük konvoyu', d: 'Önünde ve arkanda eskort. Dar g
 DRIVE.yardim = { n: 'Yol yardım', d: '', ozel: 1, lv: 1, st: [{ goal: 1450, time: 84, n: 6, road: 'oto', curve: .5, hits: 2, noItems: 1 }, { goal: 1450, time: 120, n: 5, road: 'oto', curve: .5, hits: 2, frag: 1, yz: 'Araç', noItems: 1 }] };
 DRIVE.sonsuz = { n: 'Sonsuz yol', d: 'Üç canın var. Her kilometrede memleket değişir, trafik hızlanır.', ozel: 1, lv: 1, st: [{ endless: 1, n: 7, hits: 2, curve: .55, works: .1, reg: 'MA', h: 8 }] };
 DRIVE.gun = { n: 'Günün sürüşü', d: '', ozel: 1, lv: 1, st: [{}] };
+DRIVE.nobet = { n: 'Yol yardım nöbeti', d: 'Yolda kalanların arkasında dur, arızayı elinle çöz, yetişemeden kimseyi bırakma.', lv: 1, st: g3({ is: [['lastik', 300], ['aku', 760]], goal: 980, time: 190, n: 4, road: 'bol', reg: 'MA', h: 10, curve: .4, hits: 3 }, { is: [['hararet', 280], ['yuk', 700], ['lastik', 1120]], goal: 1350, time: 250, n: 5, road: 'bol', reg: 'AK', h: 17.5, curve: .6, hits: 3 }, { is: [['aku', 260], ['yuk', 620], ['hararet', 1000], ['lastik', 1380]], goal: 1600, time: 290, n: 6, road: 'bol', reg: 'KA', h: 21, wx: 'yağmur', curve: .7, hits: 2 }).map(s => ({ ...s, oz: 'nobet', noItems: 1, works: 0 })) };
+DRIVE.rota = { n: 'Büyük yollar', d: '', ozel: 1, lv: 1, st: [{ ad: 'Kapadokya vadisi', x: 'Gün doğarken balonların altından', rota: 'kapa', goal: 1500, time: 108, two: 1, road: 'tek', on: 2, gap: 300, n: 5, reg: 'IC', place: 'KAPA', h: 6.7, curve: .5, hill: .5, hits: 3, gun: 150 }, { ad: 'Karadeniz kıyısı', x: 'Tüneller, şelaleler, dalga sesi', rota: 'sahil', goal: 1650, time: 100, road: 'bol', n: 7, reg: 'KA', h: 17.7, curve: .55, hits: 3, gun: 190 }, { ad: 'Çöl yolu', x: 'Kervan geçer, kum fırtınası bastırır', rota: 'col', goal: 1600, time: 118, two: 1, road: 'tek', on: 2, gap: 320, n: 4, reg: 'COL', h: 17.3, curve: .4, hill: .4, hits: 3, gun: 190 }, { ad: 'Alp geçidi', x: 'Kar duvarları, galeriler, kırmızı tren', rota: 'alp', goal: 1550, time: 116, two: 1, road: 'tek', on: 2, gap: 300, n: 4, reg: 'AV', place: 'ALP', h: 9.4, curve: .55, hill: .9, hits: 3, gun: 130 }].map(s => ({ ...s, oz: 'rota', noItems: 1 })) };
 export const DUNYA = [['MA', 0, 'Trakya ovası'], ['MA', 'KOPRU', 'Boğaz köprüsü'], ['EG', 'RES', 'Rüzgâr tarlaları'], ['EG', 'PAMUK', 'Pamukkale'], ['AK', 0, 'Akdeniz kıyısı'], ['AK', 'GULEK', 'Gülek Boğazı'], ['IC', 'SEHIR', 'Şehir geçişi'], ['IC', 'KAPA', 'Kapadokya'], ['KA', 'CAY', 'Çay bahçeleri'], ['KA', 0, 'Karadeniz sahili'], ['DO', 'AGRI', 'Ağrı Dağı'], ['GD', 0, 'Mezopotamya ovası'], ['AV', 0, 'Avrupa yolları'], ['AV', 'ALP', 'Alp Dağları'], ['AV', 'SEHIRAV', 'Eski şehir'], ['AKD', 0, 'Selvili tepeler'], ['BAG', 0, 'Bağ yolu'], ['HOL', 0, 'Lale tarlaları'], ['KUZ', 0, 'Kuzey ormanları'], ['KAN', 0, 'Kanola ovası'], ['GUN', 0, 'Ayçiçeği ovası'], ['ING', 0, 'Çitli çayırlar'], ['BAL', 0, 'Balkan tepeleri'], ['KAF', 0, 'Kafkas dağları'], ['COL', 0, 'Çöl yolu'], ['AV', 'SEHIRAV:120', 'Paris girişi'], ['AV', 'SEHIRAV:166', 'Londra girişi'], ['AV', 'SEHIRAV:161', 'Roma girişi'], ['MA', 'SEHIR:34', 'İstanbul girişi']];
 export const ZOR = { rahat: { n: 'Rahat', d: 'Bol kasa, küçük senet', c: 170000, s: 20000, k: 1.1 }, normal: { n: 'Gerçekçi', d: 'Hesabını bilen büyür', c: 90000, s: 30000, k: 1 }, zorlu: { n: 'Zorlu', d: 'Kasa ince, yol uzun', c: 60000, s: 38000, k: .93 } };
 

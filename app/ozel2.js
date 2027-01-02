@@ -4,6 +4,8 @@ import { S, mat, mesh, box, cyl, rbox, bake, canvas } from './truck.js';
 import { parkTir, parkAraba, trafficCar, cakar } from './trafik.js';
 import { insan } from './insan.js';
 import { agirYuk } from './yuk.js';
+import { arizaG } from './ariza.js';
+import { duman } from './canli.js';
 import { sinirKapi, pano, yazili, direk, isik } from './ozel.js';
 const PI2 = Math.PI / 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), M = {}, ma = (k, c, r = .9) => M[k] ??= mat(c, { roughness: r }), K = {}, kal = (k, f) => (K[k] ??= bake(f(), false, 1)).clone();
 const kure = (g, m, r, x, y, z, sx = 1, sy = 1, sz = 1, n = 9) => { const o = mesh(new T.SphereGeometry(r, n, Math.round(n * .75)), m, x, y, z); o.scale.set(sx, sy, sz); g.add(o); return o; };
@@ -39,6 +41,7 @@ export function surprizKur(tip, st, sahne, W) {
     if (tip === 'cevir') {
       const p = trafficCar('polis'); p.position.set(0, 0, -1); p.children[0].visible = true; if (p.children[1]) p.children[1].visible = false; eng.add(p); const m = memur(4, 1); m.position.set(-X + (two ? 3.6 : 7.05), 0, 7.5); m.rotation.y = Math.PI; g.add(m); const n = memur(8, 0); n.position.set(X - 1.5, 0, -1.5); n.rotation.y = PI2 * 1.5; g.add(n); O.mem = m; m.position.x = X + 1.5;
       g.add(kal('cv' + two, () => { const q = new T.Group(); for (let i = 0; i < 6; i++) huni(q, X + 1.3 - i * .52, 24 - i * 3.2); direk(q, X + 2.3, 70, yazili('cvr', 'DUR|KONTROL', '#1656a8', '#ffffff'), 1.7, .74, 1.9); return q; }));
+    } else if (tip === 'ariza') { O.ar = st.ar || window.__ARZ || ['lastik', 'yuk', 'aku', 'hararet'][Math.random() * 4 | 0]; const a = arizaG(O.ar, 1 + (Math.random() * 7 | 0)); a.g.position.x = X + (two ? .3 : .7); eng.add(a.e); a.e.position.x = two ? .3 : .7; g.add(a.g); O.mem = a.g.userData.el;
     } else if (tip === 'kaza') {
       const a = parkAraba(3), b = parkAraba(8); a.position.set(-.1, 0, -2.6); a.rotation.y = .5; b.position.set(.55, 0, 3.0); b.rotation.y = -.35; eng.add(a, b); O.adam = []; for (const [x, z, r, k] of [[1.75, 6.8, 2.6, 4], [2.1, 1.2, 1.2, 13]]) { const q = new T.Group(); insan(q, 0, 0, 0, 0, k); q.position.set(X + x - (two ? .2 : 0), 0, z); q.rotation.y = r; g.add(q); O.adam.push(q); }
       g.add(kal('kz' + two, () => { const q = new T.Group(); ucgen(q, X, 34); for (let i = 0; i < 4; i++) huni(q, X + 1.1 - i * .75, 22 - i * 3.4); for (let i = 0; i < 16; i++) { const c = box(.08 + (i % 3) * .07, .03, .1 + (i % 4) * .05, i % 4 ? ma('cam', '#9fb7bd', .2) : ma('prc', '#2b2f33'), X - 1.6 + (i * 37 % 32) / 10, .03, -5 + (i * 53 % 100) / 10, false); c.rotation.y = i; q.add(c); } return q; }));
@@ -46,18 +49,19 @@ export function surprizKur(tip, st, sahne, W) {
       eng.add(kal('hy', () => { const q = new T.Group(), k = ma('ky_', '#8a7a64', 1), k2 = ma('ky2', '#6f6251', 1), t = ma('tp', '#6b5238', 1); let r = 7; const n = () => (r = (r * 16807) % 2147483647) / 2147483647; const y = mesh(new T.SphereGeometry(1, 18, 9, 0, 6.3, 0, PI2), t, 1.1, -.05, 0); y.scale.set(3.0, 1.35, 6.4); q.add(y); for (let i = 0; i < 34; i++) { const G = new T.IcosahedronGeometry(.22 + n() ** 2.4 * .95, 0), p = G.attributes.position; for (let j = 0; j < p.count; j++) { const h = Math.sin(p.getX(j) * 9 + p.getY(j) * 7 + p.getZ(j) * 5 + i); p.setXYZ(j, p.getX(j) * (1 + h * .16), p.getY(j) * (.78 + h * .1), p.getZ(j) * (1 + h * .12)); } G.computeVertexNormals(); const o = mesh(G, i % 3 ? k : k2, -1.7 + n() * 4.4, .1 + n() * 1.0, -6 + n() * 12); o.rotation.set(n() * 6, n() * 6, n() * 6); q.add(o); } return q; }));
       const [ex] = agirYuk('İş makinesi'); ex.position.set(X + .2, 0, -14); ex.rotation.y = Math.PI * .92; g.add(ex); O.ex = ex; const m = memur(12, 1); m.position.set(X - 1.6, 0, 17); m.rotation.y = Math.PI; g.add(m); O.mem = m; g.add(kal('hyk' + two, () => { const q = new T.Group(); for (let i = 0; i < 7; i++) huni(q, X + 1.4 - i * .5, 30 - i * 2.6); direk(q, X + 2.3, 78, yazili('hyl', 'HEYELAN|YOL DARALIR'), 2.0, .86, 1.9); return q; }));
     }
-    const c = { k: 'is', tek: 1, on: 0, l: 1, v: 0, vg: 0, a: tip === 'heyelan' ? -6.4 : -5, b: tip === 'heyelan' ? 6.4 : 5, tx: X, bek: 0, yv: 0, vx: 0, sg: 0, sy: 0, fr: 0, done: 0, nm: 1, free: 0, g: eng }; eng.userData.key = ''; eng.userData.len = [c.a, c.b]; eng.position.set(X, 0, -st.sur * 1.25); sahne.add(eng); W.cars().push(c); O.eng = c;
+    const c = { k: 'is', tek: 1, on: 0, l: 1, v: 0, vg: 0, a: tip === 'heyelan' ? -6.4 : tip === 'ariza' && O.ar !== 'aku' ? -14.5 : -5, b: tip === 'heyelan' ? 6.4 : tip === 'ariza' ? 2.6 : 5, tx: X, bek: 0, yv: 0, vx: 0, sg: 0, sy: 0, fr: 0, done: 0, nm: 1, free: 0, g: eng }; eng.userData.key = ''; eng.userData.len = [c.a, c.b]; eng.position.set(X, 0, -st.sur * 1.25); sahne.add(eng); W.cars().push(c); O.eng = c;
   }
+  if (O.ar === 'hararet') O.dm = duman(g, X, 1.6, -13.4, 12);
   O.korna = () => { if (tip === 'koyun' && O.iler > 0) O.hz = Math.min(2, O.hz + .3); };
   O.adim = (dt, ds, D, F) => {
-    O.ilerle(dt, ds); const z = e.z, m = F - z; if (O.eng && O.eng.g.parent) O.eng.g.position.z = z - 0; if (tip === 'cevir' || tip === 'kaza') cakar(Math.floor(O.t * 5) % 2 ? 2.6 : .25);
+    O.ilerle(dt, ds); O.dm?.(O.t); const z = e.z, m = F - z; if (O.eng && O.eng.g.parent) O.eng.g.position.z = z - 0; if (tip === 'cevir' || tip === 'kaza') cakar(Math.floor(O.t * 5) % 2 ? 2.6 : .25);
     if (!e.gord && m < 210) { e.gord = 1; D.cb?.('oz', { k: tip }); } O.vmin = !e.gc && m < 130 && m > -14 ? 0 : 18; O.tut = 0;
     if (tip === 'koyun') {
       if (m < 165 && O.iler < 1e3) O.iler += dt * 2.15 * O.hz; const h = O.iler, son = 18.5 - h; let yolda = false; for (const q of [...O.S, O.cob, O.kop]) { const u = q.userData, x = q.position.x = u.x - h; u.y = 0; q.position.z = u.z + Math.sin(h * .5 + u.f) * .25; q.position.y = h > 0 && h < 34 ? Math.abs(Math.sin(O.t * 7 + u.f)) * .06 : 0; if (x > -5.6 && x < 5.2) yolda = true; if (q !== O.kop && !e.gc && !D.inv && Math.abs(x - D.x) < 1.9 && m < 1.6 && m > -13) { D.inv = 2.5; D.hit++; D.v *= .3; D.shake = 1; O.hz = 3; D.cb?.('oz', { k: 'urk' }); } }
       karsiDur(W, z - 3, yolda && z > -300); O.tut = yolda && m < 26 && m > 0 && D.v < 4 ? 1 : 0; if (O.tut && !O.bek) { O.bek = 1; D.cb?.('oz', { k: 'bekle2' }); } if (!yolda && h > 12 && !e.gc) { e.gc = 1; if (!D.hit || O.bek) D.cb?.('oz', { k: 'gec2', b: O.bek }); } void son; return;
     }
-    if (O.mem) O.mem.rotation.z = Math.sin(O.t * 3) * .05; if (O.adam) O.adam.forEach((q, i) => { q.rotation.z = Math.sin(O.t * (3 + i)) * .06; }); if (O.ex) O.ex.rotation.y = Math.PI * .92 + Math.sin(O.t * .5) * .12;
-    const ic = m > 4 && m < 62 && D.x > (two ? .3 : 3.6); if (!e.gc && ic && D.v < 3) { e.gc = 1; D.cb?.('oz', { k: 'sor', tip }); } if (!e.gc && ic && D.v < 4) O.tut = 1; if (!e.gc && m < -4) { e.gc = 1; if (tip === 'cevir') D.cb?.('oz', { k: 'kac' }); }
+    if (O.isk) { O.vmin = 0; O.tut = 1; D.v = 0; return; } if (O.mem) O.mem.rotation.z = Math.sin(O.t * 3) * .05; if (O.adam) O.adam.forEach((q, i) => { q.rotation.z = Math.sin(O.t * (3 + i)) * .06; }); if (O.ex) O.ex.rotation.y = Math.PI * .92 + Math.sin(O.t * .5) * .12;
+    const ic = m > 4 && m < 62 && D.x > (two ? .3 : 3.6); if (!e.gc && ic && D.v < 3) { e.gc = 1; D.cb?.('oz', { k: 'sor', tip, ar: O.ar }); } if (!e.gc && ic && D.v < 4) O.tut = 1; if (!e.gc && m < -4) { e.gc = 1; if (tip === 'cevir') D.cb?.('oz', { k: 'kac' }); }
     if (e.bin && O.mem) O.mem.visible = false; if (e.gc && tip === 'cevir' && O.mem) O.mem.position.x += (X + 2.2 - O.mem.position.x) * dt;
   };
   return O;

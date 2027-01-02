@@ -290,7 +290,7 @@ function buildCab(o) {
   let F = -2.62, ax = -1.28; const kg = new T.Group(); // kabin gövdesi: süspansiyonuyla şasiden bağımsız salınır
   if (!k.hood) { ({ F, ax } = cabOver(o, k, kg, P, rim, pl, sofor)); axle(g, ax, false, rim); chassis(g, o, k, -.4, heavy);
   } else { ({ F, ax } = burunlu({ ...o, mk: k.mk, sr: k.hpsiz ? k.sr : undefined }, k.hood === 2 ? 'amerika' : 'burun', kg, P, pl, sofor)); axle(g, ax, false, rim); }
-  const r = bake(g, true, 2), b = bake(kg, true, 2); r.add(b); Object.assign(r.userData, { eye: kg.userData.eye, F, ax, govde: b }); return r;
+  const r = bake(g, true, 2), b = bake(kg, true, 2); r.add(b); if (kg.userData.yer) r.add(kg.userData.yer); Object.assign(r.userData, { eye: kg.userData.eye, F, ax, govde: b }); return r;
 }
 
 /* ---- Dorseler ---- */

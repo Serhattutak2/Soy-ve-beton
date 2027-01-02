@@ -1,6 +1,7 @@
 // Kabin: tek parça kabuk. Cam, ızgara, far, basamak ve çamurluk boşlukları gerçekten oyulur; içleri ayrı parçalarla doldurulur.
 // Tasarımlar oyuna özgüdür, gerçek marka arması kullanılmaz.
 import * as T from './three.module.min.js';
+import { susKur, cizgiBoya } from './sus.js';
 import { S, V3, mat, mesh, box, cyl, rbox, loft, smooth, canvas } from './truck.js';
 
 const UW = 3.4, V0 = .3, VH = 3.8;
@@ -138,6 +139,7 @@ function atlas(o, k, q, K) {
   put(poly([[-1, .3], [4, .3], [4, 1.05], [-1, 1.05]]), { c: G(.32, 1.05, 'rgba(0,0,0,.4)', 'rgba(0,0,0,0)') }); if (k.vis) put(poly([[-1, wt - .02], [1.16, wt - .02], [1.16, wt + .08], [-1, wt + .08]]), { c: G(wt + .08, wt - .02, 'rgba(0,0,0,0)', 'rgba(0,0,0,.4)') });
   // Yan karakter çizgisi
   put(line([[U1 - .1, 1.62], [UE, 1.605]]), { c: 'rgba(255,255,255,.16)', b: '#9c9c9c', lw: .03 }); put(line([[U1 - .1, 1.594], [UE, 1.579]]), { c: 'rgba(0,0,0,.16)', b: '#666', lw: .024 });
+  if (o.sus?.cz) cizgiBoya(o.sus, { put, poly, line, U1, UE, UD, hood: k.hood });
   // Tampon
   const ty = .862, bh = k.hood; if (bh); else if (old) put(poly([[-1, .3], [1.75, .3], [1.75, ty], [-1, ty]]), { c: '#c9cfd4', m: orm(1, .16, 1) }); else if (k.tb) put(poly([[-1, .3], [UA - .5, .3], [UA - .5, ty], [-1, ty]]), { c: k.tb, m: PL, b: '#7c7c7c' });
   if (!bh) put(poly([[-1, .28], [U1 + .4, .28], [U1 + .4, .405], [-1, .425]]), { c: '#101214', m: PL, b: '#6a6a6a' });
@@ -278,7 +280,7 @@ export function cabOver(o, k, g, P, rim, pl, sofor) {
   // Alt etek ya da açık depo
   const heavy = o.ax === 3, ze = heavy ? .5 : 1.36; if (k.sk) { const u1 = U1 + ze - ZR, e2 = -.012; pp(UE + .014, u1, .4, .965, .03, P, { r: .035, n: 8, nv: 4, off: -.03 }); pp(UE + .014, u1, .335, .41, .03, S.d_dark, { r: .02, n: 8, off: -.032 }); for (const u of [UE + .62, UE + 1.18]) if (u < u1 - .2) pp(u, u + .012, .42, .955, .0015, S.black, { r: .003, n: 1, nv: 3, off: .0005 }); pp(UE + .06, u1 - .02, .97, 1.0, .02, S.alu, { r: .01, n: 6, nv: 1 }); pp(UE + .5, UE + .86, .6, .7, .002, S.black, { r: .02, n: 4, off: .0005 }); pp(UE + .52, UE + .84, .605, .628, .012, S.alu, { r: .008, n: 4, nv: 1, off: .001 }); pp(u1 - .34, u1 - .2, .84, .87, .006, S.amber, { r: .008, n: 2, nv: 1, off: .001 }); }
   if (k.led || o.led) { add(patch(q, -1.2, 1.2, .345, .365, .038, S.led, { r: .006, n: 18, nv: 1 })); pp(UE + .05, U1 + ze - ZR, k.sk ? .42 : .345, k.sk ? .435 : .36, .01, S.led, { r: .004, n: 6, nv: 1, off: k.sk ? .004 : -.05 }); }
-  g.userData.eye = V3(-.62, 2.5, F + 1.12); return { F, ax: AX };
+  g.userData.yer = susKur(o, { add, tube, lens, cikart, H, Fz: q.at(0, .6).z, B, q, wt, hood: 0 }); g.userData.eye = V3(-.62, 2.5, F + 1.12); return { F, ax: AX };
 }
 const circP = (u, y, r, n = 26) => Array.from({ length: n }, (_, i) => [u + Math.cos(i / n * 6.2832) * r, y + Math.sin(i / n * 6.2832) * r]);
 /* ---- Burunlu kabinler ---- */
@@ -345,7 +347,7 @@ export function burunlu(o, ad, g, P, pl, sofor) {
     if (o.name) for (const s of [1, -1]) { const c = s * ((U1 + UD) / 2 + .04); add(cikart(q, c - .34, c + .34, 1.28, 1.375, by, bolge, .003)); }
     ikiz(s => { const z = us ? -3.3 : -1.93, [a] = ust(z), G = new T.PlaneGeometry(us ? .5 : .4, us ? .12 : .1), u = G.attributes.uv; for (let i = 0; i < 4; i++) u.setXY(i, u.getX(i) * .5, lerp(1 - 246 / 384, 1 - 146 / 384, u.getY(i))); const m = mesh(G, km, s * (a + .004), us ? 1.72 : 1.68, z, false); m.rotation.y = s * Math.PI / 2; add(m); }); }
   if (o.led) ikiz(s => add(box(.02, .025, 2.6, S.led, s * 1.17, .42, -.2, false)));
-  g.userData.eye = V3(-.55, wb + .5, F + .86); return { F: zO - .3, ax };
+  g.userData.yer = susKur(o, { add, tube, lens, cikart, H, Fz: zO - .3, B, q, wt, hood: 1 }); g.userData.eye = V3(-.55, wb + .5, F + .86); return { F: zO - .3, ax };
 }
 /* Alüminyum depo, şasi donanımı, hava hortumları */
 export function chassis(g, o, k, zf, heavy) {
