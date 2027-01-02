@@ -365,6 +365,7 @@
     const p = m.p, info = (res && res.info) || {}; const ELIT = 0.78;
     let need = null, why = '';
     if (sport === 'futbol' && info.p1x2) { const inv = info.p1x2; if (Math.max(inv[0], inv[2]) < 0.45) { need = ELIT; why = 'denk maç'; } }
+    if (sport === 'futbol' && !info.p1x2) { need = ELIT; why = 'maç öncesi oran yok'; } // geri test (527 oransız maç): %74 → %75,8, %78 → %80,6
     if (sport === 'basketbol' && m.spec && m.spec.t === 'bml' && info.priorMatchP) { const favHome = info.priorMatchP >= 0.5; if ((m.spec.team === 0) !== favHome) { need = ELIT; why = 'sürpriz taraf'; } }
     return { elite: p >= ELIT, ok: need == null || p >= need, why };
   }
@@ -494,18 +495,20 @@
     const fav = gH >= gA ? 0 : 1;
     add(`combo_ms${fav}_O${G + 0.5}`, `${fav === 0 ? H : A} kazanır + ${G + 0.5} Üst`, 'Kombine', { t: 'combo', parts: [{ t: 'ms', r: fav }, { t: 'tot', side: 'O', line: G + 0.5 }] }, 'İki olay birlikte simüle edildi');
     // korner
+    // korner/kart: geri test (1.551 maç) — Korner Üst ve 45. dk sonrası Kart Üst güvenilir; Alt'lar iyimser → bilgi
     const cInfo = !S.allowCornersCards;
+    const infoOf = (kind, side) => S.allowCornersCards ? false : kind === 'cor' ? side === 'U' : (side === 'U' || m < 45);
     if (cornersNow != null) {
       const lines = pickLines(sim.C, cornersNow);
       const ctxt = `korner ${st.corners[0]}-${st.corners[1]}, geride olan ×1.2 / önde ×0.85, negatif binom`;
-      for (const L of lines.over) add(`cor_O_${L}`, `${L} korner Üst`, 'Korner', { t: 'cor', side: 'O', line: L }, ctxt, cInfo);
-      for (const L of lines.under) add(`cor_U_${L}`, `${L} korner Alt`, 'Korner', { t: 'cor', side: 'U', line: L }, ctxt, cInfo);
+      for (const L of lines.over) add(`cor_O_${L}`, `${L} korner Üst`, 'Korner', { t: 'cor', side: 'O', line: L }, ctxt, infoOf('cor', 'O'));
+      for (const L of lines.under) add(`cor_U_${L}`, `${L} korner Alt`, 'Korner', { t: 'cor', side: 'U', line: L }, ctxt, infoOf('cor', 'U'));
     }
     if (cardsNow != null) {
       const lines = pickLines(sim.K, cardsNow);
       const ktxt = `şu an ${cardsNow} kart; ${ctx.referee ? `hakem (${r2(ctx.referee.avg)}/maç, ${ctx.referee.games} maç) + lig → ${r2(lg.cards)}` : `lig ${lg.cards}`}/maç, 2. yarı ağırlıklı${foulF !== 1 ? `, faul temposu ×${r2(foulF)}` : ''}`;
-      for (const L of lines.over) add(`card_O_${L}`, `${L} kart Üst`, 'Kart', { t: 'card', side: 'O', line: L }, ktxt, cInfo);
-      for (const L of lines.under) add(`card_U_${L}`, `${L} kart Alt`, 'Kart', { t: 'card', side: 'U', line: L }, ktxt, cInfo);
+      for (const L of lines.over) add(`card_O_${L}`, `${L} kart Üst`, 'Kart', { t: 'card', side: 'O', line: L }, ktxt, infoOf('card', 'O'));
+      for (const L of lines.under) add(`card_U_${L}`, `${L} kart Alt`, 'Kart', { t: 'card', side: 'U', line: L }, ktxt, infoOf('card', 'U'));
     }
     // iyimserlik düzeltmesi (geri test: model %75 dediğinde gerçek %72 idi)
     const calK = F.calK || 1;
@@ -521,7 +524,7 @@
       if (sp.t === 'tot' && sp.side === 'O' && sp.line >= 3.5 && !bothAttack) mk.rule = '3.5 ve üstü barem: iki takım da hücum etmiyor';
       if (sp.t === 'tot' && sp.side === 'O' && sp.line - G >= 2) mk.rule = mk.rule || '2+ gol daha gerekiyor: riskli barem';
       if (comfy && (sp.t === 'tot' && sp.side === 'O' || sp.t === 'team' && sp.team === leader)) mk.rule = 'güçlü takım rahat önde: tempo düşer, üst oynanmaz';
-      if (sp.t === 'cor' && sp.side === 'O') { const pressing = leader == null ? mom && Math.abs(mom.pressure) >= 0.25 : trailPress >= 0.2; if (!pressing) mk.rule = 'korner: geride/berabere olan takım baskı yapmıyor'; }
+      if (sp.t === 'cor' && sp.side === 'O' && mom) { const pressing = leader == null ? Math.abs(mom.pressure) >= 0.25 : trailPress >= 0.2; if (!pressing) mk.rule = 'korner: geride/berabere olan takım baskı yapmıyor'; } // baskı verisi yoksa kural uygulanmaz (geri test: korner Üst %74+ %78-80 tuttu)
       if (sp.t === 'ng') mk.rule = mk.rule || 'sıradaki gol marketi kazandırmıyor';
       mk.strat = stratOf(mk, d, out.info);
     }
@@ -536,10 +539,12 @@
     for (let k = 1; k <= 15; k++) {
       const L = cur + k - 0.5; let c = 0; for (let i = 0; i < n; i++) if (arr[i] > L) c++;
       const p = c / n;
-      if (p >= 0.55 && p <= 0.82) over.push(L);
-      if (1 - p >= 0.55 && 1 - p <= 0.82) under.push(L);
+      if (p >= 0.55 && p <= 0.82) over.push([L, p]);
+      if (1 - p >= 0.55 && 1 - p <= 0.82) under.push([L, 1 - p]);
     }
-    return { over: over.slice(-1), under: under.slice(0, 1) };
+    // en yüksek barem (en düşük olasılık) + olasılığı %78'e en yakın barem (oynanabilir tahmin için)
+    const pick = (arr, first) => { if (!arr.length) return []; const a = first ? arr[0] : arr[arr.length - 1]; const b = arr.slice().sort((x, y) => Math.abs(x[1] - 0.78) - Math.abs(y[1] - 0.78))[0]; return [...new Set([a[0], b[0]])]; };
+    return { over: pick(over, false), under: pick(under, true) };
   }
 
   // ---------------- BASKETBOL ----------------

@@ -56,10 +56,11 @@ for (const M of workerData.matches) {
         .filter(x => x.g >= 70);
       const mom = rN.info.mom;
       const candN = pick(rN, true), candO = pick(rO, false);
+      const candC = rN.markets.filter(mk => (mk.cat === 'Korner' || mk.cat === 'Kart') && mk.p >= 0.55 && mk.p <= 0.9).map(mk => ({ id: mk.id, label: mk.label, cat: mk.cat, spec: mk.spec, p: mk.p, rule: mk.rule || null, res: C.settleFootball(mk.spec, fin), cNow: st.corners[0] + st.corners[1], kNow: st.yellow[0] + st.yellow[1] + st.red[0] + st.red[1], cH: st.corners[0], cA: st.corners[1] }));
       for (const x of candN) { const sp = x.spec; x.momA = !!(mom && (mom.goalSoon && (sp.t === 'tot' && sp.side === 'O' || sp.t === 'btts' && sp.v) || mom.dominant != null && mom.notReflected && (sp.t === 'team' && sp.side === 'O' && sp.team === mom.dominant || sp.t === 'dc' && sp.rs.includes(mom.dominant)))); }
       // tüm marketlerin ham olasılığı (kalibrasyon için)
       const all = rN.markets.filter(mk => mk.cat !== 'Kombine').map(mk => [mk.cat, Math.round(mk.p * 1000) / 1000, C.settleFootball(mk.spec, fin) === 'won' ? 1 : 0]);
-      rec.pts.push({ at: DEC[di], sh, sa, st: { xg: st.xg, sot: st.sot, corners: st.corners }, mom: mom ? { i: mom.intensity, pr: mom.pressure, gs: mom.goalSoon } : null, p10: rN.info.p10, goalNext10: null, candN, candO, all, book: Object.fromEntries(Object.entries(book).map(([k, v]) => [k, Math.round(v * 1000) / 1000])) });
+      rec.pts.push({ at: DEC[di], sh, sa, st: { xg: st.xg, sot: st.sot, corners: st.corners }, mom: mom ? { i: mom.intensity, pr: mom.pressure, gs: mom.goalSoon } : null, p10: rN.info.p10, goalNext10: null, candN, candO, candC, all, book: Object.fromEntries(Object.entries(book).map(([k, v]) => [k, Math.round(v * 1000) / 1000])) });
       di++;
     }
     // bu dakikanın sonunda anlık görüntü
