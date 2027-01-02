@@ -408,9 +408,9 @@
   function selectMarkets(list) {
     if (showAll) return list.slice().sort((a, b) => b.p - a.p);
     const LINE_CATS = ['Basketbol Toplam', 'Voleybol Sayı'];
-    const withOdds = list.filter(m => (m.odds.o && (m.odds.src === 'manual' || (m.v && m.v.value) || m.fair >= S.hideBelow)) || LINE_CATS.includes(m.cat))
+    const withOdds = list.filter(m => (m.odds.o && (m.odds.o >= CTA.FLOOR(S)) && (m.odds.src === 'manual' || (m.v && m.v.value) || m.fair >= Math.max(CTA.FLOOR(S), S.hideBelow))) || LINE_CATS.includes(m.cat))
       .sort((a, b) => ((b.v && b.v.value && !b.info) - (a.v && a.v.value && !a.info)) || ((b.v ? b.v.ev : -1) - (a.v ? a.v.ev : -1)));
-    const rest = list.filter(m => !withOdds.includes(m) && !LINE_CATS.includes(m.cat) && m.fair >= S.hideBelow && m.p >= 0.45).sort((a, b) => b.p - a.p);
+    const rest = list.filter(m => !withOdds.includes(m) && !LINE_CATS.includes(m.cat) && m.fair >= Math.max(CTA.FLOOR(S), S.hideBelow) && m.p >= 0.45).sort((a, b) => b.p - a.p);
     const out = [...withOdds]; const perCat = {};
     for (const m of withOdds) perCat[m.cat] = (perCat[m.cat] || 0) + 1;
     out.splice(Math.max(S.maxMarkets, out.filter(m => m.v && m.v.value).length));
@@ -500,6 +500,7 @@
       const isVal = v.value && !m.info && !guard;
       evHtml = `<div class="ev">${o.src && o.src !== 'manual' ? `<span class="tag">${esc(o.src)}: ${o.o}</span> ` : ''}Piyasa %${pct(v.pMkt)} → son %${pct(v.pFinal)} • EV ${(v.ev * 100).toFixed(1)}% → ${isVal ? '<span class="ok">✓ DEĞERLİ</span>' : `<span class="no">✗ Oynama</span>`}</div>`;
       if (v.blocked) evHtml += `<div class="warn">${esc(v.blocked)}</div>`;
+      else if (v.tooLow) evHtml += `<div class="warn">Oran ${o.o} — 1.30'un altında, oynama.</div>`;
       else if (v.tooHigh && v.ev > 0) evHtml += `<div class="sm">Oran ${o.o} çok yüksek (sürpriz): hesaba göre kârlı görünse de hata payı büyük, "Değerli" sayılmadı.</div>`;
       else if (v.disagree) evHtml += `<div class="warn">Model ile site çok farklı (%${pct(m.p)} / %${pct(v.pMkt)}): büyük ihtimalle veri ya da oran gecikmesi var — kontrol etmeden oynama.</div>`;
       if (m.info) evHtml += `<div class="sm">Bilgi modu: ${esc(m.infoWhy)}</div>`;
@@ -727,7 +728,7 @@
     const dataQ = dataQuality(r.sport, r.data);
     const list = prepareMarkets(res, key, r.odds);
     const picks = list.filter(m => m.v && m.odds && m.odds.o)
-      .filter(m => m.odds.o >= R.minOdds && m.odds.o <= R.maxOdds && m.v.pFinal >= R.minProb && m.v.pFinal * m.odds.o >= 1 && !m.v.disagree && !m.v.blocked && !m.info && !m.rule);
+      .filter(m => m.odds.o >= Math.max(CTA.FLOOR(S), R.minOdds) && m.odds.o <= R.maxOdds && m.v.pFinal >= R.minProb && m.v.pFinal * m.odds.o >= 1 && !m.v.disagree && !m.v.blocked && !m.info && !m.rule);
     for (const m of picks) m.g = guvenOf(m, dataQ);
     picks.splice(0, picks.length, ...picks.filter(m => guvenOk(m.g, R) && !scorePick(m, res).block));
     picks.sort((a, b) => b.score - a.score);
@@ -823,13 +824,13 @@
   }
   function fsPicks(key, sport, data, res, R, auto) {
     const dq = dataQuality(sport, data) * (data.clockKnown === false ? 0.95 : 1);
-    const pMax = 1 / Math.max(1.01, R.fsMinOdds);
+    const floor = Math.max(CTA.FLOOR(S), R.fsMinOdds || 0), pMax = 1 / floor; // oran tabanı 1.30
     const all = prepareMarkets(res, key, auto).filter(m => !m.info && !m.rule && m.cat !== 'Kombine'); // simülasyonda kombineler fazla iyimser; kural dışı olanlar elenir
     const out = [];
     for (const m of all) {
       const ok = m.v && m.odds && m.odds.o && !m.odds.stale && !m.odds.suspect;
       if (ok) { // gerçek SofaScore oranı var: oran, beklenen kazanç ve model-piyasa uyumu şart
-        if (m.odds.o < R.fsMinOdds || m.v.pFinal * m.odds.o < 1 || m.v.disagree || m.v.blocked) continue;
+        if (m.odds.o < floor || m.v.pFinal * m.odds.o < 1 || m.v.disagree || m.v.blocked) continue;
         m.g = guvenOf(m, dq); m.hasOdds = true;
       } else { // SofaScore'da bu market için gerçek oran yok
         if (m.p < R.minProb || m.p > pMax || (m.spec && m.spec.t === 'ng')) continue;
@@ -957,7 +958,7 @@
         </div>${when ? `<div class="note">Son tarama (${spTxt}) ${when} • ${scan.live || '?'} canlı maçtan ${scan.scanned || 0} tanesi değerlendirildi</div>` : ''}`;
     }
     if (scan.err) b += `<div class="ban red">${esc(scan.err)}</div>`;
-    if (SITE !== 'sofa') b += `${scan.ts && !scan.running ? `<div class="note" style="color:#93c5fd">SofaScore oranı bulunan maç: ${scan.oddsOk || 0}${scan.oddsErr ? ' • ' + esc(scan.oddsErr) : ''}</div>` : ''}<div class="note">İstatistik/analiz: Flashscore • oran: SofaScore (gerçek canlı oran). Önce oranı olan tahminler, sonra oranı olmayanlar. Sadece güven ${R.minGuven}–${R.maxGuven} arası tahminler. Adil oranı ${R.fsMinOdds} altındaki (sitede oynanamayacak kadar düşük oranlı) tahminler gösterilmez. Satırdaki "en az" oranı sitende yoksa oynama.</div>`;
+    if (SITE !== 'sofa') b += `${scan.ts && !scan.running ? `<div class="note" style="color:#93c5fd">SofaScore oranı bulunan maç: ${scan.oddsOk || 0}${scan.oddsErr ? ' • ' + esc(scan.oddsErr) : ''}</div>` : ''}<div class="note">İstatistik/analiz: Flashscore • oran: SofaScore (gerçek canlı oran). Önce oranı olan tahminler, sonra oranı olmayanlar. Sadece güven ${R.minGuven}–${R.maxGuven} arası tahminler. Oranı 1.30'un altındaki hiçbir tahmin gösterilmez. Satırdaki "en az" oranı sitende yoksa oynama.</div>`;
     else b += `<div class="note">Sadece güven ${R.minGuven}–${R.maxGuven} arası. Kriter: site oranı ${R.minOdds}–${R.maxOdds}, olasılık ≥ %${Math.round(R.minProb * 100)}, beklenen kazanç ≥ 0, model ile site uyumlu, veri taze. Sıralama: güven puanı (olasılık × veri kalitesi × uyum).</div>`;
     const top = scan.results.slice(0, R.top);
     if (top.length) {

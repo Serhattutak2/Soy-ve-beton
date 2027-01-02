@@ -12,7 +12,8 @@
     maxStakePct: 1,         // bahis başına üst sınır (kasanın %)
     flatStakePct: 0.5,      // kalibrasyon kanıtlanana kadar sabit stake
     provenAfter: 300,       // market başına bu kadar sonuçlanmış kayıttan sonra kalibrasyon devreye girer
-    hideBelow: 1.25,
+    hideBelow: 1.30,
+    oddsFloor: 1.30,        // kullanıcı kuralı: oranı 1.30'un altındaki hiçbir tahmin verilmez (ayardan düşürülemez)
     learn: true,            // sonuçlanan tahminlerden olasılık düzeltmesi öğren
     maxValueOdds: 3.50,     // bunun üstündeki oranlara (sürprizlere) 'Değerli' denmez — tahmin hatası çok büyür        // adil oranı bunun altındaki marketleri gizle
     // disiplin
@@ -21,7 +22,7 @@
     allowCornersCards: false, // korner/kart "bilgi modu" dışında oynanabilir olsun mu
     momentum: false, sound: false, badge: true, maxMarkets: 7, // momentum: 1.551 maçlık geri testte tahmini kötüleştirdi (kapalı)
     // "Güvenilir maçlar" taraması
-    reliable: { rv: 3, minGuven: 70, maxGuven: 100, fsMinOdds: 1.25, minOdds: 1.40, maxOdds: 2.60, minProb: 0.60, maxFootball: 0, maxBasket: 0, maxVolley: 0, delayMs: 1300, skipNCAA: true, top: 40 },
+    reliable: { rv: 3, minGuven: 70, maxGuven: 100, fsMinOdds: 1.30, minOdds: 1.40, maxOdds: 2.60, minProb: 0.60, maxFootball: 0, maxBasket: 0, maxVolley: 0, delayMs: 1300, skipNCAA: true, top: 40 },
     football: {
       defaultLeague: { goals: 2.7, corners: 9.8, cards: 4.4 },
       xgBeta: 2.5, momK: 0, calK: 0.9, // geri testle ayarlandı (2015/16 5 büyük lig, 1.551 maç)
@@ -105,15 +106,17 @@
     // model ile piyasa arasında çok büyük fark: genelde bedava fırsat değil, veri/oran gecikmesi işaretidir
     const disagree = Math.abs(clamp(p, 0.01, 0.99) - mk.p) > 0.25;
     const tooHigh = o > (S.maxValueOdds || 3.5);
-    const value = ev * 100 >= S.edgePct && evLow > 0 && !disagree && !tooHigh;
+    const tooLow = o < Math.max(1.30, S.oddsFloor || 1.30);
+    const value = ev * 100 >= S.edgePct && evLow > 0 && !disagree && !tooHigh && !tooLow;
     const fullKelly = (pf * o - 1) / (o - 1);
-    return { pMkt: mk.p, margin: mk.margin, method: mk.method, pFinal: pf, ev, evLow, value, disagree, tooHigh, kelly: Math.max(0, fullKelly) };
+    return { pMkt: mk.p, margin: mk.margin, method: mk.method, pFinal: pf, ev, evLow, value, disagree, tooHigh, tooLow, kelly: Math.max(0, fullKelly) };
   }
   function stakePct(v, S, proven) {
     if (!v || !v.value) return 0;
     if (!proven) return S.flatStakePct;
     return Math.min(S.maxStakePct, 100 * S.kellyFrac * v.kelly);
   }
+  const FLOOR = S => Math.max(1.30, (S && S.oddsFloor) || 1.30);
   const fairOdds = p => p >= 0.01 ? r2(1 / p) : '>100';
   const minOdds = (p, S) => p >= 0.01 ? r2((1 / p) * (1 + S.edgePct / 100 + 0.01)) : '>100';
 
@@ -762,7 +765,7 @@
   }
 
   root.CTA = {
-    confidence, momentumFrom, pressureUnits, stratOf, stratStats, stratAdj, preTotalGoals, entryOdds,
+    confidence, FLOOR, momentumFrom, pressureUnits, stratOf, stratStats, stratAdj, preTotalGoals, entryOdds,
     VERSION, DEFAULT_SETTINGS, analyzeFootball, analyzeBasketball, analyzeVolleyball, settle, settleFootball,
     migrateReliable, learnShift, applyShift, valueCalc, marketProb, devig2, devigN, footballPriorFromOdds, totalFromOver, pSetFromMatch, leagueMatches, stakePct, fairOdds, minOdds, fitIsotonic, applyIsotonic, metrics, reliability,
     footballPrior, basketPrior, volleyPriorSet, setWinProb, qFromSet, simFootball, segments, exposure,
