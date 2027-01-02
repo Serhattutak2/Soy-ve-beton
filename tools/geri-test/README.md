@@ -37,3 +37,9 @@ Eklentinin kendisi headless Chrome'da çalışır; Flashscore ve SofaScore besle
 - Korner ayarı: cornerBc 0.45 → 4, 70. dk sonrası korner bilgi modu.
 - Aynı 160 maçta: %78,0 → %82,3 (korner %73,2 → %82,3). Yeni 160 maçta %82,8 (%80,7–84,8).
 - Eklentinin otomatik sonuçlandırması 1.248/1.248 doğru.
+
+## Nesine oranlı tam sistem simülasyonu (Ocak 2027)
+Gerçek Nesine canlı kâr payı ölçüldü: %25–30 (ör. 1.91/2.61/2.58 → toplam %129). Simülasyonda "Nesine" = maç öncesi güç + skor + dakika + korner/kart sayısını bilen (şut/xG bilmeyen) site modeli.
+- Kâr payı %25, 160 maç: 48 tahmin, %87,5 tuttu, ort. oran 1.43, +12,2 birim (ROI +%25).
+- Kâr payı %10, aynı maçlar: 152 tahmin, %82,9 tuttu, ort. oran 1.45, +30,7 birim (ROI +%20).
+Uyarı: kâr, sitenin canlı şut/xG'yi fiyatlamamasından geliyor; gerçek Nesine bunu yapıyorsa kâr daha düşük olur. Gerçek ölçüm: eklentinin otomatik sonuçlandırdığı kayıtlar (oddsAt).
