@@ -22,7 +22,8 @@
     allowCornersCards: false, // korner/kart "bilgi modu" dışında oynanabilir olsun mu
     momentum: false, sound: false, badge: true, maxMarkets: 7, // momentum: 1.551 maçlık geri testte tahmini kötüleştirdi (kapalı)
     // "Güvenilir maçlar" taraması
-    reliable: { rv: 3, minGuven: 70, maxGuven: 100, fsMinOdds: 1.30, minOdds: 1.40, maxOdds: 2.60, minProb: 0.60, maxFootball: 0, maxBasket: 0, maxVolley: 0, delayMs: 1300, skipNCAA: true, top: 40 },
+    reliable: { rv: 4, minGuven: 70, maxGuven: 100, fsMinOdds: 1.30, minOdds: 1.40, maxOdds: 2.60, minProb: 0.74, // geri test: %74 eşiği tutturmayı %73 → %75,5 yaptı
+      maxFootball: 0, maxBasket: 0, maxVolley: 0, delayMs: 1300, skipNCAA: true, top: 40 },
     football: {
       defaultLeague: { goals: 2.7, corners: 9.8, cards: 4.4 },
       xgBeta: 2.5, momK: 0, calK: 0.9, // geri testle ayarlandı (2015/16 5 büyük lig, 1.551 maç)
@@ -357,7 +358,7 @@
     c.sort((a, b) => Math.abs(a.line - 2.5) - Math.abs(b.line - 2.5));
     return clamp(totalFromOver(c[0].pO, c[0].line), 1.2, 5);
   }
-  const entryOdds = p => p >= 0.01 ? r2((1 / p) * 1.07) : '>100'; // giriş oranı: adil oran + %7
+  const entryOdds = p => p >= 0.01 ? r2(Math.max(1.30, (1 / p) * 1.07)) : '>100'; // giriş oranı: adil oran + %7
 
   // d: {period, minute, sh, sa, home, away, stats, evCards, crumb}
   // ctx: {prior(stand), snaps:[{m, xg:[h,a]}], S, rng, n}
@@ -756,6 +757,7 @@
   function migrateReliable(r) {
     r = { ...(r || {}) };
     if (!(r.rv >= 3)) { for (const k of ['maxFootball', 'maxBasket', 'maxVolley', 'minGuven', 'maxGuven', 'fsMinOdds', 'top']) delete r[k]; r.rv = 3; }
+    if (!(r.rv >= 4)) { delete r.minProb; delete r.fsMinOdds; r.rv = 4; }
     return r;
   }
   function confidence(pFinal, pModel, pMkt, dataQ) {
