@@ -71,7 +71,7 @@
       const put = (id, c, pMkt, extra) => { out.odds[id] = { o: dec(c), pMkt, ...tag, ...(extra || {}) }; };
       // Barem/handikap oranları: SofaScore canlıda her bareme aynı oranı (≈1.83) veriyor, skordan
       // bağımsız ve gerçek değil (Aralık 2026 kontrolü). Bu yüzden canlıda baremli oran KULLANILMAZ.
-      if (line != null || /handicap|spread/.test(name)) { if (isOU(m)) (ladders[name] = ladders[name] || []).push({ line }); continue; }
+      if (line != null || /handicap|spread/.test(name)) { if (isOU(m) && line != null) { const pr = pairProbs(dec(m.choices[0]), dec(m.choices[1])); (ladders[name] = ladders[name] || []).push({ line, pO: pr[0], pU: pr[1], cO: m.choices[0], cU: m.choices[1] }); } continue; }
       if (sport === 'futbol') {
         if (name === 'next goal' && m.choices.length === 3 && inp_score) { const p = C.devigN(m.choices.map(dec)); const b = `ng${inp_score[0]}${inp_score[1]}`; const ni = m.choices.findIndex(c => /no goal|gol yok/i.test(c.name)); const order = ni === 1 ? [0, 1, 2] : ni === 2 ? [0, 2, 1] : null; if (order) { put(b + '_0', m.choices[order[0]], p[order[0]]); put(b + '_n', m.choices[order[1]], p[order[1]]); put(b + '_1', m.choices[order[2]], p[order[2]]); } }
         else if (name === 'full time' && m.choices.length === 3) { const p = C.devigN(m.choices.map(dec)); put('ms_0', m.choices[0], p[0]); put('ms_2', m.choices[1], p[1]); put('ms_1', m.choices[2], p[2]); }
@@ -84,7 +84,18 @@
         if (name === 'full time' && m.choices.length === 2) { const p = C.devigN(m.choices.map(dec)); put('v_win_0', m.choices[0], p[0]); put('v_win_1', m.choices[1], p[1]); }
       }
     }
-    if (Object.keys(ladders).length) out.ladderIgnored = true;
+    // Baremli oranlar (gol / korner / kart): SADECE tutarlıysa kullanılır. Ocak 2027 kontrolü: SofaScore çoğu maçta
+    // baremlere sıradan bağımsız oran veriyor (ör. 5.5 ve 10.5 korner Üst ikisi de 1.91) → bu tür baremler reddedilir.
+    const MAP = [[/^match goals$/, 'tot', sport === 'futbol'], [/^corners 2-way$|^corners$/, 'cor', sport === 'futbol'], [/^cards in match$/, 'card', sport === 'futbol']];
+    for (const [name, list] of Object.entries(ladders)) {
+      const mp = MAP.find(x => x[2] && x[0].test(name)); if (!mp) { out.ladderIgnored = true; continue; }
+      let L = list.slice().sort((a, b) => a.line - b.line);
+      if (mp[1] === 'tot' && inp_score) L = L.filter(x => x.line > inp_score[0] + inp_score[1]); // geçmiş barem (zaten sonuçlanmış) olamaz
+      let ok = L.length >= 2;
+      for (let i = 1; ok && i < L.length; i++) if (!(L[i].pO < L[i - 1].pO - 0.08 * (L[i].line - L[i - 1].line))) ok = false; // gerçek baremlerde her 1 birimde Üst olasılığı en az 8 puan düşer
+      if (!ok) { out.flagged.push(name); out.ladderIgnored = true; continue; }
+      for (const x of L) { out.odds[`${mp[1]}_O_${x.line}`] = { o: dec(x.cO), pMkt: x.pO, ...tag, ladder: true }; out.odds[`${mp[1]}_U_${x.line}`] = { o: dec(x.cU), pMkt: x.pU, ...tag, ladder: true }; }
+    }
     if (age > 120000) for (const k of Object.keys(out.odds)) out.odds[k].stale = true;
     return out;
   }
