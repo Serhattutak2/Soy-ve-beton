@@ -19,11 +19,12 @@
     dailyLossPct: 3, lossStreak: 3, cooldownMin: 30,
     // davranış
     allowCornersCards: false, // korner/kart "bilgi modu" dışında oynanabilir olsun mu
-    momentum: true, sound: false, badge: true, maxMarkets: 7,
+    momentum: false, sound: false, badge: true, maxMarkets: 7, // momentum: 1.551 maçlık geri testte tahmini kötüleştirdi (kapalı)
     // "Güvenilir maçlar" taraması
     reliable: { rv: 3, minGuven: 70, maxGuven: 100, fsMinOdds: 1.25, minOdds: 1.40, maxOdds: 2.60, minProb: 0.60, maxFootball: 0, maxBasket: 0, maxVolley: 0, delayMs: 1300, skipNCAA: true, top: 40 },
     football: {
       defaultLeague: { goals: 2.7, corners: 9.8, cards: 4.4 },
+      xgBeta: 2.5, momK: 0, calK: 0.9, // geri testle ayarlandı (2015/16 5 büyük lig, 1.551 maç)
       fouls: 24,
       leagues: [
         { match: 'Türkiye|Turkey > Süper Lig', goals: 2.8, corners: 9.8, cards: 4.9 },
@@ -376,7 +377,7 @@
     const segs = segments(m, d.period);
 
     // Gamma-Poisson güncellemesi (β ≈ 75 dk ≈ 0.83 maç)
-    const beta = 0.83;
+    const beta = F.xgBeta || 0.83; // öncül gücü (maç cinsinden): büyüdükçe canlı xG daha az etkiler
     const xgH = xgProxy(st, 0), xgA = xgProxy(st, 1);
     const hasXg = xgH != null && xgA != null;
     function post(prior, xg, t) {
@@ -399,8 +400,9 @@
     out.info.mom = mom;
     if (mom) {
       const remMin = Math.max(5, 95 - m);
-      const k = clamp(1 + 0.2 * (mom.intensity - 1), 0.88, 1.2), f = 1 + (k - 1) * Math.min(1, 15 / remMin);
-      gH *= f * (1 + 0.12 * mom.pressure); gA *= f * (1 - 0.12 * mom.pressure); out.info.momentum = true;
+      const MK = F.momK != null ? F.momK : 1; // momentum etkisinin gücü (geri test ile ayarlanır)
+      const k = clamp(1 + MK * 0.2 * (mom.intensity - 1), 0.88, 1.2), f = 1 + (k - 1) * Math.min(1, 15 / remMin);
+      gH *= f * (1 + MK * 0.12 * mom.pressure); gA *= f * (1 - MK * 0.12 * mom.pressure); out.info.momentum = true;
       if (mom.goalSoon) out.notes.push(`⚡ Gol yakın: ${mom.src} baskı temposu maç ortalamasının ×${mom.intensity} katı, gol gelmedi`);
       if (mom.notReflected) out.notes.push(`Skor baskıyı yansıtmıyor: ${mom.dominant === 0 ? d.home : d.away} baskın (${Math.round(Math.abs(mom.pressure) * 100)}/100) ama önde değil`);
     }
@@ -491,6 +493,9 @@
       for (const L of lines.over) add(`card_O_${L}`, `${L} kart Üst`, 'Kart', { t: 'card', side: 'O', line: L }, ktxt, cInfo);
       for (const L of lines.under) add(`card_U_${L}`, `${L} kart Alt`, 'Kart', { t: 'card', side: 'U', line: L }, ktxt, cInfo);
     }
+    // iyimserlik düzeltmesi (geri test: model %75 dediğinde gerçek %72 idi)
+    const calK = F.calK || 1;
+    if (calK !== 1) for (const mk of out.markets) if (mk.cat !== 'Korner' && mk.cat !== 'Kart') mk.p = sigmoid(calK * logit(clamp(mk.p, 0.002, 0.998)));
     // ---- öğrenilmiş kurallar (13 Aralık değerlendirmesi) ----
     const minXg = Math.min(xgH || 0, xgA || 0), bothAttack = hasXg && minXg >= 0.30 * Math.max(0.5, m / 45);
     const lead = d.sh - d.sa, leader = lead > 0 ? 0 : lead < 0 ? 1 : null;

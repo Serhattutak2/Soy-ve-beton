@@ -33,6 +33,7 @@
   function mergeSettings(s) {
     const d = clone(CTA.DEFAULT_SETTINGS); if (!s) return d;
     const out = { ...d, ...s };
+    if (!(s.mv >= 28)) { out.momentum = d.momentum; out.mv = 28; } // v2.8: geri test sonrası momentum varsayılanı
     out.football = { ...d.football, ...(s.football || {}), defaultLeague: { ...d.football.defaultLeague, ...((s.football || {}).defaultLeague || {}) } };
     if (!Array.isArray(out.football.leagues)) out.football.leagues = d.football.leagues;
     out.basketball = { ...d.basketball, ...(s.basketball || {}) }; if (!Array.isArray(out.basketball.leagues)) out.basketball.leagues = d.basketball.leagues;
@@ -815,8 +816,8 @@
   function scorePick(m, res) {
     const adj = CTA.stratAdj(stratPerf, m.strat || m.cat);
     m.mom = momAligned(m, res); m.isValue = !!(m.v && m.v.value);
-    m.score = m.g + adj.bonus + (m.isValue ? 5 : 0) + (m.mom ? 5 : 0);
-    m.strong = m.g >= 70 && (m.isValue || m.mom);
+    m.score = m.g + adj.bonus + (m.isValue ? 5 : 0);
+    m.strong = m.g >= 72 && m.isValue;
     m.entry = CTA.entryOdds(m.v ? m.v.pFinal : m.p);
     return adj;
   }
