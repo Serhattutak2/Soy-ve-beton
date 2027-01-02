@@ -45,6 +45,7 @@
     },
     basketball: {
       defaultTotal: 162,
+      kMul: 10, sigMul: 1.3, calK: 0.88, // geri test (12.929 NBA maçı): toplam tahminleri yazı-tura çıktı → sadece bilgi; kazanan iyimserliği düzeltildi
       leagues: [
         { match: 'NBA', total: 231, nba: true },
         { match: 'Euroleague|EuroLeague', total: 172 },
@@ -55,7 +56,7 @@
         { match: 'NCAA', total: 145 }
       ]
     },
-    volleyball: { priorSd: 0.24 }
+    volleyball: { priorSd: 0.32 } // geri test (270 maç, sayı sayı): 0.24 fazla temkinliydi
   };
 
   // ---------------- matematik ----------------
@@ -556,7 +557,7 @@
     if (d.elapsedMin != null) t = clamp(d.elapsedMin, 0, L);
     else if (d.ht) t = 2 * Q; else if (d.quarter) t = (d.quarter - 1) * Q + clamp(d.minuteInQ || 0, 0, Q); else { out.status = 'veri okunamadı (çeyrek/dakika)'; return out; }
     const T = d.sh + d.sa, rem = Math.max(0, L - t);
-    const k = (nba ? 16 : 14) * L / (nba ? 48 : 40);
+    const k = (nba ? 16 : 14) * L / (nba ? 48 : 40) * (B.kMul || 1); // kMul: maç öncesi bareme güven (geri test ile ayarlandı)
     const obs = t > 0 ? T / t : pr.total / L, prRate = pr.total / L;
     const w = t / (t + k);
     let rate = w * obs + (1 - w) * prRate;
@@ -576,7 +577,7 @@
     // belirsizlik: maç içi gürültü (karekök kuralı) + tempo tahmininin kendi belirsizliği
     const f = rem / L, sg = (nba ? 17 : 14) * Math.sqrt(L / (nba ? 48 : 40)), sp = nba ? 10 : 9;
     const OTp = nba ? 22 : 18, bw = rem > 3 ? 1 : rem / 3;
-    const sigma = Math.max(1.5, 1.04 * Math.sqrt(sg * sg * f + Math.pow(sp * f, 2) * (k / (t + k)) + Math.pow(4.5 * bw, 2) * pClose * (1 - pClose) + OTp * OTp * pOT * (1 - pOT)));
+    const sigma = Math.max(1.5, 1.04 * (B.sigMul || 1) * Math.sqrt(sg * sg * f + Math.pow(sp * f, 2) * (k / (t + k)) + Math.pow(4.5 * bw, 2) * pClose * (1 - pClose) + OTp * OTp * pOT * (1 - pOT)));
     out.info = { proj, sigma, t, L, Q, prior: pr, rate, league: lg, pOT };
     out.basket = { proj: Math.round(proj * 10) / 10, sigma: Math.round(sigma * 10) / 10, paceFull: t > 0 ? Math.round(T / t * L) : null, el: Math.round(t * 10) / 10, priorTotal: Math.round(pr.total * 10) / 10, priorSrc: pr.src };
     // maç sonucu: fark = şimdiki fark + kalan sürede beklenen fark (öncül: maç öncesi oran)
@@ -592,7 +593,8 @@
       const remMean = postMean * rem;
       const sdRem = Math.sqrt(s1 * rem + postVar * rem * rem) || 0.5;
       const mu = dm + remMean;
-      const pH = rem <= 0 ? (dm > 0 ? 1 : dm < 0 ? 0 : 0.5) : normCdf(mu / sdRem);
+      const pH0 = rem <= 0 ? (dm > 0 ? 1 : dm < 0 ? 0 : 0.5) : normCdf(mu / sdRem);
+      const pH = B.calK && B.calK !== 1 && pH0 > 0 && pH0 < 1 ? sigmoid(B.calK * logit(clamp(pH0, 0.002, 0.998))) : pH0;
       out.basket.marginProj = Math.round(mu * 10) / 10;
       const mtxt = `fark ${dm > 0 ? '+' : ''}${dm}, maç sonu beklenen ${mu > 0 ? '+' : ''}${r2(mu)} ± ${r2(sdRem)} (${msrc})`;
       out.markets.push({ id: 'bml_0', label: `${d.home || 'Ev'} kazanır`, cat: 'Basketbol Maç', spec: { t: 'bml', team: 0 }, p: pH, reason: mtxt });
@@ -603,8 +605,8 @@
       const z = (line + (Number.isInteger(line) ? 0.5 : 0) - proj) / sigma;
       const pO = 1 - normCdf(z), pU = normCdf((line - (Number.isInteger(line) ? 0.5 : 0) - proj) / sigma);
       const rs = `projeksiyon ${out.basket.proj} ± ${out.basket.sigma} (öncül ${out.basket.priorTotal}, ${pr.src})`;
-      out.markets.push({ id: `bt_O_${line}`, label: `${line} Üst (toplam sayı)`, cat: 'Basketbol Toplam', spec: { t: 'btot', side: 'O', line }, p: pO, reason: rs });
-      out.markets.push({ id: `bt_U_${line}`, label: `${line} Alt (toplam sayı)`, cat: 'Basketbol Toplam', spec: { t: 'btot', side: 'U', line }, p: pU, reason: rs });
+      out.markets.push({ id: `bt_O_${line}`, label: `${line} Üst (toplam sayı)`, cat: 'Basketbol Toplam', spec: { t: 'btot', side: 'O', line }, p: pO, reason: rs + ' • geri testte toplamlar yazı-tura çıktı: sadece bilgi', info: true });
+      out.markets.push({ id: `bt_U_${line}`, label: `${line} Alt (toplam sayı)`, cat: 'Basketbol Toplam', spec: { t: 'btot', side: 'U', line }, p: pU, reason: rs + ' • geri testte toplamlar yazı-tura çıktı: sadece bilgi', info: true });
     }
     for (const mk of out.markets) mk.strat = mk.cat === 'Basketbol Maç' ? 'Basketbol maç' : 'Basketbol toplam ' + (mk.spec.side === 'O' ? 'üst' : 'alt');
     out.status = 'ok';

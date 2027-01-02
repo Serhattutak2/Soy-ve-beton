@@ -11,3 +11,10 @@ maç sonunda sonuçlandırılır. "Site oranı" gerçek değildir: sadece maç �
 
 Ocak 2027 sonucu: v2.7 %73,2 tuttu (model %75,1 demişti) → ayarlanmış v2.8 %76,7 (model %74,9), görülmemiş maçlarda.
 Momentum/baskı sinyali tahmini iyileştirmedi (kapalı). Canlı xG öncül gücü 0.83 → 2.5, iyimserlik düzeltmesi 0.9.
+
+## Basketbol (NBA, 12.929 maç, 2011–2022)
+Veri: flancast90/sportsbookreview-scraper (çeyrek skorları + kapanış moneyline/barem). Karar anları: 1. çeyrek sonu, devre, 3. çeyrek sonu.
+Sonuç: kazanan %74+ → %77,9 tuttu (ayar sonrası model %78,2). Toplam sayı (alt/üst) her ayarda %50 (yazı-tura) → sadece bilgi.
+
+## Voleybol (270 maç, sayı sayı, DataVolley .dvw dosyaları — çoğu NCAA kadın)
+Karar anları: her set başı ve set içinde 10/20/30/40. sayı. Model temkinliydi (%78 → gerçek %85). priorSd 0.24 → 0.32.
