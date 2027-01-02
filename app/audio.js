@@ -41,7 +41,7 @@ function motorKur() {
 export function engine(on, m = null, wx = '') {
   if (!ac) return; if (!E) { if (!on || !m) { hazirMotor(); return; } if (HZ.length < 3 && hazT) { clearTimeout(hazT); hazT = 0; } E = motorKur(); }
   const n = ac.currentTime, A2 = (p, v, t = .06) => { const s = p._son; if (s !== undefined && Math.abs(v - s) <= Math.abs(s) * .004 + 1e-5) return; p._son = v; p.setTargetAtTime(v, n, t); }, k = on && !A.mute ? 1 : 0; /* değişmeyen değer yeniden yazılmaz */
-  if (!k || !m) { E.k = 0; for (const g of [E.cik, E.hava, rain]) A2(g.gain, 0, .12); if (m) m.ol.length = 0; return; }
+  if (!k || !m) { siren(0); E.k = 0; for (const g of [E.cik, E.hava, rain]) A2(g.gain, 0, .12); if (m) m.ol.length = 0; return; }
   if (E.k && !m.ol.length && n - E.t < .03) return; E.t = n; E.k = 1; // saniyede en çok otuz ayar
   const ic = m.ic ? 1 : 0, uz = m.uz ?? 1, dp = m.dop || 1, v = m.v || 0, y = Math.max(0, m.y), r = m.n, h = v / 90;
   if (m.el) { for (const [, g] of E.M) A2(g.gain, 0); const f = 60 + v * 11.5; A2(E.e1.frequency, f * dp); A2(E.e2.frequency, f * 1.5 * dp); A2(E.e3.frequency, f * 4.02 * dp); A2(E.eg.gain, (v > 1 ? .012 : 0) + Math.abs(m.y) * .03 * Math.min(1, v / 20)); A2(E.tg.gain, 0); A2(E.tn.gain, 0); A2(E.jg.gain, 0); A2(E.s2.frequency, ic ? 1500 : 5200); A2(E.cik.gain, .9 * uz, .1); }
@@ -74,3 +74,7 @@ export function radio(i) { A.radio = i; clearInterval(rt); rt = 0; if (!ac) retu
 export const pause = p => { if (rg && ac) rg.gain.setTargetAtTime(p ? 0 : .3, ac.currentTime, .2); };
 
 export function squelch() { if (!ac || A.mute) return; const s = ac.createBufferSource(), g = ac.createGain(), f = ac.createBiquadFilter(); s.buffer = noise(.3); f.type = 'bandpass'; f.frequency.value = 2100; f.Q.value = 1.4; g.gain.setValueAtTime(.1, ac.currentTime); g.gain.setValueAtTime(.1, ac.currentTime + .13); g.gain.linearRampToValueAtTime(0, ac.currentTime + .16); s.connect(f).connect(g).connect(master); s.start(); beep(1180, .07, 'square', .02, .17); }
+
+/* Gök gürültüsü ve siren */
+export function gok() { if (!ac || A.mute) return; const s = ac.createBufferSource(), g = ac.createGain(), f = ac.createBiquadFilter(), n = ac.currentTime; s.buffer = noise(2.6); f.type = 'lowpass'; f.frequency.setValueAtTime(520, n); f.frequency.exponentialRampToValueAtTime(70, n + 2.3); g.gain.setValueAtTime(.001, n); g.gain.linearRampToValueAtTime(.55, n + .07); g.gain.exponentialRampToValueAtTime(.18, n + .6); g.gain.linearRampToValueAtTime(.3, n + .85); g.gain.exponentialRampToValueAtTime(.001, n + 2.5); s.connect(f).connect(g).connect(master); s.start(); }
+let sr = null; export function siren(v) { if (!ac || A.mute || !(v > .02)) { if (sr) { const q = sr; sr = null; q.g.gain.setTargetAtTime(0, ac.currentTime, .1); setTimeout(() => { q.o.stop(); q.l.stop(); }, 600); } return; } if (!sr) { const o = ac.createOscillator(), l = ac.createOscillator(), lg = ac.createGain(), g = ac.createGain(), f = ac.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = 760; l.type = 'triangle'; l.frequency.value = .42; lg.gain.value = 290; f.type = 'bandpass'; f.frequency.value = 1100; f.Q.value = .8; g.gain.value = 0; l.connect(lg).connect(o.frequency); o.connect(f).connect(g).connect(master); o.start(); l.start(); sr = { o, l, g }; } sr.g.gain.setTargetAtTime(v * v * .07, ac.currentTime, .1); }

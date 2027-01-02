@@ -69,6 +69,9 @@ export const TRAILER = {
   konteyner: { n: 'Konteyner şasi', p: 950e3, lv: 3, d: 'Liman işi. Uzun ve düzenli seferler.' },
   tanker: { n: 'Tanker', p: 2900e3, lv: 4, d: 'Akaryakıt, süt, kimyasal. Dikkatli şoför ister.' },
   lowbed: { n: 'Lowbed', p: 3050e3, lv: 5, d: 'Trafo, iş makinesi, türbin. En ağır iş, en iyi para.' },
+  hayvan: { n: 'Hayvan nakil', p: 2100e3, lv: 2, d: 'Koyun, sığır. Sert freni sevmezler, mola isterler.' },
+  arac: { n: 'Araç taşıyıcı', p: 2700e3, lv: 3, d: 'Altı otomobil, iki kat. Bir çizik bile faturaya yazılır.' },
+  kanat: { n: 'Kanat dorsesi', p: 6200e3, lv: 6, d: 'Rüzgâr türbini kanadı. Otuz metre kuyruk, virajda dışarı taşar.' },
 };
 
 // Çekiciler: ad, yıl, sınıf, fiyat, beygir, 100 km'de litre, hız, dayanıklılık, konfor, unvan, 3B kabin, ek
@@ -119,7 +122,12 @@ export const UP = {
 };
 
 // ürün | dorse | ücret çarpanı | tonaj | çıkış şehirleri | sezon ayları (boş = tüm yıl)
-export const PROD = `Çay|tente|1.12|20|53,61,8|5-10
+export const PROD = `Koyun|hayvan|1.16|15|25,36,65,42,63,21|
+Büyükbaş|hayvan|1.2|17|25,36,10,42,58,4|
+Yeni otomobil|arac|1.3|11|16,54,41|
+Ticari araç|arac|1.24|13|41,54,16|
+Türbin kanadı|kanat|2.5|14|35,10,17|
+Çay|tente|1.12|20|53,61,8|5-10
 Fındık|tente|1.22|22|28,52,81,54|8-11
 Halı|tente|1.05|14|27,64,38|
 Mobilya|tente|1.02|12|16,38|
@@ -176,6 +184,7 @@ Prefabrik köprü kirişi|lowbed|2.1|48|6,42,1|`.split('\n').map(l => {
 });
 // Her şehirde bulunabilen genel yükler
 export const GENEL = [
+  { n: 'Koyun', t: 'hayvan', f: 1.08, ton: 14 }, { n: 'Büyükbaş', t: 'hayvan', f: 1.12, ton: 16 }, { n: 'İkinci el otomobil', t: 'arac', f: 1.16, ton: 11 }, { n: 'Kiralık filo', t: 'arac', f: 1.2, ton: 11 }, { n: 'Türbin kanadı', t: 'kanat', f: 2.3, ton: 14 },
   { n: 'Karışık koli', t: 'tente', f: .92, ton: 12 }, { n: 'Ev eşyası', t: 'tente', f: .95, ton: 8 }, { n: 'Market malı', t: 'tente', f: .95, ton: 14 },
   { n: 'Un', t: 'tente', f: .93, ton: 25 }, { n: 'Donuk gıda', t: 'frigo', f: 1.08, ton: 16 }, { n: 'Mevsim sebzesi', t: 'frigo', f: 1.05, ton: 18 },
   { n: 'Hafriyat malzemesi', t: 'damper', f: .92, ton: 27 }, { n: 'Yem', t: 'damper', f: .95, ton: 24 }, { n: 'Boş konteyner dönüşü', t: 'konteyner', f: .9, ton: 4 },
@@ -270,6 +279,9 @@ export const DRIVE = {
   ocak: { n: 'Taş ocağı', d: 'Kantara çık, çamura saplanma, damperi kaldır ve yükü dök.', ic: 'M3 18h18M5 18l4-7 4 4 3-8 4 11', lv: 1, dock: 1, tr: 'damper', st: g3({ saha: 'ocak', tip: 'santiye', yuk: 'Toprak', reg: 'IC', dag: 'plato', h: 10, time: 170, hits: 4, R: 76, kz: 26, dok: [14, -38], yol: [[0, 74], [0, 20], [0, -6], [6, -26], [14, -44]], cam: [[1.5, -4, 5, 7]], bat: .2, kep: [[-22, -26, .8]] }, { saha: 'ocak', tip: 'ocak', yuk: 'Mıcır', reg: 'AK', dag: 'mavi', h: 15.5, time: 200, hits: 3, R: 78, kz: 28, dok: [-27, -36], yol: [[0, 74], [0, 16], [8, -8], [0, -30], [-14, -40], [-27, -40]], cam: [[2, 2, 5, 7], [6, -14, 5.5, 6], [-8, -38, 7, 4.5]], bat: .3, kep: [[24, -30, -.8], [-42, -22, 2]], yig: [[22, -6, 7, 5]], sd: 5 }, { saha: 'ocak', tip: 'maden', yuk: 'Kömür', reg: 'KD', dag: 'yesil', h: 13.5, wx: 'yağmur', time: 220, hits: 2, R: 80, kz: 30, dok: [29, -34], yol: [[0, 76], [0, 16], [-10, -4], [-8, -26], [10, -42], [29, -38]], cam: [[-3, 8, 6, 6], [-10, -10, 6, 8], [-2, -34, 8, 5], [14, -40, 6, 5]], bat: .42, kep: [[-30, -34, .8], [46, -18, -2]], yig: [[12, -14, 7, 5], [-26, 4, 6, 4]], kon: [[3, -24], [5, -26]], sd: 9 }) },
   feribot: { n: 'Feribota biniş', d: 'Rampadan gir, tırların arasından geç, sarı çizgide dur.', ic: 'M3 17c3 2 6 2 9 0s6-2 9 0M5 14V9h14l-2 5M9 9V5h5v4', lv: 2, dock: 1, st: g3({ saha: 'feribot', reg: 'MA', dag: 'tepe', h: 10.5, time: 100, hits: 4, en: 3.7, x0: 5 }, { saha: 'feribot', reg: 'EG', dag: 'mavi', h: 18.2, time: 110, hits: 3, en: 3.35, x0: -9, yal: .02 }, { saha: 'feribot', reg: 'MA', dag: 'tepe', h: 8, time: 170, hits: 3, en: 3.9, x0: 3, ger: 1, yal: .015 }) },
   vinc: { n: 'Liman vinci', d: 'Konteyneri salla, yavaşla, dört kilide birden oturt.', ic: 'M4 21V4h15M12 4v6M8 10h8v5H8zM2 21h6', lv: 3, dock: 1, tr: 'konteyner', bos: 1, st: g3({ saha: 'vinc', reg: 'MA', h: 11, time: 75, hits: 4, x0: 4 }, { saha: 'vinc', reg: 'MA', h: 16.5, time: 110, hits: 3, x0: 5, n: 2, ruz: .7 }, { saha: 'vinc', reg: 'MA', h: 21, time: 110, hits: 2, x0: 6, n: 2, ruz: 1.5 }) },
+  gecit: { n: 'Dağ geçidi', d: 'Virajdan önce yavaşla, freni yakma, dar köprüde yol ver.', ic: 'M3 20l6-11 4 6 3-5 5 10M9 9V4l4 2-4 2', lv: 2, st: g3({ oz: 'gecit', two: 1, down: 1, heat: 1, n: 0, on: 0, noItems: 1, goal: 1750, time: 150, hits: 3, reg: 'DO', h: 10, curve: 0, yol: [['v', 260, 1, 48], ['v', 560, -1, 45], ['r', 760], ['k', 1020], ['v', 1250, 1, 42], ['r', 1440]] }, { oz: 'gecit', two: 1, down: 1, heat: 1, n: 0, on: 0, noItems: 1, goal: 2100, time: 172, hits: 2, reg: 'AK', place: 'GULEK', h: 17.6, curve: 0, yol: [['v', 240, -1, 45], ['v', 420, 1, 45], ['k', 700], ['v', 930, -1, 40], ['r', 1110], ['v', 1330, 1, 42], ['v', 1500, -1, 42], ['r', 1690], ['v', 1860, 1, 45]] }, { oz: 'gecit', two: 1, down: 1, heat: 1, n: 0, on: 0, noItems: 1, goal: 2400, time: 192, hits: 1, reg: 'AV', place: 'ALP', h: 16.4, wx: 'yağmur', curve: 0, yol: [['v', 220, 1, 42], ['v', 390, -1, 40], ['r', 560], ['k', 830], ['v', 1060, 1, 38], ['v', 1230, -1, 40], ['r', 1420], ['k', 1690], ['v', 1930, 1, 40], ['r', 2120]] }) },
+  hayvan: { n: 'Canlı yük', d: 'Arkada sürü var. Sert fren ve ani şerit değişimi onları devirir.', ic: 'M4 16c0-4 3-6 8-6s8 2 8 6M7 16v4M17 16v4M19 9l3-2M12 10c0-3 2-4 4-4', lv: 2, tr: 'hayvan', yukA: 'Koyun', st: g3({ frag: 1, yz: 'Sürü', goal: 1400, time: 84, n: 6, reg: 'DO', h: 9, curve: .6 }, { frag: 1, yz: 'Sürü', goal: 1800, time: 102, n: 7, reg: 'IC', h: 17, curve: .8 }, { frag: 1, yz: 'Sürü', goal: 2200, time: 118, n: 8, reg: 'KA', h: 6.8, wx: 'yağmur', curve: 1 }) },
+  kanat: { n: 'Türbin kanadı', d: 'Otuz metre kuyruk. Dar geçitte ortala, viraj almadan önce bekle.', ic: 'M3 18l18-9-7 1-6 4zM6 20a1.500 1.500 0 1 0 .01 0M15 15a1.500 1.500 0 1 0 .01 0', lv: 4, tr: 'kanat', yukA: 'Türbin kanadı', st: g3({ oz: 'konvoy', gec: [4.7, 'kav', 4.6], goal: 760, time: 150, n: 0, noItems: 1, road: 'bol', reg: 'EG', h: 9.5, hits: 3 }, { oz: 'konvoy', gec: [4.6, 'kav', 4.5, 'kop', 4.5], goal: 980, time: 190, n: 0, noItems: 1, road: 'bol', reg: 'EG', place: 'RES', h: 18.1, hits: 2 }, { oz: 'konvoy', gec: [4.5, 4.4, 'kav', 4.4, 'kav', 4.4], goal: 1200, time: 235, n: 0, noItems: 1, road: 'bol', reg: 'IC', h: 21.5, hits: 2 }) },
   tak: { n: 'Dorse takma', d: 'Yalnız çekiciyle geri gir, kilidi pime denk getir.', ic: 'M3 6h11v9H3zM14 10h4l3 3v5h-7M6 18.500a1.500 1.500 0 1 0 .01 0M17 18.500a1.500 1.500 0 1 0 .01 0', lv: 1, dock: 1, tak: 1, st: g3({ tak: 1, slot: 0, dx: .7, an: .05, easy: 1, z: 6, time: 80, hits: 5, h: 9.5 }, { tak: 1, slot: 2, dx: 3.4, an: -.3, z: 1, time: 95, hits: 4, h: 18.2 }, { tak: 1, slot: -1, dx: -6.4, an: .62, z: -1, time: 110, hits: 3, h: 21, cones: [[-4.6, 7], [4.4, 5]] }) },
 };
 

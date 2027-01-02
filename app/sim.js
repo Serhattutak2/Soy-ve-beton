@@ -5,6 +5,7 @@ import * as SK from './surek.js';
 import * as SR from './sirket.js';
 import * as S2 from './sirket2.js';
 import * as SZ from './soz.js';
+import { kurH } from './hikaye.js';
 import * as KP from './kaptan.js';
 import { mezatKur, saglam, tamirTop } from './mezat.js';
 import * as MS from './meslek.js';
@@ -138,7 +139,7 @@ export const ZORK = () => ZOR[S.zor] || ZOR.normal;
 export function newGame(name, hq, color, zor = 'normal', kar = '') {
   const Z = ZOR[zor];
   S = { v: 5, renk: color, kdv: { h: 0, i: 0, d: 0, son: 0 }, nf: 88, is: null, sek: null, debt: [], vis: {}, fis: [], ab: false, nextTel: 40, up: { tamir: 0, tank: 0, yikama: 0, oda: 0, simsar: 0 }, izin: false, eur: 55, sez: null, kir: null, used: [], drv: { best: {}, day: {} }, uid: 1, name, hq, t: 0, zor, zk: Z.k, pas: {}, ilc: {}, roz: {}, gor: [], yld: 0, cash: Z.c, xp: 0, rep: 50, fuel: 88.4, fuelH: [88.4], trucks: [], drivers: [], cands: [], offers: [], cons: [], tender: null, nextTen: 24 * 9, loan: 0, senet: { left: 20, amt: Z.s }, depots: [], fame: {}, chap: 0, log: [], wk: blank(), weeks: [], day: 0, wx: {}, mgr: false, neg: 0,
-    st: { del: 0, km: 0, empty: 0, hag: 0, senet: 0, win: 0, low: 0, late: 0, pass: 0, exp: 0 }, rivals: RIVAL.map(r => ({ n: r.n, reg: r.reg, c: r.c, p: r.p, own: false })), lastEv: -9, kz: 0, kasko: false, bina: 0 }; SK.kurBos(S); SR.kurSirket(S); SK.ligKur(); SZ.kurS(S2.kur2(S)); KP.kurK(S);
+    st: { del: 0, km: 0, empty: 0, hag: 0, senet: 0, win: 0, low: 0, late: 0, pass: 0, exp: 0 }, rivals: RIVAL.map(r => ({ n: r.n, reg: r.reg, c: r.c, p: r.p, own: false })), lastEv: -9, kz: 0, kasko: false, bina: 0 }; SK.kurBos(S); SR.kurSirket(S); SK.ligKur(); kurH(SZ.kurS(S2.kur2(S))); KP.kurK(S);
   S.drivers.push({ id: id(), me: true, n: 'Sen', k: 'kaptan', age: 34, sk: 62, eco: 60, care: 64, lo: 100, mo: 80, w: 0, face: 7 });
   const t = newTruck('m1924', 'tente', color, hq); t.drv = S.drivers[0].id; S.trucks.push(t);
   if (kar === 'is') { S.cash = { rahat: 40e3, normal: 15e3, zorlu: 5e3 }[zor]; S.senet = { left: 0, amt: Z.s }; MS.basla(); }
@@ -152,7 +153,7 @@ export function note(x) { S.log.unshift({ t: S.t, x }); S.log.length = Math.min(
 
 /* Eski kayıtları yeni sürüme taşı */
 export function migrate(s) {
-  if (!s) return s; const b = { up: { tamir: 0, tank: 0, yikama: 0, oda: 0, simsar: 0 }, izin: false, eur: 52, sez: null, kir: null, used: [], drv: { best: {}, day: {} } }; for (const k in b) s[k] ??= b[k]; s.st.exp ??= 0; s.wx.YD ??= 'açık'; s.wx.AV ??= 'açık'; s.sek ??= null; s.debt ??= []; s.vis ??= {}; s.fis ??= []; s.ab ??= false; s.nextTel ??= s.t + 24; s.pas ??= Object.fromEntries(Object.keys(s.vis).map(k => [k, Math.round(s.t)])); s.roz ??= {}; s.ilc ??= {}; s.gor ??= []; s.yld ??= 0; s.zk ??= 1; s.kz ??= 0; s.kasko ??= false; SK.kurBos(s); SR.kurSirket(s); SZ.kurS(S2.kur2(s)); KP.gocK(s);
+  if (!s) return s; const b = { up: { tamir: 0, tank: 0, yikama: 0, oda: 0, simsar: 0 }, izin: false, eur: 52, sez: null, kir: null, used: [], drv: { best: {}, day: {} } }; for (const k in b) s[k] ??= b[k]; s.st.exp ??= 0; s.wx.YD ??= 'açık'; s.wx.AV ??= 'açık'; s.sek ??= null; s.debt ??= []; s.vis ??= {}; s.fis ??= []; s.ab ??= false; s.nextTel ??= s.t + 24; s.pas ??= Object.fromEntries(Object.keys(s.vis).map(k => [k, Math.round(s.t)])); s.roz ??= {}; s.ilc ??= {}; s.gor ??= []; s.yld ??= 0; s.zk ??= 1; s.kz ??= 0; s.kasko ??= false; SK.kurBos(s); SR.kurSirket(s); kurH(SZ.kurS(S2.kur2(s))); KP.gocK(s);
   for (const t of s.trucks) { t.m = ESKI[t.m] || t.m; if (!MODEL[t.m]) t.m = 'mann'; t.tun ??= {}; t.liv ??= 'dalga'; t.rim ??= ''; t.dirt ??= .2; t.las ??= 55 + (t.id * 7) % 40; t.mua ??= s.t + 24 * (60 + (t.id * 37) % 290); t.d45 ??= 0; } for (const d of s.drivers.concat(s.cands)) if (!d.me) { d.arc ??= Object.keys(ARC)[d.id % 5]; d.as ??= 0; d.an ??= 4; } if ((s.v || 1) < 2) { if (s.chap > 6) s.chap++; if (s.chap > 14) s.chap += 2; } if ((s.v || 1) < 3) { s.offers = s.offers.filter(o => o.con); s.v = 3; } if (s.v < 4) { const i = CHAP.findIndex(c => c.t === CHAP3[s.chap]); s.chap = i < 0 ? CHAP.findIndex(c => c.t === 'Yolların patronu') + 1 : i; s.offers = s.offers.filter(o => o.con); s.v = 4; } s.is ??= null; s.kdv ??= { h: 0, i: 0, d: 0, son: 0 }; if (s.v < 5) { s.v = 5; s.fuel = 88.4; s.fuelH = [88.4]; s.nf = 88; s.eur = Math.max(s.eur, 55); s.used = []; s.tender = null; s.offers = s.offers.filter(o => o.con); for (const o of s.offers) o.pay = Math.round(o.pay * 1.2 / 100) * 100; for (const c of s.cons) c.pay = Math.round(c.pay * 1.2 / 100) * 100; for (const d of s.debt) d.k ??= 0; for (const t of s.trucks) t.d2 ??= ['klasik', 'ikinci'].includes(MODEL[t.m].s) ? 1 : 0; } return s;
 }
 /* Haftanın işleri, rozetler, şehir pasaportu */
@@ -273,7 +274,7 @@ function deliver(t) {
 }
 export function autoSend(t) {
   if (!driverOf(t) || t.job || t.till || t.hs) return; if (t.las < 18 && (lastikTak(t) || lastikTak(t, 1))) return; if (t.cond < 45) return repair(t); if (t.mua - S.t < 24 * 7 && muayene(t) === 'gecti') return;
-  let b = null, bv = 0; for (const o of S.offers) { if (o.t !== t.tr || o.con || !canGo(t, o)) continue; if (route(t.city, o.from).len > (o.soz ? 900 : 300)) continue; const q = quote(t, o); if (q.late) continue; const v = q.net / q.h + (o.soz ? 4000 : 0); if (v > bv) { bv = v; b = o; } }
+  let b = null, bv = 0; for (const o of S.offers) { if (o.t !== t.tr || o.con || !canGo(t, o)) continue; if (route(t.city, o.from).len > (o.soz ? 1300 : 300)) continue; const q = quote(t, o); if (q.late && !o.soz) continue; const v = q.net / q.h + (o.soz ? 9000 : 0); if (v > bv) { bv = v; b = o; } }
   if (b) dispatch(t, b, 'oto', 'normal');
 }
 export const repCost = t => Math.round((100 - t.cond) * (330 + MODEL[t.m].p / 17000) * (1 - S.up.tamir * .15) / 100) * 100 + (t.cond < 100 ? 1500 : 0);

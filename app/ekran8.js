@@ -1,0 +1,44 @@
+// Garajda gezme ekranı ve Üç Kamyon hikâyesinin pencereleri
+import { LIV } from './data.js';
+import * as G from './sim.js';
+import * as V from './scene.js';
+import * as HK from './hikaye.js';
+import * as SK from './surek.js';
+import { $, U, AU, esc, tl, cn, on, hap, toast, show, next, ik, sat, para, yuz, gorunus, durum, cub } from './ortak.js';
+import { glAc, yolSahneAc } from './salon.js';
+import { perdeyle } from './surus.js';
+import { fotolar } from './ekran3.js';
+
+const A = (...a) => U.fn[a[0]](...a.slice(1)), res = f => `<img src="${f}.webp" alt="" style="width:calc(100% + 36px);margin:-22px -18px 0;height:180px;object-fit:cover">`; void LIV; void cn; void cub; void sat;
+let sonYak = null, yer = null;
+export async function gez() {
+  const S = HK.kurH(G.S), L = S.trucks.filter(t => !t.em), ben = L.find(t => G.driverOf(t)?.me) || L[0]; if (!ben) return toast('Garajda tırın yok', 'warn'); const d = HK.durumH(), foto = await fotolar(8), cir = S.drivers.find(x => x.cir)?.cir?.n; if (!glAc()) return;
+  const A0 = [ben, ...L.filter(t => t !== ben)].slice(0, 4); await perdeyle('k_garaj', 'Garajın kapısı açılıyor', () => {
+    U.view = 'gezi'; yolSahneAc(); $('nav').hidden = true; V.setTruck({ ...gorunus(ben), tr: 'konteyner', load: null }); V.yukAt(null); V.setMode('dock', { reg: 'MA', place: null, wx: 'açık', cam: 'arka', stage: { saha: 'garaj', time: 9e9, hits: 9e9, arac: A0.slice(1).map(gorunus), plaka: ben.plate, foto, kupa: Object.keys(S.roz).length, cirak: cir, sofor: S.drivers.filter(x => !x.me && !S.trucks.find(t => t.drv === x.id)?.job).map(x => x.n.split(' ')[0]), ...d }, gun: (96 + S.day) % 365, lat: 41 }); U.gz = { L: A0 }; ciz(); if (yer) Object.assign(V.dock.sh.P, yer); sonYak = null;
+  }, () => ({ h: 11, v: 0 }));
+}
+function ciz() {
+  $('road').innerHTML = `<button class="yuv x" aria-label="Çık">${ik('x')}</button><div id="gzk"></div><div id="gzj"><i></i></div><button id="gze" hidden></button><div id="pop"></div>`; $('road').querySelector('.x').onclick = cik; const j = $('gzj'), t = j.firstChild, D = V.dock; let id = null, k0 = null;
+  const ko = e => { const r = j.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, m = Math.hypot(x, y), R = r.width / 2 - 16, k = Math.min(1, m / R); D.jx = m ? x / m * k : 0; D.jy = m ? -y / m * k : 0; t.style.transform = `translate(${D.jx * R}px,${-D.jy * R}px)`; }, bi = () => { id = null; D.jx = D.jy = 0; t.style.transform = ''; };
+  j.onpointerdown = e => { id = e.pointerId; j.setPointerCapture(id); ko(e); }; j.onpointermove = e => { if (id !== null) ko(e); }; j.onpointerup = j.onpointercancel = bi; const k = $('gzk'); k.onpointerdown = e => { k0 = [e.clientX, e.clientY]; k.setPointerCapture(e.pointerId); }; k.onpointermove = e => { if (!k0) return; D.dx = (D.dx || 0) + e.clientX - k0[0]; D.dy = (D.dy || 0) + e.clientY - k0[1]; k0 = [e.clientX, e.clientY]; }; k.onpointerup = k.onpointercancel = () => { k0 = null; }; $('gze').onclick = () => { const q = V.dock.sh?.yak; if (q) { hap(); etki(q); } };
+}
+export function cik() { AU.engine(false); const P = V.dock.sh?.P; if (P) yer = { ...P }; V.dock.on = false; U.gz = null; V.stopDrive(); V.setMode('yol', { reg: 'MA', stage: null }); A('goster'); if (U.view === 'gezi') A('git', 'merkez'); }
+export function geziTik(dt) { AU.engine(false); if (U.modal || U.perde) return; V.frame(dt, { h: 11, v: 0 }); const q = V.dock.sh?.yak || null, e = $('gze'); if (!e || q === sonYak) return; sonYak = q; e.hidden = !q; if (q) e.textContent = ({ tir: q.ad, foto: 'Albüme bak', kupa: 'Rozetlere bak', tezgah: 'Atölyeye gir', civi: q.ad, deniz: 'Deniz Kızı' })[q.k] || `${q.ad} ile konuş`; }
+const kisi = (k, alt) => { const q = HK.KISI[k]; return `<div class="kisi">${yuz(q.y)}<div><h2>${q.n}</h2><small>${alt}</small></div></div>`; }, tamam = (h, x, b = 'Eyvallah') => show(`${h}${x.map(q => `<p>${esc(q)}</p>`).join('')}<button class="cta" data-x>${b}</button>`);
+let laf = Math.floor(Math.random() * 7);
+function etki(q) {
+  const S = G.S, git = (s, a) => { cik(); A('git', 'merkez'); A('ac', s, a); }; if (q.k === 'usta') return HK.hazir() ? bolum() : HK.bitti() ? tamam(kisi('usta', 'Garajın en eskisi'), [HK.LAF[laf++ % HK.LAF.length]]) : tamam(kisi('usta', 'Çay taze'), [HK.LAF[laf++ % HK.LAF.length], HK.bekle() ? `Anlatacağı var ama acele etmiyor. ${HK.bekle()} teslimat sonra yine gel.` : 'Anlatacağı var. Yarın yine gel.']);
+  if (q.k === 'temel') return tamam(kisi('temel', 'Rakibin, çay arkadaşın'), ['“Ula bu garaj benumkinden sıcak. Kimseye deme.”']); if (q.k === 'halil') return tamam(kisi('halil', 'Kaptan Rıza derler'), ['“Denizde selektör yok, düdük var. İkisi de aynı şeyi söyler: buradayım.”']);
+  if (q.k === 'tir') { const t = U.gz.L[q.i]; return show(`<h2>${t.plate}</h2><p>${durum(t)}</p><div class="gr">${sat('Kondisyon', `%${Math.round(t.cond)}`)}${sat('Lastik', `%${Math.round(t.las)}`)}</div><button class="cta" id="gt">Tıra bak</button><button class="iki" data-x>Kapat</button>`, '', b => { b.querySelector('#gt').onclick = () => { next(); git('arac', { t: t.id }); }; }); }
+  if (q.k === 'cirak') { const d = S.drivers.find(x => x.cir); return show(`<div class="kisi">${yuz(d.cir)}<div><h2>${d.cir.n}</h2><small>${d.n} yanında çırak</small></div></div><p>“${['Bugün vitesi hiç gıcırdatmadım.', 'Usta uyurken aynaları ben tuttum.', 'Dorseyi üçüncü seferde oturttum.'][d.cir.s % 3]}”</p>${cub(d.cir.p)}<button class="cta" data-x>Aferin</button>`); } if (q.k.startsWith('sofor')) { const d = S.drivers.find(x => !x.me && x.n.startsWith(q.ad)); cik(); return A('ac', 'soforD', { d: d.id }); }
+  if (q.k === 'foto') return git('album'); if (q.k === 'kupa') return git('roz'); if (q.k === 'tezgah') return git(S.is ? 'filo' : 'atolye'); if (q.k === 'civi') return tamam('<h2>Duvardaki çivi</h2>', [HK.bitti() ? 'Üç kamyon, 1986. Camı her sabah birisi siliyor.' : 'Boş. Ama pası silinmiş, birisi hâlâ bakıyor.'], 'Tamam'); if (q.k === 'deniz') return tamam('<h2>Deniz Kızı</h2>', ['1984 model, turkuaz. Torpidosunda hâlâ bir fındık kabuğu var.'], 'Tamam');
+}
+/* ---- Hikâye bölümü ---- */
+export function bolum() {
+  const q = HK.simdi(), S = G.S, b = S.hik.b; if (!q || !HK.hazir()) return; show(`${res(q.r)}<small>Üç Kamyon, ${b + 1}. bölüm</small><h2>${q.ad}</h2>${q.d.map(x => `<p>${esc(x)}</p>`).join('')}${q.g ? '<button class="cta" id="hg">Yola çık</button><button class="iki" data-x>Sonra</button>' : '<button class="cta" id="hs">Devam</button>'}`, '', e => { const g = e.querySelector('#hg'), s = e.querySelector('#hs'); if (g) g.onclick = () => { next(); gorev(q); }; if (s) s.onclick = () => { next(); secim(q); }; });
+}
+function gorev(q) { const S = G.S, t = S.trucks.find(t => G.driverOf(t)?.me) || S.trucks[0]; if (U.view === 'gezi') cik(); const k = q.g[0], kar = { ...t, job: null, ...(k === 'ocak' ? { tr: 'damper' } : {}) }; A('play', k, q.g[1], { t: kar, st: q.g[2], bas: q.ad, done: ok => { if (!ok) return show(`<h2>Yol yarım kaldı</h2><p>Hikâye bekler. Hazır olunca yeniden dene.</p><button class="cta" id="hy">Yeniden dene</button><button class="iki" data-x>Sonra</button>`, '', b => { b.querySelector('#hy').onclick = () => { next(); gorev(q); }; }); q.o ? secim(q) : final(); } }); }
+function secim(q) { const on0 = q.on || []; show(`${q.g ? res(q.r) : ''}<h2>${q.ad}</h2>${on0.map(x => `<p>${esc(x)}</p>`).join('')}${q.o.map(([a], i) => `<button class="opt" data-i="${i}"><b>${esc(a)}</b></button>`).join('')}`, '', b => on(b, '.opt', o => { const x = HK.sec(+o.i); next(); AU.cash(); show(`<p>${esc(x)}</p><div class="gr">${sat('Hikâye ödülü', para(G.S.hik.od), 'top')}</div><button class="cta" data-x>Devam</button>`); U.gerek = true; })); }
+function final() { const s = HK.bitir(); AU.horn('gemi'); hap('HEAVY'); show(`${res('r_yamac')}<small>Üç Kamyon</small><h2>${s.ad}</h2>${s.x.map(x => `<p>${esc(x)}</p>`).join('')}<div class="gr">${sat('Yadigâr', 'Gemi düdüğü')}${sat('Ödül', para(s.m), 'top')}</div><button class="cta" id="hb">Garaja dön</button>`, '', b => { b.querySelector('#hb').onclick = () => { next(); gez(); }; }); U.gerek = true; }
+export const EK8 = { hikaye() { const S = HK.kurH(G.S), h = S.hik, q = HK.simdi(), hz = HK.hazir(); return { b: 'Üç Kamyon', s: `${Math.min(h.b, 8)} / 8`, h: `<div class="kapi" style="cursor:default">${`<img src="${q?.r || 'r_yamac'}.webp" alt="">`}<p><b>${q ? q.ad : HK.SON[h.son]?.ad || ''}</b><small>${q ? hz ? 'Rıfat Usta garajda bekliyor' : HK.bekle() ? `${HK.bekle()} teslimat sonra` : 'Yarın devam eder' : 'Hikâye tamamlandı'}</small></p></div>${q ? `<button class="cta" data-gez>${hz ? 'Garaja git' : 'Garajı gez'}</button>` : '<button class="cta" data-gez>Garajı gez</button>'}<div class="gr">${HK.BOLUM.map((x, i) => sat(i <= h.b ? x.ad : 'Henüz açılmadı', i < h.b ? 'Okundu' : i === h.b ? 'Sırada' : '')).join('')}</div>`, w: r => on(r, '[data-gez]', () => gez()) }; } };
+void SK; void tl;

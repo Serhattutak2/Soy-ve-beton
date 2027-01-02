@@ -89,7 +89,7 @@ export function hayatW(r, d) {
 
 /* ---- Pencereler ---- */
 /* Direksiyondayken pencere açılmaz, yol bitince gelir */
-const bek = [], akit = () => { if (['stage', 'mola'].includes(U.view) || U.perde || U.modal) return setTimeout(akit, 1200); bek.shift()?.(); if (bek.length) setTimeout(akit, 1200); }, sonra = f => v => { if (!['stage', 'mola'].includes(U.view)) return f(v); bek.push(() => f(v)); if (bek.length === 1) setTimeout(akit, 1200); }, acik = new Set();
+const bek = [], akit = () => { if (['stage', 'mola', 'gezi'].includes(U.view) || U.perde || U.modal) return setTimeout(akit, 1200); bek.shift()?.(); if (bek.length) setTimeout(akit, 1200); }, sonra = f => v => { if (!['stage', 'mola', 'gezi'].includes(U.view)) return f(v); bek.push(() => f(v)); if (bek.length === 1) setTimeout(akit, 1200); }, acik = new Set();
 const son = (y, ad, alt, x, ok) => show(`${bas(y, ad, alt)}<p>${esc(x)}</p><button class="cta" data-x>${ok || 'Devam'}</button>`);
 bus.istek = sonra(v => show(`${bas(v.d, v.d.n, S2.aile(v.d)[0])}<p>${esc(v.x)}</p>${opts(S2.istekSec)}`, '', b => on(b, '.opt', o => { const x = S2.istekCevap(v, S2.istekSec[+o.i][2]); next(); toast(x, +o.i < 2 ? 'good' : 'bad'); re(); })));
 bus.hayal = d0 => { if (acik.has(d0.id)) return; acik.add(d0.id); hayalAc(d0); };
@@ -103,3 +103,6 @@ bus.rakip = sonra(v => {
 });
 bus.proje = sonra(({ p, a, m, zam }) => { AU.horn(); show(`${resim(`p_${p.k}${a}`)}<h2>${S2.PRJ[p.k].A[a]}</h2><p>${zam === undefined ? `${S2.prjAd(p.k, p.c)} yükseliyor. ${p.done} / ${p.n} sefer tamam.` : zam ? `${S2.prjAd(p.k, p.c)} zamanında bitti. Tabelada senin şirketinin adı var.` : `${S2.prjAd(p.k, p.c)} geç de olsa bitti, primin yarısı ödendi.`}</p><b class="am" style="font-size:30px">${tl(m)}</b><button class="cta" data-x>${zam === undefined ? 'Yola devam' : 'Gurur duy'}</button>`); re(); });
 
+
+/* Garaj duvarı için en yeni kareler */
+export const fotolar = async n => { await oku(); return [...F.values()].filter(u => typeof u === 'string').slice(-n); };

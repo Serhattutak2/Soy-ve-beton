@@ -20,7 +20,7 @@ const ucgen = (g, x, z) => { const m = ma('uc', '#d8231d', .4); for (let i = 0; 
 /* Yürüyen insan: gövde hafif salınır */
 const yuru = (o, t) => { o.position.y = (o.userData.y || 0) + Math.abs(Math.sin(t * 6.4)) * .045; o.rotation.z = Math.sin(t * 6.4) * .035; };
 
-const kur = (sahne, st) => { const kok = new T.Group(); sahne.add(kok); const O = { kok, yol: 0, vmin: 0, cruise: 70, top: 200, slip: 0, tut: 0, kenar: 0, L: [], t: 0, sil: () => sahne.remove(kok) }; O.ek = (o, s) => { o.g.position.z = -s; o.s = s; kok.add(o.g); O.L.push(o); return o; }; O.ilerle = (dt, ds) => { O.t += dt; O.yol += ds; for (const o of O.L) { const z = o.z = O.yol - o.s; o.g.position.z = z; o.g.visible = z > -430 && z < 70; } }; O.st = st; return O; };
+export const kur = (sahne, st) => { const kok = new T.Group(); sahne.add(kok); const O = { kok, yol: 0, vmin: 0, cruise: 70, top: 200, slip: 0, tut: 0, kenar: 0, L: [], t: 0, sil: () => sahne.remove(kok) }; O.ek = (o, s) => { o.g.position.z = -s; o.s = s; kok.add(o.g); O.L.push(o); return o; }; O.ilerle = (dt, ds) => { O.t += dt; O.yol += ds; for (const o of O.L) { const z = o.z = O.yol - o.s; o.g.position.z = z; o.g.visible = z > -430 && z < 70; } }; O.st = st; return O; };
 /* Karşıdan gelenler çizgide sıraya girer */
 function karsiDur(W, z, dur) { const A = W.cars().filter(c => c.on).sort((a, b) => b.g.position.z - a.g.position.z); let j = 0; for (const c of A) { const q = c.g.position.z; if (dur && q < z && q > z - 110) { const h = z - 5 - j * 11, u = h - q; j++; c.sv ??= c.v; c.v = u < 0 ? 0 : Math.min(c.sv, u * 2.2); } else if (c.sv !== undefined) { c.v = c.sv; delete c.sv; } } }
 

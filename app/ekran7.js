@@ -6,10 +6,11 @@ import * as KT from './kilit.js';
 import { kozAd, bugun } from './surek.js';
 import { $, U, AU, esc, tl, kisa, cn, cek, kf, on, hap, toast, show, next, sor, ik, cub, dash, sat, para, yil, yuz } from './ortak.js';
 import { sayfa } from './ekran.js';
+import { hazir, simdi } from './hikaye.js';
 
 const A = (...a) => U.fn[a[0]](...a.slice(1)), { bus } = G, re = () => { if (U.view === 'sayfa') sayfa(); U.gerek = true; }, res = f => `<img src="${f}.webp" alt="" loading="lazy" decoding="async">`, gun = h => h < 24 ? `${Math.max(1, Math.round(h))} saat` : `${Math.round(h / 24)} gün`;
 /* ---- Pencereler: direksiyondayken bekler ---- */
-const B = [], akit = () => { if (!B.length) return; if (['stage', 'mola', 'kabin'].includes(U.view) || U.perde || U.modal || U.tam) return setTimeout(akit, 1500); B.shift()(); if (B.length) setTimeout(akit, 1500); }, sonra = f => { B.push(f); if (B.length === 1) setTimeout(akit, 900); };
+const B = [], akit = () => { if (!B.length) return; if (['stage', 'mola', 'kabin', 'gezi'].includes(U.view) || U.perde || U.modal || U.tam) return setTimeout(akit, 1500); B.shift()(); if (B.length) setTimeout(akit, 1500); }, sonra = f => { B.push(f); if (B.length === 1) setTimeout(akit, 900); };
 const BAS = { zam: 'Zam konuşması', git: 'Ayrılmak istiyor', kavga: 'Garajda kavga' };
 export function dertAc() {
   const q = G.S.dert, d = q && G.S.drivers.find(x => x.id === q.a), e = q?.b && G.S.drivers.find(x => x.id === q.b); if (!d || (q.k === 'kavga' && !e)) { G.S.dert = null; return re(); }
@@ -51,5 +52,5 @@ export const EK7 = {
 /* Kilitli bir şeye dokununca */
 export const kilitBak = x => { if (!G.KL.k) return false; show(`<h2>Bu kapı tam sürümde</h2><p>${x}</p><button class="cta" id="ts">Tam sürüme bak</button><button class="iki" data-x>Şimdi değil</button>`, '', b => { b.querySelector('#ts').onclick = () => { next(); A('ac', 'tam'); }; }); return true; };
 /* Ana ekrandaki tek satır */
-U.fn.gunOz = () => { const S = SZ.kurS(G.S); if (S.dert) return { a: 'sofor', b: 'Şoförün konuşmak istiyor', x: S.drivers.find(d => d.id === S.dert.a)?.n || '' }; if (S.st.del < 1 || SZ.gsYap()) return null; const q = SZ.gunSefer(), n = SZ.gsSira(); return { a: 'gseferi', b: 'Günün seferi', x: q.ad, r: n ? `${n}. gün` : '' }; };
+U.fn.gunOz = () => { const S = SZ.kurS(G.S); if (S.dert) return { a: 'sofor', b: 'Şoförün konuşmak istiyor', x: S.drivers.find(d => d.id === S.dert.a)?.n || '' }; if (hazir()) return { a: 'hikaye', c: 'sari', b: 'Rıfat Usta seni bekliyor', x: `Üç Kamyon: ${simdi().ad}` }; if (S.st.del < 1 || SZ.gsYap()) return null; const q = SZ.gunSefer(), n = SZ.gsSira(); return { a: 'gseferi', b: 'Günün seferi', x: q.ad, r: n ? `${n}. gün` : '' }; };
 void $; void esc; void cn; void yil; void bugun;

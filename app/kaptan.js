@@ -13,7 +13,7 @@ export const BELGE = {
   adr: { n: 'ADR', k: 'Tehlikeli madde', x: 'Tanker sürersin, akaryakıt ve kimyasal taşırsın.', p: 9500, s: ['kirik', 0, { yz: 'Tanker' }], g: 'Sıvı yük sallanır. Ani fren ve sert şerit değişimi yok.', r: 'm_kirik' },
   agir: { n: 'Ağır yük', k: 'Özel yük taşımacılığı', x: 'Lowbed ile trafo, türbin ve iş makinesi çekersin.', p: 14000, s: ['konvoy', 0, {}], g: 'Eskortun arasında dar geçitten santim santim geç.', r: 'm_konvoy' },
 };
-export const ISTER = { tanker: 'adr', frigo: 'sogut', lowbed: 'agir' };
+export const ISTER = { tanker: 'adr', frigo: 'sogut', lowbed: 'agir', kanat: 'agir' };
 /* Belge yalnız senin direksiyonunda aranır, tuttuğun şoförün kendi belgesi vardır */
 export function eksik(t, o) { if (!driverOf(t)?.me) return ''; const k = ISTER[t.tr]; if (k && !S.blg[k]) return k; return o?.x && !S.blg.src ? 'src' : ''; }
 export const sinavBek = k => Math.max(0, ((S.blgT ||= {})[k] || -99) + 20 - S.t);

@@ -7,7 +7,7 @@ const R = Math.random, ri = (a, b) => a + Math.floor(R() * (b - a + 1)), rf = (a
 export const kurS = s => { s.soz ??= { L: [], T: [], n: 0 }; s.dert ??= null; s.derT ??= 0; s.gs ??= { d: 0, sc: 0, b: 0, n: 0, s: 0, h: [] }; return s; };
 
 /* ---- Uzun sözleşmeler: haftada belli sayıda sefer sözü ---- */
-const ISIM = { tente: ['koli', 'paletli yük'], frigo: ['soğuk ürün', 'taze sebze'], damper: ['tahıl', 'mıcır'], tanker: ['akaryakıt', 'süt'], konteyner: ['ithal yük', 'konteyner'], lowbed: ['makine', 'ağır parça'], silo: ['çimento', 'un'] };
+const ISIM = { tente: ['koli', 'paletli yük'], frigo: ['soğuk ürün', 'taze sebze'], damper: ['tahıl', 'mıcır'], tanker: ['akaryakıt', 'süt'], konteyner: ['ithal yük', 'konteyner'], lowbed: ['makine', 'ağır parça'], hayvan: ['canlı hayvan', 'koyun'], arac: ['otomobil', 'kiralık filo'], kanat: ['türbin kanadı', 'türbin kanadı'] };
 export const SURE = 4, hakS = () => clamp(level(), 1, 4);
 export function teklifS() {
   kurS(S); const T = S.soz.T = [], lv = level(), D = [...new Set(S.trucks.map(t => t.tr))], U = Object.keys(FIRMA).slice(0, 15).filter(f => !S.soz.L.some(l => l.f === f)); for (let i = 0; i < 3 && U.length; i++) { const f = U.splice(Math.floor(R() * U.length), 1)[0], tr = i < 2 ? pick(D) : pick(Object.keys(TRAILER).filter(k => TRAILER[k].lv <= lv + 1)), c = i ? pick(TRC.filter(q => q.pop > 6)).id : CITY[S.hq].id, n = Math.max(1, Math.min(2 + lv, Math.round(S.trucks.length * rf(.5, .9)) + i % 2)); T.push({ id: ++S.soz.n, f, c, t: tr, n, k: 1.06 + i * .03 + lv * .01, x: pick(ISIM[tr] || ISIM.tente) }); }
@@ -21,14 +21,14 @@ export function bozS(l) { const c = cezaS(l) * Math.max(1, l.n - l.done); pay(-c
 const kapat = l => { S.soz.L = S.soz.L.filter(x => x !== l); S.offers = S.offers.filter(o => o.soz !== l.id); };
 export function gunS() {
   kurS(S); if (S.is || S.over) return; if (!S.soz.T.length && !S.soz.L.length && S.st.del >= 4) teklifS(); for (const l of [...S.soz.L]) {
-    if (S.t < l.hf) { ilan(l); continue; } const ek = l.n - l.done; l.h++; if (ek <= 0) { const m = primS(l); pay(m, 'nav'); l.ust++; l.kac = 0; S.rep = clamp(S.rep + 1.5, 0, 100); if (l.ust % 2 === 0 && l.n < 12) { l.n++; l.k += .02; bus.toast(`${l.f} büyütüyor: haftada ${l.n} sefer, prim ${tl(m)}`, 'good'); } else bus.toast(`${l.f}: hafta tamam, prim ${tl(m)}`, 'good'); note(`${l.f} haftası tamam, prim ${tl(m)}`); }
+    if (S.t < l.hf) { ilan(l); continue; } const yol = S.trucks.filter(t => t.job?.soz === l.id && !t.job.szS); for (const t of yol) if (l.done < l.n) { l.done++; t.job.szS = 1; } /* hafta biterken yolda olan sefer sayılır */ const ek = l.n - l.done; l.h++; if (ek <= 0) { const m = primS(l); pay(m, 'nav'); l.ust++; l.kac = 0; S.rep = clamp(S.rep + 1.5, 0, 100); if (l.ust % 2 === 0 && l.n < Math.min(12, 1 + S.trucks.filter(t => t.tr === l.t).length * 1.6)) { l.n++; l.k += .02; bus.toast(`${l.f} büyütüyor: haftada ${l.n} sefer, prim ${tl(m)}`, 'good'); } else bus.toast(`${l.f}: hafta tamam, prim ${tl(m)}`, 'good'); note(`${l.f} haftası tamam, prim ${tl(m)}`); }
     else { const c = cezaS(l) * ek; pay(-c, 'diger'); l.ust = 0; l.kac++; S.rep = clamp(S.rep - 2.5, 0, 100); bus.toast(`${l.f}: ${ek} sefer eksik, ceza ${tl(-c)}`, 'bad'); note(`${l.f} haftası eksik, ceza ${tl(c)}`); if (l.kac >= 2) { bus.toast(`${l.f} sözleşmeyi bitirdi`, 'bad'); kapat(l); continue; } }
     S.offers = S.offers.filter(o => o.soz !== l.id); l.done = 0; l.hf += 24 * 7; if (S.t > l.hf) l.hf = S.t + 24 * 7; ilan(l);
   }
   dertGun();
 }
 export function haftaS() { if (!S.is) teklifS(); }
-export function teslimS(t, j, d, gec) { kurS(S); const l = S.soz.L.find(l => l.id === j.soz); if (l) { l.done++; if (l.done === l.n) bus.toast(`${l.f}: bu haftanın sözü tutuldu`, 'good'); } cirakYol(d, j, gec); }
+export function teslimS(t, j, d, gec) { kurS(S); const l = S.soz.L.find(l => l.id === j.soz); if (l && !j.szS) { l.done++; if (l.done === l.n) bus.toast(`${l.f}: bu haftanın sözü tutuldu`, 'good'); } cirakYol(d, j, gec); }
 
 /* ---- Şoförün derdi: zam, kavga, ayrılma ---- */
 const KAVGA = ['Yatak başındaki lambayı kim kırdı diye başladı, iş anahtarları fırlatmaya vardı.', 'Biri ötekinin termosunu tesiste unutmuş. Termos baba yadigârıymış.', '{a}, {b} için “yokuşta fren yapar” demiş. Garajda herkes duymuş.', '{b}, {a} için ayrılan yeni lastikleri kendi tırına taktırmış.'];

@@ -171,3 +171,5 @@ export function klasik(a) {
   o('yk', () => { if (!bosta(t) || !t.drv) return toast('Önce bir aracın boşa çıkması gerek', 'warn'); if (!G.canGo(t, { from: t.city, to: ip.c })) return toast('Avrupa’ya 2014 ve sonrası bir çekici gerekir', 'warn'); U.sel = t.id; if ((CITY[t.city].il || t.city) === ip.c) return toast(`Aracın zaten ${cek(ip.c, 'de')}. Buradan bir yük al, parça da gelir.`, 'warn'); G.hedefYuk(t, ip.c); A('git', 'yuk', { c: ip.c }); });
 }
 export { reqs, sure, yolFoto, RIFAT };
+
+export const yolSahneAc = () => { salonKapat(); sahne('yol'); };
