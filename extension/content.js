@@ -512,7 +512,7 @@
         if (disc.lastLost) evHtml += `<div class="warn">Son bahsin kaybetti: stake'i önerilenden yükseltme (kayıp kovalama).</div>`;
       }
     }
-    const tags = (m.info ? '<span class="tag">bilgi</span>' : '') + (m.proven ? '<span class="tag">kalibre</span>' : '');
+    const tags = (!m.info && m.p >= 0.78 ? '<span class="tag" style="background:#a16207;color:#fff">ELİT</span>' : '') + (m.info ? '<span class="tag">bilgi</span>' : '') + (m.proven ? '<span class="tag">kalibre</span>' : '');
     return `<div class="card ${m.v && m.v.value && !m.info && !guard ? 'val' : ''} ${m.info ? 'inf' : ''}" data-id="${esc(m.id)}">
       <div class="row"><span class="mk">${esc(m.label)}${tags}</span><span class="cf">Güven ${guvenOf(m, curDQ)}</span></div>
       ${m.pRaw != null && Math.abs(m.pRaw - m.p) >= 0.01 ? `<div class="sm" style="color:#93c5fd">Öğrenme: ham model %${pct(m.pRaw)} → geçmiş sonuçlara göre %${pct(m.p)}</div>` : ''}
@@ -730,7 +730,7 @@
     const picks = list.filter(m => m.v && m.odds && m.odds.o)
       .filter(m => m.odds.o >= Math.max(CTA.FLOOR(S), R.minOdds) && m.odds.o <= R.maxOdds && m.v.pFinal >= R.minProb && m.v.pFinal * m.odds.o >= 1 && !m.v.disagree && !m.v.blocked && !m.info && !m.rule);
     for (const m of picks) m.g = guvenOf(m, dataQ);
-    picks.splice(0, picks.length, ...picks.filter(m => guvenOk(m.g, R) && !scorePick(m, res).block));
+    picks.splice(0, picks.length, ...picks.filter(m => guvenOk(m.g, R) && !scorePick(m, res, r.sport).block));
     picks.sort((a, b) => b.score - a.score);
     const out = [], perCat = {};
     for (const m of picks) { if (out.length >= 2) break; if (perCat[m.cat]) continue; perCat[m.cat] = 1; out.push(m); }
@@ -814,11 +814,13 @@
     if (mo.dominant != null && mo.notReflected && (sp.t === 'team' && sp.side === 'O' && sp.team === mo.dominant || sp.t === 'dc' && sp.rs.includes(mo.dominant))) return true;
     return false;
   }
-  function scorePick(m, res) {
+  function scorePick(m, res, sport) {
     const adj = CTA.stratAdj(stratPerf, m.strat || m.cat);
+    const tc = CTA.tierCheck(m, res, sport); m.elite = tc.elite;
+    if (!tc.ok) return { block: true, why: tc.why };
     m.mom = momAligned(m, res); m.isValue = !!(m.v && m.v.value);
-    m.score = m.g + adj.bonus + (m.isValue ? 5 : 0);
-    m.strong = m.g >= 72 && m.isValue;
+    m.score = m.g + adj.bonus + (m.isValue ? 5 : 0) + (m.elite ? 8 : 0);
+    m.strong = m.elite || (m.g >= 72 && m.isValue);
     m.entry = CTA.entryOdds(m.v ? m.v.pFinal : m.p);
     return adj;
   }
@@ -837,7 +839,7 @@
         m.g = guvenOf({ ...m, v: null }, dq); m.hasOdds = false;
       }
       if (!guvenOk(m.g, R)) continue;
-      if (scorePick(m, res).block) continue;
+      if (scorePick(m, res, sport).block) continue;
       out.push(m);
     }
     out.sort((a, b) => b.score - a.score);
@@ -889,9 +891,9 @@
             scan.scanned++;
             const picks = fsPicks(key, ev.sport, data, res, R, fo && fo.parsed ? fo.parsed.odds : null);
             const url = `/mac/${ev.id}/#/mac-ozeti`;
-            for (const m of picks) scan.results.push({ key, url, sport: ev.sport, fs: true, hasOdds: m.hasOdds, odds: m.hasOdds ? m.odds.o : null, ev: m.hasOdds ? m.v.ev : null, value: m.hasOdds && m.v.value, match: `${data.home} - ${data.away}`, league: ev.crumb.split(' > ').slice(1).join(' • '), at: atText(ev.sport, data), label: m.label, cat: m.cat, pFinal: m.hasOdds ? m.v.pFinal : m.p, pModel: m.p, fair: m.fair, min: m.entry, g: m.g, score: m.score, strong: m.strong, mom: m.mom, entry: m.entry, strat: m.strat, momTxt: res.info && res.info.mom ? `${res.info.mom.src} baskı ×${res.info.mom.intensity}${res.info.mom.goalSoon ? ' • ⚡ gol yakın' : ''}` : '', statsOk: ev.sport !== 'futbol' || !!(data.stats && data.stats.shots) });
+            for (const m of picks) scan.results.push({ key, url, sport: ev.sport, fs: true, hasOdds: m.hasOdds, odds: m.hasOdds ? m.odds.o : null, ev: m.hasOdds ? m.v.ev : null, value: m.hasOdds && m.v.value, match: `${data.home} - ${data.away}`, league: ev.crumb.split(' > ').slice(1).join(' • '), at: atText(ev.sport, data), label: m.label, cat: m.cat, pFinal: m.hasOdds ? m.v.pFinal : m.p, pModel: m.p, fair: m.fair, min: m.entry, g: m.g, score: m.score, strong: m.strong, elite: m.elite, mom: m.mom, entry: m.entry, strat: m.strat, momTxt: res.info && res.info.mom ? `${res.info.mom.src} baskı ×${res.info.mom.intensity}${res.info.mom.goalSoon ? ' • ⚡ gol yakın' : ''}` : '', statsOk: ev.sport !== 'futbol' || !!(data.stats && data.stats.shots) });
             if (picks.length) trackMarkets(key, ev.sport, data, picks);
-            scan.results.sort((a, b) => (b.strong - a.strong) || ((b.score || b.g) - (a.score || a.g)));
+            scan.results.sort((a, b) => (!!b.elite - !!a.elite) || ((b.score || b.g) - (a.score || a.g)));
             scan.found = scan.results.length;
           }
         } catch (e3) { if (e3 && e3.code) throw e3; }
@@ -964,7 +966,7 @@
     if (top.length) {
       top.forEach((x, i) => {
         b += `<div class="card ${x.value ? 'val' : ''}" data-go="${esc(x.url)}" style="cursor:pointer">
-          <div class="row"><span class="mk">${i + 1}. ${esc(x.label)}${x.strong ? ' <span class="tag" style="background:#166534;color:#fff">GÜÇLÜ</span>' : ''}${x.mom ? ' <span class="tag" style="background:#b45309;color:#fff">⚡ baskı</span>' : ''}</span><span class="cf">Güven ${x.g}</span></div>
+          <div class="row"><span class="mk">${i + 1}. ${esc(x.label)}${x.elite ? ' <span class="tag" style="background:#a16207;color:#fff">ELİT</span>' : x.strong ? ' <span class="tag" style="background:#166534;color:#fff">GÜÇLÜ</span>' : ''}${x.mom ? ' <span class="tag" style="background:#b45309;color:#fff">⚡ baskı</span>' : ''}</span><span class="cf">Güven ${x.g}</span></div>
           <div class="sm">${esc(x.match)} • ${esc(x.at)}</div>
           ${x.entry ? `<div class="sm" style="color:#facc15;font-weight:700">Giriş oranı: ${x.entry} ve üstü (altındaysa bekle)</div>` : ''}${x.momTxt ? `<div class="sm">${esc(x.momTxt)}</div>` : ''}
           ${x.fs ? (x.hasOdds

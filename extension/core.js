@@ -359,6 +359,15 @@
     c.sort((a, b) => Math.abs(a.line - 2.5) - Math.abs(b.line - 2.5));
     return clamp(totalFromOver(c[0].pO, c[0].line), 1.2, 5);
   }
+  // geri test kuralları (25.561 maç devre arası + 1.551 maç dakika dakika + 12.929 NBA maçı):
+  // %78+ tahminler ELİT (%80-83 tuttu); denk futbol maçı (favori <%45) ve NBA'de sürpriz tarafın kazananı %78 ister
+  function tierCheck(m, res, sport) {
+    const p = m.p, info = (res && res.info) || {}; const ELIT = 0.78;
+    let need = null, why = '';
+    if (sport === 'futbol' && info.p1x2) { const inv = info.p1x2; if (Math.max(inv[0], inv[2]) < 0.45) { need = ELIT; why = 'denk maç'; } }
+    if (sport === 'basketbol' && m.spec && m.spec.t === 'bml' && info.priorMatchP) { const favHome = info.priorMatchP >= 0.5; if ((m.spec.team === 0) !== favHome) { need = ELIT; why = 'sürpriz taraf'; } }
+    return { elite: p >= ELIT, ok: need == null || p >= need, why };
+  }
   const entryOdds = p => p >= 0.01 ? r2(Math.max(1.30, (1 / p) * 1.07)) : '>100'; // giriş oranı: adil oran + %7
 
   // d: {period, minute, sh, sa, home, away, stats, evCards, crumb}
@@ -375,7 +384,7 @@
     if (ctx.prior1x2) { const T = ctx.priorTotal || (pri.src === 'puan durumu' ? pri.lh + pri.la : lg.goals); pri = footballPriorFromOdds(ctx.prior1x2[0], ctx.prior1x2[2], T); if (ctx.priorTotal) pri.src = 'maç öncesi oranlar (1X2 + alt/üst)'; }
     else if (ctx.priorTotal) { const f = ctx.priorTotal / (pri.lh + pri.la); pri = { lh: pri.lh * f, la: pri.la * f, src: pri.src + ' + maç öncesi alt/üst' }; }
     if (ctx.referee && ctx.referee.games) { lg.cardsLeague = lg.cards; lg.cards = (ctx.referee.avg * ctx.referee.games + lg.cards * 20) / (ctx.referee.games + 20); }
-    out.info.league = lg; out.info.prior = pri;
+    out.info.league = lg; out.info.prior = pri; out.info.p1x2 = ctx.prior1x2 || null;
     let m = d.period === 'HT' ? 45 : Math.max(0.5, d.minute || 0.5);
     if (d.period === '2H' && m < 45) m = 45;
     const E = exposure(m, d.period);
@@ -578,7 +587,7 @@
     const f = rem / L, sg = (nba ? 17 : 14) * Math.sqrt(L / (nba ? 48 : 40)), sp = nba ? 10 : 9;
     const OTp = nba ? 22 : 18, bw = rem > 3 ? 1 : rem / 3;
     const sigma = Math.max(1.5, 1.04 * (B.sigMul || 1) * Math.sqrt(sg * sg * f + Math.pow(sp * f, 2) * (k / (t + k)) + Math.pow(4.5 * bw, 2) * pClose * (1 - pClose) + OTp * OTp * pOT * (1 - pOT)));
-    out.info = { proj, sigma, t, L, Q, prior: pr, rate, league: lg, pOT };
+    out.info = { proj, sigma, t, L, Q, prior: pr, rate, league: lg, pOT, priorMatchP: ctx.priorMatchP || null };
     out.basket = { proj: Math.round(proj * 10) / 10, sigma: Math.round(sigma * 10) / 10, paceFull: t > 0 ? Math.round(T / t * L) : null, el: Math.round(t * 10) / 10, priorTotal: Math.round(pr.total * 10) / 10, priorSrc: pr.src };
     // maç sonucu: fark = şimdiki fark + kalan sürede beklenen fark (öncül: maç öncesi oran)
     {
@@ -769,7 +778,7 @@
   }
 
   root.CTA = {
-    confidence, FLOOR, momentumFrom, pressureUnits, stratOf, stratStats, stratAdj, preTotalGoals, entryOdds,
+    confidence, FLOOR, tierCheck, momentumFrom, pressureUnits, stratOf, stratStats, stratAdj, preTotalGoals, entryOdds,
     VERSION, DEFAULT_SETTINGS, analyzeFootball, analyzeBasketball, analyzeVolleyball, settle, settleFootball,
     migrateReliable, learnShift, applyShift, valueCalc, marketProb, devig2, devigN, footballPriorFromOdds, totalFromOver, pSetFromMatch, leagueMatches, stakePct, fairOdds, minOdds, fitIsotonic, applyIsotonic, metrics, reliability,
     footballPrior, basketPrior, volleyPriorSet, setWinProb, qFromSet, simFootball, segments, exposure,
