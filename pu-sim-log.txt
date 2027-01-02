@@ -1,0 +1,203 @@
+⚡️  [log] - SIMLOG 0.4s yükleme: Fizik motoru yükleniyor…
+⚡️  [log] - SIMLOG 0.8s yükleme: Işıklandırma (HDRI) yükleniyor…
+⚡️  [log] - SIMLOG 11.8s yükleme: Araba modeli yükleniyor…
+⚡️  [log] - SIMLOG 12.8s yükleme: Şehir kuruluyor…
+⚡️  [log] - SIMLOG 30.2s yükleme: Sokak eşyaları yükleniyor…
+⚡️  [log] - SIMLOG 33.6s yükleme: Grafikler hazırlanıyor…
+⚡️  [log] - SIMLOG 33.9s yükleme: Grafikler hazırlanıyor… %1
+⚡️  [log] - SIMLOG 34.0s yükleme: Grafikler hazırlanıyor… %3
+⚡️  [log] - SIMLOG 34.0s yükleme: Grafikler hazırlanıyor… %7
+⚡️  [log] - SIMLOG 34.1s yükleme: Grafikler hazırlanıyor… %11
+⚡️  [log] - SIMLOG 34.1s yükleme: Grafikler hazırlanıyor… %13
+⚡️  [log] - SIMLOG 34.2s yükleme: Grafikler hazırlanıyor… %17
+⚡️  [log] - SIMLOG 34.2s yükleme: Grafikler hazırlanıyor… %19
+⚡️  [log] - SIMLOG 34.3s yükleme: Grafikler hazırlanıyor… %22
+⚡️  [log] - SIMLOG 34.3s yükleme: Grafikler hazırlanıyor… %31
+⚡️  [log] - SIMLOG 34.4s yükleme: Grafikler hazırlanıyor… %37
+⚡️  [log] - SIMLOG 34.4s yükleme: Grafikler hazırlanıyor… %48
+⚡️  [log] - SIMLOG 34.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.6s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.6s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.6s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.6s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.6s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.8s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.8s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.8s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.8s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.9s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.9s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.9s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.9s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 34.9s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.0s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.0s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.0s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.0s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.0s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.1s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.1s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.1s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.1s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.1s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.2s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.2s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.2s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.2s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.2s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.6s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.6s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.6s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.6s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.6s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.7s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.8s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.8s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.8s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.8s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.8s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.9s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.9s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.9s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.9s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 35.9s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.0s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.0s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.0s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.0s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.0s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.1s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.1s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.1s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.1s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.1s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.2s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.2s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.2s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.2s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.2s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.3s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.4s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.5s yükleme: Grafikler hazırlanıyor… %50
+⚡️  [log] - SIMLOG 36.5s yükleme: Grafikler hazırlanıyor… %50
+====
+⚡️  [log] - SIMFPS 12s fps=1 worst=10919ms
+⚡️  [log] - SIMFPS 40s fps=47 worst=95ms
+⚡️  [log] - SIMFPS 50s fps=58 worst=47ms
+⚡️  [log] - SIMFPS 60s fps=60 worst=32ms
+⚡️  [log] - SIMFPS 70s fps=60 worst=41ms
+⚡️  [log] - SIMFPS 80s fps=59 worst=34ms
+⚡️  [log] - SIMFPS 10s fps=27 worst=437ms
+⚡️  [log] - SIMFPS 35s fps=19 worst=153ms
+⚡️  [log] - SIMFPS 45s fps=26 worst=117ms
+⚡️  [log] - SIMFPS 56s fps=20 worst=84ms
+⚡️  [log] - SIMFPS 68s fps=14 worst=217ms
+⚡️  [log] - SIMFPS 14s fps=12 worst=556ms
+⚡️  [log] - SIMFPS 46s fps=4 worst=952ms
+⚡️  [log] - SIMFPS 56s fps=60 worst=34ms
+⚡️  [log] - SIMFPS 66s fps=60 worst=26ms
+⚡️  [log] - SIMFPS 76s fps=60 worst=23ms
+⚡️  [log] - SIMFPS 86s fps=60 worst=30ms
+⚡️  [log] - SIMFPS 96s fps=60 worst=25ms
+⚡️  [log] - SIMFPS 153s fps=4 worst=925ms
+⚡️  [log] - SIMFPS 163s fps=26 worst=62ms
+⚡️  [log] - SIMFPS 173s fps=21 worst=93ms
+⚡️  [log] - SIMFPS 183s fps=28 worst=132ms
+⚡️  [log] - SIMFPS 193s fps=20 worst=81ms
+⚡️  [log] - SIMFPS 203s fps=22 worst=98ms
+⚡️  [log] - SIMFPS 214s fps=25 worst=92ms
+⚡️  [log] - SIMFPS 224s fps=30 worst=58ms
+⚡️  [log] - SIMFPS 234s fps=25 worst=115ms
+⚡️  [log] - SIMFPS 244s fps=21 worst=121ms
+⚡️  [log] - SIMFPS 254s fps=14 worst=205ms
+⚡️  [log] - SIMFPS 264s fps=18 worst=114ms
+⚡️  [log] - SIMFPS 274s fps=12 worst=263ms
+⚡️  [log] - SIMFPS 285s fps=21 worst=79ms
+⚡️  [log] - SIMFPS 295s fps=13 worst=514ms
+⚡️  [log] - SIMFPS 305s fps=28 worst=63ms
+⚡️  [log] - SIMFPS 315s fps=24 worst=174ms
+⚡️  [log] - SIMFPS 325s fps=22 worst=114ms
+⚡️  [log] - SIMFPS 335s fps=22 worst=85ms
+⚡️  [log] - SIMFPS 345s fps=21 worst=215ms
+⚡️  [log] - SIMFPS 356s fps=26 worst=68ms
+⚡️  [log] - SIMFPS 366s fps=24 worst=145ms
+⚡️  [log] - SIMFPS 376s fps=27 worst=110ms
+----
+2027-01-02 18:40:11.100 E  com.apple.WebKit.GPU[5623:5d7d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2027-01-02 18:40:11.303 E  com.apple.WebKit.GPU[5623:5d7d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2027-01-02 18:40:11.303 E  com.apple.WebKit.GPU[5623:5d7d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2027-01-02 18:40:11.635 E  com.apple.WebKit.GPU[5623:5d7d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2027-01-02 18:40:11.652 E  com.apple.WebKit.GPU[5623:5d7d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2027-01-02 18:40:11.652 E  com.apple.WebKit.GPU[5623:5d7d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2027-01-02 18:40:11.795 E  com.apple.WebKit.GPU[5623:5d7d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2027-01-02 18:40:12.744 E  com.apple.WebKit.GPU[5623:5d7d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2027-01-02 18:40:12.746 E  com.apple.WebKit.GPU[5623:5d7d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2027-01-02 18:40:18.916 E  com.apple.WebKit.GPU[5623:5d7d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2027-01-02 18:40:19.592 Df App[5609:5cf4] [com.apple.WebKit:PerformanceLogging] WebContent[5621]: PerformanceMonitor::measurePostLoadMemoryUsage: Process was using 1132047744 bytes of memory after the page load.
+2027-01-02 18:40:21.043 E  com.apple.WebKit.GPU[5623:5d7d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2027-01-02 18:40:21.114 E  com.apple.WebKit.GPU[5623:5d7d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2027-01-02 18:40:21.236 E  com.apple.WebKit.GPU[5623:5d7d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2027-01-02 18:40:21.344 E  com.apple.WebKit.GPU[5623:5d7d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2027-01-02 18:40:21.444 E  com.apple.WebKit.GPU[5623:5d7d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2027-01-02 18:40:56.663 E  App[5609:8c8d] [com.apple.runningboard:assertion] Error acquiring assertion: <Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}>
+2027-01-02 18:40:56.666 E  App[5609:8c8d] [com.apple.WebKit:ProcessSuspension] 0x10f15c160 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'WebKit Media Playback' for process with PID=5621, error: Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}
+2027-01-02 18:40:56.677 E  App[5609:8c8d] [com.apple.runningboard:assertion] Error acquiring assertion: <Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}>
+2027-01-02 18:40:56.677 E  App[5609:8c8d] [com.apple.WebKit:ProcessSuspension] 0x10f15c210 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'WebKit Media Playback' for process with PID=5623, error: Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}
+2027-01-02 18:40:59.688 E  com.apple.WebKit.GPU[5623:5d7d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2027-01-02 18:40:59.690 E  com.apple.WebKit.GPU[5623:5d7d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2027-01-02 18:40:59.720 E  com.apple.WebKit.GPU[5623:5d7d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
+2027-01-02 18:41:03.182 E  App[5609:8c8d] [com.apple.runningboard:assertion] Error acquiring assertion: <Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}>
+2027-01-02 18:41:03.182 E  App[5609:8c8d] [com.apple.WebKit:ProcessSuspension] 0x10f15cd10 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'WebKit Media Playback' for process with PID=5621, error: Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}
+2027-01-02 18:41:22.715 E  App[5609:8a34] [com.apple.runningboard:assertion] Error acquiring assertion: <Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}>
+2027-01-02 18:41:22.715 E  App[5609:8a34] [com.apple.WebKit:ProcessSuspension] 0x10f15c6e0 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'WebKit Media Playback' for process with PID=5621, error: Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}
+2027-01-02 18:41:22.717 E  App[5609:8a34] [com.apple.runningboard:assertion] Error acquiring assertion: <Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}>
+2027-01-02 18:41:22.718 E  App[5609:8a34] [com.apple.WebKit:ProcessSuspension] 0x10f15c790 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'WebKit Media Playback' for process with PID=5623, error: Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}
+2027-01-02 18:41:25.708 E  App[5609:8a34] [com.apple.runningboard:assertion] Error acquiring assertion: <Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}>
+2027-01-02 18:41:25.708 E  App[5609:8a34] [com.apple.WebKit:ProcessSuspension] 0x10f15cbb0 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'WebKit Media Playback' for process with PID=5621, error: Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}
+2027-01-02 18:41:40.274 E  App[5609:8c8d] [com.apple.runningboard:assertion] Error acquiring assertion: <Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}>
+2027-01-02 18:41:40.274 E  App[5609:8c8d] [com.apple.WebKit:ProcessSuspension] 0x10f15cc60 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'WebKit Media Playback' for process with PID=5621, error: Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}
+2027-01-02 18:41:40.275 E  App[5609:8c8d] [com.apple.runningboard:assertion] Error acquiring assertion: <Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}>
+2027-01-02 18:41:40.275 E  App[5609:8c8d] [com.apple.WebKit:ProcessSuspension] 0x10f15cd10 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'WebKit Media Playback' for process with PID=5623, error: Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}
+2027-01-02 18:42:32.456 E  App[5609:a38c] [com.apple.runningboard:assertion] Error acquiring assertion: <Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}>
+2027-01-02 18:42:32.456 E  App[5609:a38c] [com.apple.WebKit:ProcessSuspension] 0x10f15c160 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'WebKit Media Playback' for process with PID=5621, error: Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}
+2027-01-02 18:42:32.477 E  App[5609:a38c] [com.apple.runningboard:assertion] Error acquiring assertion: <Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}>
+2027-01-02 18:42:32.493 E  App[5609:a38c] [com.apple.WebKit:ProcessSuspension] 0x10f15c210 - ProcessAssertion::acquireSync Failed to acquire RBS assertion 'WebKit Media Playback' for process with PID=5623, error: Error Domain=RBSServiceErrorDomain Code=1 "(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)" UserInfo={NSLocalizedFailureReason=(originator doesn't have entitlement com.apple.runningboard.assertions.webkit AND originator doesn't have entitlement com.apple.multitasking.systemappassertions)}
+2027-01-02 18:42:43.060 E  com.apple.WebKit.GPU[5623:5d7d] [com.apple.WebKit:Process] IPC::Signal::signal Could not send mach message, error 10000003
