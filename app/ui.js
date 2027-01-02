@@ -15,15 +15,18 @@ import { hedefYaz } from './ekran4.js';
 import * as MS from './meslek.js';
 import * as SF from './sefer.js';
 import './ekran5.js';
+import { sirketRoz } from './ekran6.js';
+import { kilitBak, EK7 } from './ekran7.js';
+import * as KT from './kilit.js';
 
 const { bus } = G; U.kok = {}; AU.A.mute = !opt.ses;
 addEventListener('pointerdown', () => { const f = !AU.A.on; AU.wake(); if (f) AU.A.on = 1; });
 
 /* ---- Gezinme: dört ana bölüm, üstüne açılan sayfalar ---- */
-const TAB = [['merkez', 'Merkez'], ['harita', 'Harita'], ['yuk', 'Yükler'], ['surus', 'Sürüş']];
+const TAB = [['merkez', 'Merkez'], ['yuk', 'Yükler'], ['harita', 'Harita'], ['sirket', 'Şirket']];
 function nav() {
-  const S = G.S, idle = S.trucks.filter(t => bosta(t) && t.drv).length, od = (S.yok ? 1 : 0) + (S.gun?.ok && !S.gun.al ? 1 : 0) + (SK.kademe() > S.sz.al ? 1 : 0) + S.drivers.filter(d => d.sec).length, roz = { yuk: idle, merkez: od };
-  put('nav', TAB.map(([k, n]) => `<button data-t="${k}" class="${U.tab === k ? 'on' : ''}">${ik(k)}${n}${roz[k] ? `<em>${roz[k]}</em>` : ''}</button>`).join(''));
+  const S = G.S, idle = S.trucks.filter(t => bosta(t) && t.drv).length, roz = { yuk: idle, sirket: sirketRoz() }, ac = U.tab === 'surus' ? 'merkez' : U.tab;
+  put('nav', TAB.map(([k, n]) => `<button data-t="${k}" class="${ac === k ? 'on' : ''}">${ik(k)}${n}${roz[k] ? `<em>${roz[k]}</em>` : ''}</button>`).join(''));
 }
 $('nav').onclick = e => { const b = e.target.closest('button'); if (b) git(b.dataset.t); };
 function git(tab, a) { if (a) U.kok[tab] = { ...a }; else if (tab === 'yuk') { const k = U.kok.yuk; if (k) k.c = 0; } U.tab = tab; U.yigin = []; goster(1); }
@@ -32,7 +35,7 @@ function geri() { U.yigin.pop(); goster(0, 1); }
 function goster(bas, don) {
   const u = U.yigin.at(-1); $('perde').hidden || U.perde || ($('perde').hidden = true);
   if (u && SALON[u.s]) { $('nav').hidden = true; if (don) u.a.dn = 0; SALON[u.s](u.a); }
-  else if (u || U.tab === 'yuk' || U.tab === 'surus') { salonKapat(); sahne('sayfa'); $('nav').hidden = false; sayfa(bas); }
+  else if (u || ['yuk', 'surus', 'sirket'].includes(U.tab)) { salonKapat(); sahne('sayfa'); $('nav').hidden = false; sayfa(bas); }
   else if (U.tab === 'merkez') { $('nav').hidden = false; merkez(); }
   else { salonKapat(); $('nav').hidden = false; harita(); }
   nav(); U.gerek = true;
@@ -118,11 +121,12 @@ function intro() {
   kap(); if (dv && old) return $('ct').click(); setTimeout(async () => { if (!kapak || !glAc()) return; const y = SK.BINA[old?.bina || 0].yer, t = old?.trucks[0]; V.setTruck(t ? { ...gorunus(t), name: old.name } : { cab: 'burun', ax: 2, hp: 240, tr: 'tente', liv: 'dalga', dirt: .15, color: c, say: SAY[0], plate: '34 RU 1994', name: 'Uzun Yol', load: null, rim: '', boya: '' }); await V.foto(y, { kon: [1.35, 10.6, -29] }).catch(() => {}); if (kapak) await V.hazirBekle(); for (const q of (old?.trucks || []).slice(1, 3)) { await new Promise(r => setTimeout(r, 160)); if (!kapak) return; V.onTir({ ...gorunus(q), name: q.ad || old.name }); } }, 600);
 }
 function ilk() { if (G.S.is) { const q = MS.isveren(); return show(`<div class="kisi">${yuz(q.p.yuz)}<div><h2>İlk iş günün</h2><small>${q.p.n}, Karadayı Nakliyat</small></div></div><p>“Ula yeni şoför sen misun? Al anahtarı. Mazot benden, yol senden. Yükü sağlam götür, vaktinde ol.”</p><div class="gr">${sat('Yevmiyen', `${tl(q.y)} / gün`)}${sat('Km ücretin', `${q.km} ₺`)}${sat('Cebindeki', tl(G.S.cash))}</div><p>${tl(MS.RIFAT)} biriktirince Rıfat Usta’nın kamyonunu alıp kendi işini kurabilirsin.</p><button class="cta" id="ok">İş emirlerine bak</button>`, '', b => b.querySelector('#ok').onclick = () => { next(); git('yuk'); }); } show(`<div class="kisi">${yuz(RIFAT)}<div><h2>İlk yükünü bul</h2><small>Rıfat Usta anahtarı uzatıyor</small></div></div><p>Kasanda <b class="am">${tl(G.S.cash)}</b> var. Her pazartesi <b>${tl(G.S.senet.amt)}</b> senet ödeyeceksin.</p><p>Teslimattan sonra tır vardığı şehirde kalır. İyi patron, dönüş yükünü de düşünür.</p><button class="cta" id="ok">Yüklere bak</button>`, '', b => b.querySelector('#ok').onclick = () => { next(); git('yuk'); }); }
-function basla() { U.dur = false; if (opt.radyo && opt.ses) AU.radio(opt.radyo); U.sel = null; yoklama(); SK.sezonKontrol(); if (!G.S.lig) SK.ligKur(); SK.gunKontrol(); gor = G.S.cash; U.hiz = 1; U.kok = {}; if ($('harita').firstChild) { const c = M.truckPos(G.S.trucks[0]); Object.assign(M.view, { x: c.x, y: c.y, k: 1.4 }); hizla(1); } git('merkez'); if (G.S.yen !== 13) { if (G.S.st.del > 0) yenilik(); G.S.yen = 13; } }
+function basla() { U.dur = false; if (opt.radyo && opt.ses) AU.radio(opt.radyo); U.sel = null; yoklama(); SK.sezonKontrol(); if (!G.S.lig) SK.ligKur(); SK.gunKontrol(); gor = G.S.cash; U.hiz = 1; U.kok = {}; if ($('harita').firstChild) { const c = M.truckPos(G.S.trucks[0]); Object.assign(M.view, { x: c.x, y: c.y, k: 1.4 }); hizla(1); } git('merkez'); if (G.S.yen !== 14) { if (G.S.st.del > 0) yenilik(); G.S.yen = 14; } }
 /* Eski kayıtla dönene bir kez: neler eklendi */
-function yenilik() { show(`${resim('r_aksam')}<h2>Direksiyon artık senin</h2><div class="gr">${[['Baştan sona sefer', 'Dorseyi tak, yola çık, kapıya teslim et. Haritaya hiç dönme'], ['Navigasyon', 'Küçük harita, çıkışlar ve değişen hız sınırı'], ['Yorgunluk', 'Göz kapanır, tır kayar. Çay iç, mola ver'], ['Belgeler', 'Tanker, soğuk zincir, ağır yük ve yurt dışı için sınav'], ['Yetenek dalları', 'Yakıt, uzun yol, hassas yük, pazarlık'], ['Kabinde hayat', 'Evden telefon, telsizde sohbet, otostopçu, kabin eşyası'], ['Tır mezadı', 'Rakiplerle fiyat ver, hasarlı tırı topla, kârla sat']].map(([a, b]) => `<div class="sat o"><span>${a}<small>${b}</small></span></div>`).join('')}</div><button class="cta" data-x>Yola çık</button>`); }
+function yenilik() { show(`${resim('m_ocak')}<h2>Daha sade, daha canlı</h2><div class="gr">${[['Yeni menü', 'Dört sekme, tek büyük düğme, gerisi beş kapının ardında'], ['Taş ocağı, feribot, liman', 'Damperi kaldır, gemiye bin, konteyneri kilitle'], ['Cam ıslanır', 'Sileceği sen açarsın. Birikintide tır kayar, rüzgâr dorseyi savurur'], ['Hasar görünür', 'Çarptığın yer ezilir, tamir edince düzelir'], ['Şoförlerin konuşur', 'Zam, kavga, ayrılma. Ustanın yanına çırak ver'], ['Uzun sözleşmeler', 'Haftalık sefer sözü ver, tuttukça büyüsün'], ['Günün seferi', 'Herkese aynı yol, kendi rekorun']].map(([a, b]) => `<div class="sat o"><span>${a}<small>${b}</small></span></div>`).join('')}</div><button class="cta" data-x>Yola çık</button>`); }
 
-Object.assign(U.fn, { git, ac, geri, goster, hizla, cam: D.cam, tripDock: D.tripDock, play: D.play, mola: D.mola, kurtar: D.kurtar, sinirGec: D.sinirGec, camKapat: D.kapat, drive: D.drive, gunluk: D.gunluk, basla, intro, bildir, devir, tamBas: SF.tamBas, tamBirak: SF.tamBirak, yolcuIn: SF.yolcuIn, kontrol: SF.kontrol });
+Object.assign(SCR, EK7); KT.baslat().then(() => { U.gerek = true; });
+Object.assign(U.fn, { kilitBak, islem, git, ac, geri, goster, hizla, cam: D.cam, tripDock: D.tripDock, play: D.play, mola: D.mola, kurtar: D.kurtar, sinirGec: D.sinirGec, camKapat: D.kapat, drive: D.drive, gunluk: D.gunluk, basla, intro, bildir, devir, tamBas: SF.tamBas, tamBirak: SF.tamBirak, yolcuIn: SF.yolcuIn, kontrol: SF.kontrol });
 
 /* ---- Döngü ---- */
 let last = performance.now(), saveT = 0, sonW = '', sonT = 0;

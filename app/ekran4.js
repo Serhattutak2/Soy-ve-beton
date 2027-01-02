@@ -12,12 +12,6 @@ const firma = i => G.S.rivals[MS.IS[i].r], tip = q => `${tl(q.y)} / gün, ${ond(
 export const hedefYaz = () => { const S = G.S; return { v: Math.max(0, Math.min(MS.RIFAT, S.cash)), n: MS.RIFAT }; };
 
 /* Merkez, şoförken */
-export function merkezIs(kutu, foto) {
-  const S = G.S, w = S.is, q = MS.isveren(), f = firma(w.f), h = hedefYaz(), dol = h.v >= h.n;
-  put('mk-hed', `<button class="bol" data-a="isyeri"><span class="sat"><h2>${dol ? 'Paran hazır' : 'Kendi tırın için biriktir'}</h2><small>${kisa(h.v)} / ${kisa(h.n)}</small></span>${cub(h.v / h.n * 100)}<small>${dol ? 'Rıfat Usta 1994 model kamyonunu sana verecek. Git konuş.' : 'Rıfat Usta kamyonunu yüz bin peşinat ve senetle bırakacak.'}</small></button>`);
-  put('mk-tes', '');
-  return put('mk-sir', `<h2>İşin</h2><div class="izg">${kutu('isyeri', `<span class="yzl">${yuz(q.p.yuz)}</span>`, 'İş yerin', `${f.n}, sicil ${Math.round(w.s)}`, MS.IS.some((x, i) => i && MS.isAcik(i) && !w.F[i] && i > w.f) ? 'Teklif' : '')}${kutu('kaptan', foto('r_aksam'), 'Şoförlüğün', `${Object.keys(S.blg).length} belge, ${S.yet.n} yetenek`, S.yet.p ? 'Puan' : '')}${kutu('pazar', '<img src="f_pazark.webp" alt="">', 'İkinci el', `${S.used.length} ilan`)}${kutu('galeri', tir({ m: 'fmaks', color: '#e2641b' }), 'Galeri', 'Hayali bedava')}${kutu('ofis', foto('k_ofis'), 'Hesabın', `Kredi limitin ${kisa(G.loanMax())}`, S.cash < 0 ? 'Ekside' : '', 'k')}${kutu('album', foto('r_dag'), 'Fotoğraf albümü', `${Object.keys(S.alb).filter(c => c < 100).length} / 81 il`)}${kutu('pas', foto('r_koy'), 'Pasaport', `${Object.keys(S.pas).length} şehir`)}${kutu('sezon', foto('r_otoyol'), 'Sezon', 'Yol ödülleri')}${kutu('roz', foto('r_kis'), 'Rozetler', `${Object.keys(S.roz).length} rozet`)}</div>`);
-}
 const isKart = (o, t) => { const c = CITY[o.to], q = G.quote(t, o), u = MS.ucret(o, t, q.h), d = q.r0.len; return `<button class="kart" data-o="${o.id}">${F('r_' + yolFoto(o))}<div class="a"><span>${o.hot ? '<span class="haf">Acil</span>' : d ? `Önce ${cek(o.from, 'e')} ${kf(d)} km boş` : ''}</span>${lev(anaYol(q.r))}</div><div class="b"><div><b class="${c.n.length > 15 ? 'u' : ''}">${c.n}</b><small>${o.ton} ton ${esc(o.p.toLocaleLowerCase('tr'))}<br>${kf(o.km)} km, ${gunSaat(G.teslimT(t, o))} teslim</small></div><div><small>ücretin</small><b>${tl(u)}</b></div></div></button>`; };
 
 const satF = (n, v, c = '') => Math.round(v) ? sat(n, tl(-v), c) : '';

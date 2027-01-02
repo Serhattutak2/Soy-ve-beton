@@ -1,0 +1,22 @@
+// Görünen hasar: kaporta ezilir, boya çizilir, far çatlar. Değer: [ön, sağ, sol] 0-3
+import * as T from './three.module.min.js';
+import { canvas } from './truck.js';
+const M = {}, V = new T.Vector3(), N = new T.Vector3(), hash = (x, y, z) => { const s = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return s - Math.floor(s) - .5; };
+const doku = (k, w, h, f) => M[k] ??= Object.assign(new T.MeshStandardMaterial({ map: canvas(w, h, f), transparent: true, depthWrite: false, roughness: .75, polygonOffset: true, polygonOffsetFactor: -3 }), { userData: { keep: 1 } });
+const cizik = () => doku('cz', 512, 128, (c, w, h) => { let q = 5; const r = () => (q = (q * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 70; i++) { const y = h * (.5 + (r() - .5) * .7 * (1 - Math.abs(r() - .5))), x = r() * w * .7, L = 40 + r() * w * .5, k = r(); c.strokeStyle = k < .45 ? `rgba(30,28,27,${.35 + r() * .5})` : k < .8 ? `rgba(190,192,194,${.35 + r() * .5})` : `rgba(118,74,48,${.4 + r() * .4})`; c.lineWidth = .8 + r() * 3.6; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + L / 2, y + (r() - .5) * 12, Math.min(w - 4, x + L), y + (r() - .5) * 18); c.stroke(); } });
+const catlak = () => doku('ct', 128, 96, (c, w, h) => { let q = 9; const r = () => (q = (q * 16807) % 2147483647) / 2147483647; c.fillStyle = 'rgba(14,14,16,.72)'; c.beginPath(); c.moveTo(12, 20); c.lineTo(w * .6, 6); c.lineTo(w - 8, h * .4); c.lineTo(w * .74, h - 8); c.lineTo(w * .2, h - 16); c.fill(); c.strokeStyle = 'rgba(235,240,245,.85)'; c.lineWidth = 1.6; for (let i = 0; i < 11; i++) { const a = i / 11 * 6.28; c.beginPath(); c.moveTo(w * .5, h * .45); c.lineTo(w * .5 + Math.cos(a) * (20 + r() * 34), h * .45 + Math.sin(a) * (16 + r() * 26)); c.stroke(); } });
+const ek = (g, m, w, h, x, y, z, ry) => { const p = new T.Mesh(new T.PlaneGeometry(w, h), m); p.position.set(x, y, z); p.rotation.y = ry; p.renderOrder = 1; p.userData.hasar = 1; g.add(p); return p; };
+/* Kabin önünü k kadar içeri göçert */
+function goc(cab, F, cx, cy, k) {
+  cab.updateMatrixWorld(true); const ters = cab.matrixWorld.clone().invert(), A = new T.Matrix4(), B = new T.Matrix4(); cab.traverse(o => {
+    if (!o.isMesh || o.isInstancedMesh || o.userData.shared || o.userData.wheel || o.parent?.userData.wheel || o.userData.hasar || !o.geometry?.attributes.normal) return; A.multiplyMatrices(ters, o.matrixWorld); const p = o.geometry.attributes.position, n = o.geometry.attributes.normal; if (p.isInterleavedBufferAttribute) return; B.copy(A).invert(); let d = 0;
+    for (let i = 0; i < p.count; i++) { V.fromBufferAttribute(p, i).applyMatrix4(A); const u = (V.z - F) / 1.3; if (u > 1 || V.y > 2.2) continue; const e = Math.exp(-((V.x - cx) ** 2 / .42 + (V.y - cy) ** 2 / .3)) * (1 - Math.max(0, u)); if (e < .02) continue; const a = Math.round(V.x * 7), b = Math.round(V.y * 7), c = Math.round(V.z * 7), q = hash(a, b, c), s = hash(b, c, a); V.z += k * e * (.24 + .16 * q); V.y -= k * e * .05 * (1 + s); V.x += k * e * .07 * s; V.applyMatrix4(B); p.setXYZ(i, V.x, V.y, V.z); N.fromBufferAttribute(n, i); N.x += q * 1.3 * e; N.y += s * 1.5 * e; N.z += hash(c, a, b) * e; N.normalize(); n.setXYZ(i, N.x, N.y, N.z); d = 1; } if (d) p.needsUpdate = n.needsUpdate = true;
+  });
+}
+/* Yeni hasarı araca işle: eski -> yeni arasındaki fark kadar */
+export function ezdir(truck, yeni, eski = [0, 0, 0]) {
+  const U = truck.userData, cab = U.govde || U.cab, F = U.F, [o, sg, sl] = yeni; if (o > eski[0]) { for (let k = eski[0]; k < o; k++) goc(cab, F, [-.72, .78, -.1][k], [.78, .72, .95][k], k === 2 ? 1.25 : 1); if (!eski[0]) { ek(cab, cizik(), 1.1, .42, -.62, .74, F - .035, Math.PI); ek(cab, catlak(), .5, .34, -.9, 1.0, F - .03, Math.PI); } if (o > 1 && eski[0] < 2) ek(cab, cizik(), 1.1, .4, .62, .66, F - .035, Math.PI); }
+  const t = U.trailer.children[0] || U.trailer, W = U.o?.tr === 'damper' ? 1.345 : 1.268; for (const [v, e, s] of [[sg, eski[1], 1], [sl, eski[2], -1]]) for (let k = e; k < v; k++) ek(t, cizik(), [5.4, 3.6, 6.4][k], [.42, .5, .34][k], s * W, [1.62, 2.1, 1.42][k], [8.6, 4.4, 6.6][k], s * Math.PI / 2);
+}
+/* Çizik ve çatlak dokusu yola çıkmadan hazırlanır, çarpma anında beklenmez */
+let isi; export function hasarIsit(sahne) { if (isi) return; isi = new T.Group(); ek(isi, cizik(), .01, .01, 0, -60, 0, 0); ek(isi, catlak(), .01, .01, 0, -60, 0, 0); isi.children.forEach(o => { o.frustumCulled = false; }); sahne.add(isi); }

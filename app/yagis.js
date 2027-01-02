@@ -21,8 +21,8 @@ export function yagisKur(scene) {
 const mod = (v, m) => ((v % m) + m) % m;
 /* v: hız (km/sa); isl: ıslaklık 0-1 */
 export function yagisAdim(dt, o) {
-  const { wx, tun, v, gun, amb, cam, h, x, F, sicrat, ic } = o, ms = v / 3.6; yag.visible = wx === 'yağmur' && !tun; kar.visible = wx === 'kar' && !tun; const y = kar.visible; U.uHiz.value.set(y ? .5 : 1.2, y ? -2.1 : -9.5, ms * (y ? .75 : .9)); const k = U.uKay.value, q = U.uHiz.value; k.set(mod(k.x + q.x * dt, KUTU[0] * 50), mod(k.y + q.y * dt, KUTU[1] * 100), mod(k.z + q.z * dt, KUTU[2] * 50));
-  const L = Math.max(.02, (amb[0] + amb[1] + amb[2]) / 3); U.uRenk.value.set(amb[0] * 1.1 + .02, amb[1] * 1.12 + .02, amb[2] * 1.12 + .02); U.uPx.value = h / Math.tan(cam.fov * Math.PI / 360) / 2; S.uT.value += dt; S.uX.value = x; S.uF.value = F; S.uV.value = ms; S.uGuc.value += (sicrat - S.uGuc.value) * Math.min(1, dt * 3); serp.visible = S.uGuc.value > .02 && !ic;
+  const { wx, tun, v, gun, amb, cam, h, x, F, sicrat, ic, guc = 1 } = o, ms = v / 3.6; yag.visible = wx === 'yağmur' && !tun; kar.visible = wx === 'kar' && !tun; const y = kar.visible; U.uHiz.value.set(y ? .5 : 1.2, y ? -2.1 : -9.5, ms * (y ? .75 : .9)); const k = U.uKay.value, q = U.uHiz.value; k.set(mod(k.x + q.x * dt, KUTU[0] * 50), mod(k.y + q.y * dt, KUTU[1] * 100), mod(k.z + q.z * dt, KUTU[2] * 50));
+  const L = Math.max(.02, (amb[0] + amb[1] + amb[2]) / 3); U.uRenk.value.set(amb[0] * 1.1 + .02, amb[1] * 1.12 + .02, amb[2] * 1.12 + .02); U.uGuc.value = guc; U.uPx.value = h / Math.tan(cam.fov * Math.PI / 360) / 2; S.uT.value += dt; S.uX.value = x; S.uF.value = F; S.uV.value = ms; S.uGuc.value += (sicrat - S.uGuc.value) * Math.min(1, dt * 3); serp.visible = S.uGuc.value > .02 && !ic;
 }
 /* Araç ışıklarının ıslak yoldaki izi: L [x, y, z, r, g, b, güç] */
 export function yansima(L, cam, guc) {

@@ -23,6 +23,7 @@ export function tamTik() {
   if (!t.job || t.job.id !== z.j) return son(t, z); const j = t.job;
   if (t.ph === 'yükle') { if (!z.kon) { z.kon = 1; kontrol(t); return; } if (z.kon === 1) { z.kon = 2; return tak(t); } sar('k_depo', `${cek(j.from, 'de')} yükleniyor`, () => t.ph === 'yükle'); return; }
   if (t.ph === 'boşalt') { if (j.oto) return yolcuIn(j); if (!t.dock && !z.dk) { z.dk = 1; return D.tripDock(); } sar('k_depo', `${cek(j.to, 'de')} boşaltılıyor`, () => t.job === j); return; }
+  if (gemide(t) && !t.feS) { t.feS = 1; return D.sahaIs(t, 'feribot'); } if (!gemide(t)) t.feS = 0;
   if (gemide(t)) return void sar('r_liman', 'Gemidesin, güverteye çıktın', () => gemide(t));
   if (t.rest > S.t) return void sar('r_mola', t.mola ? 'Kırk beş dakikalık mola' : `Tır parkında ${sure(t.rest - S.t)} uyku`, () => t.rest > S.t);
   if (t.till > S.t) { const l = G.legAt(t.rt, t.pos), k = l.gate && t.gt === l.e; return void sar(k ? 'r_sinir' : 'r_mola', k ? `${l.gate} kapısında bekliyorsun` : 'Yol kenarında bekliyorsun', () => t.till > S.t); }
