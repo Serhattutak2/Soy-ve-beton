@@ -29,3 +29,11 @@ Karar anları: her set başı ve set içinde 10/20/30/40. sayı. Model temkinliy
 - Korner Üst %74+ %77–80, Kart Üst (45. dk sonrası) %80–82 → oynanabilir. Korner Alt / Kart Alt iyimser (%72–75) → bilgi.
 - 2015/16 dakika dakika, korner/kart dahil: görülmemiş maçlarda %78,6 (%77,7–79,5).
 - 527 oransız maç (Dünya Kupası 18/22, Euro 20/24, Copa 24, Afrika 23, ISL, Ligue 1 21-23, Bundesliga 23/24): %74 eşikte %75,8, %78 eşikte %80,6 → oran yoksa %78 şartı.
+
+## Tam sistem simülasyonu (tam-sistem/, Ocak 2027)
+Eklentinin kendisi headless Chrome'da çalışır; Flashscore ve SofaScore beslemeleri geçmiş maçlarla (StatsBomb + kapanış oranları) taklit edilir,
+20 maç aynı anda, 15 tarama anı. `PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS=1 python3 sim.py <gün> <başlangıç> [sonuçlandırma taraması]`, sonra `node ev.js`.
+- v1 (340 maç): %78,6; korner %74,4 (erken kornerlere fazla güven, 70+ dk %63).
+- Korner ayarı: cornerBc 0.45 → 4, 70. dk sonrası korner bilgi modu.
+- Aynı 160 maçta: %78,0 → %82,3 (korner %73,2 → %82,3). Yeni 160 maçta %82,8 (%80,7–84,8).
+- Eklentinin otomatik sonuçlandırması 1.248/1.248 doğru.

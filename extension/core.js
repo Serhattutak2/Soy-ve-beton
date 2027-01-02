@@ -26,7 +26,7 @@
       maxFootball: 0, maxBasket: 0, maxVolley: 0, delayMs: 1300, skipNCAA: true, top: 40 },
     football: {
       defaultLeague: { goals: 2.7, corners: 9.8, cards: 4.4 },
-      xgBeta: 2.5, momK: 0, calK: 0.9, // geri testle ayarlandı (2015/16 5 büyük lig, 1.551 maç)
+      xgBeta: 2.5, momK: 0, calK: 0.9, cornerBc: 4, cornerGK: 10, // korner: tam sistem testinde erken kornerlere fazla güveniyordu (%74 → ayarla %81,6) // geri testle ayarlandı (2015/16 5 büyük lig, 1.551 maç)
       fouls: 24,
       leagues: [
         { match: 'Türkiye|Turkey > Süper Lig', goals: 2.8, corners: 9.8, cards: 4.9 },
@@ -240,7 +240,7 @@
     const outH = new Int16Array(n), outA = new Int16Array(n), outC = new Int16Array(n), outK = new Int16Array(n);
     for (let i = 0; i < n; i++) {
       let h = P.sh, a = P.sa, c = P.corners, k = P.cards;
-      const gcH = P.cH > 0 ? gammaSample(10, rng) / 10 : 0, gcA = P.cA > 0 ? gammaSample(10, rng) / 10 : 0; // korner temposu belirsizliği (simülasyonda 20 fazla iyimserdi)
+      const GK = P.cGK || 10; const gcH = P.cH > 0 ? gammaSample(GK, rng) / GK : 0, gcA = P.cA > 0 ? gammaSample(GK, rng) / GK : 0; // korner temposu belirsizliği (simülasyonda 20 fazla iyimserdi)
       const gk = gammaSample(10, rng) / 10;
       for (const s of segs) {
         const d = h - a;
@@ -435,7 +435,7 @@
     // korner hızları (takım başına maç başı) — Gamma-Poisson, β ≈ 40 dk
     let cH = 0, cA = 0, cornersNow = null;
     if (st.corners) {
-      const bc = 0.45, pc = lg.corners / 2;
+      const bc = F.cornerBc || 0.45, pc = lg.corners / 2; // bc: lig ortalamasına güven (maç cinsinden)
       cH = (pc * 1.05 * bc + st.corners[0]) / (bc + E.f);
       cA = (pc * 0.95 * bc + st.corners[1]) / (bc + E.f);
       cornersNow = st.corners[0] + st.corners[1];
@@ -451,7 +451,7 @@
     if (st.fouls) { const dev = clamp(((st.fouls[0] + st.fouls[1]) / E.f) / F.fouls - 1, -0.5, 1); foulF = 1 + 0.15 * dev; }
     const kRate = lg.cards * foulF;
 
-    const P = { segs, sh: d.sh, sa: d.sa, gH, gA, cH, cA, corners: cornersNow || 0, cards: cardsNow || 0, kRate };
+    const P = { segs, sh: d.sh, sa: d.sa, gH, gA, cH, cA, cGK: F.cornerGK || 10, corners: cornersNow || 0, cards: cardsNow || 0, kRate };
     const n = ctx.n || 6000;
     const sim = simFootball(P, n, ctx.rng || Math.random);
     out.info.expGoalsLeft = sim ? (Array.from(sim.H).reduce((s, x) => s + x, 0) + Array.from(sim.A).reduce((s, x) => s + x, 0)) / n - d.sh - d.sa : 0;
@@ -497,7 +497,7 @@
     // korner
     // korner/kart: geri test (1.551 maç) — Korner Üst ve 45. dk sonrası Kart Üst güvenilir; Alt'lar iyimser → bilgi
     const cInfo = !S.allowCornersCards;
-    const infoOf = (kind, side) => S.allowCornersCards ? false : kind === 'cor' ? side === 'U' : (side === 'U' || m < 45);
+    const infoOf = (kind, side) => S.allowCornersCards ? false : kind === 'cor' ? (side === 'U' || m >= 70) : (side === 'U' || m < 45); // 70. dk sonrası korner %74-75 tuttu → bilgi
     if (cornersNow != null) {
       const lines = pickLines(sim.C, cornersNow);
       const ctxt = `korner ${st.corners[0]}-${st.corners[1]}, geride olan ×1.2 / önde ×0.85, negatif binom`;
