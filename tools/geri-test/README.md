@@ -18,3 +18,9 @@ Sonuç: kazanan %74+ → %77,9 tuttu (ayar sonrası model %78,2). Toplam sayı (
 
 ## Voleybol (270 maç, sayı sayı, DataVolley .dvw dosyaları — çoğu NCAA kadın)
 Karar anları: her set başı ve set içinde 10/20/30/40. sayı. Model temkinliydi (%78 → gerçek %85). priorSd 0.24 → 0.32.
+
+## Güven testleri (Ocak 2027)
+- Devre arası, 25.561 maç (5 lig, 2005/06–2018/19): %74+ tahminler %80,0 tuttu (%95 aralık %79,6–80,5); her sezon %78–81, her lig %79–80,5; farklı rastgele tohumla %80,1.
+- Dakika dakika futbol (görülmemiş 1.034 maç): %75,5 (%72,6–78,5). Giriş oranı bekle: %78,3 (%68,3–87,7, az örnek).
+- NBA kazanan %74+: %77,9 (%76,8–79,0), 11 sezonun hepsi %75,7–80,0.
+- Voleybol %74+ (priorSd 0.32): %84,8 (maç bazlı aralık ≈ %82–88), veri çoğunlukla NCAA kadın.
