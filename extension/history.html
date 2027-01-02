@@ -14,6 +14,9 @@
   <table id="sum"><thead><tr><th>Market</th><th>Bahis</th><th>Tuttu</th><th>Kayıp</th><th>İade</th><th>Bekleyen</th><th>İsabet</th><th>Kâr (% kasa)</th><th>ROI</th></tr></thead><tbody></tbody></table>
 </section>
 <section>
+  <h2>Strateji performansı (otomatik sonuçlandırılan tahminler)</h2>
+  <p class="small">Her tahmin bir stratejiyle etiketlenir (ör. "Üst +1 gol + baskı"). 25+ kayıtta modelin söylediğinden 12 puan kötü giden ya da ROI'si −%12'nin altında kalan strateji "Güvenilir maçlar" listesinden otomatik çıkarılır; iyi gidenler öne alınır.</p>
+  <table id="strat"><thead><tr><th>Strateji</th><th>Sonuçlanan</th><th>Model %</th><th>Tuttu %</th><th>Oranlı kayıt</th><th>ROI (1 birim)</th><th>Durum</th></tr></thead><tbody></tbody></table>
   <h2>Model kalibrasyonu (tüm gösterilen tahminlerin kâğıt üstü takibi)</h2>
   <p class="hint">Eklenti gösterdiği her tahmini kaydeder ve sonucu işaretler. "Model %" ile "Gerçekleşen %" birbirine yakınsa model dürüst demektir. Oran girdiğin kayıtlarda model ile piyasa karşılaştırılır (log-loss: düşük olan daha iyi tahmin eder).</p>
   <table id="cal"><thead><tr><th>Market</th><th>Sonuçlanan</th><th>Model %</th><th>Gerçekleşen %</th><th>Brier</th><th>Model / Piyasa log-loss</th><th>Durum</th></tr></thead><tbody></tbody></table>

@@ -1,7 +1,7 @@
 // Canlı Tahmin Asistanı v2 — hesaplama çekirdeği (sayfadan bağımsız, saf fonksiyonlar)
 (function (root) {
   'use strict';
-  const VERSION = '2.0.0';
+  const VERSION = '2.8.0';
 
   const DEFAULT_SETTINGS = {
     // değer ve kasa
@@ -286,6 +286,75 @@
     return v ? w / Math.max(1, sim.n - v) : w / sim.n;
   }
 
+  // ---------------- SON 10 DK MOMENTUM (InPlayGuru tarzı baskı endeksi) ----------------
+  // baskı birimi: isabetli şut 1, şut 0.4, korner 0.35, büyük şans 0.8, xG×3 (ceza sahası şutu xG yoksa)
+  function pressureUnits(s, t) {
+    if (!s) return 0;
+    const g = k => (s[k] ? s[k][t] || 0 : 0);
+    return g('sot') * 1.0 + g('shots') * 0.4 + g('corners') * 0.35 + g('bigChances') * 0.8 + (s.xg ? g('xg') * 3 : g('boxShots') * 0.25);
+  }
+  // snaps: [{m, s:{stats}, sh, sa}] dakika dakika kayıt; st: şu anki istatistik
+  function momentumFrom(snaps, st, m, sh, sa, period) {
+    if (!st || !(st.shots || st.sot || st.corners || st.xg)) return null;
+    let then = null, src = 'son dakikalar';
+    if (snaps && snaps.length) { for (const x of snaps) if (x.s && x.m <= m - 6 && x.m >= m - 15) { then = x; break; } }
+    let dH, dA, w, goalInWin = null;
+    if (then) {
+      dH = Math.max(0, pressureUnits(st, 0) - pressureUnits(then.s, 0)); dA = Math.max(0, pressureUnits(st, 1) - pressureUnits(then.s, 1));
+      w = m - then.m; goalInWin = (sh + sa) > ((then.sh || 0) + (then.sa || 0)); src = `son ${Math.round(w)} dk`;
+    } else if (st.h2 && period === '2H' && m >= 55) { // yedek: 2. yarı istatistiği
+      dH = pressureUnits(st.h2, 0); dA = pressureUnits(st.h2, 1); w = m - 45; src = '2. yarı';
+    } else return null;
+    const uH = pressureUnits(st, 0), uA = pressureUnits(st, 1);
+    const avgRate = Math.max(0.04, (uH + uA) / Math.max(10, m));
+    const intensity = clamp(((dH + dA) / w) / avgRate, 0.2, 3);
+    const pressure = clamp((dH - dA) / (dH + dA + 1.5), -1, 1);
+    const dominant = pressure >= 0.35 ? 0 : pressure <= -0.35 ? 1 : null;
+    const notReflected = dominant != null && (dominant === 0 ? sh <= sa : sa <= sh);
+    const goalSoon = intensity >= 1.25 && (dH + dA) >= 3.5 && goalInWin !== true && (then ? true : intensity >= 1.4);
+    return { src, w: Math.round(w), dH: r2(dH), dA: r2(dA), intensity: r2(intensity), pressure: r2(pressure), dominant, notReflected, goalSoon, goalInWin };
+  }
+  // strateji etiketi: sonuçlar bu etiketle izlenir, kaybettiren strateji düşürülür
+  function stratOf(m, d, info) {
+    const sp = m.spec || {}; let b = m.cat;
+    const G = (d.sh || 0) + (d.sa || 0);
+    if (sp.t === 'tot') b = sp.side === 'O' ? `Üst +${Math.round(sp.line - G + 0.5)} gol` : `Alt ${sp.line}`;
+    else if (sp.t === 'team') b = 'Takım gol üst'; else if (sp.t === 'btts') b = sp.v ? 'KG Var' : 'KG Yok';
+    else if (sp.t === 'ms') b = sp.r === 2 ? 'Beraberlik' : 'Maç sonucu'; else if (sp.t === 'dc') b = 'Çifte şans'; else if (sp.t === 'dnb') b = 'Beraberlikte iade';
+    else if (sp.t === 'cor') b = sp.side === 'O' ? 'Korner üst' : 'Korner alt'; else if (sp.t === 'card') b = sp.side === 'O' ? 'Kart üst' : 'Kart alt';
+    else if (sp.t === 'ng') b = 'Sıradaki gol'; else if (sp.t === 'combo') b = 'Kombine';
+    const mo = info && info.mom;
+    if (mo && mo.goalSoon && (sp.t === 'tot' && sp.side === 'O' || sp.t === 'btts' && sp.v || sp.t === 'team' && sp.side === 'O' && sp.team === mo.dominant)) b += ' + baskı';
+    return b;
+  }
+  // sonuçlanan kayıtlardan strateji başarısı: [{strat,p,result,oddsAt}]
+  function stratStats(rows) {
+    const o = {};
+    for (const t of rows || []) {
+      if (!t.strat || (t.result !== 'won' && t.result !== 'lost')) continue;
+      const x = o[t.strat] = o[t.strat] || { n: 0, w: 0, sp: 0, nO: 0, pnl: 0 };
+      const y = t.result === 'won' ? 1 : 0; x.n++; x.w += y; x.sp += t.p || 0;
+      if (t.oddsAt > 1) { x.nO++; x.pnl += y ? t.oddsAt - 1 : -1; }
+    }
+    for (const x of Object.values(o)) { x.hit = x.w / x.n; x.avgP = x.sp / x.n; x.roi = x.nO >= 5 ? x.pnl / x.nO : null; }
+    return o;
+  }
+  // stratejiye ayar: çok kaybettiren engellenir, iyi gideni öne alınır
+  function stratAdj(stats, strat) {
+    const x = stats && stats[strat]; if (!x || x.n < 15) return { bonus: 0, block: false };
+    const gap = x.hit - x.avgP;
+    const block = x.n >= 25 && (gap <= -0.12 || (x.roi != null && x.nO >= 15 && x.roi <= -0.12));
+    return { bonus: clamp(gap * 60, -6, 6), block, why: block ? `bu strateji ${x.n} kayıtta %${Math.round(x.hit * 100)} tuttu (model %${Math.round(x.avgP * 100)} demişti)` : '' };
+  }
+  // maç öncesi alt/üst oranından beklenen toplam gol (SofaScore pre.ou)
+  function preTotalGoals(ou) {
+    const c = (ou || []).filter(x => /goal|gol/.test(x.name) && !/half|yar|team|takım|corner|korner|card|kart|1st|2nd/.test(x.name) && x.pO > 0.03 && x.pO < 0.97);
+    if (!c.length) return null;
+    c.sort((a, b) => Math.abs(a.line - 2.5) - Math.abs(b.line - 2.5));
+    return clamp(totalFromOver(c[0].pO, c[0].line), 1.2, 5);
+  }
+  const entryOdds = p => p >= 0.01 ? r2((1 / p) * 1.07) : '>100'; // giriş oranı: adil oran + %7
+
   // d: {period, minute, sh, sa, home, away, stats, evCards, crumb}
   // ctx: {prior(stand), snaps:[{m, xg:[h,a]}], S, rng, n}
   function analyzeFootball(d, ctx) {
@@ -297,7 +366,8 @@
     const st = d.stats || {};
     const lg = findLeague(d.crumb, F.leagues, F.defaultLeague);
     let pri = footballPrior(ctx.stand, lg.goals);
-    if (ctx.prior1x2) { const T = ctx.priorTotal || (pri.src === 'puan durumu' ? pri.lh + pri.la : lg.goals); pri = footballPriorFromOdds(ctx.prior1x2[0], ctx.prior1x2[2], T); }
+    if (ctx.prior1x2) { const T = ctx.priorTotal || (pri.src === 'puan durumu' ? pri.lh + pri.la : lg.goals); pri = footballPriorFromOdds(ctx.prior1x2[0], ctx.prior1x2[2], T); if (ctx.priorTotal) pri.src = 'maç öncesi oranlar (1X2 + alt/üst)'; }
+    else if (ctx.priorTotal) { const f = ctx.priorTotal / (pri.lh + pri.la); pri = { lh: pri.lh * f, la: pri.la * f, src: pri.src + ' + maç öncesi alt/üst' }; }
     if (ctx.referee && ctx.referee.games) { lg.cardsLeague = lg.cards; lg.cards = (ctx.referee.avg * ctx.referee.games + lg.cards * 20) / (ctx.referee.games + 20); }
     out.info.league = lg; out.info.prior = pri;
     let m = d.period === 'HT' ? 45 : Math.max(0.5, d.minute || 0.5);
@@ -325,7 +395,16 @@
       return lam;
     }
     let gH = post(pri.lh, xgH, 0), gA = post(pri.la, xgA, 1);
-    if (S.momentum && typeof ctx.pressure === 'number') {
+    const mom = S.momentum !== false ? momentumFrom(ctx.snaps, st, m, d.sh, d.sa, d.period) : null;
+    out.info.mom = mom;
+    if (mom) {
+      const remMin = Math.max(5, 95 - m);
+      const k = clamp(1 + 0.2 * (mom.intensity - 1), 0.88, 1.2), f = 1 + (k - 1) * Math.min(1, 15 / remMin);
+      gH *= f * (1 + 0.12 * mom.pressure); gA *= f * (1 - 0.12 * mom.pressure); out.info.momentum = true;
+      if (mom.goalSoon) out.notes.push(`⚡ Gol yakın: ${mom.src} baskı temposu maç ortalamasının ×${mom.intensity} katı, gol gelmedi`);
+      if (mom.notReflected) out.notes.push(`Skor baskıyı yansıtmıyor: ${mom.dominant === 0 ? d.home : d.away} baskın (${Math.round(Math.abs(mom.pressure) * 100)}/100) ama önde değil`);
+    }
+    if (!mom && S.momentum && typeof ctx.pressure === 'number') {
       const pr = clamp(ctx.pressure, -1, 1);
       gH *= 1 + 0.10 * pr; gA *= 1 - 0.10 * pr; out.info.momentum = true;
       if (Math.abs(pr) >= 0.3) out.notes.push(`Son 10 dk baskı: ${pr > 0 ? d.home : d.away} (${Math.round(Math.abs(pr) * 100)}/100) — deneysel, etkisi ±%10`);
@@ -360,6 +439,7 @@
     const sim = simFootball(P, n, ctx.rng || Math.random);
     out.info.expGoalsLeft = sim ? (Array.from(sim.H).reduce((s, x) => s + x, 0) + Array.from(sim.A).reduce((s, x) => s + x, 0)) / n - d.sh - d.sa : 0;
     Object.assign(out.info, { m, gH, gA, hasXg, xgH, xgA, foulF, cornersNow, cardsNow });
+    { let acc = 0, l10 = 0; for (const s of segs) { if (acc >= 10) break; const part = Math.min(1, (10 - acc) / s.dt); l10 += s.g * part; acc += s.dt; } out.info.p10 = 1 - Math.exp(-(gH + gA) * l10); }
 
     const G = d.sh + d.sa;
     const H = d.home, A = d.away;
@@ -410,6 +490,21 @@
       const ktxt = `şu an ${cardsNow} kart; ${ctx.referee ? `hakem (${r2(ctx.referee.avg)}/maç, ${ctx.referee.games} maç) + lig → ${r2(lg.cards)}` : `lig ${lg.cards}`}/maç, 2. yarı ağırlıklı${foulF !== 1 ? `, faul temposu ×${r2(foulF)}` : ''}`;
       for (const L of lines.over) add(`card_O_${L}`, `${L} kart Üst`, 'Kart', { t: 'card', side: 'O', line: L }, ktxt, cInfo);
       for (const L of lines.under) add(`card_U_${L}`, `${L} kart Alt`, 'Kart', { t: 'card', side: 'U', line: L }, ktxt, cInfo);
+    }
+    // ---- öğrenilmiş kurallar (13 Aralık değerlendirmesi) ----
+    const minXg = Math.min(xgH || 0, xgA || 0), bothAttack = hasXg && minXg >= 0.30 * Math.max(0.5, m / 45);
+    const lead = d.sh - d.sa, leader = lead > 0 ? 0 : lead < 0 ? 1 : null;
+    const shareL = leader === 0 ? pri.lh / (pri.lh + pri.la) : leader === 1 ? pri.la / (pri.lh + pri.la) : 0;
+    const trailPress = mom && leader != null ? (leader === 0 ? -mom.pressure : mom.pressure) : 0;
+    const comfy = Math.abs(lead) >= 2 && shareL >= 0.58 && trailPress < 0.3;
+    for (const mk of out.markets) {
+      const sp = mk.spec || {};
+      if (sp.t === 'tot' && sp.side === 'O' && sp.line >= 3.5 && !bothAttack) mk.rule = '3.5 ve üstü barem: iki takım da hücum etmiyor';
+      if (sp.t === 'tot' && sp.side === 'O' && sp.line - G >= 2) mk.rule = mk.rule || '2+ gol daha gerekiyor: riskli barem';
+      if (comfy && (sp.t === 'tot' && sp.side === 'O' || sp.t === 'team' && sp.team === leader)) mk.rule = 'güçlü takım rahat önde: tempo düşer, üst oynanmaz';
+      if (sp.t === 'cor' && sp.side === 'O') { const pressing = leader == null ? mom && Math.abs(mom.pressure) >= 0.25 : trailPress >= 0.2; if (!pressing) mk.rule = 'korner: geride/berabere olan takım baskı yapmıyor'; }
+      if (sp.t === 'ng') mk.rule = mk.rule || 'sıradaki gol marketi kazandırmıyor';
+      mk.strat = stratOf(mk, d, out.info);
     }
     if (!hasXg) out.notes.push('xG/şut verisi yok: maçın İstatistik sekmesini açarsan tahmin güçlenir');
     if (!lg.found && pri.src !== 'puan durumu') out.notes.push('Lig ortalaması varsayılan — "Puan durumu" sekmesini bir kez açarsan takım gücü okunur');
@@ -502,6 +597,7 @@
       out.markets.push({ id: `bt_O_${line}`, label: `${line} Üst (toplam sayı)`, cat: 'Basketbol Toplam', spec: { t: 'btot', side: 'O', line }, p: pO, reason: rs });
       out.markets.push({ id: `bt_U_${line}`, label: `${line} Alt (toplam sayı)`, cat: 'Basketbol Toplam', spec: { t: 'btot', side: 'U', line }, p: pU, reason: rs });
     }
+    for (const mk of out.markets) mk.strat = mk.cat === 'Basketbol Maç' ? 'Basketbol maç' : 'Basketbol toplam ' + (mk.spec.side === 'O' ? 'üst' : 'alt');
     out.status = 'ok';
     return out;
   }
@@ -609,6 +705,7 @@
     out.volley = { curPtsExp: Math.round(exp(res.curPts) * 10) / 10, matchPtsExp: Math.round(exp(res.matchPts) * 10) / 10 };
     if (L.vset > 0) { const pO = res.curPts.filter(x => x > L.vset).length / N; add(`v_sp${curIdx}_O_${L.vset}`, `${curIdx}. set ${L.vset} Üst (sayı)`, 'Voleybol Sayı', { t: 'vsetpts', idx: curIdx, side: 'O', line: L.vset }, pO, `beklenen ${out.volley.curPtsExp} sayı`); add(`v_sp${curIdx}_U_${L.vset}`, `${curIdx}. set ${L.vset} Alt (sayı)`, 'Voleybol Sayı', { t: 'vsetpts', idx: curIdx, side: 'U', line: L.vset }, 1 - pO, `beklenen ${out.volley.curPtsExp} sayı`); }
     if (L.vmatch > 0) { const pO = res.matchPts.filter(x => x > L.vmatch).length / N; add(`v_mp_O_${L.vmatch}`, `Maç ${L.vmatch} Üst (sayı)`, 'Voleybol Sayı', { t: 'vpts', side: 'O', line: L.vmatch }, pO, `beklenen ${out.volley.matchPtsExp} sayı`); add(`v_mp_U_${L.vmatch}`, `Maç ${L.vmatch} Alt (sayı)`, 'Voleybol Sayı', { t: 'vpts', side: 'U', line: L.vmatch }, 1 - pO, `beklenen ${out.volley.matchPtsExp} sayı`); }
+    for (const mk of out.markets) mk.strat = mk.label.includes('3-0') ? 'Voleybol 3-0' : mk.cat;
     out.status = 'ok';
     return out;
   }
@@ -660,7 +757,7 @@
   }
 
   root.CTA = {
-    confidence,
+    confidence, momentumFrom, pressureUnits, stratOf, stratStats, stratAdj, preTotalGoals, entryOdds,
     VERSION, DEFAULT_SETTINGS, analyzeFootball, analyzeBasketball, analyzeVolleyball, settle, settleFootball,
     migrateReliable, learnShift, applyShift, valueCalc, marketProb, devig2, devigN, footballPriorFromOdds, totalFromOver, pSetFromMatch, leagueMatches, stakePct, fairOdds, minOdds, fitIsotonic, applyIsotonic, metrics, reliability,
     footballPrior, basketPrior, volleyPriorSet, setWinProb, qFromSet, simFootball, segments, exposure,

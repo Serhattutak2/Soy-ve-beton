@@ -46,18 +46,23 @@
   // ---- istatistik kodları (Flashscore SD numaraları; dil değişse de aynı) ----
   const SD = { 432: 'xg', 12: 'poss', 34: 'shots', 13: 'sot', 461: 'boxShots', 463: 'outShots', 459: 'bigChances', 471: 'touchesBox', 16: 'corners', 21: 'fouls', 23: 'yellow', 22: 'red' };
   function statsFrom(text) {
-    const stats = {};
-    let section = 0;
+    const stats = {}, h2 = {};
+    let section = 0, tgt = stats;
     for (const r of parse(text)) {
-      if ('SE' in r) { section++; if (section > 1) break; continue; } // yalnız "Karşılaşma" (tüm maç)
-      if (!('SG' in r)) continue;
+      if ('SE' in r) { // 1: "Karşılaşma" (tüm maç), sonra 1. yarı, 2. yarı
+        section++; const se = String(r.SE || '').toLocaleLowerCase('tr');
+        if (section === 1) tgt = stats; else if (/2\.|2nd|second|ikinci/.test(se)) tgt = h2; else tgt = null;
+        continue;
+      }
+      if (!tgt || !('SG' in r)) continue;
       const lab = (r.SG || '').toLocaleLowerCase('tr');
       let k = SD[r.SD];
       if (!k && /kırmızı kart|red card/.test(lab)) k = 'red';
-      if (!k || stats[k]) continue;
+      if (!k || tgt[k]) continue;
       const h = n(r.SH), a = n(r.SI);
-      if (h != null && a != null) stats[k] = [h, a];
+      if (h != null && a != null) tgt[k] = [h, a];
     }
+    if (Object.keys(h2).length) Object.defineProperty(stats, 'h2', { value: h2, enumerable: false, writable: true }); // 2. yarı (momentum yedeği)
     return stats;
   }
   function cardsFrom(text) { // olaylardan kart sayısı (teknik direktör hariç)

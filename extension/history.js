@@ -18,6 +18,14 @@ function draw() {
   const line = (name, o, bold) => `<tr${bold ? ' style="font-weight:700"' : ''}><td>${esc(name)}</td><td>${o.n}</td><td class="win">${o.w}</td><td class="lose">${o.l}</td><td>${o.v}</td><td class="pend">${o.p}</td><td>${ctaPct(o.rate)}</td><td class="${o.pnl >= 0 ? 'pos' : 'neg'}">${ctaSigned(o.pnl)}</td><td class="${(o.roi || 0) >= 0 ? 'pos' : 'neg'}">${o.roi == null ? '—' : ctaSigned(o.roi * 100, 1) + '%'}</td></tr>`;
   document.querySelector('#sum tbody').innerHTML = s.rows.map(r => line(r.cat, r)).join('') + (hist.length ? line('TOPLAM', s.tot, true) : '<tr><td colspan="9" class="small">Henüz oynanan bahis yok. Değerli bir tahminde "Oynadım" dersen burada görünür.</td></tr>');
 
+  // strateji performansı
+  const SS = C.stratStats(track);
+  document.querySelector('#strat tbody').innerHTML = Object.entries(SS).sort((a, b) => b[1].n - a[1].n).map(([k, x]) => {
+    const a = C.stratAdj(SS, k);
+    const st = x.n < 15 ? `öğreniyor ${x.n}/15` : a.block ? '<span class="lose">düşürüldü</span>' : a.bonus >= 1 ? '<span class="win">öne alınıyor</span>' : 'normal';
+    return `<tr><td>${esc(k)}</td><td>${x.n}</td><td>%${Math.round(x.avgP * 100)}</td><td class="${x.hit >= x.avgP ? 'pos' : 'neg'}">%${Math.round(x.hit * 100)}</td><td>${x.nO}</td><td class="${(x.roi || 0) >= 0 ? 'pos' : 'neg'}">${x.roi == null ? '—' : ctaSigned(x.roi * 100, 1) + '%'}</td><td>${st}</td></tr>`;
+  }).join('') || '<tr><td colspan="7" class="small">Henüz strateji etiketli sonuç yok (v2.8 ile başlar).</td></tr>';
+
   // kalibrasyon
   const byCat = {};
   for (const t of track) if (t.result === 'won' || t.result === 'lost') (byCat[t.cat] = byCat[t.cat] || []).push([t.p, t.result === 'won' ? 1 : 0, t.pMkt || null]);
