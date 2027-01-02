@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Canlı Tahmin Asistanı",
-  "version": "2.9.0",
+  "version": "2.8.0",
   "description": "Flashscore ve SofaScore canlı verisinden olasılık, adil oran ve değer hesabı gösterir.",
   "permissions": [
     "storage"
@@ -43,7 +43,6 @@
         "sofa.js",
         "fsfeed.js",
         "fsodds.js",
-        "nesine.js",
         "content.js"
       ],
       "run_at": "document_idle"
@@ -74,8 +73,7 @@
   },
   "host_permissions": [
     "*://*.flashscore.ninja/*",
-    "*://www.sofascore.com/*",
-    "https://bulten.nesine.com/*"
+    "*://www.sofascore.com/*"
   ],
   "web_accessible_resources": [
     {

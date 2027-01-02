@@ -35,24 +35,7 @@ async function sofaFetch(path) {
   return viaTab(path);
 }
 
-// Nesine canlı bülteni (iddaa canlı oranları) — 15 sn önbellek, sadece açık marketler ve gereken kodlar
-let nesCache = { ts: 0, data: null };
-const NES_IDS = new Set([53, 55, 67, 68, 287, 217, 524, 115, 168]);
-async function nesineLive() {
-  if (nesCache.data && Date.now() - nesCache.ts < 15000) return nesCache.data;
-  const r = await fetch('https://bulten.nesine.com/api/bulten/getlivebultenfull', { headers: { Accept: 'application/json' } });
-  if (!r.ok) return { err: 'HTTP ' + r.status };
-  const j = await r.json();
-  const evs = ((j.sg && j.sg.EA) || []).filter(e => e.TYPE === 1 || e.TYPE === 2 || e.TYPE === 23).map(e => ({
-    t: e.TYPE, h: e.HN, a: e.AN,
-    m: (e.MA || []).filter(m => m.MS === 1 && NES_IDS.has(m.MTID)).map(m => [m.MTID, m.SOV || 0, (m.OCA || []).map(o => o.O)])
-  }));
-  nesCache = { ts: Date.now(), data: { evs } };
-  return nesCache.data;
-}
-
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  if (msg && msg.type === 'nesineLive') { nesineLive().then(sendResponse).catch(e => sendResponse({ err: String(e && e.message || e) })); return true; }
   if (msg && msg.type === 'badge' && sender.tab) {
     try { chrome.action.setBadgeText({ tabId: sender.tab.id, text: msg.text || '' }); } catch (e) {}
     try { chrome.action.setBadgeBackgroundColor({ tabId: sender.tab.id, color: '#16a34a' }); } catch (e) {}

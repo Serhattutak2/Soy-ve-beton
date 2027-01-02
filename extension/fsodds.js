@@ -109,17 +109,6 @@
       out.err = e.sofaCode ? `SofaScore oranı alınamadı (${e.sofaCode})` : 'SofaScore oranı alınamadı';
       if (e.sofaCode === 403 || e.sofaCode === 429) { blockedUntil = Date.now() + 10 * 60000; lastErr = out.err; }
     }
-    // Nesine (iddaa) canlı oranları: Türk sitelerindeki oran; varsa SofaScore/bet365 oranının önüne geçer
-    try {
-      if (window.CTA_NES) {
-        const n = await window.CTA_NES.oddsFor(sport, home, away);
-        if (n && n.odds && Object.keys(n.odds).length) {
-          if (!out.parsed) out.parsed = { odds: {}, flagged: [] };
-          out.parsed.odds = { ...out.parsed.odds, ...n.odds };
-          out.nesine = n.ev; out.err = null;
-        } else if (n && n.err) out.nesErr = n.err;
-      }
-    } catch (e) { out.nesErr = 'Nesine oranı alınamadı'; }
     odds[fsid] = out;
     return out;
   }
